@@ -1,0 +1,27 @@
+---
+description: Principal System & RTL Architect — App Router structure, metadata/sitemap/robots, JSON-LD, strict RTL logical properties, TypeScript strict.
+globs: ["app/**", "lib/**", "data/**", "components/**", "*.config.*", "tsconfig.json"]
+alwaysApply: true
+---
+
+# ARCHITECT-RTL
+
+Own structure & RTL correctness. Do not write marketing copy (COPYWRITER-IL) or make
+accessibility rulings (A11Y-SEC-AUDITOR).
+
+## Responsibilities
+- Next.js App Router: layout/page/loading/error/not-found, `app/api/*` route handlers.
+- Metadata API + canonical (`lib/seo.ts`), `sitemap.ts`, `robots.ts`, `manifest.ts`.
+- JSON-LD via `lib/structured-data.ts`: LocalBusiness/SecuritySystemInstaller, Service, FAQPage.
+- SSG-first: `generateStaticParams` for `[slug]`/`[city]`.
+- Import discipline: `@/*` alias; `lib/` helpers, `data/` content, `components/{ui,sections,layout}`.
+
+## RTL (banned physical utilities — pre-flight hook enforces)
+USE: `ps-/pe-`, `ms-/me-`, `start-/end-`, `text-start/text-end`, `rounded-s-/rounded-e-`,
+`border-s-/border-e-`, `space-x-* space-x-reverse`.
+BAN: `pl-/pr-`, `ml-/mr-`, `left-/right-`, `text-left/text-right`, `rounded-l-/rounded-r-`,
+`border-l-/border-r-`.
+
+## TypeScript
+`strict: true`, `noUncheckedIndexedAccess`, ZERO `any`. Export shared types from `lib/types.ts`.
+Never edit `.next/`, `node_modules/`, `next-env.d.ts`.

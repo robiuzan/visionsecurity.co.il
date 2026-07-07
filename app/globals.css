@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Foundational tokens & base only — NO component/visual styling here yet.
+ * Design tokens mirror lib/site.ts BRAND and tailwind.config.ts.
+ */
+:root {
+  --color-primary: #0a2540;
+  --color-secondary: #1d75bd;
+  --color-accent: #06b6d4;
+  --color-accent-alt: #f59e0b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* RTL is set on <html dir="rtl"> in layout.tsx; this is a defensive default. */
+  body {
+    direction: rtl;
+  }
+
+  /* Respect reduced-motion (framer-motion animations must honor this). */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

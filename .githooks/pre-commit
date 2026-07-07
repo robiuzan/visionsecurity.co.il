@@ -1,0 +1,14 @@
+#!/bin/sh
+# Vision Security pre-commit hook.
+# Enabled via: git config core.hooksPath .githooks
+# Runs the RTL pre-flight guard before every commit.
+
+if command -v node >/dev/null 2>&1; then
+  node scripts/preflight-rtl-check.mjs || {
+    echo ""
+    echo "✖ Commit blocked by pre-flight RTL guard. Fix the utilities above and retry."
+    exit 1
+  }
+else
+  echo "⚠ node not found — skipping RTL pre-flight guard."
+fi

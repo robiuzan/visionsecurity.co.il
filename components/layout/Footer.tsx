@@ -1,0 +1,150 @@
+import Link from "next/link";
+import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { BRANDS, SITE, TEL_HREF, whatsappUrl } from "@/lib/site";
+import { services } from "@/data/services";
+import { Container } from "@/components/ui/Container";
+
+const quickLinks = [
+  { href: "/services", label: "שירותים" },
+  { href: "/construction", label: "ליווי בבנייה" },
+  { href: "/about", label: "אודות" },
+  { href: "/projects", label: "פרויקטים" },
+  { href: "/reviews", label: "המלצות" },
+  { href: "/faq", label: "שאלות נפוצות" },
+  { href: "/contact", label: "צור קשר" },
+];
+
+export function Footer() {
+  const year = 2026; // updated per release
+
+  return (
+    <footer className="bg-primary text-slate-300">
+      <Container className="py-14">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          {/* Brand + contact */}
+          <div>
+            <div className="flex items-center gap-2 text-white">
+              <ShieldCheck className="h-7 w-7 text-accent" aria-hidden="true" />
+              <span className="font-heading text-lg font-bold">{SITE.name}</span>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-slate-400">
+              מערכות אבטחה, מצלמות, אזעקה ותקשורת — עם ליווי אישי מהתכנון ועד ההתקנה.
+            </p>
+            <ul className="mt-5 flex flex-col gap-3 text-sm">
+              <li>
+                <a href={TEL_HREF} className="flex items-center gap-2 hover:text-accent">
+                  <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <span dir="ltr">{SITE.phone}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="flex items-center gap-2 hover:text-accent"
+                >
+                  <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
+                  <span dir="ltr">{SITE.email}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={whatsappUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-accent"
+                >
+                  וואטסאפ מהיר
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Quick links */}
+          <nav aria-label="קישורים מהירים">
+            <h2 className="font-heading text-sm font-bold uppercase tracking-wide text-white">
+              ניווט מהיר
+            </h2>
+            <ul className="mt-4 flex flex-col gap-2 text-sm">
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="hover:text-accent">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Services */}
+          <nav aria-label="שירותים">
+            <h2 className="font-heading text-sm font-bold uppercase tracking-wide text-white">
+              השירותים שלנו
+            </h2>
+            <ul className="mt-4 flex flex-col gap-2 text-sm">
+              {services.map((service) => (
+                <li key={service.slug}>
+                  <Link href={`/services/${service.slug}`} className="hover:text-accent">
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Coverage + hours */}
+          <div>
+            <h2 className="font-heading text-sm font-bold uppercase tracking-wide text-white">
+              אזורי שירות ושעות
+            </h2>
+            <ul className="mt-4 flex flex-col gap-3 text-sm">
+              <li className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                <span>{SITE.coverageLine}</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                <span>
+                  {SITE.hours.weekdays}
+                  <br />
+                  {SITE.hours.friday}
+                </span>
+              </li>
+            </ul>
+            <h3 className="mt-6 text-xs font-semibold uppercase tracking-wide text-slate-400">
+              מותגים מובילים שאנחנו מתקינים
+            </h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {BRANDS.map((brand) => (
+                <li
+                  key={brand}
+                  className="rounded-full bg-white/5 px-3 py-1 text-xs text-slate-300"
+                  dir="ltr"
+                >
+                  {brand}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {year} {SITE.name}. כל הזכויות שמורות.
+          </p>
+          <nav aria-label="קישורים משפטיים" className="flex flex-wrap gap-4">
+            <Link href="/legal/privacy" className="hover:text-accent">
+              מדיניות פרטיות
+            </Link>
+            <Link href="/legal/accessibility" className="hover:text-accent">
+              הצהרת נגישות
+            </Link>
+            <Link href="/legal/terms" className="hover:text-accent">
+              תקנון
+            </Link>
+          </nav>
+        </div>
+      </Container>
+    </footer>
+  );
+}

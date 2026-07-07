@@ -1,0 +1,70 @@
+import type { Metadata, Viewport } from "next";
+import { fontVariables } from "@/lib/fonts";
+import { SITE } from "@/lib/site";
+import { localBusinessJsonLd } from "@/lib/structured-data";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { StickyContact } from "@/components/layout/StickyContact";
+import { JsonLd } from "@/components/ui/JsonLd";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: `${SITE.name} | התקנת מצלמות אבטחה, אזעקה וליווי פרויקטים בבנייה`,
+    template: `%s | ${SITE.name}`,
+  },
+  description:
+    "וויז'ן סקיוריטי — התקנת מצלמות אבטחה, מערכות אזעקה, אינטרקום ובקרת כניסה, עם ליווי אישי מהתכנון ועד ההתקנה. מומחים במתח נמוך, מחיר הוגן ושירות ארצי. חייגו 055-6601006.",
+  alternates: { canonical: "/" },
+  formatDetection: { telephone: true },
+  keywords: [
+    "מצלמות אבטחה",
+    "התקנת מצלמות אבטחה",
+    "מערכות אזעקה",
+    "אינטרקום",
+    "בקרת כניסה",
+    "מתח נמוך",
+    "אבטחה לבנייה",
+    "וויז'ן סקיוריטי",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "he_IL",
+    siteName: SITE.name,
+    url: SITE.url,
+    title: `${SITE.name} | אבטחה שמתוכננת נכון — מהיסודות`,
+    description:
+      "מצלמות אבטחה, אזעקה, אינטרקום ובקרת כניסה — עם ליווי אישי מהתכנון ועד ההתקנה.",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0A2540",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang={SITE.languageCode} dir={SITE.dir} className={fontVariables}>
+      <body className="flex min-h-screen flex-col bg-white font-body text-primary antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-white"
+        >
+          דלג לתוכן הראשי
+        </a>
+        <Navbar />
+        <main id="main" className="flex-1 pb-16 lg:pb-0">
+          {children}
+        </main>
+        <Footer />
+        <StickyContact />
+        <JsonLd data={localBusinessJsonLd()} />
+      </body>
+    </html>
+  );
+}

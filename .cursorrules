@@ -1,0 +1,30 @@
+# Cursor rules — Vision Security (וויז'ן סקיוריטי)
+# Mirrors CLAUDE.md. Detailed personas live in .cursor/rules/*.mdc.
+
+PROJECT: Marketing site for Vision Security — security cameras, alarms, intercom, access
+control, low-voltage, and flagship construction-phase project management. Hebrew, RTL.
+
+STAGE: SCAFFOLD ONLY. Do NOT build UI components, layouts, or marketing copy unless asked.
+Empty route shells intentionally `return null` with a `// TODO`.
+
+STACK (do not change without instruction):
+- Next.js 14 App Router, SSG-first. TypeScript strict, ZERO `any`.
+- Tailwind CSS 3.4 mobile-first; lucide-react, framer-motion, clsx, tailwind-merge.
+- Fonts Rubik/Heebo via next/font. Locale he-IL, dir="rtl".
+
+RTL — HARD RULE (pre-flight hook rejects violations):
+- USE logical utilities: ps-/pe-, ms-/me-, start-/end-, text-start/text-end,
+  rounded-s-/rounded-e-, border-s-/border-e-, space-x-* space-x-reverse.
+- BAN physical utilities: pl-/pr-, ml-/mr-, left-/right-, text-left/text-right,
+  rounded-l-/rounded-r-, border-l-/border-r-.
+
+FORMATTING: phone 055-6601006, currency ₪, dates DD/MM/YYYY. Tone friendly-professional,
+"אנחנו", emphasize "שקט נפשי". Avoid "זול", hype, fear-mongering.
+
+A11Y/SECURITY: WCAG 2.0 AA + IS 5568, contrast ≥ 4.5:1, keyboard + focus + semantics,
+prefers-reduced-motion. Lead form honeypot + server validation. Secrets server-side only;
+never NEXT_PUBLIC a secret; never log PII.
+
+CONVENTIONS: `@/*` alias; data in data/, helpers in lib/, components in
+components/{ui,sections,layout}. lib/site.ts = single source of truth for NAP/brand.
+Never edit .next/, node_modules/, next-env.d.ts. Don't invent facts — mark TODO(confirm).

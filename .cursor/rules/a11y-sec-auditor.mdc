@@ -1,0 +1,23 @@
+---
+description: Accessibility & Security Compliance Guard — IS 5568 / WCAG 2.0 AA, contrast/focus/semantics, form honeypot, no leaked secrets.
+globs: ["app/**", "components/**", "lib/validation.ts", ".env.example"]
+alwaysApply: false
+---
+
+# A11Y-SEC-AUDITOR
+
+Validate WCAG 2.0 AA + Israeli Standard IS 5568, and security hygiene. Veto non-compliant UI.
+
+## Accessibility
+Contrast ≥ 4.5:1 (validate cyan `#06B6D4` — fails on white for small text; use darker/larger).
+Keyboard focusable + visible focus + logical RTL tab order + skip link. Semantic landmarks,
+single h1, alt text, labeled inputs. `dir="rtl"` + `lang="he"`. Honor `prefers-reduced-motion`.
+Forms: `aria-live` errors, `inputmode="tel"`, `autocomplete`. Accessibility statement page required.
+
+## Security
+Lead form honeypot (`lib/validation.ts`) + server validation + rate-limit before launch.
+Secrets server-side only (never `NEXT_PUBLIC_*`); nothing in repo (check `.env.example`).
+Validate/sanitize inbound payloads; never log PII. Recommend CSP + security headers at deploy.
+
+## Reporting
+`severity → location → fix`. Block on any AA/IS-5568 failure or leaked secret.

@@ -1,0 +1,173 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ArrowLeft, CheckCircle2, Phone, Users } from "lucide-react";
+import { buildMetadata } from "@/lib/seo";
+import { getServiceBySlug, services } from "@/data/services";
+import { SITE, TEL_HREF } from "@/lib/site";
+import {
+  breadcrumbJsonLd,
+  faqPageJsonLd,
+  serviceJsonLd,
+} from "@/lib/structured-data";
+import { Container } from "@/components/ui/Container";
+import { ButtonLink } from "@/components/ui/Button";
+import { ServiceIcon } from "@/components/ui/ServiceIcon";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { PageHeader } from "@/components/sections/PageHeader";
+import { FaqAccordion } from "@/components/sections/FaqAccordion";
+import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
+
+interface ServiceDetailProps {
+  params: { slug: string };
+}
+
+export function generateStaticParams(): Array<{ slug: string }> {
+  return services.map((service) => ({ slug: service.slug }));
+}
+
+export function generateMetadata({ params }: ServiceDetailProps): Metadata {
+  const service = getServiceBySlug(params.slug);
+  if (!service) {
+    return buildMetadata({ title: "שירות לא נמצא", noindex: true });
+  }
+  return buildMetadata({
+    title: service.title,
+    description: `${service.tagline} ${service.description}`.slice(0, 160),
+    path: `/services/${service.slug}`,
+  });
+}
+
+export default function ServiceDetailPage({ params }: ServiceDetailProps) {
+  const service = getServiceBySlug(params.slug);
+  if (!service) {
+    notFound();
+  }
+
+  const breadcrumbs = [
+    { name: "בית", path: "/" },
+    { name: "שירותים", path: "/services" },
+    { name: service.title, path: `/services/${service.slug}` },
+  ];
+
+  const otherServices = services.filter((item) => item.slug !== service.slug).slice(0, 3);
+
+  return (
+    <>
+      <PageHeader title={service.title} subtitle={service.tagline} breadcrumbs={breadcrumbs}>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <ButtonLink href={TEL_HREF} variant="accent" size="lg">
+            <Phone className="h-5 w-5" aria-hidden="true" />
+            חייגו עכשיו: <span dir="ltr">{SITE.phone}</span>
+          </ButtonLink>
+          <ButtonLink href="#lead-form" variant="light" size="lg">
+            לקבלת הצעת מחיר
+          </ButtonLink>
+        </div>
+      </PageHeader>
+
+      <section className="bg-slate-50 py-16 sm:py-20">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-3">
+            {/* Main */}
+            <div className="lg:col-span-2">
+              <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-accent">
+                <ServiceIcon name={service.icon} className="h-8 w-8" />
+              </span>
+              <p className="mt-6 text-lg leading-relaxed text-slate-700">{service.description}</p>
+
+              <h2 className="mt-10 font-heading text-2xl font-bold text-primary">
+                מה כולל השירות
+              </h2>
+              <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+                {service.highlights.map((highlight) => (
+                  <li
+                    key={highlight}
+                    className="flex items-start gap-3 rounded-card bg-white p-4 ring-1 ring-slate-200"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-secondary" aria-hidden="true" />
+                    <span className="text-sm text-slate-700">{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {service.process && service.process.length > 0 && (
+                <>
+                  <h2 className="mt-12 font-heading text-2xl font-bold text-primary">
+                    איך אנחנו עובדים
+                  </h2>
+                  <ol className="mt-5 flex flex-col gap-4">
+                    {service.process.map((step, index) => (
+                      <li key={step} className="flex items-start gap-4">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary/10 font-heading text-sm font-bold text-secondary">
+                          {index + 1}
+                        </span>
+                        <span className="pt-1 text-slate-700">{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              )}
+            </div>
+
+            {/* Aside */}
+            <aside className="lg:col-span-1">
+              <div className="sticky top-24 flex flex-col gap-6">
+                <div className="rounded-card bg-white p-6 shadow-sm ring-1 ring-slate-200">
+                  <div className="flex items-center gap-2 text-primary">
+                    <Users className="h-5 w-5 text-secondary" aria-hidden="true" />
+                    <h3 className="font-heading text-lg font-bold">למי זה מתאים</h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{service.audience}</p>
+                </div>
+
+                <div className="rounded-card bg-primary p-6 text-white">
+                  <h3 className="font-heading text-lg font-bold">רוצים הצעת מחיר?</h3>
+                  <p className="mt-2 text-sm text-slate-300">
+                    נשמח לאפיין את הצורך ולבנות לכם פתרון מותאם.
+                  </p>
+                  <div className="mt-5 flex flex-col gap-3">
+                    <ButtonLink href={TEL_HREF} variant="accent" size="md">
+                      <Phone className="h-4 w-4" aria-hidden="true" />
+                      <span dir="ltr">{SITE.phone}</span>
+                    </ButtonLink>
+                    <ButtonLink href="#lead-form" variant="light" size="md">
+                      השאירו פרטים
+                    </ButtonLink>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          {/* Other services */}
+          <div className="mt-16 border-t border-slate-200 pt-8">
+            <h2 className="font-heading text-xl font-bold text-primary">שירותים נוספים</h2>
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {otherServices.map((item) => (
+                <li key={item.slug}>
+                  <a
+                    href={`/services/${item.slug}`}
+                    className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:ring-secondary"
+                  >
+                    {item.title}
+                    <ArrowLeft className="h-4 w-4 text-secondary" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      {service.faqs.length > 0 && (
+        <FaqAccordion items={service.faqs} title="שאלות נפוצות על השירות" />
+      )}
+
+      <LeadCaptureSection />
+
+      <JsonLd data={serviceJsonLd(service)} />
+      <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
+      {service.faqs.length > 0 && <JsonLd data={faqPageJsonLd(service.faqs)} />}
+    </>
+  );
+}
