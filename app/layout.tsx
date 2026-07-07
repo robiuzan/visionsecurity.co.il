@@ -18,6 +18,9 @@ export const metadata: Metadata = {
     "וויז'ן סקיוריטי — התקנת מצלמות אבטחה, מערכות אזעקה, אינטרקום ובקרת כניסה, עם ליווי אישי מהתכנון ועד ההתקנה. מומחים במתח נמוך, מחיר הוגן ושירות ארצי. חייגו 055-6601006.",
   alternates: { canonical: "/" },
   formatDetection: { telephone: true },
+  verification: {
+    google: "PMpmAyHLAucuVxiQj1ozmTA8DJZLM7gWhUr3ShQyjqI",
+  },
   keywords: [
     "מצלמות אבטחה",
     "התקנת מצלמות אבטחה",
