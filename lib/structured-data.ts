@@ -1,82 +1,42 @@
-import { SITE } from "@/lib/site";
+import * as kit from "@ishub/site-kit/seo";
+
+import { manifest, SITE } from "@/lib/site";
 import type { Faq, Service } from "@/lib/types";
 
 /**
  * JSON-LD builders. Emit via the <JsonLd> component.
- * Contact data is accurate; address/geo/reviews remain TODO(confirm) until client supplies.
+ *
+ * Thin wrappers over the shared @ishub/site-kit/seo builders so the whole fleet
+ * produces one structured-data graph. This site is English-primary: the LocalBusiness
+ * `name` is the English brand ("Vision Security") with the Hebrew name as `alternateName`,
+ * and `areaServed` is emitted as an ARRAY of AdministrativeArea nodes.
  */
 
 export function localBusinessJsonLd(): Record<string, unknown> {
-  const sameAs = [SITE.social.facebook, SITE.social.instagram].filter(Boolean);
-  return {
-    "@context": "https://schema.org",
-    "@type": "SecuritySystemInstaller",
-    "@id": `${SITE.url}/#business`,
+  return kit.localBusinessJsonLd(manifest, {
     name: SITE.nameEn,
     alternateName: SITE.name,
-    url: SITE.url,
-    telephone: SITE.phoneE164,
-    email: SITE.email,
-    foundingDate: String(SITE.founded),
-    priceRange: "₪₪",
-    areaServed: SITE.serviceAreas.map((name) => ({ "@type": "AdministrativeArea", name })),
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
-        opens: "08:00",
-        closes: "18:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Friday",
-        opens: "08:00",
-        closes: "13:00",
-      },
-    ],
-    ...(sameAs.length > 0 ? { sameAs } : {}),
-  };
+    areaServed: [...SITE.serviceAreas],
+  });
 }
 
 export function serviceJsonLd(service: Service): Record<string, unknown> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Service",
+  return kit.serviceJsonLd(manifest, {
     name: service.title,
     description: service.description,
-    serviceType: service.title,
-    provider: { "@id": `${SITE.url}/#business` },
-    areaServed: SITE.serviceAreas.map((name) => ({ "@type": "AdministrativeArea", name })),
-    url: `${SITE.url}/services/${service.slug}`,
-  };
+    slug: service.slug,
+  });
 }
 
 export function faqPageJsonLd(faqs: Array<Faq | { question: string; answer: string }>): Record<
   string,
   unknown
 > {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer },
-    })),
-  };
+  return kit.faqJsonLd(faqs);
 }
 
 export function breadcrumbJsonLd(
   items: Array<{ name: string; path: string }>,
 ): Record<string, unknown> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: `${SITE.url}${item.path}`,
-    })),
-  };
+  return kit.breadcrumbJsonLd(manifest, items);
 }

@@ -21,7 +21,7 @@ export function LeadCaptureSection() {
 
             <ul className="mt-8 flex flex-col gap-5 text-slate-200">
               <li>
-                <a href={TEL_HREF} className="flex items-center gap-3 hover:text-accent">
+                <a href={TEL_HREF} data-cta="contact-call" className="flex items-center gap-3 hover:text-accent">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-accent">
                     <Phone className="h-5 w-5" aria-hidden="true" />
                   </span>
@@ -35,7 +35,7 @@ export function LeadCaptureSection() {
               </li>
               <li>
                 <a
-                  href={whatsappUrl()}
+                  href={whatsappUrl()} data-cta="contact-whatsapp"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 hover:text-accent"

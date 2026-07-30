@@ -32,7 +32,7 @@ export function Footer() {
             </p>
             <ul className="mt-5 flex flex-col gap-3 text-sm">
               <li>
-                <a href={TEL_HREF} className="flex items-center gap-2 hover:text-accent">
+                <a href={TEL_HREF} data-cta="footer-call" className="flex items-center gap-2 hover:text-accent">
                   <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
                   <span dir="ltr">{SITE.phone}</span>
                 </a>
@@ -48,7 +48,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href={whatsappUrl()}
+                  href={whatsappUrl()} data-cta="footer-whatsapp"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-accent"

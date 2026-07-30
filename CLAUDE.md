@@ -5,6 +5,7 @@ Business/content decisions live in [`brief.md`](./brief.md); setup intent in
 [`SETUP_PROMPT.md`](./SETUP_PROMPT.md).
 
 ## What this project is
+
 Marketing website for **Vision Security** — security cameras, alarm systems, intercom,
 access control, low-voltage infrastructure, and a flagship **construction-phase project
 management** service (accompanying developers/contractors/site foremen from planning to
@@ -16,18 +17,21 @@ delivery). Hebrew, RTL, local Israeli service business.
 - **Phone:** 055-6601006
 
 ## Current stage: SCAFFOLD ONLY
+
 The repo holds config, folder structure, typed shells, and **empty route shells**.
 **Do NOT** build UI components, page layouts, or marketing copy until explicitly asked.
 Empty pages intentionally `return null` with a `// TODO` describing intent.
 
 ## Stack (do not change without instruction)
+
 - Next.js 14 App Router, **static export** (`output: 'export'`, `trailingSlash: true`) → deploys to **Cloudflare Pages** (`./out`). No server, no API routes — the lead form is client-side (wire to an external form service or WhatsApp/tel).
 - TypeScript `strict: true`, `noUncheckedIndexedAccess`. **Zero `any`** — use `unknown` + narrowing.
-- Tailwind CSS 3.4, mobile-first. `lucide-react`, `framer-motion`, `clsx`, `tailwind-merge`.
+- Tailwind CSS **v4** (CSS-first `@theme` in `app/globals.css`; fleet standard, migrated 2026-07-09), mobile-first. `lucide-react`, `framer-motion`, `clsx`, `tailwind-merge`.
 - Fonts: Rubik (headings) / Heebo (body) via `next/font` (`lib/fonts.ts`).
 - Locale `he-IL`, `dir="rtl"`.
 
 ## RTL — hard rule
+
 Use **logical** Tailwind utilities; **physical directional utilities are banned** and the
 pre-flight hook rejects them:
 
@@ -38,22 +42,26 @@ pre-flight hook rejects them:
 - Raw CSS: use inline logical properties (`margin-inline-start`, `inset-inline-end`, `text-align: start`).
 
 ## Israeli formatting (COPYWRITER-IL)
+
 - Phone `055-6601006`, currency `₪`, dates `DD/MM/YYYY`.
 - Tone: friendly-professional, "אנחנו", emphasize "שקט נפשי". Avoid "זול", hype, fear-mongering.
 
 ## Accessibility & security (A11Y-SEC-AUDITOR)
+
 - WCAG 2.0 AA + Israeli Standard **IS 5568**. Contrast ≥ 4.5:1. Keyboard-navigable, visible
   focus, semantic landmarks, `prefers-reduced-motion` honored.
 - Lead form: honeypot (`lib/validation.ts`) + server validation. Secrets stay server-side
   (never `NEXT_PUBLIC_*`). Never log raw PII. Accessibility statement page required.
 
 ## SEO / structured data (ARCHITECT-RTL)
+
 - Per-page metadata via `lib/seo.ts` (`buildMetadata`) — canonical + OG, `he_IL`.
 - `app/sitemap.ts`, `app/robots.ts`, `app/manifest.ts` are dynamic; keep them fed from
   `data/*`.
 - JSON-LD via `lib/structured-data.ts`: LocalBusiness/SecuritySystemInstaller, Service, FAQPage.
 
 ## Conventions
+
 - Import alias `@/*` → project root. Data in `data/`, config/helpers in `lib/`,
   components in `components/{ui,sections,layout}`.
 - `lib/site.ts` is the single source of truth for NAP/brand data. Values marked
@@ -63,12 +71,15 @@ pre-flight hook rejects them:
   before proposing a change is "done".
 
 ## AI personas
+
 Specialized agents live in [`.claude/agents/`](./.claude/agents/) (and mirrored in
 `.cursor/rules/`): **ARCHITECT-RTL** (structure/RTL/SEO), **COPYWRITER-IL** (Hebrew copy),
 **A11Y-SEC-AUDITOR** (IS 5568 / WCAG + security). Route work to the matching persona.
 
 ## Skills
+
 Reusable procedures live in [`.claude/skills/`](./.claude/skills/). Available:
+
 - **new-service** — add a service end-to-end (`data/services.ts` entry + route/sitemap
   verification + Service JSON-LD).
 - **new-city** — add a local-SEO city page (`data/cities.ts` entry + route/sitemap +

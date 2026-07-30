@@ -92,7 +92,7 @@ export function Navbar() {
 
         {/* Click-to-call (desktop) */}
         <a
-          href={TEL_HREF}
+          href={TEL_HREF} data-cta="header-call"
           className="hidden items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-primary transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:inline-flex"
         >
           <Phone className="h-4 w-4" aria-hidden="true" />
@@ -137,7 +137,7 @@ export function Navbar() {
               ))}
             </div>
             <a
-              href={TEL_HREF}
+              href={TEL_HREF} data-cta="header-call"
               className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-base font-bold text-primary"
             >
               <Phone className="h-5 w-5" aria-hidden="true" />

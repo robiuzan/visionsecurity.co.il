@@ -1,10 +1,49 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 /*
- * Foundational tokens & base only — NO component/visual styling here yet.
- * Design tokens mirror lib/site.ts BRAND and tailwind.config.ts.
+ * Vision Security design tokens (Tailwind v4). Fleet standard: Tailwind v4, tokens in `@theme`
+ * (see ../../Israeli services sites/docs/template-standard.md). Ported 1:1 from the former
+ * tailwind.config.ts (Brief F2 palette / F3 typography / F5 radius).
+ */
+@theme {
+  --color-primary: #0a2540; /* Navy — trust, authority, night vision */
+  --color-primary-fg: #ffffff;
+  --color-secondary: #1d75bd; /* Tech blue — accents, icons, links */
+  --color-accent: #06b6d4; /* Electric cyan — primary CTA */
+  --color-accent-alt: #f59e0b; /* Amber — high-contrast CTA fallback */
+
+  /* Radius: `card` (1rem) is the only custom name; rounded-lg/xl/2xl/full match v4 defaults. */
+  --radius-card: 1rem;
+}
+
+/*
+ * Fonts via `@theme inline` on purpose: next/font (lib/fonts.ts) already publishes
+ * `--font-heading` / `--font-body` on <html>. `inline` makes the font-heading/font-body
+ * utilities embed `var(--font-heading)` directly WITHOUT Tailwind emitting a competing
+ * `:root` custom property (which would self-reference and break).
+ */
+@theme inline {
+  --font-heading: var(--font-heading), system-ui, sans-serif;
+  --font-body: var(--font-body), system-ui, sans-serif;
+}
+
+/*
+ * Tailwind v4 compatibility: v4 defaults border-color to currentColor; v3 defaulted to
+ * gray-200. Preserve the v3 look for any bare `border` utilities.
+ */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+/*
+ * Direct-use CSS vars (kept for any component reading `var(--color-*)` outside a utility).
+ * Values mirror the @theme colors above.
  */
 :root {
   --color-primary: #0a2540;

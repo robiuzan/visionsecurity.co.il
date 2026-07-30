@@ -5,11 +5,15 @@ import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { services } from "@/data/services";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { trackEvent } from "@ishub/site-kit/analytics";
 
 // Web3Forms — client-side form delivery for the static site (no backend needed).
 // The access key is PUBLIC by design; set it at build time. Delivery inbox
 // (info@visionsecurity.co.il) is configured in the Web3Forms dashboard.
-const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
+// Access key comes from the manifest (SITE.formAccessKey, synced from the hub roster), with a
+// NEXT_PUBLIC_WEB3FORMS_KEY env override for local dev. Public by design; delivery inbox is set
+// in the Web3Forms dashboard.
+const WEB3FORMS_KEY = SITE.formAccessKey ?? process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
 const ISRAELI_MOBILE = /^05\d-?\d{7}$/;
@@ -57,11 +61,17 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
     setStatus("submitting");
     try {
       if (!WEB3FORMS_KEY) {
-        // No access key configured (e.g. local dev) — simulate so the UI still works.
-        // Set NEXT_PUBLIC_WEB3FORMS_KEY to enable real delivery.
-        await new Promise((resolve) => setTimeout(resolve, 800));
-        setStatus("success");
-        form.reset();
+        // No access key configured — simulate ONLY in local dev so the UI still works.
+        // Production ships a provisioned key (manifest contact.formAccessKey); a missing key in
+        // production is a misconfig, so surface an error instead of a fake success.
+        if (process.env.NODE_ENV !== "production") {
+          await new Promise((resolve) => setTimeout(resolve, 800));
+          setStatus("success");
+          form.reset();
+          return;
+        }
+        setStatus("error");
+        setSubmitError("אירעה שגיאה בשליחה. נסו שוב או חייגו אלינו ישירות.");
         return;
       }
 
@@ -82,6 +92,9 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
       const result: { success?: boolean } = await response.json();
       if (response.ok && result.success) {
         setStatus("success");
+        // GTM conversion hook: fires only on a CONFIRMED send — NOT on the honeypot
+        // early-return above (bots) and not on the local-dev simulation.
+        trackEvent("lead_submit", { form: "lead" });
         form.reset();
       } else {
         setStatus("error");

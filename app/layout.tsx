@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { fontVariables } from "@/lib/fonts";
-import { SITE } from "@/lib/site";
+import { SITE, manifest } from "@/lib/site";
 import { localBusinessJsonLd } from "@/lib/structured-data";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { StickyContact } from "@/components/layout/StickyContact";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { gtmHeadSnippet, gtmNoScriptSrc } from "@ishub/site-kit/analytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -48,12 +49,28 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+/** Shared GTM loader — inert (renders nothing) until analytics.gtmId is set in the manifest. */
+const gtmHead = gtmHeadSnippet(manifest.analytics?.gtmId);
+const gtmNoScript = gtmNoScriptSrc(manifest.analytics?.gtmId);
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang={SITE.languageCode} dir={SITE.dir} className={fontVariables}>
       <body className="flex min-h-screen flex-col bg-white font-body text-primary antialiased">
+        {gtmNoScript && (
+          <noscript>
+            <iframe
+              src={gtmNoScript}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+              title="gtm"
+            />
+          </noscript>
+        )}
+        {gtmHead && <script id="gtm-init" dangerouslySetInnerHTML={{ __html: gtmHead }} />}
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-white"

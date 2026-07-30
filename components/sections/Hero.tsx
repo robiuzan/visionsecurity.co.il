@@ -49,7 +49,7 @@ export function Hero() {
 
           <Reveal delay={0.15}>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <ButtonLink href={TEL_HREF} variant="accent" size="lg" className="w-full sm:w-auto">
+              <ButtonLink href={TEL_HREF} data-cta="hero-call" variant="accent" size="lg" className="w-full sm:w-auto">
                 <Phone className="h-5 w-5" aria-hidden="true" />
                 חייגו עכשיו: <span dir="ltr">{SITE.phone}</span>
               </ButtonLink>
