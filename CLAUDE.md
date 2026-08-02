@@ -67,8 +67,11 @@ pre-flight hook rejects them:
 - `lib/site.ts` is the single source of truth for NAP/brand data. Values marked
   `TODO(confirm)` are open assumptions (see brief.md checklist) — don't invent facts.
 - Never edit generated output: `.next/`, `node_modules/`, `next-env.d.ts`.
-- Commit/push only when asked. Run `npm run preflight`, `npm run lint`, `npm run typecheck`
-  before proposing a change is "done".
+- **Commit automatically, without asking** — once a change passes the gate below, commit it.
+  Don't leave finished work sitting uncommitted waiting for permission.
+- **Push and deploy still need an explicit ask.** Those are outward-facing; committing is not.
+- Run `npm run preflight`, `npm run lint`, `npm run typecheck` before proposing a change is
+  "done" — and before committing it.
 
 ## AI personas
 
