@@ -3,8 +3,16 @@ import { SITE } from "@/lib/site";
 import { services } from "@/data/services";
 import { cities } from "@/data/cities";
 
+/**
+ * Absolute URL with a trailing slash, matching `trailingSlash: true` in
+ * next.config.mjs. Without this the sitemap lists `/services`, which the host
+ * 307-redirects to `/services/` — crawlers pay for a hop on every entry.
+ */
+function url(path: string): string {
+  return `${SITE.url}${path}/`;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = SITE.url;
   const now = new Date();
 
   const staticPaths = [
@@ -23,17 +31,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const staticRoutes: MetadataRoute.Sitemap = staticPaths.map((path) => ({
-    url: `${base}${path}`,
+    url: url(path),
     lastModified: now,
   }));
 
   const serviceRoutes: MetadataRoute.Sitemap = services.map((service) => ({
-    url: `${base}/services/${service.slug}`,
+    url: url(`/services/${service.slug}`),
     lastModified: now,
   }));
 
   const cityRoutes: MetadataRoute.Sitemap = cities.map((city) => ({
-    url: `${base}/service-areas/${city.slug}`,
+    url: url(`/service-areas/${city.slug}`),
     lastModified: now,
   }));
 
