@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
+import { EmailOff } from "@/components/ui/EmailOff";
 import { Prose } from "@/components/ui/Prose";
 import { PageHeader } from "@/components/sections/PageHeader";
 
@@ -54,7 +55,7 @@ export default function TermsPage() {
             <p>
               בכל שאלה ניתן לפנות אלינו בטלפון{" "}
               <a href={`tel:${SITE.phoneDigits}`}>{SITE.phone}</a> או במייל{" "}
-              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+              <EmailOff><a href={`mailto:${SITE.email}`}>{SITE.email}</a></EmailOff>.
             </p>
 
             <h2>דין וסמכות שיפוט</h2>

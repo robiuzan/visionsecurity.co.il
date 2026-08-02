@@ -3,6 +3,7 @@ import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { BRANDS, SITE, TEL_HREF, whatsappUrl } from "@/lib/site";
 import { services } from "@/data/services";
 import { Container } from "@/components/ui/Container";
+import { EmailOff } from "@/components/ui/EmailOff";
 
 const quickLinks = [
   { href: "/services", label: "שירותים" },
@@ -38,13 +39,15 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a
-                  href={`mailto:${SITE.email}`}
-                  className="flex items-center gap-2 hover:text-accent"
-                >
-                  <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
-                  <span dir="ltr">{SITE.email}</span>
-                </a>
+                <EmailOff>
+                  <a
+                    href={`mailto:${SITE.email}`}
+                    className="flex items-center gap-2 hover:text-accent"
+                  >
+                    <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
+                    <span dir="ltr">{SITE.email}</span>
+                  </a>
+                </EmailOff>
               </li>
               <li>
                 <a

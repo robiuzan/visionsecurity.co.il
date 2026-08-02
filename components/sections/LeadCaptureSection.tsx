@@ -1,6 +1,7 @@
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SITE, TEL_HREF, whatsappUrl } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
+import { EmailOff } from "@/components/ui/EmailOff";
 import { Reveal } from "@/components/ui/Reveal";
 import { LeadForm } from "@/components/forms/LeadForm";
 
@@ -50,20 +51,22 @@ export function LeadCaptureSection() {
                 </a>
               </li>
               <li>
-                <a
-                  href={`mailto:${SITE.email}`}
-                  className="flex items-center gap-3 hover:text-accent"
-                >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-accent">
-                    <Mail className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span>
-                    <span className="block text-sm text-slate-400">אימייל</span>
-                    <span className="font-medium" dir="ltr">
-                      {SITE.email}
+                <EmailOff>
+                  <a
+                    href={`mailto:${SITE.email}`}
+                    className="flex items-center gap-3 hover:text-accent"
+                  >
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-accent">
+                      <Mail className="h-5 w-5" aria-hidden="true" />
                     </span>
-                  </span>
-                </a>
+                    <span>
+                      <span className="block text-sm text-slate-400">אימייל</span>
+                      <span className="font-medium" dir="ltr">
+                        {SITE.email}
+                      </span>
+                    </span>
+                  </a>
+                </EmailOff>
               </li>
               <li className="flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-accent">

@@ -23,6 +23,14 @@ That `AAAA 100::` is deliberate and is the giveaway for this architecture: there
 reach, so Cloudflare hands every request to the Worker. A Pages setup would instead be a `CNAME` to
 `<project>.pages.dev`. Security headers come from `public/_headers`, copied into `./out` at build.
 
+One more reason the Worker matters: **Worker responses bypass Scrape Shield**, so Cloudflare's
+"Email Address Obfuscation" — which is ON for this zone, as it is for every IL zone — never rewrites
+the pages here. On a normal origin it turns each `mailto:` into `/cdn-cgi/l/email-protection#<hex>`,
+a URL that returns **404**, and prints `[email protected]` mid-Hebrew-sentence. The address appears on
+all 30 pages, so that immunity was doing a lot of quiet work. Since 2026-07-30 the markup is wrapped
+in `email_off` markers (`components/ui/EmailOff.tsx`), so the pages are now correct on any origin —
+but do not treat that as licence to move off Workers casually.
+
 ## Deploy
 
 Credentials live in the Sys Admin control plane — never hardcoded, never committed:

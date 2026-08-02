@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
+import { EmailOff } from "@/components/ui/EmailOff";
 import { Prose } from "@/components/ui/Prose";
 import { PageHeader } from "@/components/sections/PageHeader";
 
@@ -66,14 +67,14 @@ export default function PrivacyPage() {
             <h2>זכויותיכם</h2>
             <p>
               אתם רשאים לפנות אלינו בכל עת בבקשה לעיין במידע שנאסף עליכם, לתקנו או למחקו,
-              בכתובת <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+              בכתובת <EmailOff><a href={`mailto:${SITE.email}`}>{SITE.email}</a></EmailOff>.
             </p>
 
             <h2>יצירת קשר</h2>
             <p>
               בכל שאלה בנוגע למדיניות הפרטיות ניתן לפנות אלינו בטלפון{" "}
               <a href={`tel:${SITE.phoneDigits}`}>{SITE.phone}</a> או במייל{" "}
-              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+              <EmailOff><a href={`mailto:${SITE.email}`}>{SITE.email}</a></EmailOff>.
             </p>
           </Prose>
         </Container>

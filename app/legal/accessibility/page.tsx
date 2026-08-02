@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
+import { EmailOff } from "@/components/ui/EmailOff";
 import { Prose } from "@/components/ui/Prose";
 import { PageHeader } from "@/components/sections/PageHeader";
 
@@ -57,7 +58,7 @@ export default function AccessibilityPage() {
                 טלפון: <a href={`tel:${SITE.phoneDigits}`}>{SITE.phone}</a>
               </li>
               <li>
-                דוא&quot;ל: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                דוא&quot;ל: <EmailOff><a href={`mailto:${SITE.email}`}>{SITE.email}</a></EmailOff>
               </li>
             </ul>
 
