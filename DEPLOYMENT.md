@@ -1,35 +1,41 @@
-# Deployment — Cloudflare Workers (static assets)
+# Deployment — Cloudflare Pages
 
-Vision Security is a **Next.js static export** (`output: 'export'`) served by a **Cloudflare Worker**
-using [static assets]. No server, no Node process, no cPanel, and **not** Cloudflare Pages.
-`npm run build` produces a self-contained `./out` folder; `npx wrangler deploy` uploads it.
+Vision Security is a **Next.js static export** (`output: 'export'`) served by **Cloudflare Pages**
+(project `visionsecurity`). No server, no Node process, no cPanel. `npm run build` produces a
+self-contained `./out` folder; `npx wrangler pages deploy` uploads it.
 
-> **This file previously documented Cloudflare Pages.** That was wrong and contradicted
-> `wrangler.jsonc`. Creating a Pages project for this domain would stand up a *competing second
-> deployment* of the same site — do not do it. If you find a `vision-security` Pages project, it is
-> a mistake and should be deleted.
+> **History — read before "fixing" this file again.** It documented Pages, was corrected to Workers
+> on 2026-07-30 (because the site really was a Worker then), and is now Pages again after the
+> 2026-08-02 fleet migration. The Worker is gone from the routing path. Check `wrangler.jsonc`
+> against reality before trusting any statement here.
 
 ## How it is wired
 
 | Piece | Value |
 |---|---|
-| Worker name | `visionsecurity` |
+| Pages project | `visionsecurity` → `visionsecurity.pages.dev` |
 | Cloudflare account | `RA websquadinc` (`…e20d`) |
-| Config | `wrangler.jsonc` → `assets.directory: ./out`, `not_found_handling: 404-page` |
-| Routes in config | **none declared** — so `wrangler deploy` updates the script and never touches routing |
-| DNS | one **proxied `AAAA` → `100::`** (IPv6 discard prefix) |
+| DNS | apex **and** `www`, both **proxied `CNAME` → `visionsecurity.pages.dev`** |
+| Deploy | direct upload of `./out` (no Git-connected build) |
 
-That `AAAA 100::` is deliberate and is the giveaway for this architecture: there is no origin server to
-reach, so Cloudflare hands every request to the Worker. A Pages setup would instead be a `CNAME` to
-`<project>.pages.dev`. Security headers come from `public/_headers`, copied into `./out` at build.
+`www` did not exist before the migration — the Worker served the apex only.
 
-One more reason the Worker matters: **Worker responses bypass Scrape Shield**, so Cloudflare's
-"Email Address Obfuscation" — which is ON for this zone, as it is for every IL zone — never rewrites
-the pages here. On a normal origin it turns each `mailto:` into `/cdn-cgi/l/email-protection#<hex>`,
-a URL that returns **404**, and prints `[email protected]` mid-Hebrew-sentence. The address appears on
-all 30 pages, so that immunity was doing a lot of quiet work. Since 2026-07-30 the markup is wrapped
-in `email_off` markers (`components/ui/EmailOff.tsx`), so the pages are now correct on any origin —
-but do not treat that as licence to move off Workers casually.
+**The old Worker (`visionsecurity`) is still deployed but no longer bound to the domain.** It is the
+rollback target and must not be deleted before **2026-08-09**. Its Workers Custom Domain binding was
+removed during the cutover; that binding is what produced the old proxied `AAAA → 100::` record. Note
+for anyone tempted to re-run `npx wrangler deploy`: a **Workers Custom Domain outranks a Pages custom
+domain**, so re-binding it would silently take the site back off Pages.
+
+Security headers come from `public/_headers`, which Pages serves natively (verified live:
+`X-Content-Type-Options: nosniff`). That is worth keeping — the fleet API token lacks Transform
+Rules/Rulesets scope, so `_headers` is the only working route to security headers on these zones.
+
+**Email obfuscation:** Worker responses bypassed Scrape Shield; Pages does **not**. Cloudflare's
+"Email Address Obfuscation" rewrites each `mailto:` into `/cdn-cgi/l/email-protection#<hex>`, a URL
+that returns **404**, and prints `[email protected]` mid-Hebrew-sentence — and 58 built files here
+contain `mailto:`. The zone setting was therefore turned **off** during the migration, and the markup
+is also wrapped in `email_off` markers (`components/ui/EmailOff.tsx`) as belt-and-braces. If mail
+links ever break, check that zone setting first.
 
 ## Deploy
 
@@ -37,9 +43,10 @@ Credentials live in the Sys Admin control plane — never hardcoded, never commi
 
 ```powershell
 . "C:\Users\robiu\antigravity\Projects\Sys Admin\scripts\lib\env.ps1"; Import-DotEnv
+$env:CLOUDFLARE_API_TOKEN = $env:CLOUDFLARE_TOKEN_main
 cd "C:\Users\robiu\antigravity\Projects\visionsecurity.co.il"
 npm run build
-npx wrangler deploy
+npx wrangler pages deploy .\out --project-name visionsecurity --branch main
 ```
 
 `Import-DotEnv` supplies `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, so wrangler does not
