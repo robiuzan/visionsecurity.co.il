@@ -9,7 +9,7 @@ export function ServiceCard({ service }: { service: Service }) {
     <Link
       href={`/services/${service.slug}`}
       className={cn(
-        "group relative flex flex-col rounded-card bg-white p-6 shadow-sm ring-1 ring-slate-200 transition-all hover:-translate-y-1 hover:shadow-lg hover:ring-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary",
+        "group relative flex flex-col rounded-card bg-white p-6 shadow-sm ring-1 ring-slate-200 transition-all hover:-translate-y-1 hover:shadow-lg hover:ring-secondary/40 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none",
         service.flagship && "ring-accent/50",
       )}
     >

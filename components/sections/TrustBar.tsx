@@ -25,7 +25,7 @@ export function TrustBar() {
         </ul>
 
         <div className="mt-8 border-t border-slate-100 pt-6">
-          <p className="text-center text-xs font-semibold uppercase tracking-wide text-slate-400">
+          <p className="text-center text-xs font-semibold tracking-wide text-slate-400 uppercase">
             משווקים ומתקינים את מיטב המותגים בעולם
           </p>
           <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">

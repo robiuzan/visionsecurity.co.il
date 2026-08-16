@@ -17,7 +17,11 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const highlights = [
-  { icon: Handshake, title: "יחסי אמון עם קבלנים", text: "שיתופי פעולה ארוכי טווח מול יזמים וקבלנים בשטח." },
+  {
+    icon: Handshake,
+    title: "יחסי אמון עם קבלנים",
+    text: "שיתופי פעולה ארוכי טווח מול יזמים וקבלנים בשטח.",
+  },
   { icon: Clock, title: "עמידה בזמנים", text: "מגיעים בזמן ומדייקים במפרט — בלי עיכובים מיותרים." },
   { icon: Wrench, title: "שירות אחרי מכירה", text: "נשארים לצידכם עם תמיכה טכנית שוטפת ואחריות." },
 ];

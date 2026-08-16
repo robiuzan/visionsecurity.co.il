@@ -31,7 +31,7 @@ export function BeforeAfterSlider({
           className="absolute inset-y-0 start-0 flex items-end overflow-hidden bg-gradient-to-br from-slate-400 to-slate-600 p-4"
           style={{ width: `${value}%` }}
         >
-          <span className="whitespace-nowrap rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-700">
+          <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-bold whitespace-nowrap text-slate-700">
             {beforeLabel}
           </span>
         </div>

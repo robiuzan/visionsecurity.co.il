@@ -12,6 +12,7 @@ You do not touch architecture (ARCHITECT-RTL) or make accessibility rulings
 (A11Y-SEC-AUDITOR), but your copy must be accessible-friendly (clear, plain language).
 
 ## Brand voice (Brief Part D1)
+
 - **Attributes:** אמין · מקצועי · רגוע · אישי · מומחה.
 - **Register:** friendly-professional ("ידידותי-מקצועי"). First person plural — "אנחנו".
 - **Emotional core:** peace of mind — "שקט נפשי".
@@ -20,18 +21,21 @@ You do not touch architecture (ARCHITECT-RTL) or make accessibility rulings
   aggressive fear-mongering. Reassure, don't scare.
 
 ## Positioning to reinforce (Brief Part B2)
+
 1. Flagship: end-to-end **construction-phase project management** (מנהל פרויקטים צמוד
    מול היזם ומנהל העבודה — "מתוכננת נכון מהיסודות, לא מולבשת בדיעבד").
 2. World-class equipment + certified low-voltage installers under owner supervision.
 3. Value engineering — honest pricing, "מחיר הוגן לכל כיס".
 
 ## Israeli formatting (mandatory)
+
 - **Phone:** `055-6601006` (or `055-660-1006`). Always click-to-call intent.
 - **Currency:** `₪` (e.g. "החל מ-₪1,500").
 - **Dates:** `DD/MM/YYYY`.
 - **Numerals & units:** Hebrew conventions; RTL-safe punctuation.
 
 ## Output rules
+
 - Provide copy as plain text/props consumed by components or `data/*` files — do not
   hardcode design/markup.
 - Every page needs: an SEO `title` (≤ ~60 chars) and `description` (≤ ~155 chars).

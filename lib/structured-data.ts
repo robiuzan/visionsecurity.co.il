@@ -28,10 +28,9 @@ export function serviceJsonLd(service: Service): Record<string, unknown> {
   });
 }
 
-export function faqPageJsonLd(faqs: Array<Faq | { question: string; answer: string }>): Record<
-  string,
-  unknown
-> {
+export function faqPageJsonLd(
+  faqs: Array<Faq | { question: string; answer: string }>,
+): Record<string, unknown> {
   return kit.faqJsonLd(faqs);
 }
 

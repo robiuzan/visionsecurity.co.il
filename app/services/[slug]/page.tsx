@@ -4,11 +4,7 @@ import { ArrowLeft, CheckCircle2, Phone, Users } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { getServiceBySlug, services } from "@/data/services";
 import { SITE, TEL_HREF } from "@/lib/site";
-import {
-  breadcrumbJsonLd,
-  faqPageJsonLd,
-  serviceJsonLd,
-} from "@/lib/structured-data";
+import { breadcrumbJsonLd, faqPageJsonLd, serviceJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
@@ -75,16 +71,17 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
               </span>
               <p className="mt-6 text-lg leading-relaxed text-slate-700">{service.description}</p>
 
-              <h2 className="mt-10 font-heading text-2xl font-bold text-primary">
-                מה כולל השירות
-              </h2>
+              <h2 className="mt-10 font-heading text-2xl font-bold text-primary">מה כולל השירות</h2>
               <ul className="mt-5 grid gap-4 sm:grid-cols-2">
                 {service.highlights.map((highlight) => (
                   <li
                     key={highlight}
                     className="flex items-start gap-3 rounded-card bg-white p-4 ring-1 ring-slate-200"
                   >
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-secondary" aria-hidden="true" />
+                    <CheckCircle2
+                      className="mt-0.5 h-5 w-5 shrink-0 text-secondary"
+                      aria-hidden="true"
+                    />
                     <span className="text-sm text-slate-700">{highlight}</span>
                   </li>
                 ))}

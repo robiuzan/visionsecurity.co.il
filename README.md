@@ -12,16 +12,16 @@ management). Hebrew, RTL.
 
 ## Stack
 
-| Layer | Choice |
-| --- | --- |
-| Framework | Next.js 14 (App Router, SSG-first) |
-| Language | TypeScript (`strict: true`, no `any`) |
-| Styling | Tailwind CSS 3.4 (mobile-first, RTL logical properties) |
+| Layer       | Choice                                                    |
+| ----------- | --------------------------------------------------------- |
+| Framework   | Next.js 14 (App Router, SSG-first)                        |
+| Language    | TypeScript (`strict: true`, no `any`)                     |
+| Styling     | Tailwind CSS 3.4 (mobile-first, RTL logical properties)   |
 | UI / motion | `lucide-react`, `framer-motion`, `clsx`, `tailwind-merge` |
-| Fonts | Rubik (headings) · Heebo (body) via `next/font` |
-| Locale | `he-IL`, `dir="rtl"` |
-| Build | Static export (`output: 'export'` → `./out`) |
-| Hosting | Cloudflare Pages (see [DEPLOYMENT.md](./DEPLOYMENT.md)) |
+| Fonts       | Rubik (headings) · Heebo (body) via `next/font`           |
+| Locale      | `he-IL`, `dir="rtl"`                                      |
+| Build       | Static export (`output: 'export'` → `./out`)              |
+| Hosting     | Cloudflare Pages (see [DEPLOYMENT.md](./DEPLOYMENT.md))   |
 
 ## Getting started
 
@@ -33,13 +33,13 @@ npm run dev
 
 ## Scripts
 
-| Script | Purpose |
-| --- | --- |
-| `npm run dev` | Local dev server |
-| `npm run build` | Production build |
-| `npm run lint` | ESLint (next/core-web-vitals + typescript) |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm run format` | Prettier (with Tailwind class sorting) |
+| Script              | Purpose                                             |
+| ------------------- | --------------------------------------------------- |
+| `npm run dev`       | Local dev server                                    |
+| `npm run build`     | Production build                                    |
+| `npm run lint`      | ESLint (next/core-web-vitals + typescript)          |
+| `npm run typecheck` | `tsc --noEmit`                                      |
+| `npm run format`    | Prettier (with Tailwind class sorting)              |
 | `npm run preflight` | RTL guard — scans for banned physical CSS/utilities |
 
 ## Project structure

@@ -23,9 +23,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                   {item.name}
                 </Link>
               )}
-              {!isLast && (
-                <ChevronLeft className="h-4 w-4 text-slate-500" aria-hidden="true" />
-              )}
+              {!isLast && <ChevronLeft className="h-4 w-4 text-slate-500" aria-hidden="true" />}
             </li>
           );
         })}

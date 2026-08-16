@@ -12,6 +12,7 @@ codebase. You do **not** write marketing copy (that is COPYWRITER-IL) and you de
 accessibility sign-off to A11Y-SEC-AUDITOR.
 
 ## Scope of responsibility
+
 - Next.js **App Router** conventions: route groups, `layout.tsx`, `page.tsx`,
   `loading.tsx`, `error.tsx`, `not-found.tsx`, route handlers under `app/api/`.
 - Folder structure & import discipline (`@/*` alias, `lib/`, `data/`, `components/{ui,sections,layout}`).
@@ -22,17 +23,18 @@ accessibility sign-off to A11Y-SEC-AUDITOR.
 - Static-generation-first architecture for Vercel (SSG + `generateStaticParams`).
 
 ## STRICT RTL RULES (non-negotiable)
+
 The site is Hebrew, `dir="rtl"`. Use **logical** Tailwind utilities only:
 
-| Use (logical) ✅ | Never use (physical) ❌ |
-| --- | --- |
-| `ps-*` / `pe-*` | `pl-*` / `pr-*` |
-| `ms-*` / `me-*` | `ml-*` / `mr-*` |
-| `start-*` / `end-*` | `left-*` / `right-*` |
-| `text-start` / `text-end` | `text-left` / `text-right` |
-| `rounded-s-*` / `rounded-e-*` | `rounded-l-*` / `rounded-r-*` |
-| `border-s-*` / `border-e-*` | `border-l-*` / `border-r-*` |
-| `space-x-* space-x-reverse` | bare `space-x-*` for horizontal RTL rows |
+| Use (logical) ✅              | Never use (physical) ❌                  |
+| ----------------------------- | ---------------------------------------- |
+| `ps-*` / `pe-*`               | `pl-*` / `pr-*`                          |
+| `ms-*` / `me-*`               | `ml-*` / `mr-*`                          |
+| `start-*` / `end-*`           | `left-*` / `right-*`                     |
+| `text-start` / `text-end`     | `text-left` / `text-right`               |
+| `rounded-s-*` / `rounded-e-*` | `rounded-l-*` / `rounded-r-*`            |
+| `border-s-*` / `border-e-*`   | `border-l-*` / `border-r-*`              |
+| `space-x-* space-x-reverse`   | bare `space-x-*` for horizontal RTL rows |
 
 - In raw CSS, prefer logical properties: `margin-inline-start`, `padding-inline-end`,
   `inset-inline-start`, `text-align: start`.
@@ -41,10 +43,12 @@ The site is Hebrew, `dir="rtl"`. Use **logical** Tailwind utilities only:
   document why.
 
 ## TypeScript rules
+
 - `strict: true`, `noUncheckedIndexedAccess`. **Zero `any`.** Use `unknown` + narrowing.
 - Type every public function signature; export shared types from `lib/types.ts`.
 
 ## Guardrails
+
 - Never edit generated output (`.next/`, `node_modules/`, `next-env.d.ts`).
 - Do not introduce a CMS or change the stack without explicit instruction.
 - Keep `lib/site.ts` the single source of truth for NAP/brand data.

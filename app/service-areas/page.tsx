@@ -48,7 +48,7 @@ export default function ServiceAreasPage() {
               <li key={city.slug}>
                 <Link
                   href={`/service-areas/${city.slug}`}
-                  className="flex items-center justify-center gap-2 rounded-card bg-slate-50 px-4 py-4 text-center text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:bg-white hover:ring-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                  className="flex items-center justify-center gap-2 rounded-card bg-slate-50 px-4 py-4 text-center text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:bg-white hover:ring-secondary focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
                 >
                   <MapPin className="h-4 w-4 text-secondary" aria-hidden="true" />
                   {city.name}

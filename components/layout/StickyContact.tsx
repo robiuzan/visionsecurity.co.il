@@ -6,7 +6,8 @@ export function StickyContact() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-px border-t border-slate-200 bg-slate-200 shadow-[0_-4px_16px_rgba(10,37,64,0.12)] lg:hidden">
       <a
-        href={TEL_HREF} data-cta="sticky-call"
+        href={TEL_HREF}
+        data-cta="sticky-call"
         className="flex items-center justify-center gap-2 bg-primary py-3.5 text-sm font-bold text-white"
         aria-label={`חייגו אלינו ${SITE.phone}`}
       >
@@ -14,7 +15,8 @@ export function StickyContact() {
         חייגו אלינו
       </a>
       <a
-        href={whatsappUrl()} data-cta="sticky-whatsapp"
+        href={whatsappUrl()}
+        data-cta="sticky-whatsapp"
         target="_blank"
         rel="noopener noreferrer"
         className="flex items-center justify-center gap-2 bg-accent py-3.5 text-sm font-bold text-primary"

@@ -33,7 +33,11 @@ export function Footer() {
             </p>
             <ul className="mt-5 flex flex-col gap-3 text-sm">
               <li>
-                <a href={TEL_HREF} data-cta="footer-call" className="flex items-center gap-2 hover:text-accent">
+                <a
+                  href={TEL_HREF}
+                  data-cta="footer-call"
+                  className="flex items-center gap-2 hover:text-accent"
+                >
                   <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
                   <span dir="ltr">{SITE.phone}</span>
                 </a>
@@ -51,7 +55,8 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href={whatsappUrl()} data-cta="footer-whatsapp"
+                  href={whatsappUrl()}
+                  data-cta="footer-whatsapp"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-accent"
@@ -64,7 +69,7 @@ export function Footer() {
 
           {/* Quick links */}
           <nav aria-label="קישורים מהירים">
-            <h2 className="font-heading text-sm font-bold uppercase tracking-wide text-white">
+            <h2 className="font-heading text-sm font-bold tracking-wide text-white uppercase">
               ניווט מהיר
             </h2>
             <ul className="mt-4 flex flex-col gap-2 text-sm">
@@ -80,7 +85,7 @@ export function Footer() {
 
           {/* Services */}
           <nav aria-label="שירותים">
-            <h2 className="font-heading text-sm font-bold uppercase tracking-wide text-white">
+            <h2 className="font-heading text-sm font-bold tracking-wide text-white uppercase">
               השירותים שלנו
             </h2>
             <ul className="mt-4 flex flex-col gap-2 text-sm">
@@ -96,7 +101,7 @@ export function Footer() {
 
           {/* Coverage + hours */}
           <div>
-            <h2 className="font-heading text-sm font-bold uppercase tracking-wide text-white">
+            <h2 className="font-heading text-sm font-bold tracking-wide text-white uppercase">
               אזורי שירות ושעות
             </h2>
             <ul className="mt-4 flex flex-col gap-3 text-sm">
@@ -113,7 +118,7 @@ export function Footer() {
                 </span>
               </li>
             </ul>
-            <h3 className="mt-6 text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <h3 className="mt-6 text-xs font-semibold tracking-wide text-slate-400 uppercase">
               מותגים מובילים שאנחנו מתקינים
             </h3>
             <ul className="mt-3 flex flex-wrap gap-2">

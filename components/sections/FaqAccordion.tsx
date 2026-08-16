@@ -33,7 +33,7 @@ export function FaqAccordion({
               key={item.question}
               className="group rounded-card border border-slate-200 bg-white px-5 open:border-secondary/40 open:shadow-sm"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-heading text-base font-semibold text-primary marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-heading text-base font-semibold text-primary marker:hidden focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none">
                 {item.question}
                 <ChevronDown
                   className="h-5 w-5 shrink-0 text-secondary transition-transform group-open:rotate-180"

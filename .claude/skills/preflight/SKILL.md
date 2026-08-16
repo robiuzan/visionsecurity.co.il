@@ -9,15 +9,19 @@ Runs the three checks that must pass before any change is "done" on this repo, t
 This is the same gate the git pre-commit hook enforces (RTL guard) plus type/lint safety.
 
 ## Steps
+
 1. Run all three (independent — run and collect all results, don't stop at the first fail):
+
    ```bash
    npm run preflight    # scripts/preflight-rtl-check.mjs — bans physical RTL utilities
    npm run typecheck    # tsc --noEmit (strict, zero any)
    npm run lint         # next lint (core-web-vitals + typescript)
    ```
+
    Optional style check: `npm run format:check`.
 
 2. **Report** a compact summary:
+
    ```
    preflight: ✓ / ✗
    RTL guard  : <pass | N violations>
@@ -31,6 +35,7 @@ This is the same gate the git pre-commit hook enforces (RTL guard) plus type/lin
    a11y/security issues through A11Y-SEC-AUDITOR.
 
 ## Notes
+
 - The RTL guard only scans `app/`, `components/`, `content/` (`.tsx/.jsx/.ts/.css/.mdx`).
 - Requires `node_modules` (run `npm install` first if typecheck/lint can't resolve).
 - Don't "fix" lint by disabling rules or casting to `any` — fix the underlying cause.

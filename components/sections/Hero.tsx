@@ -20,7 +20,7 @@ export function Hero() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 end-4 h-72 w-72 rounded-full bg-accent/20 blur-3xl"
+        className="pointer-events-none absolute end-4 bottom-0 h-72 w-72 rounded-full bg-accent/20 blur-3xl"
       />
 
       <Container className="relative py-20 sm:py-28 lg:py-32">
@@ -33,23 +33,28 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={0.05}>
-            <h1 className="mt-6 font-heading text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
-              אבטחה שמתוכננת נכון —{" "}
-              <span className="text-accent">מהיסודות.</span>
+            <h1 className="mt-6 font-heading text-4xl leading-tight font-extrabold sm:text-5xl lg:text-6xl">
+              אבטחה שמתוכננת נכון — <span className="text-accent">מהיסודות.</span>
             </h1>
           </Reveal>
 
           <Reveal delay={0.1}>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
-              מליווי אישי בשלבי התכנון והבנייה ועד להתקנת מצלמות אבטחה, מערכות אזעקה
-              ותקשורת מהמתקדמות בעולם — אנחנו מעניקים לכם מעטפת הגנה חכמה, מקצועית
-              ומשתלמת שמבטיחה לכם שקט נפשי מלא.
+              מליווי אישי בשלבי התכנון והבנייה ועד להתקנת מצלמות אבטחה, מערכות אזעקה ותקשורת
+              מהמתקדמות בעולם — אנחנו מעניקים לכם מעטפת הגנה חכמה, מקצועית ומשתלמת שמבטיחה לכם שקט
+              נפשי מלא.
             </p>
           </Reveal>
 
           <Reveal delay={0.15}>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <ButtonLink href={TEL_HREF} data-cta="hero-call" variant="accent" size="lg" className="w-full sm:w-auto">
+              <ButtonLink
+                href={TEL_HREF}
+                data-cta="hero-call"
+                variant="accent"
+                size="lg"
+                className="w-full sm:w-auto"
+              >
                 <Phone className="h-5 w-5" aria-hidden="true" />
                 חייגו עכשיו: <span dir="ltr">{SITE.phone}</span>
               </ButtonLink>

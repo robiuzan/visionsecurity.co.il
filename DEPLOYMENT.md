@@ -11,12 +11,12 @@ self-contained `./out` folder; `npx wrangler pages deploy` uploads it.
 
 ## How it is wired
 
-| Piece | Value |
-|---|---|
-| Pages project | `visionsecurity` → `visionsecurity.pages.dev` |
-| Cloudflare account | `RA websquadinc` (`…e20d`) |
-| DNS | apex **and** `www`, both **proxied `CNAME` → `visionsecurity.pages.dev`** |
-| Deploy | direct upload of `./out` (no Git-connected build) |
+| Piece              | Value                                                                     |
+| ------------------ | ------------------------------------------------------------------------- |
+| Pages project      | `visionsecurity` → `visionsecurity.pages.dev`                             |
+| Cloudflare account | `RA websquadinc` (`…e20d`)                                                |
+| DNS                | apex **and** `www`, both **proxied `CNAME` → `visionsecurity.pages.dev`** |
+| Deploy             | direct upload of `./out` (no Git-connected build)                         |
 
 `www` did not exist before the migration — the Worker served the apex only.
 
@@ -58,7 +58,7 @@ withholding it means a stray deploy cannot repoint the live domain. Worker uploa
 under-scoped token fails cleanly without changing what is live.
 
 Sanity-check before deploying that the Worker already exists — otherwise `wrangler deploy` creates a
-*new* script with no route attached, leaving the site unchanged and a stray Worker behind:
+_new_ script with no route attached, leaving the site unchanged and a stray Worker behind:
 
 ```bash
 curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \

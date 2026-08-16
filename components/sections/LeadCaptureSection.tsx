@@ -12,17 +12,19 @@ export function LeadCaptureSection() {
         <div className="grid items-start gap-10 lg:grid-cols-2">
           {/* Info */}
           <Reveal className="text-white">
-            <h2 className="font-heading text-3xl font-bold sm:text-4xl">
-              מוכנים לשקט נפשי אמיתי?
-            </h2>
+            <h2 className="font-heading text-3xl font-bold sm:text-4xl">מוכנים לשקט נפשי אמיתי?</h2>
             <p className="mt-4 text-lg leading-relaxed text-slate-300">
-              השאירו פרטים או חייגו אלינו ישירות. נשמח להבין מה אתם צריכים ולבנות
-              יחד פתרון מותאם — בליווי אישי ובמחיר הוגן.
+              השאירו פרטים או חייגו אלינו ישירות. נשמח להבין מה אתם צריכים ולבנות יחד פתרון מותאם —
+              בליווי אישי ובמחיר הוגן.
             </p>
 
             <ul className="mt-8 flex flex-col gap-5 text-slate-200">
               <li>
-                <a href={TEL_HREF} data-cta="contact-call" className="flex items-center gap-3 hover:text-accent">
+                <a
+                  href={TEL_HREF}
+                  data-cta="contact-call"
+                  className="flex items-center gap-3 hover:text-accent"
+                >
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-accent">
                     <Phone className="h-5 w-5" aria-hidden="true" />
                   </span>
@@ -36,7 +38,8 @@ export function LeadCaptureSection() {
               </li>
               <li>
                 <a
-                  href={whatsappUrl()} data-cta="contact-whatsapp"
+                  href={whatsappUrl()}
+                  data-cta="contact-whatsapp"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 hover:text-accent"

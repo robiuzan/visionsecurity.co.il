@@ -17,9 +17,17 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const values = [
-  { icon: Handshake, title: "אמינות ושקיפות", text: "מחיר ברור מראש, בלי אותיות קטנות ובלי הפתעות." },
+  {
+    icon: Handshake,
+    title: "אמינות ושקיפות",
+    text: "מחיר ברור מראש, בלי אותיות קטנות ובלי הפתעות.",
+  },
   { icon: UserCheck, title: "ליווי אישי", text: "איש קשר אחד שמלווה אתכם לאורך כל הדרך." },
-  { icon: GraduationCap, title: "מקצועיות מתח נמוך", text: "טכנאים מוסמכים, בוגרי בי\"ס ללימודי מתח נמוך." },
+  {
+    icon: GraduationCap,
+    title: "מקצועיות מתח נמוך",
+    text: 'טכנאים מוסמכים, בוגרי בי"ס ללימודי מתח נמוך.',
+  },
   { icon: Wallet, title: "מחיר הוגן", text: "משלמים רק על מה שצריך — הנדסת ערך אמיתית." },
 ];
 
@@ -50,20 +58,20 @@ export default function AboutPage() {
           <Reveal>
             <div className="flex flex-col gap-5 text-lg leading-relaxed text-slate-700">
               <p>
-                <strong className="text-primary">{SITE.name}</strong> הוקמה בשנת {SITE.founded}{" "}
-                מתוך אמונה פשוטה: אבטחה טובה מתחילה בתכנון נכון. במקום להתקין מערכות
-                בדיעבד, אנחנו מלווים את הלקוח באופן אישי כבר משלב התכנון והבנייה, בצמוד
-                ליזם ולמנהל העבודה בשטח, באמצעות מנהל פרויקטים מטעמנו.
+                <strong className="text-primary">{SITE.name}</strong> הוקמה בשנת {SITE.founded} מתוך
+                אמונה פשוטה: אבטחה טובה מתחילה בתכנון נכון. במקום להתקין מערכות בדיעבד, אנחנו מלווים
+                את הלקוח באופן אישי כבר משלב התכנון והבנייה, בצמוד ליזם ולמנהל העבודה בשטח, באמצעות
+                מנהל פרויקטים מטעמנו.
               </p>
               <p>
-                אנחנו משווקים ומתקינים את מיטב המוצרים מהחברות המובילות בעולם. הצוות שלנו —
-                טכנאים ומתקינים מקצועיים, אמינים ואדיבים, בוגרי בית ספר ללימודי מתח נמוך —
-                עובד בפיקוח וניהול אישי של בעל החברה, כדי שכל התקנה תצא מושלמת.
+                אנחנו משווקים ומתקינים את מיטב המוצרים מהחברות המובילות בעולם. הצוות שלנו — טכנאים
+                ומתקינים מקצועיים, אמינים ואדיבים, בוגרי בית ספר ללימודי מתח נמוך — עובד בפיקוח
+                וניהול אישי של בעל החברה, כדי שכל התקנה תצא מושלמת.
               </p>
               <p>
-                אנחנו מתמחים במתן פתרונות טכנולוגיים חכמים המותאמים אישית לכל לקוח,
-                ומציעים אבטחה ברמה הגבוהה ביותר תוך שמירה על מחיר הוגן שמתאים לכל כיס.
-                המטרה שלנו אחת: שתישנו בשקט.
+                אנחנו מתמחים במתן פתרונות טכנולוגיים חכמים המותאמים אישית לכל לקוח, ומציעים אבטחה
+                ברמה הגבוהה ביותר תוך שמירה על מחיר הוגן שמתאים לכל כיס. המטרה שלנו אחת: שתישנו
+                בשקט.
               </p>
             </div>
           </Reveal>
@@ -105,7 +113,9 @@ export default function AboutPage() {
                   <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary/10 text-secondary">
                     <value.icon className="h-6 w-6" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-4 font-heading text-lg font-bold text-primary">{value.title}</h3>
+                  <h3 className="mt-4 font-heading text-lg font-bold text-primary">
+                    {value.title}
+                  </h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{value.text}</p>
                 </div>
               </Reveal>
@@ -115,8 +125,8 @@ export default function AboutPage() {
           <Reveal className="mx-auto mt-12 max-w-3xl rounded-card border border-slate-200 bg-white p-8 text-center">
             <BadgeCheck className="mx-auto h-10 w-10 text-secondary" aria-hidden="true" />
             <p className="mt-3 text-slate-700">
-              כל העבודות מבוצעות לפי תקן ובקרת איכות, בהתאם לדרישות הבטיחות והנגישות
-              המחייבות בישראל.
+              כל העבודות מבוצעות לפי תקן ובקרת איכות, בהתאם לדרישות הבטיחות והנגישות המחייבות
+              בישראל.
             </p>
           </Reveal>
         </Container>

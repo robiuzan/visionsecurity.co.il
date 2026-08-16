@@ -26,8 +26,7 @@ export function Navbar() {
     setMobileOpen(false);
   }, [pathname]);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <header
@@ -40,7 +39,7 @@ export function Navbar() {
         {/* Brand */}
         <Link
           href="/"
-          className="flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="flex items-center gap-2 rounded-lg focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
           aria-label={`${SITE.name} — לדף הבית`}
         >
           <ShieldCheck className="h-8 w-8 text-accent" aria-hidden="true" />
@@ -55,7 +54,7 @@ export function Navbar() {
                 <Link
                   href={link.href}
                   className={cn(
-                    "flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                    "flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none",
                     isActive(link.href) && "text-accent",
                   )}
                 >
@@ -63,12 +62,12 @@ export function Navbar() {
                   <ChevronDown className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 {/* Dropdown (opens on hover + keyboard focus) */}
-                <div className="invisible absolute top-full start-0 z-10 w-72 translate-y-1 rounded-card bg-white p-2 text-primary opacity-0 shadow-xl ring-1 ring-slate-200 transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                <div className="invisible absolute start-0 top-full z-10 w-72 translate-y-1 rounded-card bg-white p-2 text-primary opacity-0 shadow-xl ring-1 ring-slate-200 transition-all group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                   {services.map((service) => (
                     <Link
                       key={service.slug}
                       href={`/services/${service.slug}`}
-                      className="block rounded-lg px-3 py-2 text-sm hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                      className="block rounded-lg px-3 py-2 text-sm hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
                     >
                       {service.title}
                     </Link>
@@ -80,7 +79,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                  "rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none",
                   isActive(link.href) && "text-accent",
                 )}
               >
@@ -92,8 +91,9 @@ export function Navbar() {
 
         {/* Click-to-call (desktop) */}
         <a
-          href={TEL_HREF} data-cta="header-call"
-          className="hidden items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-primary transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:inline-flex"
+          href={TEL_HREF}
+          data-cta="header-call"
+          className="hidden items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-primary transition hover:brightness-95 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none lg:inline-flex"
         >
           <Phone className="h-4 w-4" aria-hidden="true" />
           <span dir="ltr">{SITE.phone}</span>
@@ -103,7 +103,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
-          className="rounded-lg p-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:hidden"
+          className="rounded-lg p-2 text-white focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none lg:hidden"
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
           aria-label={mobileOpen ? "סגירת התפריט" : "פתיחת התפריט"}
@@ -137,7 +137,8 @@ export function Navbar() {
               ))}
             </div>
             <a
-              href={TEL_HREF} data-cta="header-call"
+              href={TEL_HREF}
+              data-cta="header-call"
               className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-base font-bold text-primary"
             >
               <Phone className="h-5 w-5" aria-hidden="true" />

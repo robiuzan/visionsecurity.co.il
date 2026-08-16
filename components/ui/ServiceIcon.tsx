@@ -11,13 +11,7 @@ const iconMap: Record<string, LucideIcon> = {
   infrastructure: Network,
 };
 
-export function ServiceIcon({
-  name,
-  className,
-}: {
-  name: string;
-  className?: string;
-}) {
+export function ServiceIcon({ name, className }: { name: string; className?: string }) {
   const Icon = iconMap[name] ?? Shield;
   return <Icon className={cn("h-7 w-7", className)} aria-hidden="true" />;
 }

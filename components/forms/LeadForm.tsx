@@ -50,7 +50,8 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
 
     const nextErrors: FieldErrors = {};
     if (name.length < 2) nextErrors.name = "נא להזין שם מלא";
-    if (!ISRAELI_MOBILE.test(phone)) nextErrors.phone = "נא להזין מספר נייד תקין (למשל 050-1234567)";
+    if (!ISRAELI_MOBILE.test(phone))
+      nextErrors.phone = "נא להזין מספר נייד תקין (למשל 050-1234567)";
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
@@ -249,7 +250,7 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-base font-bold text-primary transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-70"
+        className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-base font-bold text-primary transition hover:brightness-95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-70"
       >
         {status === "submitting" ? (
           <>
