@@ -1,0 +1,90 @@
+name: CI
+
+# Build-only. This workflow does NOT deploy — production is Cloudflare Pages via wrangler
+# direct upload (ops/deploy-site.ps1 in the Israeli services sites hub, or the manual command
+# in DEPLOYMENT.md). A green check here has never meant "shipped". See CLAUDE.md §10.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      # @ishub/site-kit is vendored at vendor/ishub-site-kit-0.0.0.tgz so the install is
+      # self-contained. It used to point at ../Israeli services sites/, a path that does
+      # not exist on a runner — `npm ci` could not resolve it and CI was impossible.
+      - run: npm ci
+
+      # All gates are blocking, in the same order as the local build gate.
+      - name: RTL guard
+        run: npm run preflight
+      - name: Lint
+        run: npm run lint
+      - name: Type-check
+        run: npm run typecheck
+      - name: Format check
+        run: npm run format:check
+      - name: Build static export
+        run: npm run build
+
+      # Assertions on the artifact that actually ships. Full gate: /qa-build-gate.
+      - name: Assert the export
+        run: |
+          set -euo pipefail
+
+          routes=$(find out -name index.html | wc -l)
+          urls=$(grep -c '<url>' out/sitemap.xml)
+          echo "routes=$routes sitemap_urls=$urls"
+          test "$routes" -ge 29 || { echo "::error::expected >=29 emitted routes, got $routes"; exit 1; }
+          test "$urls" -ge 28 || { echo "::error::expected >=28 sitemap URLs, got $urls"; exit 1; }
+
+          # app/layout.tsx applies "%s | וויז'ן סקיוריטי". A page that names the brand in its
+          # own title gets it twice — /about/ did exactly this.
+          if grep -rl "וויז'ן סקיוריטי | וויז'ן סקיוריטי" out --include=index.html; then
+            echo "::error::doubled brand suffix in <title> (see /seo-metadata)"; exit 1
+          fi
+
+          # Every page self-canonicalises, and every page carries structured data.
+          if grep -rL 'rel="canonical"' out --include=index.html | grep -q .; then
+            echo "::error::page(s) missing rel=canonical"; exit 1
+          fi
+          if grep -rL 'application/ld+json' out --include=index.html | grep -q .; then
+            echo "::error::page(s) missing JSON-LD"; exit 1
+          fi
+
+          # Exactly one h1 per route.
+          bad=0
+          while IFS= read -r f; do
+            n=$(grep -o '<h1' "$f" | wc -l)
+            [ "$n" -ne 1 ] && { echo "::error::$f has $n <h1>"; bad=1; }
+          done < <(find out -name index.html)
+          [ "$bad" -eq 0 ] || exit 1
+
+          # A polluted .next/ can push dev-only chunks into the export.
+          if find out -name '*.js' -size +1M | grep -q .; then
+            find out -name '*.js' -size +1M -exec ls -lh {} \;
+            echo "::error::JS bundle over 1 MB in the export"; exit 1
+          fi
+
+          # Ratings must never ship without a verifiable public source. data/testimonials.ts
+          # is invented copy and must stay out of the graph (docs/business-facts.md).
+          if grep -rl 'aggregateRating\|"@type": *"Review"' out --include=index.html | grep -q .; then
+            echo "::error::Review/AggregateRating present — must be sourced, see /schema-structured-data"; exit 1
+          fi

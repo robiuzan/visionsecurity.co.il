@@ -120,23 +120,29 @@ ships **zero** `<img>` and zero `next/image`; every visual is CSS or an inline S
 
 ## The site-kit staleness trap
 
-`@ishub/site-kit` is a `file:` tarball pointed **straight at the hub**:
-`file:../Israeli services sites/packages/site-kit/ishub-site-kit-0.0.0.tgz`.
+`@ishub/site-kit` is a `file:` tarball, now **vendored in-repo** at
+`vendor/ishub-site-kit-0.0.0.tgz` — matching the rest of the fleet.
 
-**This repo has no local `vendor/` folder**, unlike the rest of the fleet. Two consequences:
+It used to point **straight at the hub** (`file:../Israeli services sites/packages/site-kit/…`), and
+that caused three separate problems worth remembering, because the shape recurs:
 
-1. `ops/deploy-site.ps1`'s `Update-VendoredKit` step requires `vendor\ishub-site-kit-0.0.0.tgz` and
-   therefore **does nothing here** — the deploy script's cache-buster does not protect this site.
-2. npm caches `file:` tarballs **by the integrity hash recorded in `package-lock.json`**. On
+1. npm caches `file:` tarballs **by the integrity hash recorded in `package-lock.json`**. On
    2026-08-16 the lock still pinned the July tarball, so a newer hub tarball on disk was ignored —
    `import { ogImageMeta } from "@ishub/site-kit"` failed to compile _even after_
    `rm -rf node_modules/@ishub && npm install`.
+2. `ops/deploy-site.ps1`'s `Update-VendoredKit` step requires `vendor\ishub-site-kit-0.0.0.tgz`, so it
+   **did nothing here** — the deploy script's cache-buster did not protect this site.
+3. A path outside the repo cannot resolve on a CI runner, so `npm ci` was impossible and there could
+   be no CI at all.
 
-**Symptom:** a symbol that exists in the hub source is reported "not exported" at build time.
-**Fix:** force re-resolution so the lock's integrity updates.
+Vendoring fixes all three. **Symptom to recognise:** a symbol that exists in the hub source is
+reported "not exported" at build time. That is a stale install, not a code error.
+
+**Taking a new kit build:**
 
 ```bash
-npm install "file:../Israeli services sites/packages/site-kit/ishub-site-kit-0.0.0.tgz"
+powershell -File "c:/Users/robiu/antigravity/Projects/Israeli services sites/ops/bump-site-kit.ps1" -Confirm
+npm install
 grep -A3 '"node_modules/@ishub/site-kit"' package-lock.json   # integrity must change
 ls node_modules/@ishub/site-kit/src/                          # expect media/ and components/
 ```
@@ -163,7 +169,7 @@ Build gate:
 ## Deploy
 
 **Cloudflare Pages project `visionsecurity`, direct upload via wrangler. Pushing to `main` deploys
-nothing — this repo has no `.github/` directory at all.** Apex and `www` are both proxied CNAMEs to
+nothing — `.github/workflows/ci.yml` is build-only.** Apex and `www` are both proxied CNAMEs to
 `visionsecurity.pages.dev`. See `/deploy-vision-security`.
 
 ## Where to go next

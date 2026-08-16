@@ -60,6 +60,6 @@ BUILD GATE: npm run preflight && npm run lint && npm run typecheck && npm run fo
 && npm run build. Commit automatically once it passes; push and deploy need an explicit ask.
 
 DEPLOY: Cloudflare Pages project `visionsecurity`, wrangler direct upload of ./out. Pushing
-to main deploys NOTHING — there is no .github/ in this repo.
+to main deploys NOTHING — .github/workflows/ci.yml is build-only.
 
 Never edit generated output: .next/, node_modules/, out/, next-env.d.ts.

@@ -10,7 +10,9 @@ import { PageHeader } from "@/components/sections/PageHeader";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
 
 export const metadata: Metadata = buildMetadata({
-  title: "אודות וויז'ן סקיוריטי",
+  // The layout title template already appends "| וויז'ן סקיוריטי"; naming the
+  // brand here too produced a doubled suffix. Asserted against in CI.
+  title: "אודות",
   description:
     "וויז'ן סקיוריטי הוקמה ב-2014 מתוך אמונה שאבטחה טובה מתחילה בתכנון נכון. צוות טכנאים מוסמך למתח נמוך, בפיקוח אישי של בעל החברה, הנדסת ערך ומחיר הוגן.",
   path: "/about",

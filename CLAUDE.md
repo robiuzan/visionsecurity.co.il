@@ -44,8 +44,9 @@
 3. **Never edit `site.config.json` directly.** It is synced downstream from
    `Israeli services sites/roster/sites/visionsecurity.json`. Edit the roster, then sync. The file
    says so in its own `_comment`.
-4. **Pushing to `main` does not deploy.** There is no `.github/` directory in this repo at all.
-   Production is a `wrangler` direct upload to Cloudflare Pages — see §10.
+4. **Pushing to `main` does not deploy.** `.github/workflows/ci.yml` is **build-only**: it runs the
+   gate and asserts the export, and publishes nothing. Production is a `wrangler` direct upload to
+   Cloudflare Pages — see §10. A green check has never meant "shipped".
 5. **Physical direction utilities are banned and mechanically enforced.** See §6. The guard runs in
    three places and will block your commit.
 6. **Business facts come from `lib/site.ts`, never hardcoded in components.** Import `SITE`,
@@ -81,17 +82,22 @@ transpilePackages: ["@ishub/site-kit"],
 server actions. Response headers come from `public/_headers` at the Cloudflare edge; redirects from
 `public/_redirects`. If a task seems to need a forbidden API, the answer is at the edge, not in Next.
 
-> **The site-kit staleness trap — this has already bitten once.** `@ishub/site-kit` is a `file:`
-> tarball dependency pointed straight at the hub
-> (`file:../Israeli services sites/packages/site-kit/ishub-site-kit-0.0.0.tgz`). **This repo has no
-> local `vendor/` folder**, unlike the rest of the fleet — which also means
-> `ops/deploy-site.ps1`'s `Update-VendoredKit` cache-buster is a **no-op here**. On 2026-08-16
-> `package-lock.json` pinned the _July_ tarball's integrity hash, so npm restored that from cache and
-> never read the newer hub tarball; `import { ogImageMeta } from "@ishub/site-kit"` failed to compile
-> even after deleting `node_modules/@ishub` and reinstalling. The fix is to **re-resolve the dep**
-> so the lock's integrity updates:
-> `npm install "file:../Israeli services sites/packages/site-kit/ishub-site-kit-0.0.0.tgz"`.
-> Symptom to recognise: a kit export that exists in the hub source is "not exported" at build time.
+> **The site-kit staleness trap — this bit once, on 2026-08-16.** `@ishub/site-kit` is a `file:`
+> tarball. It used to point **straight at the hub**
+> (`file:../Israeli services sites/packages/site-kit/…`), which had three consequences: npm cached the
+> extract by the integrity hash in `package-lock.json` and ignored a newer tarball on disk;
+> `ops/deploy-site.ps1`'s `Update-VendoredKit` cache-buster was a **no-op**; and CI was impossible,
+> because the path resolves outside the repo. The lock pinned the _July_ tarball, so
+> `import { ogImageMeta } from "@ishub/site-kit"` failed to compile even after deleting
+> `node_modules/@ishub` and reinstalling.
+>
+> It is now **vendored at `vendor/ishub-site-kit-0.0.0.tgz`**, matching the rest of the fleet, so the
+> install is self-contained and the deploy script's cache-buster works here.
+>
+> To take a new kit build: `powershell -File "…/ops/bump-site-kit.ps1" -Confirm` (copies the fresh
+> tarball into `vendor/`), then `npm install` and check the lock's `integrity` actually changed.
+> **Symptom to recognise:** a kit export that exists in the hub source is reported "not exported" at
+> build time. That is a stale install, not a code error.
 
 ---
 
@@ -235,7 +241,7 @@ Current baseline: **29 emitted `index.html`** (28 content + 404), **28 `<url>` i
 ## 10. Deploy — read this before shipping
 
 **Production is Cloudflare Pages (project `visionsecurity`), direct upload via wrangler. Pushing to
-`main` deploys nothing — there is no CI in this repo.** Apex _and_ `www` are proxied CNAMEs to
+`main` deploys nothing; `.github/workflows/ci.yml` is build-only.** Apex _and_ `www` are proxied CNAMEs to
 `visionsecurity.pages.dev`.
 
 ```powershell

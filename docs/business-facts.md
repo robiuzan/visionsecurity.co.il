@@ -1,0 +1,198 @@
+# Business facts — intake sheet
+
+The register of what this business has **confirmed** versus what the site currently **asserts without
+a source**. `hebrew-copywriter`, `new-service`, `new-city` and `new-article` write against it;
+`eeat-trust-auditor` and `seo-auditor` audit against it.
+
+**The rule:** if a fact is not in `site.config.json`, `lib/site.ts` or `data/*.ts`, it may not be
+stated as fact. Mark it `// TODO(confirm)` in code and add a row here. **Never invent a value to
+close a gap** — absent always beats fabricated.
+
+Status key: ✅ confirmed · 🔶 unconfirmed, do not state · ❌ contradicted or non-compliant.
+
+Last audited: **2026-08-16**.
+
+---
+
+## A. Identity & contact — solid
+
+| Fact          | Value                              | Status | Source                                                                     |
+| ------------- | ---------------------------------- | ------ | -------------------------------------------------------------------------- |
+| Brand (he)    | וויז'ן סקיוריטי                    | ✅     | `site.config.json` `brandName`                                             |
+| Brand (en)    | Vision Security                    | ✅     | `brandNameEn`                                                              |
+| Domain        | https://visionsecurity.co.il       | ✅     | `url`                                                                      |
+| Founded       | **2014**                           | ✅     | `foundedYear` — free to state, and derived experience ("מאז 2014") is fine |
+| Phone         | 055-6601006 / +972556601006        | ✅     | `contact.phoneDisplay` / `phoneE164`                                       |
+| WhatsApp      | same number                        | ✅     | `contact.whatsappE164`                                                     |
+| Email         | info@visionsecurity.co.il          | ✅     | `contact.email`                                                            |
+| Hours         | א׳–ה׳ 08:00–18:00 · ו׳ 08:00–13:00 | ✅     | `schema.openingHours`                                                      |
+| Business type | SecuritySystemInstaller            | ✅     | `schema.type`                                                              |
+| Price range   | ₪₪                                 | ✅     | `schema.priceRange`                                                        |
+
+### A1. Street address — **missing entirely**
+
+| Question                 | Status                          |
+| ------------------------ | ------------------------------- |
+| Street address           | 🔶 **absent from the manifest** |
+| Should it be public?     | 🔶 owner decision               |
+| ח.פ. / עוסק מורשה number | 🔶 absent                       |
+
+**Impact.** The LocalBusiness JSON-LD carries **no `PostalAddress`**. This is the single biggest cap
+on local-SEO strength and on visitor trust — a security company that will be inside your home or on
+your building site, with no verifiable place of business.
+
+A service-area business can legitimately hide its address on Google עסק שלי while defining service
+areas — but the profile must exist and match the site. Either supply an address, or make an explicit
+decision to run address-free and record it here.
+
+**Blocks:** complete `LocalBusiness` schema · Google עסק שלי consistency · footer NAP block.
+
+---
+
+## B. Proof & authority — the site has none
+
+| Fact                   | Status          | Detail                                                                                                                        |
+| ---------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `schema.sameAs`        | 🔶 `[]`         | no external profile of any kind                                                                                               |
+| Facebook               | 🔶 empty string | `lib/site.ts` `SITE.social.facebook`                                                                                          |
+| Instagram              | 🔶 empty string | `SITE.social.instagram`                                                                                                       |
+| Google עסק שלי profile | 🔶 unknown      | `SITE.social.googleReviews` is a `google.com/search?q=…` **query URL**, not a profile — the "reviews on Google" CTA dead-ends |
+| Real reviews           | 🔶 none exist   | see C                                                                                                                         |
+| Named owner            | 🔶 none         | `app/about/page.tsx` says "בפיקוח אישי של בעל החברה" — never named                                                            |
+| Named technicians      | 🔶 none         |                                                                                                                               |
+
+**Nothing outside this site corroborates a single claim it makes.** That is the ceiling on both E-E-A-T
+and AI citability, and no amount of copy fixes it.
+
+**Blocks:** `sameAs` · any Review/AggregateRating · author entities · `/reviews/` credibility.
+
+---
+
+## C. `data/testimonials.ts` — ❌ five fabricated testimonials, live
+
+The file ships five testimonials — "יוסי" (יזם למגורים), "מיכל" (בעלת עסק), "דני" (בית פרטי),
+"רונן" (מנהל עבודה), "שירה" (ועד בית) — each with an invented quote and **`rating: 5`**. Its own
+header comment says so:
+
+```ts
+/** TODO(client): replace with real, verified Google reviews (brief.md Part D4). */
+```
+
+They render as visible copy on `/` and `/reviews/`.
+
+**Two facts to keep straight:**
+
+1. They are **not** in the JSON-LD graph, and none of the four builders in `lib/structured-data.ts`
+   can emit `Review` or `AggregateRating`. Verified: `grep -rl 'aggregateRating\|"@type": *"Review"'
+out --include=index.html` returns nothing.
+2. **That is the line.** Visible invented testimonials are a trust and consumer-protection problem.
+   Putting them into structured data additionally makes it a **Google policy violation** and is a
+   stop-ship in `/qa-build-gate`.
+
+**Resolution — owner action required.** One of:
+
+- supply real, attributable customer quotes with permission (best), or
+- replace with non-testimonial trust signals — project counts, equipment brands, process — and link
+  to a real Google profile, or
+- remove the section until real reviews exist.
+
+**Do not deepen, extend or rewrite these.** Do not add ratings.
+
+---
+
+## D. Credentials & warranty — asserted, unsourced
+
+| Claim                              | Where                                 | Status                                                                                                                                                       |
+| ---------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| "צוות טכנאים מוסמך למתח נמוך"      | `app/about/page.tsx` meta description | 🔶 certified by whom, to what standard?                                                                                                                      |
+| Any licence (רישיון)               | —                                     | 🔶 none recorded                                                                                                                                             |
+| Insurance (ביטוח)                  | —                                     | 🔶 none recorded                                                                                                                                             |
+| Warranty term / scope / exclusions | —                                     | 🔶 none recorded anywhere                                                                                                                                    |
+| Standards compliance (ת״י)         | —                                     | 🔶 none recorded                                                                                                                                             |
+| Brand authorization / dealership   | `BRANDS` in `lib/site.ts`             | 🔶 the list is Hikvision, Dahua, Provision-ISR, Risco, Ajax, Pima, Commax. Copy may say _we install these_; it may **not** imply authorization without proof |
+
+For a security installer, licensing and insurance are among the strongest trust signals available and
+are exactly what a cautious buyer checks. Every one is currently absent.
+
+**Blocks:** any "מוסמך"/"מורשה" phrasing · warranty copy · trust-bar badges.
+
+---
+
+## E. Commercial terms — nothing published
+
+| Fact                                   | Status         |
+| -------------------------------------- | -------------- |
+| Any price or price range (beyond `₪₪`) | 🔶 none        |
+| Free site survey?                      | 🔶 unconfirmed |
+| Payment terms / financing              | 🔶 unconfirmed |
+| Response / lead-time SLA               | 🔶 unconfirmed |
+| Service or maintenance contracts       | 🔶 unconfirmed |
+
+There is no pricing page. `/faq/` should not imply a price the business has not set.
+
+---
+
+## F. Coverage — two lists that don't match
+
+| Source                             | Value                                                                                           |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `SITE.serviceAreas` → `areaServed` | מרכז הארץ · גוש דן · השרון · שירות ארצי בתיאום                                                  |
+| `data/cities.ts` (10 city pages)   | תל אביב · רמת גן · גבעתיים · הרצליה · רעננה · כפר סבא · פתח תקווה · ראשון לציון · חולון · נתניה |
+
+| Question                                            | Status                                  |
+| --------------------------------------------------- | --------------------------------------- |
+| Is "שירות ארצי בתיאום" a real capability?           | 🔶 unconfirmed — it is a coverage claim |
+| Do all ten cities get genuine same-quality service? | 🔶 unconfirmed                          |
+| Is there a callout fee outside the core area?       | 🔶 unconfirmed                          |
+
+**Also:** all ten city pages currently **fail the doorway test** (`content-standards.md` §2) — they
+differ only by an interpolated name. For each city we need at least three locally-true facts, or the
+page should not exist. **If nothing true and specific can be said about a city, record that here
+rather than padding the page.**
+
+| City        | Locally-true facts available? |
+| ----------- | ----------------------------- |
+| תל אביב     | 🔶                            |
+| רמת גן      | 🔶                            |
+| גבעתיים     | 🔶                            |
+| הרצליה      | 🔶                            |
+| רעננה       | 🔶                            |
+| כפר סבא     | 🔶                            |
+| פתח תקווה   | 🔶                            |
+| ראשון לציון | 🔶                            |
+| חולון       | 🔶                            |
+| נתניה       | 🔶                            |
+
+---
+
+## G. Portfolio & imagery
+
+| Fact                            | Status                                          |
+| ------------------------------- | ----------------------------------------------- |
+| Real project photography        | 🔶 none — the site ships **zero** raster images |
+| `/projects/` content            | 🔶 presents work with no verifiable provenance  |
+| Permission to show client sites | 🔶 unconfirmed                                  |
+
+Any photo added later must be genuinely this company's work. A stock or generated image presented as
+our installation is the same category of problem as an invented testimonial.
+
+---
+
+## H. Infrastructure — owner-only changes
+
+| Item                         | Status                                                                                                                      |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Cloudflare AI-crawler policy | ❌ the zone's managed `robots.txt` blocks ClaudeBot, GPTBot and Google-Extended. Owner decision — see `/aeo-answer-content` |
+| Email Address Obfuscation    | ✅ must stay **off** (it 404s `mailto:` links)                                                                              |
+| GTM container `GTM-KWGGH438` | ✅ fleet-shared; per-site GA4 routing lives in the container                                                                |
+| Google site verification     | ✅ token in `app/layout.tsx`                                                                                                |
+
+---
+
+## Verified during the 2026-08-16 audit — no action needed
+
+- `foundedYear: 2014` is real; "מאז 2014" is free to state.
+- No `Review` or `AggregateRating` reaches the JSON-LD graph.
+- No `NEXT_PUBLIC_*` secret is committed. The Web3Forms key and GTM id are public by design.
+- Every emitted page carries a self-referencing canonical and JSON-LD.
+- Exactly one `<h1>` per route.

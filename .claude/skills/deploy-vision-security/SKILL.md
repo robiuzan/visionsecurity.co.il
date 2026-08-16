@@ -1,6 +1,6 @@
 ---
 name: deploy-vision-security
-description: Ship visionsecurity.co.il to production — the fleet ops/deploy-site.ps1 dry-run-then--Confirm flow, the manual wrangler pages deploy from DEPLOYMENT.md, why pushing to main deploys nothing, the site-kit tarball/lockfile staleness trap that this repo's missing vendor/ folder exempts it from, the out.prev rollback, and live post-deploy verification. Use when publishing. Triggers: "deploy", "ship it", "העלה לאוויר", "publish the site", "go live", "roll back", "why isn't my change live", "the site is stale".
+description: Ship visionsecurity.co.il to production — the fleet ops/deploy-site.ps1 dry-run-then--Confirm flow, the manual wrangler pages deploy from DEPLOYMENT.md, why pushing to main deploys nothing and the CI workflow is build-only, the site-kit tarball/lockfile staleness trap and the vendored tarball that now guards against it, the out.prev rollback, and live post-deploy verification. Use when publishing. Triggers: "deploy", "ship it", "העלה לאוויר", "publish the site", "go live", "roll back", "why isn't my change live", "the site is stale".
 ---
 
 # Deploy Vision Security
@@ -10,7 +10,7 @@ description: Ship visionsecurity.co.il to production — the fleet ops/deploy-si
 **Production is Cloudflare Pages project `visionsecurity`, via wrangler direct upload of `./out`.
 Pushing to `main` deploys nothing.**
 
-There is no CI at all here — this repo has **no `.github/` directory**. Nothing watches the branch.
+`.github/workflows/ci.yml` is **build-only**: it runs the gate and asserts the export, and ships nothing.
 A commit is a commit; a deploy is a separate, explicit act on this workstation.
 
 Verified live today:
@@ -57,33 +57,32 @@ Other flags (`ops/deploy-site.ps1:60-68`): `-BuildOnly` (build + output gate, no
 8. `npx wrangler pages deploy .\out --project-name visionsecurity --branch main --commit-dirty=true`.
 9. Appends a row to the hub's `logs/deploys.csv`.
 
-## The staleness trap this repo is NOT protected from
+## The staleness trap — and why this repo is now protected
 
 The script's cache-buster (`Update-VendoredKit`, `deploy-site.ps1:149-167`) looks for
 `vendor\ishub-site-kit-0.0.0.tgz` and **returns `$false` immediately if it is absent**. Vision
-Security has **no `vendor/` folder** — `package.json:20` points straight at the hub tarball:
+Security used to have no `vendor/` folder — `package.json` pointed straight at the hub tarball — so
+the cache-buster silently no-opped and `.next` was never cleared.
 
-```
-"@ishub/site-kit": "file:../Israeli services sites/packages/site-kit/ishub-site-kit-0.0.0.tgz"
-```
+The kit is **now vendored at `vendor/ishub-site-kit-0.0.0.tgz`**, so the step runs. Keep it that way:
+repointing `package.json` back at the hub path would silently disable the guard _and_ break CI.
 
-So for this site the cache-buster silently no-ops, and `.next` is never cleared. Both halves of the
-trap are live here, and both produce a **successful build of the wrong code** with no error anywhere:
+Both halves of the trap produce a **successful build of the wrong code** with no error anywhere:
 
-- **npm caches `file:` tarballs by lockfile integrity.** `package-lock.json:232-235` pins
-  `integrity: "sha512-UBu7Bh2OH+eaf…"`. That hash matched the **July** tarball, so npm restored the
-  kit from cache and never read the newer hub tarball on disk. Observed this session:
+- **npm caches `file:` tarballs by lockfile integrity.** On 2026-08-16 `package-lock.json` pinned the
+  **July** tarball's hash, so npm restored the kit from cache and never read the newer one on disk.
   `import { ogImageMeta } from "@ishub/site-kit"` (`app/layout.tsx:2`) failed to compile until the
-  dependency was force re-resolved, even though `ogImageMeta` had existed in the hub package for days.
+  dependency was force re-resolved — even though `ogImageMeta` had existed in the hub for days, and
+  even after `rm -rf node_modules/@ishub && npm install`.
 - **Next caches compiled modules under `.next/`.** Even with correct `node_modules`, a rebuild can
   emit the previous kit's components.
 
-Fix before building whenever the kit may have moved:
+Taking a new kit build:
 
 ```bash
-# from the repo root
-rm -rf .next out node_modules/@ishub
-npm install "../Israeli services sites/packages/site-kit/ishub-site-kit-0.0.0.tgz" --no-audit --no-fund
+powershell -File "c:/Users/robiu/antigravity/Projects/Israeli services sites/ops/bump-site-kit.ps1" -Confirm
+rm -rf .next out
+npm install --no-audit --no-fund
 npm run build
 ```
 
