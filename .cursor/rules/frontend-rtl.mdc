@@ -1,0 +1,60 @@
+---
+description: Frontend engineering on visionsecurity.co.il — RTL logical utilities, Tailwind v4 tokens, RSC boundaries, strict TS, static-export limits. Mirrors the rtl-frontend-engineer and ts-react-reviewer agents.
+globs: ["app/**", "components/**", "lib/**", "*.config.*", "tsconfig.json"]
+alwaysApply: true
+---
+
+# Frontend — RTL, typing, static export
+
+Full detail: `.claude/agents/rtl-frontend-engineer.md`, `.claude/agents/ts-react-reviewer.md`,
+`.claude/skills/hebrew-rtl/SKILL.md`, `.claude/skills/vision-security-architecture/SKILL.md`.
+
+## RTL — enforced, not advisory
+
+USE `ps-/pe-` `ms-/me-` `start-/end-` `text-start/text-end` `rounded-s-/rounded-e-`
+`border-s-/border-e-` `space-x-* space-x-reverse`.
+
+BANNED `pl-/pr-` `ml-/mr-` `left-/right-` `text-left/text-right` `rounded-l-/rounded-r-`
+`border-l-/border-r-`.
+
+`scripts/preflight-rtl-check.mjs` exits 1 on a violation and runs at three points (`npm run
+preflight`, `.githooks/pre-commit`, a PostToolUse hook). It scans `app/`, `components/`, `content/`
+only — **class strings in `lib/` or `data/` are not checked**, so review those by eye.
+
+Let `dir="rtl"` mirror flex/grid; don't add `flex-row-reverse` to compensate. Phone, email, URL and
+Latin brand names get `dir="ltr"`.
+
+## Sources of truth
+
+- Business facts: `lib/site.ts` (`SITE`, `TEL_HREF`, `whatsappUrl()`, `NAV_LINKS`, `BRANDS`).
+  Never type a phone number, email or coverage line into a component.
+- Metadata: `buildMetadata()` from `lib/seo.ts` — **always pass `path`**, or the page silently
+  canonicalises to the homepage.
+- JSON-LD: `lib/structured-data.ts` via `<JsonLd>`. Never import `@ishub/site-kit/seo` in a page.
+- Colour: `@theme` tokens `primary` `secondary` `accent` `accent-alt`. No raw hex.
+  **`accent` (#06b6d4) is 2.46:1 on white — text-accent is only safe on the navy (6.3:1).**
+- `site.config.json` syncs from the roster — never edit it here.
+
+## TypeScript
+
+Strict, `noUncheckedIndexedAccess` on, **zero `any`** (use `unknown` + narrowing). Indexed reads and
+`find()` return `T | undefined` — narrow, don't use `!`.
+
+## Static export
+
+`output: "export"` forbids `headers()`, `redirects()`, `rewrites()`, middleware, API routes, ISR and
+server actions. Headers live in `public/_headers` at the Cloudflare edge. Every dynamic route needs
+`generateStaticParams`. `images.unoptimized` is mandatory — never propose `next/image` optimization.
+
+## React
+
+Server Components by default; `"use client"` only for state, effects or browser APIs, kept leaf-level
+(every client component using `Reveal` pulls in framer-motion). `app/globals.css` has a global
+`prefers-reduced-motion` block, but **framer-motion does not read it** — motion components must check
+`useReducedMotion()` themselves.
+
+Internal links carry the trailing slash to match `trailingSlash: true`.
+
+## Before handing back
+
+`npm run preflight && npm run lint && npm run typecheck`

@@ -1,30 +1,65 @@
 # Cursor rules — Vision Security (וויז'ן סקיוריטי)
-# Mirrors CLAUDE.md. Detailed personas live in .cursor/rules/*.mdc.
+# Mirrors CLAUDE.md. Scoped rules live in .cursor/rules/*.mdc; full detail in .claude/.
 
 PROJECT: Marketing site for Vision Security — security cameras, alarms, intercom, access
-control, low-voltage, and flagship construction-phase project management. Hebrew, RTL.
+control, low-voltage infrastructure, and a flagship construction-phase project-management
+service (ליווי פרויקטים ואבטחה בבנייה). Hebrew, RTL. Founded 2014. Phone 055-6601006.
 
-STAGE: SCAFFOLD ONLY. Do NOT build UI components, layouts, or marketing copy unless asked.
-Empty route shells intentionally `return null` with a `// TODO`.
+STAGE: LIVE AND BUILT — 28 content routes (6 services, 10 cities), deployed to Cloudflare
+Pages. This is not a scaffold. Implement UI or copy only when asked; don't opportunistically
+redesign.
 
 STACK (do not change without instruction):
-- Next.js 14 App Router, SSG-first. TypeScript strict, ZERO `any`.
-- Tailwind CSS 3.4 mobile-first; lucide-react, framer-motion, clsx, tailwind-merge.
-- Fonts Rubik/Heebo via next/font. Locale he-IL, dir="rtl".
+- Next.js 14.2 App Router, static export (output:"export", trailingSlash:true) -> ./out.
+- TypeScript strict + noUncheckedIndexedAccess, ZERO `any` (use unknown + narrowing).
+- Tailwind v4, CSS-first @theme in app/globals.css. THERE IS NO tailwind.config.ts.
+- lucide-react, framer-motion, clsx, tailwind-merge via cn(). @ishub/site-kit.
+- Fonts Rubik/Heebo via next/font (lib/fonts.ts). Locale he-IL, dir="rtl".
 
-RTL — HARD RULE (pre-flight hook rejects violations):
+STATIC EXPORT FORBIDS headers(), redirects(), rewrites(), middleware, API routes, ISR and
+server actions. Response headers come from public/_headers at the Cloudflare edge.
+
+RTL — HARD RULE (scripts/preflight-rtl-check.mjs exits 1; runs via npm run preflight,
+.githooks/pre-commit, and a PostToolUse hook):
 - USE logical utilities: ps-/pe-, ms-/me-, start-/end-, text-start/text-end,
   rounded-s-/rounded-e-, border-s-/border-e-, space-x-* space-x-reverse.
 - BAN physical utilities: pl-/pr-, ml-/mr-, left-/right-, text-left/text-right,
   rounded-l-/rounded-r-, border-l-/border-r-.
+- The guard scans app/, components/, content/ ONLY — class strings in lib/ or data/ slip
+  through. Check those by eye.
 
-FORMATTING: phone 055-6601006, currency ₪, dates DD/MM/YYYY. Tone friendly-professional,
-"אנחנו", emphasize "שקט נפשי". Avoid "זול", hype, fear-mongering.
+SOURCES OF TRUTH:
+- lib/site.ts for all NAP/brand data (SITE, TEL_HREF, whatsappUrl(), NAV_LINKS, BRANDS).
+- data/*.ts for copy. Never write copy into JSX.
+- site.config.json syncs FROM the hub roster (roster/sites/visionsecurity.json) — never
+  edit it here.
+- Metadata via buildMetadata() in lib/seo.ts — ALWAYS pass `path` or the page canonicalises
+  to the homepage. JSON-LD via lib/structured-data.ts, never @ishub/site-kit/seo directly.
+- Colour via @theme tokens, never raw hex. accent (#06b6d4) is 2.46:1 on white — safe only
+  on the navy (6.3:1); accent-alt (amber) is the high-contrast fallback.
 
-A11Y/SECURITY: WCAG 2.0 AA + IS 5568, contrast ≥ 4.5:1, keyboard + focus + semantics,
-prefers-reduced-motion. Lead form honeypot + server validation. Secrets server-side only;
-never NEXT_PUBLIC a secret; never log PII.
+TITLES: app/layout.tsx applies "%s | וויז'ן סקיוריטי". A page must NEVER append the brand
+itself. app/sitemap.ts staticPaths is hand-maintained — a new static route can build and be
+silently missing from the sitemap.
 
-CONVENTIONS: `@/*` alias; data in data/, helpers in lib/, components in
-components/{ui,sections,layout}. lib/site.ts = single source of truth for NAP/brand.
-Never edit .next/, node_modules/, next-env.d.ts. Don't invent facts — mark TODO(confirm).
+FORMATTING: phone 055-6601006, currency ₪, dates DD/MM/YYYY, גרש ׳ / גרשיים ״, ב+city with
+no space. Tone friendly-professional, "אנחנו", emphasize "שקט נפשי". Avoid "זול", hype, and
+fear-mongering.
+
+A11Y/SECURITY: WCAG 2.1 AA + IS 5568, contrast >= 4.5:1, keyboard + visible focus +
+semantics, prefers-reduced-motion (framer-motion does NOT read the global CSS block — check
+useReducedMotion()). Lead form honeypot; the Web3Forms key is public by design; never log
+PII to dataLayer; never NEXT_PUBLIC a real secret.
+
+NEVER FABRICATE A BUSINESS FACT. No prices, warranty terms, licences, certifications,
+ratings, reviews or customer names. Mark TODO(confirm) and add a row to
+docs/business-facts.md. data/testimonials.ts holds five INVENTED five-star testimonials —
+do not add to them and NEVER move them into JSON-LD (that is a stop-ship).
+
+BUILD GATE: npm run preflight && npm run lint && npm run typecheck && npm run format:check
+&& npm run build. Commit automatically once it passes; push and deploy need an explicit ask.
+
+DEPLOY: Cloudflare Pages project `visionsecurity`, wrangler direct upload of ./out. Pushing
+to main deploys NOTHING — there is no .github/ in this repo.
+
+Never edit generated output: .next/, node_modules/, out/, next-env.d.ts.

@@ -1,0 +1,64 @@
+---
+description: SEO, structured data, accessibility and security bars for visionsecurity.co.il — the title template trap, canonicals, the hand-maintained sitemap, the schema gate on reviews, WCAG 2.1 AA / IS 5568, and headers at the Cloudflare edge. Mirrors the seo-auditor, schema-auditor, perf-a11y-auditor and security-auditor agents.
+globs: ["app/**", "lib/seo.ts", "lib/structured-data.ts", "public/**", "site.config.json"]
+alwaysApply: true
+---
+
+# SEO · schema · a11y · security
+
+Full detail: `.claude/agents/{seo,schema,security}-auditor.md`,
+`.claude/agents/perf-a11y-auditor.md`, `docs/schema-graph.md`, `docs/keyword-map.md`.
+
+## Metadata
+
+- `app/layout.tsx` sets `title.template = "%s | ${SITE.name}"`. **A page must never append the brand
+  itself** — `app/about/page.tsx:13` currently does, producing a doubled suffix.
+- Canonicals are self-referencing with a trailing slash, built by `buildMetadata()` from
+  `SITE.url + path`. **Omitting `path` silently canonicalises the page to the homepage.**
+- Exactly one `<h1>` per route; no skipped heading levels.
+- **`app/sitemap.ts` `staticPaths` is hand-maintained.** A new top-level route builds, exports and
+  links fine while being absent from the sitemap. Edit the array in the same commit.
+- Slugs are English kebab-case on both silos — no percent-encoding concerns.
+
+## Structured data
+
+Four builders in `lib/structured-data.ts`, emitted via `<JsonLd>`: `localBusinessJsonLd`,
+`serviceJsonLd`, `faqPageJsonLd`, `breadcrumbJsonLd`. There is **no Article builder**.
+
+The business node is `SecuritySystemInstaller`, English-primary `name` with Hebrew `alternateName`,
+and an **array** `areaServed` — all deliberate. It carries **no `PostalAddress`** because the manifest
+has no street address.
+
+**Hard gate:** `Review` and `AggregateRating` ship only when sourced.
+
+```bash
+grep -rl 'aggregateRating\|"@type": *"Review"' out --include=index.html   # must be empty
+```
+
+`data/testimonials.ts` is invented. Putting it in the graph is a **stop-ship**.
+
+## Accessibility — WCAG 2.1 AA + IS 5568
+
+`app/legal/accessibility/page.tsx` is a public conformance declaration; keeping it **true** is part of
+every UI change.
+
+- Contrast ≥ 4.5:1. `accent` (#06b6d4) is **2.46:1 on white** and 6.3:1 on the navy — check usage
+  against its real background. `accent-alt` (amber) is the high-contrast fallback.
+- Keyboard operable with visible focus; the dropdown, accordion, slider and form are the interactive
+  surfaces. A drag-only control is an AA failure.
+- Tap targets ≥ 44×44 px. Landmarks and the Hebrew skip link stay intact.
+- `lang="he"` and `dir="rtl"` on every page; LTR islands for phone, email and Latin names.
+
+## Security
+
+`public/_headers` is the only route to headers under `output: "export"` — but **the Cloudflare zone
+adds its own**. HSTS is present and comes from the zone, not the file. **Always verify on the live
+response** before reporting a header missing:
+
+```bash
+curl -sSI https://visionsecurity.co.il/ | sort
+```
+
+Four headers ship today; there is no CSP. The lead form POSTs to Web3Forms with a **public-by-design**
+key from the manifest — never move it to a `NEXT_PUBLIC_` secret, and never log PII to `dataLayer`.
+Cloudflare Email Address Obfuscation must stay **off** on this zone.

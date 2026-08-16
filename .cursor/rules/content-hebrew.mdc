@@ -1,0 +1,61 @@
+---
+description: Hebrew marketing copy for visionsecurity.co.il — brand voice, Israeli formatting, the answer block, the depth and doorway bars, and the hard rule against fabricating a business fact. Mirrors the hebrew-copywriter agent.
+globs: ["data/**", "content/**"]
+alwaysApply: true
+---
+
+# Hebrew copy
+
+Full detail: `.claude/agents/hebrew-copywriter.md`, `docs/content-standards.md`,
+`docs/business-facts.md`.
+
+**Copy lives in `data/*.ts`, never in JSX.** Business facts come from `lib/site.ts`.
+
+## Voice
+
+אמין · מקצועי · רגוע · ענייני · נגיש. "אנחנו" / וויז'ן סקיוריטי; address the reader as "אתם".
+
+Favour: תכנון נכון מההתחלה · בלי שבירות קירות · מפרט אחיד · ליווי אישי · חיווט נקי · מחיר הוגן ·
+שקט נפשי.
+
+Avoid: "זול", **fear-mongering** (this is a security business — do not sell with burglary anxiety),
+unevidenced superlatives, "המובילים בישראל", exclamation spam, jargon. No emoji in body copy.
+
+Reference line: _"אבטחה שמתוכננת נכון — מהיסודות."_
+
+The flagship differentiator is **ליווי פרויקטים ואבטחה בבנייה**, written for יזמים, קבלנים and
+מנהלי עבודה — whose fear is schedule slip and rework, not burglary.
+
+## Israeli mechanics
+
+Phone `055-6601006` · `₪` after the number · dates `dd/mm/yyyy` · en-dash ranges.
+Abbreviations take גרש `׳` / גרשיים `״` (`א׳–ה׳`), never ASCII quotes.
+The ב prefix attaches with no space: `בתל אביב`, `ברמת גן`, `בכפר סבא`.
+No language mixing mid-sentence; Latin brand names get their own clause.
+
+## The answer block
+
+Every service and city page opens with one: under a question-form heading, **40–60 words**, complete
+answer in the first sentence, self-contained, carrying the concrete number where one exists.
+
+## Claims — hard rule
+
+**Free to state:** phone, email, hours, **founded 2014**, the six services, the ten cities, the
+coverage line, equipment brands as *brands we install*.
+
+**Gated — mark `// TODO(confirm)` and add a row to `docs/business-facts.md`:** any price, warranty
+term, rating, review, customer name, licence, insurance, certification, "טכנאים מוסמכים", brand
+authorization, named person, project count, or superlative.
+
+**Never permitted:** an invented customer name or quote; a rating without a public source.
+
+> `data/testimonials.ts` already holds five invented five-star testimonials. Do not add to them, do
+> not deepen them, and **never move them into JSON-LD**. If asked to write testimonials, refuse —
+> they must come from real, attributable customers.
+
+## Depth
+
+Meet the floors in `docs/content-standards.md` §1 and pass the **doorway test**: swap the city or
+service name — if the page still reads correctly, it is not publishable. All ten city pages currently
+fail. If nothing true and specific can be said about a city, record that in `docs/business-facts.md`
+rather than padding.
