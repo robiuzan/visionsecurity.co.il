@@ -38,3 +38,6 @@ next-env.d.ts
 # editor / OS
 .idea
 *.swp
+
+# Stray manifest backups (site.config.json syncs from the roster)
+*.json.bak
