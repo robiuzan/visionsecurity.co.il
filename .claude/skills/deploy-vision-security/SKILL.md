@@ -1,0 +1,193 @@
+---
+name: deploy-vision-security
+description: Ship visionsecurity.co.il to production — the fleet ops/deploy-site.ps1 dry-run-then--Confirm flow, the manual wrangler pages deploy from DEPLOYMENT.md, why pushing to main deploys nothing, the site-kit tarball/lockfile staleness trap that this repo's missing vendor/ folder exempts it from, the out.prev rollback, and live post-deploy verification. Use when publishing. Triggers: "deploy", "ship it", "העלה לאוויר", "publish the site", "go live", "roll back", "why isn't my change live", "the site is stale".
+---
+
+# Deploy Vision Security
+
+## The one thing to know
+
+**Production is Cloudflare Pages project `visionsecurity`, via wrangler direct upload of `./out`.
+Pushing to `main` deploys nothing.**
+
+There is no CI at all here — this repo has **no `.github/` directory**. Nothing watches the branch.
+A commit is a commit; a deploy is a separate, explicit act on this workstation.
+
+Verified live today:
+
+| Check                                         | Result                                                                           |
+| --------------------------------------------- | -------------------------------------------------------------------------------- |
+| `curl -sSI https://visionsecurity.co.il/`     | `200`, `Server: cloudflare`, `cf-cache-status: DYNAMIC`                          |
+| `curl -sSI https://www.visionsecurity.co.il/` | `200` — **both** apex and `www` are proxied CNAMEs to `visionsecurity.pages.dev` |
+| `curl -s .../sitemap.xml \| grep -c '<url>'`  | `28`                                                                             |
+
+Roster truth: `Israeli services sites/roster/roster.json` → `hosting.target: "cloudflare-pages"`,
+`hosting.pagesProject: "visionsecurity"`, `cloudflareAccount: "main"`.
+
+## The command
+
+Deploying is a **production mutation**. It runs dry first, and it always asks.
+
+```powershell
+# preview - safe, changes nothing
+powershell -File "c:/Users/robiu/antigravity/Projects/Israeli services sites/ops/deploy-site.ps1" -Domain visionsecurity.co.il -DryRun
+
+# execute - only after the user asks
+powershell -File "c:/Users/robiu/antigravity/Projects/Israeli services sites/ops/deploy-site.ps1" -Domain visionsecurity.co.il -Confirm
+```
+
+Other flags (`ops/deploy-site.ps1:60-68`): `-BuildOnly` (build + output gate, no upload),
+`-DeployOnly` (ship the existing `out/` as-is — this is the rollback path), `-SkipDriftCheck`
+(only when the roster is knowingly ahead of DNS).
+
+## What the script does, and why each step exists
+
+1. Resolves the Pages project from the roster → `visionsecurity` (`deploy-site.ps1:175-178`).
+2. **Drift check** (`deploy-site.ps1:104-114`) — asks the Cloudflare Pages API whether that project
+   actually serves `visionsecurity.co.il`. This is the guard against wrangler-pushing into a project
+   nothing resolves to, which reports success while changing nothing the public can see.
+3. Refuses outright if `hosting.target` is not `cloudflare-pages` (`deploy-site.ps1:184-187`).
+4. Installs dependencies, busting caches (see the trap below).
+5. `npm run build`.
+6. **Output gate** (`deploy-site.ps1:119-145`) — fails the deploy if `out/index.html` is missing, if
+   `out/` has under 20 files, if `og:image` is still an SVG, or — because `site.config.json` sets
+   `images.mediaHost: "imgquarry.com"` — if the emitted `<head>` has no `rel="preconnect"` to that
+   host. That preconnect is `app/layout.tsx:64-66`; deleting it fails the gate, by design.
+7. Moves the previous `out/` to `out.prev/` **before** the build wipes it (`deploy-site.ps1:226-229`).
+8. `npx wrangler pages deploy .\out --project-name visionsecurity --branch main --commit-dirty=true`.
+9. Appends a row to the hub's `logs/deploys.csv`.
+
+## The staleness trap this repo is NOT protected from
+
+The script's cache-buster (`Update-VendoredKit`, `deploy-site.ps1:149-167`) looks for
+`vendor\ishub-site-kit-0.0.0.tgz` and **returns `$false` immediately if it is absent**. Vision
+Security has **no `vendor/` folder** — `package.json:20` points straight at the hub tarball:
+
+```
+"@ishub/site-kit": "file:../Israeli services sites/packages/site-kit/ishub-site-kit-0.0.0.tgz"
+```
+
+So for this site the cache-buster silently no-ops, and `.next` is never cleared. Both halves of the
+trap are live here, and both produce a **successful build of the wrong code** with no error anywhere:
+
+- **npm caches `file:` tarballs by lockfile integrity.** `package-lock.json:232-235` pins
+  `integrity: "sha512-UBu7Bh2OH+eaf…"`. That hash matched the **July** tarball, so npm restored the
+  kit from cache and never read the newer hub tarball on disk. Observed this session:
+  `import { ogImageMeta } from "@ishub/site-kit"` (`app/layout.tsx:2`) failed to compile until the
+  dependency was force re-resolved, even though `ogImageMeta` had existed in the hub package for days.
+- **Next caches compiled modules under `.next/`.** Even with correct `node_modules`, a rebuild can
+  emit the previous kit's components.
+
+Fix before building whenever the kit may have moved:
+
+```bash
+# from the repo root
+rm -rf .next out node_modules/@ishub
+npm install "../Israeli services sites/packages/site-kit/ishub-site-kit-0.0.0.tgz" --no-audit --no-fund
+npm run build
+```
+
+Cheap staleness check: compare `../Israeli services sites/packages/site-kit/ishub-site-kit-0.0.0.tgz`
+mtime against `node_modules/@ishub/site-kit/package.json` mtime. Hub newer → reinstall by path.
+
+## The manual path (and the landmine inside it)
+
+`DEPLOYMENT.md:44-50` documents the wrangler route directly, with credentials from the Sys Admin
+control plane — never hardcoded, never committed:
+
+```powershell
+. "C:\Users\robiu\antigravity\Projects\Sys Admin\scripts\lib\env.ps1"; Import-DotEnv
+$env:CLOUDFLARE_API_TOKEN = $env:CLOUDFLARE_TOKEN_main
+npm run build
+npx wrangler pages deploy .\out --project-name visionsecurity --branch main
+```
+
+**Do not run plain `npx wrangler deploy`.** `wrangler.jsonc` is still in the repo root and still
+declares a Workers static-assets config (`"name": "visionsecurity"`, `assets.directory: "./out"`).
+Per `DEPLOYMENT.md:24-27`, a **Workers Custom Domain outranks a Pages custom domain** — re-binding the
+old Worker would silently take the site back off Pages. The verb is always `wrangler pages deploy`.
+
+**`DEPLOYMENT.md` contradicts itself and you should not follow the bottom half.** Lines 55-67 are
+Workers-era leftovers: they claim the token needs `Account → Workers Scripts → Edit` and offer a
+"sanity check" that greps `…/workers/scripts` for the script id. That check has nothing to do with a
+Pages deploy and will mislead. The Pages equivalent is the script's own drift check, or:
+
+```bash
+curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+  "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/visionsecurity" \
+  | tr ',' '\n' | grep -i 'visionsecurity.co.il'
+```
+
+## Before you deploy
+
+Run the full gate. `npm run preflight` is Vision-Security-specific and has no fleet twin — it is
+`node scripts/preflight-rtl-check.mjs`, a repo-wide scan of `app/`, `components/`, `content/` that
+**exits 1** on banned physical direction utilities (`pl-/pr-`, `ml-/mr-`, `left-/right-`,
+`text-left/text-right`, `rounded-l-/rounded-r-`, `border-l-/border-r-`; see the `BANNED` table at
+`scripts/preflight-rtl-check.mjs:17-23`). It is also wired into `.githooks/pre-commit`
+(`git config core.hooksPath .githooks`) and into a `PostToolUse` hook in `.claude/settings.json`.
+
+```bash
+npm run preflight && npm run lint && npm run typecheck && npm run format:check && npm run build
+```
+
+Two stop-ship items specific to this repo:
+
+- **`app/sitemap.ts:18-31` is hand-maintained.** `staticPaths` is a literal list. A new route builds
+  and ships perfectly while being silently absent from the sitemap. The arithmetic must hold:
+  12 static + `services.length` (6) + `cities.length` (10) = **28**, and `find out -name index.html`
+  should be **29** (28 content pages + `app/not-found.tsx`).
+- **`data/testimonials.ts` ships five invented 5-star testimonials** carrying
+  `TODO(client): replace with real, verified Google reviews` at line 5. They render as visible text.
+  This is not a schema violation — `lib/structured-data.ts` emits no `Review`/`AggregateRating` — but
+  do not deploy a _new_ fabricated review, and flag the existing block to the owner.
+
+## After you deploy
+
+```bash
+curl -sSI https://visionsecurity.co.il/ | head -20
+curl -s https://visionsecurity.co.il/ | grep -o 'GTM-[A-Z0-9]*' | sort -u          # expect GTM-KWGGH438
+curl -s https://visionsecurity.co.il/sitemap.xml | grep -c '<url>'                  # expect 28
+curl -o /dev/null -s -w '%{http_code}\n' "https://www.googletagmanager.com/gtm.js?id=GTM-KWGGH438"
+curl -o /dev/null -s -w '%{http_code}\n' https://visionsecurity.co.il/services/construction-guidance/
+curl -o /dev/null -s -w '%{http_code}\n' https://www.visionsecurity.co.il/
+curl -s https://visionsecurity.co.il/contact/ | grep -c 'cdn-cgi/l/email-protection'  # expect 0
+```
+
+All of these returned the expected values on the current production build. The GTM check matters more
+here than anywhere: this site sat on a stale build **from 2026-07-07 until 2026-07-30**, serving HTTP
+200 the whole time while collecting nothing (`DEPLOYMENT.md:76-79`). A stale static host is silent.
+Always verify against the live URL, never against the build directory.
+
+## Email Address Obfuscation — keep it OFF
+
+The zone's Scrape Shield "Email Address Obfuscation" setting must stay **off**. When on, Cloudflare
+rewrites every `mailto:` into `/cdn-cgi/l/email-protection#<hex>` — a URL that **404s** — and prints
+`[email protected]` mid-Hebrew-sentence. Worker responses used to bypass Scrape Shield; **Pages does
+not**, so the migration made this a live risk. `components/ui/EmailOff.tsx` wraps mail links in
+`<!--email_off-->` / `<!--email_on-->` markers as belt-and-braces, but the zone setting is the real
+control and it is the owner's to flip. If mail links break after a deploy, check it first.
+
+## Rollback
+
+`out.prev/` holds the previous export (the script prints the command on exit):
+
+```powershell
+npx wrangler pages deploy .\out.prev --project-name visionsecurity --branch main
+```
+
+Cloudflare Pages also retains prior deployments in the dashboard and can roll back there, which is
+usually faster and does not need a local `out.prev`. Offer both and let the user choose.
+
+## Rules
+
+- **Never deploy without being asked.** Not as the last step of a task, not "while I'm here".
+  Committing is automatic here (CLAUDE.md); pushing and deploying are not.
+- Never run `wrangler deploy` — only `wrangler pages deploy`. See the Workers landmine above.
+- Never use `-SkipDriftCheck` to make a failing deploy pass. A drift failure means the deploy would
+  have gone somewhere nobody can see.
+- Never edit `site.config.json` as part of a deploy. It syncs from
+  `Israeli services sites/roster/sites/visionsecurity.json`; edit there.
+- Never deploy with a red `npm run preflight`, a hand-drifted sitemap, or a failing output gate.
+- Zone settings (Email Obfuscation, HSTS, cache rules, AI crawler policy) are the owner's to change;
+  a deploy does not touch them.

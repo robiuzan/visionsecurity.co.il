@@ -1,92 +1,297 @@
-# CLAUDE.md — Vision Security (וויז'ן סקיוריטי)
+# CLAUDE.md — וויז'ן סקיוריטי (visionsecurity.co.il) project rulebook
 
-Project rulebook for AI coding sessions. **Project rules here override global rules.**
-Business/content decisions live in [`brief.md`](./brief.md); setup intent in
-[`SETUP_PROMPT.md`](./SETUP_PROMPT.md).
+> The operating manual for any AI agent (and human) working in this repo. Project rules here
+> **override** global defaults. When this file and the code disagree, fix the code. When this file and
+> `Israeli services sites/roster/sites/visionsecurity.json` disagree about a business fact, **the
+> roster wins**.
 
-## What this project is
+---
 
-Marketing website for **Vision Security** — security cameras, alarm systems, intercom,
-access control, low-voltage infrastructure, and a flagship **construction-phase project
-management** service (accompanying developers/contractors/site foremen from planning to
-delivery). Hebrew, RTL, local Israeli service business.
+## 1. Business context
 
-- **Brand & legal name:** Vision Security (וויז'ן סקיוריטי)
-- **Domain:** https://visionsecurity.co.il
-- **Founded:** 2014
-- **Phone:** 055-6601006
+- **Business:** וויז'ן סקיוריטי / Vision Security — security cameras, alarm systems, intercom,
+  access control, low-voltage infrastructure, and a flagship **construction-phase project
+  management** service (ליווי פרויקטים ואבטחה בבנייה).
+- **Founded:** 2014. **Phone (click-to-call):** `055-6601006` · WhatsApp same number ·
+  `info@visionsecurity.co.il`.
+- **Hours:** א׳–ה׳ 08:00–18:00, ו׳ 08:00–13:00.
+- **Coverage:** מרכז הארץ, גוש דן, השרון, ושירות ארצי בתיאום. 6 service pages, 10 city pages.
+- **Audience:** homeowners, businesses, ועדי בתים, and — for the flagship — יזמים, קבלנים and
+  מנהלי עבודה.
+- **Core promise:** the system is _planned_ rather than patched on — infrastructure specified before
+  the walls close, one spec and one project manager from planning to handover. "שקט נפשי".
+- **Conversion goals, in order:** (1) phone call, (2) WhatsApp, (3) lead form.
 
-## Current stage: SCAFFOLD ONLY
+> ⚠️ **There is no street address anywhere in the manifest**, `schema.sameAs` is `[]`, and
+> `SITE.social.facebook` / `.instagram` are empty strings. Several on-site claims are not yet
+> substantiated — see [docs/business-facts.md](docs/business-facts.md). **Never present an
+> unconfirmed value as fact.**
 
-The repo holds config, folder structure, typed shells, and **empty route shells**.
-**Do NOT** build UI components, page layouts, or marketing copy until explicitly asked.
-Empty pages intentionally `return null` with a `// TODO` describing intent.
+---
 
-## Stack (do not change without instruction)
+## 2. Golden rules
 
-- Next.js 14 App Router, **static export** (`output: 'export'`, `trailingSlash: true`) → deploys to **Cloudflare Pages** (`./out`). No server, no API routes — the lead form is client-side (wire to an external form service or WhatsApp/tel).
-- TypeScript `strict: true`, `noUncheckedIndexedAccess`. **Zero `any`** — use `unknown` + narrowing.
-- Tailwind CSS **v4** (CSS-first `@theme` in `app/globals.css`; fleet standard, migrated 2026-07-09), mobile-first. `lucide-react`, `framer-motion`, `clsx`, `tailwind-merge`.
-- Fonts: Rubik (headings) / Heebo (body) via `next/font` (`lib/fonts.ts`).
-- Locale `he-IL`, `dir="rtl"`.
+1. **Never fabricate a business fact.** Years in business, prices, warranty terms, licences,
+   insurance, ratings, reviews, certifications, customer names. If it is not in the roster manifest,
+   `lib/site.ts`, or `data/*.ts`, mark it `// TODO(confirm)` and add a row to
+   [docs/business-facts.md](docs/business-facts.md). Fabricated reviews or ratings are a Google
+   policy violation, not merely a style problem.
+2. **`data/testimonials.ts` currently holds five invented five-star testimonials** carrying a
+   `TODO(client): replace with real, verified Google reviews` comment. They render live on `/` and
+   `/reviews/`. They are **not** in the JSON-LD graph and **must never be put there** — that is the
+   line between a content problem and a policy violation. Do not add more, do not add ratings, do not
+   wire `aggregateRating`.
+3. **Never edit `site.config.json` directly.** It is synced downstream from
+   `Israeli services sites/roster/sites/visionsecurity.json`. Edit the roster, then sync. The file
+   says so in its own `_comment`.
+4. **Pushing to `main` does not deploy.** There is no `.github/` directory in this repo at all.
+   Production is a `wrangler` direct upload to Cloudflare Pages — see §10.
+5. **Physical direction utilities are banned and mechanically enforced.** See §6. The guard runs in
+   three places and will block your commit.
+6. **Business facts come from `lib/site.ts`, never hardcoded in components.** Import `SITE`,
+   `manifest`, `TEL_HREF`, `whatsappUrl()`, `NAV_LINKS`, `BRANDS`.
+7. **No page ships under the content bar in [docs/content-standards.md](docs/content-standards.md).**
+   A city page a find-and-replace could regenerate is a doorway page.
+8. **Never edit generated or vendored output** — `node_modules/`, `.next/`, `out/`, `next-env.d.ts`.
+9. **A GTM snippet in the HTML proves nothing.** Whenever the container id changes, assert
+   `https://www.googletagmanager.com/gtm.js?id=GTM-KWGGH438` returns **200**.
+10. **Commit automatically once the gate passes** (§9). Do not leave finished work uncommitted.
+    **Push and deploy still require an explicit ask** — those are outward-facing.
 
-## RTL — hard rule
+---
 
-Use **logical** Tailwind utilities; **physical directional utilities are banned** and the
-pre-flight hook rejects them:
+## 3. Stack
 
-- ✅ `ps-/pe-`, `ms-/me-`, `start-/end-`, `text-start/text-end`, `rounded-s-/rounded-e-`,
-  `border-s-/border-e-`, `space-x-* space-x-reverse`.
-- ❌ `pl-/pr-`, `ml-/mr-`, `left-/right-`, `text-left/text-right`, `rounded-l-/rounded-r-`,
-  `border-l-/border-r-`.
-- Raw CSS: use inline logical properties (`margin-inline-start`, `inset-inline-end`, `text-align: start`).
+Next.js **14.2** App Router · React **18** · TypeScript strict (**`noUncheckedIndexedAccess` is on**) ·
+Tailwind **v4** (CSS-first `@theme` in `app/globals.css` — **there is no `tailwind.config.ts`**) ·
+`lucide-react` · `framer-motion` · `clsx` + `tailwind-merge` via `cn()` · `@ishub/site-kit`.
+Flat layout (no `src/`), path alias `@/* -> ./*`. Fonts Rubik (headings) / Heebo (body) via
+`next/font` in `lib/fonts.ts`.
 
-## Israeli formatting (COPYWRITER-IL)
+**`next.config.mjs` — the constraints that shape everything:**
 
-- Phone `055-6601006`, currency `₪`, dates `DD/MM/YYYY`.
-- Tone: friendly-professional, "אנחנו", emphasize "שקט נפשי". Avoid "זול", hype, fear-mongering.
+```js
+output: "export",          // static HTML into out/
+trailingSlash: true,       // every URL ends in /
+images: { unoptimized: true },
+transpilePackages: ["@ishub/site-kit"],
+```
 
-## Accessibility & security (A11Y-SEC-AUDITOR)
+**Static export forbids** `headers()`, `redirects()`, `rewrites()`, middleware, API routes, ISR and
+server actions. Response headers come from `public/_headers` at the Cloudflare edge; redirects from
+`public/_redirects`. If a task seems to need a forbidden API, the answer is at the edge, not in Next.
 
-- WCAG 2.0 AA + Israeli Standard **IS 5568**. Contrast ≥ 4.5:1. Keyboard-navigable, visible
-  focus, semantic landmarks, `prefers-reduced-motion` honored.
-- Lead form: honeypot (`lib/validation.ts`) + server validation. Secrets stay server-side
-  (never `NEXT_PUBLIC_*`). Never log raw PII. Accessibility statement page required.
+> **The site-kit staleness trap — this has already bitten once.** `@ishub/site-kit` is a `file:`
+> tarball dependency pointed straight at the hub
+> (`file:../Israeli services sites/packages/site-kit/ishub-site-kit-0.0.0.tgz`). **This repo has no
+> local `vendor/` folder**, unlike the rest of the fleet — which also means
+> `ops/deploy-site.ps1`'s `Update-VendoredKit` cache-buster is a **no-op here**. On 2026-08-16
+> `package-lock.json` pinned the _July_ tarball's integrity hash, so npm restored that from cache and
+> never read the newer hub tarball; `import { ogImageMeta } from "@ishub/site-kit"` failed to compile
+> even after deleting `node_modules/@ishub` and reinstalling. The fix is to **re-resolve the dep**
+> so the lock's integrity updates:
+> `npm install "file:../Israeli services sites/packages/site-kit/ishub-site-kit-0.0.0.tgz"`.
+> Symptom to recognise: a kit export that exists in the hub source is "not exported" at build time.
 
-## SEO / structured data (ARCHITECT-RTL)
+---
 
-- Per-page metadata via `lib/seo.ts` (`buildMetadata`) — canonical + OG, `he_IL`.
-- `app/sitemap.ts`, `app/robots.ts`, `app/manifest.ts` are dynamic; keep them fed from
-  `data/*`.
-- JSON-LD via `lib/structured-data.ts`: LocalBusiness/SecuritySystemInstaller, Service, FAQPage.
+## 4. Layout
 
-## Conventions
+```
+app/
+  layout.tsx              # metadata + title template, fonts, GTM, <html lang="he" dir="rtl">
+  page.tsx                # homepage
+  sitemap.ts robots.ts manifest.ts    # /sitemap.xml, /robots.txt, /manifest.webmanifest
+  not-found.tsx           # 404
+  services/               # index + [slug] — 6 services, ENGLISH slugs
+  service-areas/          # index + [city] — 10 cities, ENGLISH slugs
+  construction/ about/ projects/ reviews/ faq/ contact/
+  legal/privacy/ legal/accessibility/ legal/terms/
+components/
+  ui/         Button Container Prose Reveal JsonLd EmailOff ServiceIcon StarRating
+  sections/   Hero TrustBar ServicesGrid ServiceCard FlagshipSpotlight HowItWorks
+              Testimonials FaqAccordion LeadCaptureSection BeforeAfterSlider
+              PageHeader Breadcrumbs
+  layout/     Navbar Footer StickyContact
+  forms/      LeadForm
+data/         services.ts (6) cities.ts (10) faqs.ts process.ts testimonials.ts
+lib/
+  site.ts             # ⭐ NAP, SITE, TEL_HREF, whatsappUrl(), NAV_LINKS, BRANDS, BRAND
+  seo.ts              # buildMetadata() — canonical + OG
+  structured-data.ts  # JSON-LD builders wrapping @ishub/site-kit/seo
+  types.ts utils.ts validation.ts fonts.ts
+scripts/preflight-rtl-check.mjs      # the RTL guard
+site.config.json      # SiteManifest — SYNCED FROM THE ROSTER, do not edit here
+docs/                 # the acceptance bars every agent cites
+```
 
-- Import alias `@/*` → project root. Data in `data/`, config/helpers in `lib/`,
-  components in `components/{ui,sections,layout}`.
-- `lib/site.ts` is the single source of truth for NAP/brand data. Values marked
-  `TODO(confirm)` are open assumptions (see brief.md checklist) — don't invent facts.
-- Never edit generated output: `.next/`, `node_modules/`, `next-env.d.ts`.
-- **Commit automatically, without asking** — once a change passes the gate below, commit it.
-  Don't leave finished work sitting uncommitted waiting for permission.
-- **Push and deploy still need an explicit ask.** Those are outward-facing; committing is not.
-- Run `npm run preflight`, `npm run lint`, `npm run typecheck` before proposing a change is
-  "done" — and before committing it.
+Place by responsibility: reusable presentation primitive → `ui/`; page section → `sections/`;
+structural chrome → `layout/`; form → `forms/`.
 
-## AI personas
+---
 
-Specialized agents live in [`.claude/agents/`](./.claude/agents/) (and mirrored in
-`.cursor/rules/`): **ARCHITECT-RTL** (structure/RTL/SEO), **COPYWRITER-IL** (Hebrew copy),
-**A11Y-SEC-AUDITOR** (IS 5568 / WCAG + security). Route work to the matching persona.
+## 5. Data flow & source of truth
 
-## Skills
+```
+Israeli services sites/roster/sites/visionsecurity.json   ← EDIT HERE for NAP/brand/schema/analytics
+        │  (ops sync)
+        ▼
+site.config.json  (SiteManifest)                         ← never edit directly
+        │
+        ▼
+lib/site.ts        manifest · SITE · TEL_HREF · whatsappUrl() · NAV_LINKS · BRANDS · BRAND
+        │
+        ├── data/services.ts · cities.ts · faqs.ts · process.ts · testimonials.ts
+        │
+        ├── lib/seo.ts            buildMetadata()
+        ├── lib/structured-data.ts localBusinessJsonLd · serviceJsonLd · faqPageJsonLd · breadcrumbJsonLd
+        ▼
+app/**/page.tsx  →  components/**
+```
 
-Reusable procedures live in [`.claude/skills/`](./.claude/skills/). Available:
+**Identity and NAP go up the chain to the roster; wording goes in `data/*.ts`; layout goes in
+components.** A phone number or service name typed into a component is a bug.
 
-- **new-service** — add a service end-to-end (`data/services.ts` entry + route/sitemap
-  verification + Service JSON-LD).
-- **new-city** — add a local-SEO city page (`data/cities.ts` entry + route/sitemap +
-  LocalBusiness `areaServed`).
-- **new-section** — scaffold a `components/sections/*` component in the RTL +
-  Tailwind-logical house style.
-- **preflight** — run the quality gate (RTL guard + typecheck + lint) and report.
+Note this site wraps the shared kit rather than calling it directly: use `lib/seo.ts` and
+`lib/structured-data.ts`, **not** `@ishub/site-kit/seo`.
+
+---
+
+## 6. RTL & localization — NON-NEGOTIABLE, AND ENFORCED
+
+- `<html lang="he" dir="rtl">` is set in `app/layout.tsx`. Do not remove it.
+- Israeli formats: phone `055-6601006`, currency `₪`, dates `dd/mm/yyyy`.
+- **Logical Tailwind utilities ONLY:** `ps-*`/`pe-*`, `ms-*`/`me-*`, `start-*`/`end-*`,
+  `text-start`/`text-end`, `rounded-s-*`/`rounded-e-*`, `border-s-*`/`border-e-*`,
+  `space-x-* space-x-reverse`.
+  **BANNED:** `pl-* pr-* ml-* mr-* left-* right-* text-left text-right rounded-l-* rounded-r-*
+border-l-* border-r-*`.
+- Let `dir="rtl"` mirror flex/grid — don't force `flex-row-reverse` except to wrap an LTR island.
+- Latin/LTR snippets inside Hebrew (phone, email, URL) get `dir="ltr"`.
+- Hebrew abbreviations use גרש `׳` and גרשיים `״`, not straight ASCII quotes.
+- Keep user-facing strings Hebrew. Don't mix languages mid-sentence.
+
+**Three enforcement points, all running `scripts/preflight-rtl-check.mjs`:**
+
+| Where                             | Trigger                                   |
+| --------------------------------- | ----------------------------------------- |
+| `npm run preflight`               | manual / CI                               |
+| `.githooks/pre-commit`            | every commit (`core.hooksPath=.githooks`) |
+| `.claude/hooks/preflight-rtl.mjs` | PostToolUse, after every Write/Edit       |
+
+The guard scans `app/`, `components/`, `content/` only — **`lib/` and `data/` are not covered**, so
+review those by eye. See the `hebrew-rtl` skill for the full rule set.
+
+---
+
+## 7. Code style
+
+- **TypeScript strict. Zero `any`** — use `unknown` + narrowing. No non-null `!` to silence the
+  compiler. `noUncheckedIndexedAccess` means indexed reads are `T | undefined`; narrow them.
+- **RSC by default.** Add `"use client"` only for state, effects, or browser APIs. Keep client
+  components small and leaf-level.
+- Imports use the `@/*` alias. No `../../..` chains.
+- Compose conditional classes with `cn()` from `@/lib/utils`.
+- Tailwind utilities only, **mobile-first**. Use the `@theme` tokens (`primary`, `secondary`,
+  `accent`, `accent-alt`, `font-heading`, `font-body`) — **never hardcode brand hex in components**.
+- Components PascalCase; utilities camelCase.
+- Honor `prefers-reduced-motion` — `app/globals.css` has a global block, but `framer-motion`
+  animations must respect it too.
+
+---
+
+## 8. SEO, schema, accessibility
+
+- **One `<h1>` per page**, matched to search intent. Everything else `<h2>`/`<h3>`, no skipped levels.
+- **Titles:** `app/layout.tsx` sets `template: "%s | ${SITE.name}"`. A page's own `title` must
+  therefore **never append the brand again**. `app/about/page.tsx:13` currently does
+  (`"אודות וויז'ן סקיוריטי"` → `"אודות וויז'ן סקיוריטי | וויז'ן סקיוריטי"`). See the `seo-metadata` skill.
+- **Canonicals:** self-referencing, trailing slash, byte-identical to the `sitemap.xml` `<loc>`.
+- **`app/sitemap.ts` `staticPaths` is hand-maintained.** A new static route builds fine and is
+  silently absent from the sitemap. Service and city routes are derived and safe.
+- **JSON-LD** via `lib/structured-data.ts`. Target graph: [docs/schema-graph.md](docs/schema-graph.md).
+  `Review`/`AggregateRating` ship **only** when sourced — see Golden Rule 2.
+- **Accessibility:** WCAG 2.1 AA + Israeli Standard **IS 5568**. Contrast ≥ 4.5:1, keyboard
+  navigable, visible focus, semantic landmarks. `app/legal/accessibility/page.tsx` must stay truthful.
+- **Lead form:** honeypot (`bot_trap`), no PII in `dataLayer`, no secrets in `NEXT_PUBLIC_*`. The
+  Web3Forms access key is public by design and comes from the manifest.
+
+---
+
+## 9. Build gate
+
+```
+npm run preflight && npm run lint && npm run typecheck && npm run format:check && npm run build
+```
+
+All five must pass before any commit or deploy. The `qa-build-gate` skill adds the output assertions
+on `out/` (route count, unique titles, one H1, canonical presence, JSON-LD, sitemap parity, orphans,
+chunk weight).
+
+Current baseline: **29 emitted `index.html`** (28 content + 404), **28 `<url>` in sitemap.xml**.
+
+---
+
+## 10. Deploy — read this before shipping
+
+**Production is Cloudflare Pages (project `visionsecurity`), direct upload via wrangler. Pushing to
+`main` deploys nothing — there is no CI in this repo.** Apex _and_ `www` are proxied CNAMEs to
+`visionsecurity.pages.dev`.
+
+```powershell
+powershell -File "c:/Users/robiu/antigravity/Projects/Israeli services sites/ops/deploy-site.ps1" -Domain visionsecurity.co.il -DryRun
+powershell -File "c:/Users/robiu/antigravity/Projects/Israeli services sites/ops/deploy-site.ps1" -Domain visionsecurity.co.il -Confirm
+```
+
+The script does the Cloudflare drift check, gates the output, preserves `out.prev/` for rollback and
+logs the deploy. `DEPLOYMENT.md` documents the manual `npx wrangler pages deploy ./out` alternative.
+**Deploying is a production mutation — always ask first.** See the `deploy-vision-security` skill.
+
+Two live-environment facts that are easy to get wrong:
+
+- **HSTS is present**, but it comes from the **Cloudflare zone**, not from `public/_headers`
+  (`Strict-Transport-Security: max-age=15552000`). Verify headers on the wire, not in the file.
+- **Cloudflare Email Address Obfuscation must stay OFF** on this zone — it rewrites `mailto:` into a
+  `/cdn-cgi/l/email-protection#…` URL that 404s. `components/ui/EmailOff.tsx` is belt-and-braces.
+
+`DEPLOYMENT.md` still contains a leftover Workers-era sanity check that greps the `workers/scripts`
+API — it contradicts the document's own Pages framing. Don't follow it.
+
+---
+
+## 11. Commands
+
+| Task             | Command                                   |
+| ---------------- | ----------------------------------------- |
+| Dev server       | `npm run dev`                             |
+| Production build | `npm run build`                           |
+| RTL guard        | `npm run preflight`                       |
+| Lint             | `npm run lint`                            |
+| Type-check       | `npm run typecheck`                       |
+| Format / check   | `npm run format` · `npm run format:check` |
+
+There is **no** `image:optimize` script in this repo.
+
+---
+
+## 12. AI personas & skills
+
+Agents live in [`.claude/agents/`](./.claude/agents/) and are mirrored for Cursor in
+[`.cursor/rules/`](./.cursor/rules/). Skills live in [`.claude/skills/`](./.claude/skills/) — start
+with `vision-security-architecture`, then the specialist skill for the task.
+
+The acceptance bars live in `docs/`: [optimization-backlog.md](docs/optimization-backlog.md),
+[content-standards.md](docs/content-standards.md), [keyword-map.md](docs/keyword-map.md),
+[schema-graph.md](docs/schema-graph.md), [business-facts.md](docs/business-facts.md).
+
+---
+
+## 13. Scope guardrails
+
+- Implement real UI, sections, or content only when asked. Don't opportunistically redesign.
+- Don't add an 11th city until all 10 pass the doorway test in
+  [docs/content-standards.md](docs/content-standards.md). All ten currently fail it.
+- Don't add dependencies without a reason that survives "can the platform already do this?"
+- Don't put PII in `dataLayer`.
+- Cloudflare zone settings (AI crawler policy, Scrape Shield, cache rules) are **the owner's to
+  change**. Document the exact toggle; never assume it was done.

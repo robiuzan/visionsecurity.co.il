@@ -1,0 +1,176 @@
+---
+name: vision-security-architecture
+description: Start-here orientation for visionsecurity.co.il — the roster → site.config.json → lib/site.ts → data/*.ts → routes data flow, the file map, static-export constraints (no headers, redirects, middleware or API routes), the lib/seo.ts + lib/structured-data.ts wrapper layer, the three-point RTL guard, the npm scripts, the site-kit tarball trap, and the deploy truth. Use at the start of any task in this repo, or when unsure where content, routes, metadata or business facts come from. Triggers: "where does X live", "how is this site built", "orient me", "architecture", "why is this not working in production", "מאיפה מגיע התוכן".
+---
+
+# visionsecurity.co.il architecture
+
+וויז'ן סקיוריטי — security cameras, alarms, intercom, access control, low-voltage infrastructure, and
+a flagship construction-phase project-management service. Hebrew RTL marketing site, **28 content
+routes**, Next.js 14 App Router compiled to static HTML. Read this before changing anything.
+
+## The stack, and what it forbids
+
+Next **14.2** · React **18** · TypeScript strict + **`noUncheckedIndexedAccess`** · Tailwind **v4**
+(CSS-first `@theme` in `app/globals.css` — **there is no `tailwind.config.ts`**) · `lucide-react` ·
+`framer-motion` · `cn()` from `clsx` + `tailwind-merge` · `@ishub/site-kit` (ships raw TS, hence
+`transpilePackages`).
+
+```js
+// next.config.mjs
+output: "export",       trailingSlash: true,
+images: { unoptimized: true },
+transpilePackages: ["@ishub/site-kit"],
+eslint:     { ignoreDuringBuilds: false },   // lint failures break the build
+typescript: { ignoreBuildErrors: false },    // type errors break the build
+```
+
+`output: "export"` **forbids** `headers()`, `redirects()`, `rewrites()`, middleware, API routes, ISR
+and server actions. Response headers come from `public/_headers` at the Cloudflare edge; redirects
+from `public/_redirects`. **If a task seems to need one of the forbidden APIs, the answer is at the
+edge, not in Next.**
+
+## Data flow — the thing to internalise
+
+```
+Israeli services sites/roster/sites/visionsecurity.json  ← EDIT HERE for NAP, brand, schema, analytics
+        │  (ops sync)
+        ▼
+site.config.json          SiteManifest                   ← NEVER edit directly
+        │
+        ▼
+lib/site.ts               manifest · SITE · TEL_HREF · whatsappUrl()
+        │                 NAV_LINKS · BRANDS · BRAND · WHATSAPP_DEFAULT_TEXT
+        │
+        ├─► data/services.ts (6) · cities.ts (10) · faqs.ts · process.ts · testimonials.ts
+        │
+        ├─► lib/seo.ts             buildMetadata()  — canonical + OG
+        ├─► lib/structured-data.ts localBusinessJsonLd · serviceJsonLd · faqPageJsonLd · breadcrumbJsonLd
+        ▼
+app/**/page.tsx  →  components/**
+```
+
+**Identity and NAP go up to the roster. Wording goes in `data/*.ts`. Layout goes in components.**
+A phone number, service name or coverage line typed into a component is a bug.
+
+### The wrapper layer — do not bypass it
+
+Unlike other fleet sites, this repo does **not** call `@ishub/site-kit/seo` from pages. It wraps:
+
+| Need             | Use                                                 | Not                    |
+| ---------------- | --------------------------------------------------- | ---------------------- |
+| page metadata    | `buildMetadata()` from `@/lib/seo`                  | raw `Metadata` objects |
+| JSON-LD          | `@/lib/structured-data`                             | `@ishub/site-kit/seo`  |
+| emitting JSON-LD | `<JsonLd data={…} />` from `@/components/ui/JsonLd` | inline `<script>`      |
+| phone / WhatsApp | `TEL_HREF`, `whatsappUrl()` from `@/lib/site`       | literals               |
+
+`lib/structured-data.ts` exposes exactly four builders. There is **no Article/BlogPosting builder** —
+`new-article` has to hand-write that node.
+
+## Routes — 29 emitted `index.html` (28 content + 404), 28 sitemap URLs
+
+| Route                                                                                                  | Source                                     | Count |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------ | ----- |
+| `/`                                                                                                    | `app/page.tsx`                             | 1     |
+| `/services/` `/service-areas/` `/construction/` `/about/` `/projects/` `/reviews/` `/faq/` `/contact/` | own dirs under `app/`                      | 8     |
+| `/legal/privacy/` `/legal/accessibility/` `/legal/terms/`                                              | `app/legal/*`                              | 3     |
+| `/services/{slug}/`                                                                                    | `app/services/[slug]/page.tsx`             | 6     |
+| `/service-areas/{city}/`                                                                               | `app/service-areas/[city]/page.tsx`        | 10    |
+| `/404`                                                                                                 | `app/not-found.tsx`                        | —     |
+| `/sitemap.xml` `/robots.txt` `/manifest.webmanifest`                                                   | `app/sitemap.ts` `robots.ts` `manifest.ts` | —     |
+
+Slugs are **English kebab-case** on both silos — `cctv`, `alarm-systems`, `intercom`,
+`access-control`, `infrastructure`, `construction-guidance`; `tel-aviv`, `ramat-gan`, `givatayim`,
+`herzliya`, `raanana`, `kfar-saba`, `petah-tikva`, `rishon-lezion`, `holon`, `netanya`. There is no
+Hebrew-slug encoding problem here, and no percent-escaping to worry about in the sitemap.
+
+### The hand-maintained sitemap trap
+
+`app/sitemap.ts` derives service and city URLs from `data/*`, but its `staticPaths` array is
+**hand-written**. A new top-level route builds, exports and links fine while being silently absent
+from `sitemap.xml`. Any new static route means editing that array in the same commit.
+
+### Two overlapping surfaces for one topic
+
+`/construction/` and `/services/construction-guidance/` both target the flagship service, are both
+indexable, and are both fed from the same data with **no canonical relationship between them**.
+Decide intent before adding copy to either — see `/internal-linking`.
+
+## The link graph has a hole
+
+`/service-areas/` and all ten city pages are **not reachable from site chrome**: they are absent from
+`NAV_LINKS` (`lib/site.ts:64-71`), from the footer's `quickLinks` (`components/layout/Footer.tsx:8-16`)
+and from the homepage. Their only inbound edge is `app/service-areas/page.tsx:50` — from a hub that is
+itself unreachable. Eleven routes, ~39% of the site, form a disconnected island. Fix before investing
+in city copy: `/internal-linking`.
+
+## What `@ishub/site-kit` gives you
+
+| Subpath        | Symbols                                                                                 | Used here                    |
+| -------------- | --------------------------------------------------------------------------------------- | ---------------------------- |
+| `./contact`    | `telHref`, `whatsappHref`, `phoneDisplay`                                               | via `lib/site.ts`            |
+| `./seo`        | `localBusinessJsonLd`, `serviceJsonLd`, `faqJsonLd`, `breadcrumbJsonLd`, `jsonLdScript` | via `lib/structured-data.ts` |
+| `./analytics`  | `gtmHeadSnippet`, `gtmNoScriptSrc`, `trackEvent`                                        | yes — `app/layout.tsx`       |
+| `./media`      | `mediaUrl`, `srcsetFor`, `ogImageMeta`, `preloadPropsFor`                               | **only `ogImageMeta`**       |
+| `./components` | `SiteImage` (Cloudflare `/cdn-cgi/image` srcset)                                        | **unused**                   |
+| `./types`      | `SiteManifest` and friends                                                              | yes                          |
+
+`./media` and `./components` only became available on the Aug-3 kit — see the trap below. The site
+ships **zero** `<img>` and zero `next/image`; every visual is CSS or an inline SVG icon.
+
+## The site-kit staleness trap
+
+`@ishub/site-kit` is a `file:` tarball pointed **straight at the hub**:
+`file:../Israeli services sites/packages/site-kit/ishub-site-kit-0.0.0.tgz`.
+
+**This repo has no local `vendor/` folder**, unlike the rest of the fleet. Two consequences:
+
+1. `ops/deploy-site.ps1`'s `Update-VendoredKit` step requires `vendor\ishub-site-kit-0.0.0.tgz` and
+   therefore **does nothing here** — the deploy script's cache-buster does not protect this site.
+2. npm caches `file:` tarballs **by the integrity hash recorded in `package-lock.json`**. On
+   2026-08-16 the lock still pinned the July tarball, so a newer hub tarball on disk was ignored —
+   `import { ogImageMeta } from "@ishub/site-kit"` failed to compile _even after_
+   `rm -rf node_modules/@ishub && npm install`.
+
+**Symptom:** a symbol that exists in the hub source is reported "not exported" at build time.
+**Fix:** force re-resolution so the lock's integrity updates.
+
+```bash
+npm install "file:../Israeli services sites/packages/site-kit/ishub-site-kit-0.0.0.tgz"
+grep -A3 '"node_modules/@ishub/site-kit"' package-lock.json   # integrity must change
+ls node_modules/@ishub/site-kit/src/                          # expect media/ and components/
+```
+
+## RTL is mechanically enforced
+
+`scripts/preflight-rtl-check.mjs` scans `app/`, `components/`, `content/` and **exits 1** on physical
+direction utilities. It runs in three places: `npm run preflight`, `.githooks/pre-commit`
+(`core.hooksPath=.githooks`), and a PostToolUse hook after every Write/Edit.
+
+It does **not** scan `lib/` or `data/`. See `/hebrew-rtl`.
+
+## Commands
+
+```
+npm run dev · build · start · lint · typecheck · format · format:check · preflight
+```
+
+There is **no** `image:optimize` script here.
+
+Build gate:
+`npm run preflight && npm run lint && npm run typecheck && npm run format:check && npm run build`
+
+## Deploy
+
+**Cloudflare Pages project `visionsecurity`, direct upload via wrangler. Pushing to `main` deploys
+nothing — this repo has no `.github/` directory at all.** Apex and `www` are both proxied CNAMEs to
+`visionsecurity.pages.dev`. See `/deploy-vision-security`.
+
+## Where to go next
+
+`/seo-metadata` · `/schema-structured-data` · `/hebrew-rtl` · `/local-seo-il` · `/internal-linking` ·
+`/conversion-cro` · `/new-service` · `/new-city` · `/new-section` · `/qa-build-gate` ·
+`/deploy-vision-security`.
+
+The acceptance bars live in `docs/`: `optimization-backlog.md`, `content-standards.md`,
+`keyword-map.md`, `schema-graph.md`, `business-facts.md`.
