@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ogImageMeta } from "@ishub/site-kit";
 import { fontVariables } from "@/lib/fonts";
 import { SITE, manifest } from "@/lib/site";
 import { localBusinessJsonLd } from "@/lib/structured-data";
@@ -33,13 +34,13 @@ export const metadata: Metadata = {
     "וויז'ן סקיוריטי",
   ],
   openGraph: {
+    images: ogImageMeta(manifest.images),
     type: "website",
     locale: "he_IL",
     siteName: SITE.name,
     url: SITE.url,
     title: `${SITE.name} | אבטחה שמתוכננת נכון — מהיסודות`,
-    description:
-      "מצלמות אבטחה, אזעקה, אינטרקום ובקרת כניסה — עם ליווי אישי מהתכנון ועד ההתקנה.",
+    description: "מצלמות אבטחה, אזעקה, אינטרקום ובקרת כניסה — עם ליווי אישי מהתכנון ועד ההתקנה.",
   },
 };
 
@@ -53,11 +54,14 @@ export const viewport: Viewport = {
 const gtmHead = gtmHeadSnippet(manifest.analytics?.gtmId);
 const gtmNoScript = gtmNoScriptSrc(manifest.analytics?.gtmId);
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang={SITE.languageCode} dir={SITE.dir} className={fontVariables}>
+      <head>
+        {manifest.images?.mediaHost && (
+          <link rel="preconnect" href={`https://${manifest.images.mediaHost}`} crossOrigin="" />
+        )}
+      </head>
       <body className="flex min-h-screen flex-col bg-white font-body text-primary antialiased">
         {gtmNoScript && (
           <noscript>

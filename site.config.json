@@ -31,13 +31,39 @@
     "priceRange": "₪₪",
     "areaServed": "מרכז הארץ, גוש דן, השרון ושירות ארצי בתיאום",
     "openingHours": [
-      { "days": ["Su", "Mo", "Tu", "We", "Th"], "opens": "08:00", "closes": "18:00" },
-      { "days": ["Fr"], "opens": "08:00", "closes": "13:00" }
+      {
+        "days": ["Su", "Mo", "Tu", "We", "Th"],
+        "opens": "08:00",
+        "closes": "18:00"
+      },
+      {
+        "days": ["Fr"],
+        "opens": "08:00",
+        "closes": "13:00"
+      }
     ],
     "sameAs": []
   },
   "analytics": {
     "gtmId": "GTM-KWGGH438",
     "googleSiteVerification": "PMpmAyHLAucuVxiQj1ozmTA8DJZLM7gWhUr3ShQyjqI"
+  },
+  "images": {
+    "mediaHost": "imgquarry.com",
+    "defaultQuality": 80,
+    "og": {
+      "key": "visionsecurity/og.jpg",
+      "sha256": "cd837aede85b8d0a4e4531a961796c3250559e08b7491bda26ae18e79509863c",
+      "alt": "Vision Security - share card",
+      "altHe": "וויז'ן סקיוריטי",
+      "width": 1200,
+      "height": 630,
+      "bytes": 32705,
+      "kind": "raster",
+      "focal": null,
+      "legacySrc": null
+    },
+    "badges": [],
+    "gallery": null
   }
 }
