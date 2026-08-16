@@ -1,6 +1,6 @@
 ---
 name: tracking-analytics
-description: Measurement on this site — the fleet-shared GTM container and why there is no per-site GA4 id, how the snippet is injected from the manifest and stays inert without one, the rule that a snippet in the HTML proves nothing, lead/call/WhatsApp event tracking through data-cta attributes and the eleven CTAs that carry none, and the hard ban on PII in dataLayer. Use when wiring or auditing analytics. Triggers: "analytics", "GTM", "GA4", "conversion tracking", "track the form", "dataLayer", "אנליטיקס", "why aren't leads showing in analytics", "event tracking".
+description: Measurement on this site — the fleet-shared GTM container and why there is no per-site GA4 id, how the snippet is injected from the manifest and stays inert without one, the rule that a snippet in the HTML proves nothing, lead/call/WhatsApp event tracking through data-cta attributes and the service- and city-page CTAs that carry none, and the hard ban on PII in dataLayer. Use when wiring or auditing analytics. Triggers: "analytics", "GTM", "GA4", "conversion tracking", "track the form", "dataLayer", "אנליטיקס", "why aren't leads showing in analytics", "event tracking".
 ---
 
 # Tracking & analytics
@@ -57,8 +57,11 @@ at HTTP 200 with no error anywhere.
 Conversions on this site, in priority order: **phone call → WhatsApp → lead form.**
 
 CTAs are marked with a `data-cta` attribute that GTM binds to (e.g. `data-cta="hero-call"` in
-`components/sections/Hero.tsx`). **Nine CTAs currently carry one; eleven do not** — call, WhatsApp and
-form-submit actions that fire no event and are therefore invisible in reporting. Audit before adding:
+`components/sections/Hero.tsx`). Coverage is **thin and concentrated in site chrome**: only **9**
+attributes exist — `header-call` (×2), `hero-call`, `sticky-call`, `sticky-whatsapp`, `footer-call`,
+`footer-whatsapp`, `contact-call`, `contact-whatsapp` — against **23** `TEL_HREF` / `whatsappUrl()`
+call sites. Every service-page and city-page CTA fires nothing and is invisible in reporting. Audit
+before adding:
 
 ```bash
 grep -rn 'data-cta=' app components | wc -l
