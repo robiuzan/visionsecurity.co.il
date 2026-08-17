@@ -1,4 +1,5 @@
 import * as kit from "@ishub/site-kit/seo";
+import { ogImageMeta } from "@ishub/site-kit";
 
 import { manifest, SITE } from "@/lib/site";
 import type { Faq, Service } from "@/lib/types";
@@ -13,11 +14,22 @@ import type { Faq, Service } from "@/lib/types";
  */
 
 export function localBusinessJsonLd(): Record<string, unknown> {
-  return kit.localBusinessJsonLd(manifest, {
+  const node = kit.localBusinessJsonLd(manifest, {
     name: SITE.nameEn,
     alternateName: SITE.name,
     areaServed: [...SITE.serviceAreas],
   });
+  // The kit sources `description` from manifest shortPitch/tagline, both null in
+  // this roster. A description is wording, not NAP, so it lives here. Every fact
+  // in it is verified: the service list, the audiences, and foundedYear 2014.
+  node.description =
+    "וויז'ן סקיוריטי מתכננת ומתקינה מערכות אבטחה — מצלמות, אזעקה, אינטרקום, בקרת כניסה " +
+    "ותשתיות מתח נמוך — לבתים, לעסקים ולפרויקטים בבנייה, מאז 2014.";
+  // Entity image from the manifest's OG asset (same URL crawlers already see).
+  const og = ogImageMeta(manifest.images);
+  const ogUrl = og?.[0]?.url;
+  if (ogUrl) node.image = ogUrl;
+  return node;
 }
 
 export function serviceJsonLd(

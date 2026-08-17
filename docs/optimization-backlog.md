@@ -49,25 +49,25 @@ against the section that matches its remit.
 
 ## §3 Content depth
 
-| #   | P         | Finding                                                                                                                                                                                                                                                                              | Evidence                  |
-| --- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------- |
-| 3.1 | **P0** 🔧 | **All ten city pages are identical apart from the interpolated name.** Measured totals split into exactly two values — 434 words (one-word city names) and 441 (two-word names). The 7-word delta _is_ the name, repeated seven times. Nothing else differs. Textbook doorway pages. | `content-standards.md` §2 |
-| 3.2 | P1 🔧     | **Every content page type is under its floor.** Homepage 733/800; services 236–320/450; cities 265–272/350; `/services/` 199/250; `/service-areas/` 139/250; `/about/` 294/500; `/construction/` 369/600. (Chrome ≈169 words, subtracted.)                                           | measured from `out/`      |
-| 3.3 | P1 🔧     | No page opens with an extractable answer block. Service and city pages open with marketing framing.                                                                                                                                                                                  | `content-standards.md` §5 |
-| 3.4 | P2 🔧     | **No editorial surface exists.** No `/guides/`, no articles, nothing that could earn a link or answer an informational query. The five FAQ questions are the obvious seeds.                                                                                                          | `/new-article`            |
-| 3.5 | — ✅      | **Fixed 2026-08-17.** Related services now come from the hand-curated `RELATED_SERVICES` relevance map (`data/services.ts`); every service receives inbound sibling links, with `infrastructure` linked from most (it is the substrate the rest run on).                             | `getRelatedServices()`    |
+| #   | P     | Finding                                                                                                                                                                                                                                                                                                                        | Evidence                  |
+| --- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------- |
+| 3.1 | — ✅  | **Fixed 2026-08-17.** City pages rebuilt on real substance: per-city answer block, building-stock section naming actual neighbourhoods, a local working note and 2 city FAQs (`data/cities.ts`). Measured: 418–463 unique words each (floor 350), 9 distinct totals across 10 pages — the two-value doorway signature is gone. | measured from `out/`      |
+| 3.2 | P1 🔧 | **Every content page type is under its floor.** Homepage 733/800; services 236–320/450; cities 265–272/350; `/services/` 199/250; `/service-areas/` 139/250; `/about/` 294/500; `/construction/` 369/600. (Chrome ≈169 words, subtracted.)                                                                                     | measured from `out/`      |
+| 3.3 | P1 🔧 | No page opens with an extractable answer block. Service and city pages open with marketing framing.                                                                                                                                                                                                                            | `content-standards.md` §5 |
+| 3.4 | P2 🔧 | **No editorial surface exists.** No `/guides/`, no articles, nothing that could earn a link or answer an informational query. The five FAQ questions are the obvious seeds.                                                                                                                                                    | `/new-article`            |
+| 3.5 | — ✅  | **Fixed 2026-08-17.** Related services now come from the hand-curated `RELATED_SERVICES` relevance map (`data/services.ts`); every service receives inbound sibling links, with `infrastructure` linked from most (it is the substrate the rest run on).                                                                       | `getRelatedServices()`    |
 
 ---
 
 ## §4 Structured data
 
-| #   | P     | Finding                                                                                                                                                                             | Evidence                 |
-| --- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| 4.1 | P2 🔧 | `BreadcrumbList` is absent from all three `/legal/*` pages. It reaches 24 of 29; `/` and `/404/` are correctly excluded, so these three are the real gap.                           | `schema-graph.md` §2     |
-| 4.2 | — ✅  | **Fixed 2026-08-17.** `serviceJsonLd()` now overrides `areaServed` with the same four-`AdministrativeArea` array the business node emits; verified on every Service node in `out/`. | `lib/structured-data.ts` |
-| 4.3 | P2 🔶 | Business node lacks `description`, `image`/`logo`, `sameAs`, `address`. The first two are actionable now; the last two are blocked on business facts.                               | `schema-graph.md` §3     |
-| 4.4 | — ✅  | `foundingDate: "2014"` **does** reach the graph.                                                                                                                                    | verified                 |
-| 4.5 | — ✅  | No `Review` / `AggregateRating` anywhere in the export. Keep it that way.                                                                                                           | `grep` → empty           |
+| #   | P     | Finding                                                                                                                                                                                                                          | Evidence                 |
+| --- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| 4.1 | — ✅  | **Fixed 2026-08-17.** All three `/legal/*` pages emit `BreadcrumbList`; coverage is now 27 of 30 with only `/`, `/404/` and the noindex thank-you excluded.                                                                      | verified in `out/`       |
+| 4.2 | — ✅  | **Fixed 2026-08-17.** `serviceJsonLd()` now overrides `areaServed` with the same four-`AdministrativeArea` array the business node emits; verified on every Service node in `out/`.                                              | `lib/structured-data.ts` |
+| 4.3 | P2 🔶 | Partially fixed 2026-08-17: the business node now carries a Hebrew `description` (verified facts only) and `image` (the manifest OG asset via the Cloudflare pipeline). `sameAs` and `address` remain blocked on business facts. | `lib/structured-data.ts` |
+| 4.4 | — ✅  | `foundingDate: "2014"` **does** reach the graph.                                                                                                                                                                                 | verified                 |
+| 4.5 | — ✅  | No `Review` / `AggregateRating` anywhere in the export. Keep it that way.                                                                                                                                                        | `grep` → empty           |
 
 ---
 
@@ -84,13 +84,13 @@ against the section that matches its remit.
 
 ## §6 AEO / GEO
 
-| #   | P     | Finding                                                                                                                                                  | Evidence |
-| --- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| 6.1 | P2 👤 | Training crawlers (ClaudeBot, GPTBot, Google-Extended) blocked by the zone's managed `robots.txt`. Owner decision; state the trade-off, don't assume it. | §1.5     |
-| 6.2 | P3 🔧 | No `public/llms.txt`. Cheap, unproven, and worth **nothing** while 6.1 stands — sequence accordingly.                                                    | —        |
-| 6.3 | P1 🔧 | No answer blocks (§3.3) — the unit an assistant actually lifts.                                                                                          | —        |
-| 6.4 | P3 🔧 | No `dateModified`, no author entity, no editorial surface. Nothing signals freshness.                                                                    | §3.4     |
-| 6.5 | — ✅  | **Fixed 2026-08-17.** The flagship service page no longer emits `FAQPage`; `/construction/` is the single owner of that FAQ set.                         | §1.3     |
+| #   | P     | Finding                                                                                                                                                                                     | Evidence                  |
+| --- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| 6.1 | P2 👤 | Training crawlers (ClaudeBot, GPTBot, Google-Extended) blocked by the zone's managed `robots.txt`. Owner decision; state the trade-off, don't assume it.                                    | §1.5                      |
+| 6.2 | P3 🔧 | No `public/llms.txt`. Cheap, unproven, and worth **nothing** while 6.1 stands — sequence accordingly.                                                                                       | —                         |
+| 6.3 | P1 🔧 | Partially fixed 2026-08-17: every city page now opens with a 40–60-word answer block under a question-form H2. Service pages still open with marketing framing — lands with §3.2 deepening. | `content-standards.md` §5 |
+| 6.4 | P3 🔧 | No `dateModified`, no author entity, no editorial surface. Nothing signals freshness.                                                                                                       | §3.4                      |
+| 6.5 | — ✅  | **Fixed 2026-08-17.** The flagship service page no longer emits `FAQPage`; `/construction/` is the single owner of that FAQ set.                                                            | §1.3                      |
 
 ---
 

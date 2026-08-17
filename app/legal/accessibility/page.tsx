@@ -5,6 +5,8 @@ import { Container } from "@/components/ui/Container";
 import { EmailOff } from "@/components/ui/EmailOff";
 import { Prose } from "@/components/ui/Prose";
 import { PageHeader } from "@/components/sections/PageHeader";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = buildMetadata({
   title: "הצהרת נגישות",
@@ -70,6 +72,12 @@ export default function AccessibilityPage() {
           </Prose>
         </Container>
       </section>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "בית", path: "/" },
+          { name: "הצהרת נגישות", path: "/legal/accessibility" },
+        ])}
+      />
     </>
   );
 }

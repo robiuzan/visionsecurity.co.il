@@ -31,6 +31,19 @@ export interface Service {
 export interface City {
   slug: string;
   name: string;
+  /** Coverage region the city belongs to — must match a SITE.serviceAreas entry. */
+  region: "גוש דן" | "השרון" | "מרכז הארץ";
+  /**
+   * The answer block (content-standards.md §5): 40–60 words directly answering
+   * "does Vision Security serve this city", self-contained and city-specific.
+   */
+  intro: string;
+  /** What this city's building stock means for a security install — public facts only. */
+  buildingStock: string;
+  /** One practical, city-specific working note (scheduling/coordination reality). */
+  localNote: string;
+  /** 2–3 questions that would read oddly for any other city. */
+  faqs: ServiceFaq[];
   /** Slugs of geographically adjacent cities, rendered as "nearby areas" links. */
   nearby: string[];
 }

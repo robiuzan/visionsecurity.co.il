@@ -5,12 +5,13 @@ import { MapPin, Phone } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { cities, getCityBySlug, getNearbyCities } from "@/data/cities";
 import { SITE, TEL_HREF } from "@/lib/site";
-import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
+import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
 
 interface CityPageProps {
@@ -48,8 +49,8 @@ export default function CityPage({ params }: CityPageProps) {
   return (
     <>
       <PageHeader
-        title={`אבטחה ומצלמות ב${city.name}`}
-        subtitle={`מתקינים ומלווים לקוחות ב${city.name} והסביבה — מצלמות אבטחה, אזעקה, אינטרקום ובקרת כניסה, עם שירות אישי ומהיר.`}
+        title={`מצלמות אבטחה ומערכות אזעקה ב${city.name}`}
+        subtitle={`מתקינים ומלווים לקוחות ב${city.name} והסביבה — מצלמות אבטחה, אזעקה, אינטרקום ובקרת כניסה, עם שירות אישי ותכנון שמתאים לנכס.`}
         breadcrumbs={breadcrumbs}
       >
         <ButtonLink href={TEL_HREF} data-cta={`city-${city.slug}-call`} variant="accent" size="lg">
@@ -58,17 +59,19 @@ export default function CityPage({ params }: CityPageProps) {
         </ButtonLink>
       </PageHeader>
 
+      {/* Answer block (content-standards.md §5) — the unit a snippet or an AI assistant lifts */}
       <section className="bg-white py-16 sm:py-20">
-        <Container className="max-w-3xl text-lg leading-relaxed text-slate-700">
-          <p>
-            מחפשים חברת אבטחה מקצועית ב{city.name}? וויז'ן סקיוריטי מתקינה מערכות מצלמות אבטחה,
-            אזעקה ומיגון, אינטרקום ובקרת כניסה לבתים, לעסקים ולפרויקטי בנייה באזור. אנחנו מתכננים כל
-            פתרון בהתאמה אישית, מתקינים בצורה נקייה ומלווים אתכם גם אחרי.
-          </p>
-          <p className="mt-4">
-            כתושבי {city.name}, תיהנו מליווי אישי, טכנאים מוסמכים למתח נמוך ומחיר הוגן — בלי לשלם על
-            מה שלא צריך. שירות זמין ב{SITE.coverageLine}.
-          </p>
+        <Container className="max-w-3xl">
+          <h2 className="font-heading text-2xl font-bold text-primary">
+            האם וויז'ן סקיוריטי נותנת שירות ב{city.name}?
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-slate-700">{city.intro}</p>
+
+          <h2 className="mt-12 font-heading text-2xl font-bold text-primary">
+            אבטחה שמתאימה לבנייה של {city.name}
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-slate-700">{city.buildingStock}</p>
+          <p className="mt-4 leading-relaxed text-slate-600">{city.localNote}</p>
         </Container>
       </section>
 
@@ -76,6 +79,14 @@ export default function CityPage({ params }: CityPageProps) {
         title={`השירותים שלנו ב${city.name}`}
         subtitle="פתרון אבטחה מלא, מצוות מומחים אחד."
       />
+
+      {city.faqs.length > 0 && (
+        <FaqAccordion
+          items={city.faqs}
+          title={`שאלות נפוצות — ${city.name}`}
+          subtitle="שאלות שעולות דווקא כאן. לא מצאתם תשובה? חייגו אלינו."
+        />
+      )}
 
       {/* Nearby cities — keeps the cluster internally linked in both directions */}
       <section className="bg-white py-12 sm:py-16" aria-labelledby="nearby-cities-title">
@@ -109,6 +120,9 @@ export default function CityPage({ params }: CityPageProps) {
 
       <LeadCaptureSection />
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
+      {/* City FAQs are visible above via FaqAccordion — schema-graph.md §6 gates
+          FAQPage on genuinely local, visible content, which now exists. */}
+      {city.faqs.length > 0 && <JsonLd data={faqPageJsonLd(city.faqs)} />}
     </>
   );
 }

@@ -10,16 +10,16 @@
 Measured 2026-08-16 from the built export. **Site chrome is ~169 words** on every page (the `/404/`
 page total, which is chrome and nothing else), so "unique" below is the measured total minus that.
 
-| Page type                               | Minimum unique words | Today        |
-| --------------------------------------- | -------------------- | ------------ |
-| Homepage                                | 800                  | ~733 ❌      |
-| Service page                            | 450                  | ~236–320 ❌  |
-| City page                               | 350                  | ~265–272 ❌  |
-| Index (`/services/`, `/service-areas/`) | 250                  | 199 / 139 ❌ |
-| About                                   | 500                  | ~294 ❌      |
-| Flagship (`/construction/`)             | 600                  | ~369 ❌      |
-| Article / guide                         | 900                  | none exist   |
-| Legal, `/contact/`                      | no minimum           | fine as-is   |
+| Page type                               | Minimum unique words | Today                    |
+| --------------------------------------- | -------------------- | ------------------------ |
+| Homepage                                | 800                  | ~733 ❌                  |
+| Service page                            | 450                  | ~236–320 ❌              |
+| City page                               | 350                  | ~418–463 ✅ (2026-08-17) |
+| Index (`/services/`, `/service-areas/`) | 250                  | 199 / 139 ❌             |
+| About                                   | 500                  | ~294 ❌                  |
+| Flagship (`/construction/`)             | 600                  | ~369 ❌                  |
+| Article / guide                         | 900                  | none exist               |
+| Legal, `/contact/`                      | no minimum           | fine as-is               |
 
 **Every content page type is currently under its floor.** The thinnest are the two index pages and
 `/services/intercom/`, `/services/access-control/` and `/services/infrastructure/` — the three services
@@ -40,8 +40,8 @@ Word count is a floor, not a goal. A 450-word page that says five specific true 
 >
 > **If yes, it is a doorway page and must not ship.**
 
-**All ten city pages fail today, and the word counts prove it numerically.** The ten pages split into
-exactly two totals:
+**Fixed 2026-08-17 — the numeric proof of failure below is kept as the cautionary tale.** Before the
+rebuild, the ten pages split into exactly two totals:
 
 | Total words | Cities                                                                        |
 | ----------- | ----------------------------------------------------------------------------- |
