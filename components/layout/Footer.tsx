@@ -8,6 +8,7 @@ import { EmailOff } from "@/components/ui/EmailOff";
 const quickLinks = [
   { href: "/services", label: "שירותים" },
   { href: "/construction", label: "ליווי בבנייה" },
+  { href: "/service-areas", label: "אזורי שירות" },
   { href: "/about", label: "אודות" },
   { href: "/projects", label: "פרויקטים" },
   { href: "/reviews", label: "המלצות" },

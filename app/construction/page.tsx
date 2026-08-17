@@ -73,7 +73,7 @@ export default function ConstructionPage() {
         breadcrumbs={breadcrumbs}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={TEL_HREF} variant="accent" size="lg">
+          <ButtonLink href={TEL_HREF} data-cta="construction-call" variant="accent" size="lg">
             <Phone className="h-5 w-5" aria-hidden="true" />
             חייגו עכשיו: <span dir="ltr">{SITE.phone}</span>
           </ButtonLink>
@@ -193,7 +193,9 @@ export default function ConstructionPage() {
 
       <LeadCaptureSection />
 
-      <JsonLd data={serviceJsonLd(service)} />
+      {/* This page is the canonical owner of the flagship term, so its Service
+          node carries THIS URL, not the /services/ one (docs/keyword-map.md §7). */}
+      <JsonLd data={serviceJsonLd(service, { url: `${SITE.url}/construction/` })} />
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
       <JsonLd data={faqPageJsonLd(service.faqs)} />
     </>

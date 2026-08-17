@@ -35,10 +35,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: now,
   }));
 
-  const serviceRoutes: MetadataRoute.Sitemap = services.map((service) => ({
-    url: url(`/services/${service.slug}`),
-    lastModified: now,
-  }));
+  // The flagship service page canonicalises to /construction/ (already in
+  // staticPaths) — a sitemap lists canonical URLs only, so it is excluded here.
+  const serviceRoutes: MetadataRoute.Sitemap = services
+    .filter((service) => !service.flagship)
+    .map((service) => ({
+      url: url(`/services/${service.slug}`),
+      lastModified: now,
+    }));
 
   const cityRoutes: MetadataRoute.Sitemap = cities.map((city) => ({
     url: url(`/service-areas/${city.slug}`),

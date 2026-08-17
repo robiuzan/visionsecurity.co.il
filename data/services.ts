@@ -187,3 +187,29 @@ export const services: Service[] = [
 export function getServiceBySlug(slug: string): Service | undefined {
   return services.find((service) => service.slug === slug);
 }
+
+/**
+ * Relevance map for the "שירותים נוספים" block. Hand-curated so every service
+ * receives inbound sibling links — the previous array-order slice(0, 3) left
+ * access-control and infrastructure with zero. Infrastructure appears in most
+ * lists because it is the substrate every other system runs on.
+ */
+const RELATED_SERVICES: Record<string, string[]> = {
+  cctv: ["alarm-systems", "infrastructure", "intercom"],
+  "alarm-systems": ["cctv", "access-control", "infrastructure"],
+  intercom: ["access-control", "cctv", "infrastructure"],
+  "access-control": ["intercom", "alarm-systems", "infrastructure"],
+  infrastructure: ["cctv", "alarm-systems", "access-control"],
+  "construction-guidance": ["infrastructure", "cctv", "access-control"],
+};
+
+/** Related services by relevance; falls back to first-three-others for an unmapped slug. */
+export function getRelatedServices(slug: string): Service[] {
+  const related = RELATED_SERVICES[slug];
+  if (related) {
+    return related
+      .map((s) => getServiceBySlug(s))
+      .filter((service): service is Service => service !== undefined);
+  }
+  return services.filter((service) => service.slug !== slug).slice(0, 3);
+}

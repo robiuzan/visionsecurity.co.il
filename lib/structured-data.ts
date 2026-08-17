@@ -20,12 +20,27 @@ export function localBusinessJsonLd(): Record<string, unknown> {
   });
 }
 
-export function serviceJsonLd(service: Service): Record<string, unknown> {
-  return kit.serviceJsonLd(manifest, {
+export function serviceJsonLd(
+  service: Service,
+  opts?: {
+    /** Canonical URL override — e.g. the flagship's Service node on /construction/. */
+    url?: string;
+  },
+): Record<string, unknown> {
+  const node = kit.serviceJsonLd(manifest, {
     name: service.title,
     description: service.description,
     slug: service.slug,
+    url: opts?.url,
   });
+  // Match the business node: areaServed as an ARRAY of AdministrativeArea nodes.
+  // The kit's fallback emits ONE node named with the whole comma-joined coverage
+  // line, which is not the name of any administrative area (schema-graph.md §5).
+  node.areaServed = SITE.serviceAreas.map((name) => ({
+    "@type": "AdministrativeArea",
+    name,
+  }));
+  return node;
 }
 
 export function faqPageJsonLd(

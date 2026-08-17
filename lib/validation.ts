@@ -1,33 +1,23 @@
-import type { LeadPayload } from "@/lib/types";
-
-/** Israeli phone: optional leading 0, area code, 7 digits — hyphens/spaces allowed. */
-const ISRAELI_PHONE = /^0\d{1,2}-?\d{7}$/;
+/**
+ * Lead-form validation — the single source of truth. LeadForm imports from
+ * here; do not re-declare a phone regex in a component (a fix applied to a
+ * second copy is a silent no-op — that already happened once).
+ */
 
 /**
- * Honeypot check (A11Y-SEC-AUDITOR: lead-form spam protection).
- * The `bot_trap` field is hidden from humans; if filled, treat as a bot.
+ * Israeli phone in any customer-typed form:
+ *   mobile        05X-XXXXXXX
+ *   landline      02/03/04/08/09-XXXXXXX
+ *   VoIP          07X-XXXXXXX
+ *   international +972 variants of all of the above
+ *
+ * The flagship service targets יזמים and קבלנים, who routinely submit office
+ * landlines — a mobile-only pattern rejects the highest-value leads.
  */
-export function isHoneypotTripped(payload: Pick<LeadPayload, "bot_trap">): boolean {
-  return Boolean(payload.bot_trap && payload.bot_trap.trim().length > 0);
-}
+const ISRAELI_PHONE = /^(?:\+972|0)(?:[23489]|5\d|7\d)\d{7}$/;
 
-export interface ValidationResult {
-  valid: boolean;
-  errors: Partial<Record<keyof LeadPayload, string>>;
-}
-
-/** Lightweight server-side validation for the lead form. */
-export function validateLead(payload: LeadPayload): ValidationResult {
-  const errors: ValidationResult["errors"] = {};
-
-  if (!payload.name?.trim()) {
-    errors.name = "required";
-  }
-
-  const normalizedPhone = (payload.phone ?? "").replace(/[\s]/g, "");
-  if (!ISRAELI_PHONE.test(normalizedPhone)) {
-    errors.phone = "invalid";
-  }
-
-  return { valid: Object.keys(errors).length === 0, errors };
+/** Validate after stripping spaces, hyphens and dots (all common when typing a number). */
+export function isValidIsraeliPhone(raw: string): boolean {
+  const normalized = raw.replace(/[\s\-.]/g, "");
+  return ISRAELI_PHONE.test(normalized);
 }

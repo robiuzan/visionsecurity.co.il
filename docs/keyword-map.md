@@ -111,8 +111,8 @@ exist already fail the doorway test — all ten are byte-identical apart from th
 
 The expansion rule, in order:
 
-1. **Fix the link graph first.** `/service-areas/` and all ten city pages are unreachable from site
-   chrome (`/internal-linking`). A page nothing links to cannot rank regardless of its copy.
+1. **Fix the link graph first — done 2026-08-17.** The cluster is linked from nav, footer, homepage
+   and every service page. A page nothing links to cannot rank regardless of its copy.
 2. **Deepen the ten that exist** until each passes the doorway test.
 3. **Only then** consider a service × city page, and only where all three hold: real local demand,
    something genuinely city-specific to say, and a service worth the page.
@@ -134,37 +134,33 @@ Do not treat it like the consumer services.
 
 ## 7. Route → primary keyword
 
-| Route                              | Primary                                   |
-| ---------------------------------- | ----------------------------------------- |
-| `/`                                | התקנת מצלמות אבטחה                        |
-| `/services/`                       | שירותי אבטחה ומתח נמוך                    |
-| `/services/cctv/`                  | התקנת מצלמות אבטחה                        |
-| `/services/alarm-systems/`         | מערכות אזעקה                              |
-| `/services/intercom/`              | אינטרקום                                  |
-| `/services/access-control/`        | בקרת כניסה                                |
-| `/services/infrastructure/`        | תשתיות מתח נמוך                           |
-| `/services/construction-guidance/` | ליווי פרויקטים ואבטחה בבנייה              |
-| `/construction/`                   | **⚠️ overlaps the row above** — see below |
-| `/service-areas/`                  | אזורי שירות                               |
-| `/service-areas/{city}/`           | מצלמות אבטחה ב{city}                      |
-| `/about/`                          | brand                                     |
-| `/projects/`                       | פרויקטים מצלמות אבטחה                     |
-| `/reviews/`                        | brand                                     |
-| `/faq/`                            | long-tail informational                   |
-| `/contact/`                        | brand + navigational                      |
+| Route                              | Primary                           |
+| ---------------------------------- | --------------------------------- |
+| `/`                                | התקנת מצלמות אבטחה                |
+| `/services/`                       | שירותי אבטחה ומתח נמוך            |
+| `/services/cctv/`                  | התקנת מצלמות אבטחה                |
+| `/services/alarm-systems/`         | מערכות אזעקה                      |
+| `/services/intercom/`              | אינטרקום                          |
+| `/services/access-control/`        | בקרת כניסה                        |
+| `/services/infrastructure/`        | תשתיות מתח נמוך                   |
+| `/construction/`                   | ליווי פרויקטים ואבטחה בבנייה      |
+| `/services/construction-guidance/` | canonicalises to `/construction/` |
+| `/service-areas/`                  | אזורי שירות                       |
+| `/service-areas/{city}/`           | מצלמות אבטחה ב{city}              |
+| `/about/`                          | brand                             |
+| `/projects/`                       | פרויקטים מצלמות אבטחה             |
+| `/reviews/`                        | brand                             |
+| `/faq/`                            | long-tail informational           |
+| `/contact/`                        | brand + navigational              |
 
-### The `/construction/` conflict
+### The `/construction/` conflict — resolved 2026-08-17
 
-`/construction/` and `/services/construction-guidance/` target the same head term, are both
-indexable, are fed from the same data, and have **no canonical relationship**. That is direct
-cannibalisation on the site's most valuable term.
+`/construction/` is the **canonical owner** of the flagship term. It is the nav-linked B2B landing
+page; the service page canonicalises to it (`app/services/[slug]/page.tsx` sets
+`path: "/construction"` when `service.flagship`), is excluded from the sitemap, and emits breadcrumbs
+only — `/construction/` owns the `Service` + `FAQPage` nodes, with its Service node's `url` pointing
+at itself.
 
-Resolve it deliberately — one of:
-
-- make `/construction/` the marketing landing page for the professional buyer and canonicalise the
-  service page to it, or
-- keep the service page as the SEO target and make `/construction/` a distinct, deeper page for
-  יזמים/קבלנים with its own intent (case studies, spec process, coordination), or
-- 301 one to the other via `public/_redirects`.
-
-**Do not leave both competing.** Decide before writing more copy for either.
+Consequences for writers: **deep B2B copy goes on `/construction/`** — case studies, the spec
+process, coordination with the קבלן. The service page stays as the browsable entry inside the
+services silo; do not invest copy there, and do not undo the canonical without a deliberate decision.

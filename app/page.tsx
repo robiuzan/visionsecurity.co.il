@@ -10,6 +10,7 @@ import { FlagshipSpotlight } from "@/components/sections/FlagshipSpotlight";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
+import { ServiceAreas } from "@/components/sections/ServiceAreas";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
 
 export const metadata: Metadata = buildMetadata({
@@ -32,6 +33,7 @@ export default function HomePage() {
         items={faqs}
         subtitle="כל מה שחשוב לדעת לפני שמתחילים. לא מצאתם תשובה? חייגו אלינו."
       />
+      <ServiceAreas />
       <LeadCaptureSection />
       <JsonLd data={faqPageJsonLd(faqs)} />
     </>

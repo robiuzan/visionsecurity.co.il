@@ -65,6 +65,7 @@ export const NAV_LINKS = [
   { href: "/", label: "בית" },
   { href: "/services", label: "שירותים", hasDropdown: true },
   { href: "/construction", label: "ליווי בבנייה" },
+  { href: "/service-areas", label: "אזורי שירות" },
   { href: "/about", label: "אודות" },
   { href: "/projects", label: "פרויקטים" },
   { href: "/contact", label: "צור קשר" },

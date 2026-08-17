@@ -67,17 +67,21 @@ Unlike other fleet sites, this repo does **not** call `@ishub/site-kit/seo` from
 `lib/structured-data.ts` exposes exactly four builders. There is **no Article/BlogPosting builder** —
 `new-article` has to hand-write that node.
 
-## Routes — 29 emitted `index.html` (28 content + 404), 28 sitemap URLs
+## Routes — 30 emitted `index.html` (28 content + noindex thank-you + 404), 27 sitemap URLs
 
-| Route                                                                                                  | Source                                     | Count |
-| ------------------------------------------------------------------------------------------------------ | ------------------------------------------ | ----- |
-| `/`                                                                                                    | `app/page.tsx`                             | 1     |
-| `/services/` `/service-areas/` `/construction/` `/about/` `/projects/` `/reviews/` `/faq/` `/contact/` | own dirs under `app/`                      | 8     |
-| `/legal/privacy/` `/legal/accessibility/` `/legal/terms/`                                              | `app/legal/*`                              | 3     |
-| `/services/{slug}/`                                                                                    | `app/services/[slug]/page.tsx`             | 6     |
-| `/service-areas/{city}/`                                                                               | `app/service-areas/[city]/page.tsx`        | 10    |
-| `/404`                                                                                                 | `app/not-found.tsx`                        | —     |
-| `/sitemap.xml` `/robots.txt` `/manifest.webmanifest`                                                   | `app/sitemap.ts` `robots.ts` `manifest.ts` | —     |
+| Route                                                                                                  | Source                                            | Count |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------- | ----- |
+| `/`                                                                                                    | `app/page.tsx`                                    | 1     |
+| `/services/` `/service-areas/` `/construction/` `/about/` `/projects/` `/reviews/` `/faq/` `/contact/` | own dirs under `app/`                             | 8     |
+| `/legal/privacy/` `/legal/accessibility/` `/legal/terms/`                                              | `app/legal/*`                                     | 3     |
+| `/services/{slug}/`                                                                                    | `app/services/[slug]/page.tsx`                    | 6     |
+| `/service-areas/{city}/`                                                                               | `app/service-areas/[city]/page.tsx`               | 10    |
+| `/contact/thank-you/`                                                                                  | post-submit landing — **noindex**, not in sitemap | 1     |
+| `/404`                                                                                                 | `app/not-found.tsx`                               | —     |
+| `/sitemap.xml` `/robots.txt` `/manifest.webmanifest`                                                   | `app/sitemap.ts` `robots.ts` `manifest.ts`        | —     |
+
+The sitemap lists 27 of the 28 content routes: `/services/construction-guidance/` canonicalises to
+`/construction/` and is excluded — a sitemap lists canonical URLs only.
 
 Slugs are **English kebab-case** on both silos — `cctv`, `alarm-systems`, `intercom`,
 `access-control`, `infrastructure`, `construction-guidance`; `tel-aviv`, `ramat-gan`, `givatayim`,
@@ -90,19 +94,23 @@ Hebrew-slug encoding problem here, and no percent-escaping to worry about in the
 **hand-written**. A new top-level route builds, exports and links fine while being silently absent
 from `sitemap.xml`. Any new static route means editing that array in the same commit.
 
-### Two overlapping surfaces for one topic
+### The flagship has one canonical owner
 
-`/construction/` and `/services/construction-guidance/` both target the flagship service, are both
-indexable, and are both fed from the same data with **no canonical relationship between them**.
-Decide intent before adding copy to either — see `/internal-linking`.
+`/construction/` and `/services/construction-guidance/` both present the flagship service from the
+same data. **`/construction/` is the canonical owner** (it is the nav-linked B2B landing page): the
+service page's `generateMetadata` sets `path: "/construction"` when `service.flagship`, the sitemap
+excludes it, and it emits breadcrumbs only — `/construction/` owns the `Service` + `FAQPage` nodes.
+Deep B2B copy goes on `/construction/`; do not undo the canonical without a deliberate decision.
 
-## The link graph has a hole
+## The link graph (reconnected 2026-08-17)
 
-`/service-areas/` and all ten city pages are **not reachable from site chrome**: they are absent from
-`NAV_LINKS` (`lib/site.ts:64-71`), from the footer's `quickLinks` (`components/layout/Footer.tsx:8-16`)
-and from the homepage. Their only inbound edge is `app/service-areas/page.tsx:50` — from a hub that is
-itself unreachable. Eleven routes, ~39% of the site, form a disconnected island. Fix before investing
-in city copy: `/internal-linking`.
+Until Phase 1 of `docs/growth-plan.md`, `/service-areas/` and all ten city pages were unreachable
+from site chrome — ~39% of the site with no inbound link. The cluster is now wired four ways: the
+`אזורי שירות` entry in `NAV_LINKS` (`lib/site.ts`), the footer `quickLinks`, the homepage
+`ServiceAreas` band (`components/sections/ServiceAreas.tsx`), and an "איפה אנחנו מתקינים" block on
+every service page. City pages cross-link their geographic neighbours via `nearby` in
+`data/cities.ts` (`getNearbyCities`). **Any new route must get a chrome or hub link in the same
+commit** — this hole is the expensive kind, because nothing errors.
 
 ## What `@ishub/site-kit` gives you
 

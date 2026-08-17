@@ -31,6 +31,8 @@ export interface Service {
 export interface City {
   slug: string;
   name: string;
+  /** Slugs of geographically adjacent cities, rendered as "nearby areas" links. */
+  nearby: string[];
 }
 
 export interface Faq {

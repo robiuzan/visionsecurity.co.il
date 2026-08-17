@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { AlertCircle, Loader2, MessageCircle, Phone, Send } from "lucide-react";
 import { services } from "@/data/services";
-import { SITE } from "@/lib/site";
+import { SITE, TEL_HREF, whatsappUrl } from "@/lib/site";
+import { isValidIsraeliPhone } from "@/lib/validation";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@ishub/site-kit/analytics";
 
@@ -16,9 +18,10 @@ import { trackEvent } from "@ishub/site-kit/analytics";
 const WEB3FORMS_KEY = SITE.formAccessKey ?? process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
-const ISRAELI_MOBILE = /^05\d-?\d{7}$/;
+type Status = "idle" | "submitting" | "error";
 
-type Status = "idle" | "submitting" | "success" | "error";
+/** Post-submit destination — a real pageview GTM can count as a conversion. */
+const THANK_YOU_PATH = "/contact/thank-you/";
 
 interface FieldErrors {
   name?: string;
@@ -26,6 +29,7 @@ interface FieldErrors {
 }
 
 export function LeadForm({ compact = false }: { compact?: boolean }) {
+  const router = useRouter();
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -36,22 +40,22 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
     const form = event.currentTarget;
     const data = new FormData(form);
 
-    // Honeypot — silently drop bots.
+    // Honeypot — silently drop bots. Same redirect as a real send so the two
+    // are indistinguishable from the client; no conversion event fires.
     if ((data.get("bot_trap") as string)?.trim()) {
-      setStatus("success");
-      form.reset();
+      router.push(THANK_YOU_PATH);
       return;
     }
 
     const name = (data.get("name") as string)?.trim() ?? "";
-    const phone = (data.get("phone") as string)?.replace(/\s/g, "").trim() ?? "";
+    const phone = (data.get("phone") as string)?.trim() ?? "";
     const service = (data.get("service") as string)?.trim() ?? "";
     const message = (data.get("message") as string)?.trim() ?? "";
 
     const nextErrors: FieldErrors = {};
     if (name.length < 2) nextErrors.name = "נא להזין שם מלא";
-    if (!ISRAELI_MOBILE.test(phone))
-      nextErrors.phone = "נא להזין מספר נייד תקין (למשל 050-1234567)";
+    if (!isValidIsraeliPhone(phone))
+      nextErrors.phone = "נא להזין מספר טלפון ישראלי תקין — נייד או קווי (למשל 050-1234567)";
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
@@ -67,12 +71,11 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
         // production is a misconfig, so surface an error instead of a fake success.
         if (process.env.NODE_ENV !== "production") {
           await new Promise((resolve) => setTimeout(resolve, 800));
-          setStatus("success");
-          form.reset();
+          router.push(THANK_YOU_PATH);
           return;
         }
         setStatus("error");
-        setSubmitError("אירעה שגיאה בשליחה. נסו שוב או חייגו אלינו ישירות.");
+        setSubmitError("אירעה שגיאה בשליחה. נסו שוב, או פנו אלינו ישירות:");
         return;
       }
 
@@ -92,45 +95,19 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
 
       const result: { success?: boolean } = await response.json();
       if (response.ok && result.success) {
-        setStatus("success");
         // GTM conversion hook: fires only on a CONFIRMED send — NOT on the honeypot
-        // early-return above (bots) and not on the local-dev simulation.
+        // early-return above (bots) and not on the local-dev simulation. The redirect
+        // then gives GTM a thank-you pageview to count as well.
         trackEvent("lead_submit", { form: "lead" });
-        form.reset();
+        router.push(THANK_YOU_PATH);
       } else {
         setStatus("error");
-        setSubmitError("אירעה שגיאה בשליחה. נסו שוב או חייגו אלינו ישירות.");
+        setSubmitError("אירעה שגיאה בשליחה. נסו שוב, או פנו אלינו ישירות:");
       }
     } catch {
       setStatus("error");
-      setSubmitError("אירעה שגיאה בשליחה. נסו שוב או חייגו אלינו ישירות.");
+      setSubmitError("אירעה שגיאה בשליחה. נסו שוב, או פנו אלינו ישירות:");
     }
-  }
-
-  if (status === "success") {
-    return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="flex flex-col items-center gap-3 rounded-card bg-white p-8 text-center shadow-sm ring-1 ring-slate-200"
-      >
-        <CheckCircle2 className="h-12 w-12 text-emerald-500" aria-hidden="true" />
-        <h3 className="font-heading text-xl font-bold text-primary">הפנייה נשלחה בהצלחה!</h3>
-        <p className="text-sm text-slate-600">
-          תודה שפניתם אלינו. נחזור אליכם בהקדם — בדרך כלל תוך זמן קצר בשעות הפעילות.
-        </p>
-        <button
-          type="button"
-          onClick={() => {
-            setStatus("idle");
-            setSubmitError(null);
-          }}
-          className="mt-2 text-sm font-semibold text-secondary hover:underline"
-        >
-          שליחת פנייה נוספת
-        </button>
-      </div>
-    );
   }
 
   const inputBase =
@@ -176,7 +153,7 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
 
       <div className="flex flex-col gap-1">
         <label htmlFor="lead-phone" className="text-sm font-medium text-primary">
-          טלפון נייד
+          טלפון (נייד או קווי)
         </label>
         <input
           id="lead-phone"
@@ -238,13 +215,33 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
       </div>
 
       {submitError && (
-        <p
-          className="flex items-center gap-2 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700"
-          role="alert"
-        >
-          <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
-          {submitError}
-        </p>
+        <div className="rounded-lg bg-red-50 px-4 py-3" role="alert">
+          <p className="flex items-center gap-2 text-sm text-red-700">
+            <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+            {submitError}
+          </p>
+          {/* Escape hatches at the moment of peak intent — never dead-end a failed send. */}
+          <div className="mt-3 flex flex-wrap gap-3">
+            <a
+              href={TEL_HREF}
+              data-cta="form-error-call"
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              חייגו <span dir="ltr">{SITE.phone}</span>
+            </a>
+            <a
+              href={whatsappUrl("שלום, ניסיתי להשאיר פרטים באתר ואשמח שתחזרו אליי")}
+              data-cta="form-error-whatsapp"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-bold text-primary"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              וואטסאפ מהיר
+            </a>
+          </div>
+        </div>
       )}
 
       <button

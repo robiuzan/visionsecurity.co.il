@@ -32,15 +32,19 @@ something bypassed it.
 ## 2. Route count
 
 ```bash
-find out -name index.html | wc -l          # expect 29 (28 content + 404)
-grep -c '<url>' out/sitemap.xml            # expect 28
+find out -name index.html | wc -l          # expect 30 (28 content + noindex thank-you + 404)
+grep -c '<url>' out/sitemap.xml            # expect 27
 test -f out/robots.txt && echo ok
 test -f out/manifest.webmanifest && echo ok
 ```
 
-If the counts move, something was added or dropped. Reconcile before shipping — `staticPaths` in
-`app/sitemap.ts` is **hand-maintained**, so a new top-level page can build fine and be silently
-absent from the sitemap. Service and city routes are derived from `data/*` and are safe.
+The two counts deliberately differ by three: `/404/` and `/contact/thank-you/` (noindex) are
+excluded from the sitemap, and `/services/construction-guidance/` canonicalises to
+`/construction/` so only the canonical is listed.
+
+If the counts move beyond that, something was added or dropped. Reconcile before shipping —
+`staticPaths` in `app/sitemap.ts` is **hand-maintained**, so a new top-level page can build fine and
+be silently absent from the sitemap. Service and city routes are derived from `data/*` and are safe.
 
 ## 3. Titles — the doubled-brand check
 

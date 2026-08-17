@@ -234,7 +234,9 @@ All five must pass before any commit or deploy. The `qa-build-gate` skill adds t
 on `out/` (route count, unique titles, one H1, canonical presence, JSON-LD, sitemap parity, orphans,
 chunk weight).
 
-Current baseline: **29 emitted `index.html`** (28 content + 404), **28 `<url>` in sitemap.xml**.
+Current baseline: **30 emitted `index.html`** (28 content + the noindex `/contact/thank-you/` +
+404), **27 `<url>` in sitemap.xml** (the flagship service page canonicalises to `/construction/`
+and is therefore excluded; the thank-you page is noindex and excluded).
 
 ---
 

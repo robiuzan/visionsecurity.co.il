@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, Phone, Users } from "lucide-react";
+import { ArrowLeft, CheckCircle2, MapPin, Phone, Users } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
-import { getServiceBySlug, services } from "@/data/services";
+import { getRelatedServices, getServiceBySlug, services } from "@/data/services";
+import { cities } from "@/data/cities";
 import { SITE, TEL_HREF } from "@/lib/site";
 import { breadcrumbJsonLd, faqPageJsonLd, serviceJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/ui/Container";
@@ -29,7 +31,11 @@ export function generateMetadata({ params }: ServiceDetailProps): Metadata {
   return buildMetadata({
     title: service.title,
     description: `${service.tagline} ${service.description}`.slice(0, 160),
-    path: `/services/${service.slug}`,
+    // The flagship term has ONE canonical owner: /construction/ (the B2B landing
+    // page, linked from the nav). This page stays browsable inside the services
+    // silo but tells search engines the construction page is the primary —
+    // see docs/keyword-map.md §7.
+    path: service.flagship ? "/construction" : `/services/${service.slug}`,
   });
 }
 
@@ -45,13 +51,18 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
     { name: service.title, path: `/services/${service.slug}` },
   ];
 
-  const otherServices = services.filter((item) => item.slug !== service.slug).slice(0, 3);
+  const otherServices = getRelatedServices(service.slug);
 
   return (
     <>
       <PageHeader title={service.title} subtitle={service.tagline} breadcrumbs={breadcrumbs}>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={TEL_HREF} variant="accent" size="lg">
+          <ButtonLink
+            href={TEL_HREF}
+            data-cta={`service-${service.slug}-call`}
+            variant="accent"
+            size="lg"
+          >
             <Phone className="h-5 w-5" aria-hidden="true" />
             חייגו עכשיו: <span dir="ltr">{SITE.phone}</span>
           </ButtonLink>
@@ -123,7 +134,12 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
                     נשמח לאפיין את הצורך ולבנות לכם פתרון מותאם.
                   </p>
                   <div className="mt-5 flex flex-col gap-3">
-                    <ButtonLink href={TEL_HREF} variant="accent" size="md">
+                    <ButtonLink
+                      href={TEL_HREF}
+                      data-cta={`service-${service.slug}-sidebar-call`}
+                      variant="accent"
+                      size="md"
+                    >
                       <Phone className="h-4 w-4" aria-hidden="true" />
                       <span dir="ltr">{SITE.phone}</span>
                     </ButtonLink>
@@ -136,19 +152,40 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
             </aside>
           </div>
 
-          {/* Other services */}
+          {/* Other services — relevance-curated, see RELATED_SERVICES in data/services.ts */}
           <div className="mt-16 border-t border-slate-200 pt-8">
             <h2 className="font-heading text-xl font-bold text-primary">שירותים נוספים</h2>
             <ul className="mt-4 flex flex-wrap gap-3">
               {otherServices.map((item) => (
                 <li key={item.slug}>
-                  <a
-                    href={`/services/${item.slug}`}
+                  <Link
+                    href={`/services/${item.slug}/`}
                     className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:ring-secondary"
                   >
                     {item.title}
                     <ArrowLeft className="h-4 w-4 text-secondary" aria-hidden="true" />
-                  </a>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Cities we serve — chrome edge into the service-area cluster */}
+          <div className="mt-10 border-t border-slate-200 pt-8">
+            <h2 className="font-heading text-xl font-bold text-primary">איפה אנחנו מתקינים</h2>
+            <p className="mt-2 text-sm text-slate-600">
+              {SITE.coverageLine} — ובין השאר בערים הבאות:
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {cities.map((city) => (
+                <li key={city.slug}>
+                  <Link
+                    href={`/service-areas/${city.slug}/`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:ring-secondary"
+                  >
+                    <MapPin className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
+                    {city.name}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -162,9 +199,14 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
 
       <LeadCaptureSection />
 
-      <JsonLd data={serviceJsonLd(service)} />
+      {/* The flagship page canonicalises to /construction/, which already emits the
+          Service + FAQPage nodes for this data — emitting them here too would put the
+          same FAQ set on two URLs (docs/schema-graph.md §4). Breadcrumbs stay. */}
+      {!service.flagship && <JsonLd data={serviceJsonLd(service)} />}
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
-      {service.faqs.length > 0 && <JsonLd data={faqPageJsonLd(service.faqs)} />}
+      {!service.flagship && service.faqs.length > 0 && (
+        <JsonLd data={faqPageJsonLd(service.faqs)} />
+      )}
     </>
   );
 }
