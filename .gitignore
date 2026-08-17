@@ -41,3 +41,6 @@ next-env.d.ts
 
 # Stray manifest backups (site.config.json syncs from the roster)
 *.json.bak
+
+# Deploy rollback copy (ops/deploy-site.ps1 preserves the previous export here)
+/out.prev/

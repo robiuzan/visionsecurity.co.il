@@ -1,5 +1,0 @@
-User-Agent: *
-Allow: /
-
-Host: https://visionsecurity.co.il
-Sitemap: https://visionsecurity.co.il/sitemap.xml
