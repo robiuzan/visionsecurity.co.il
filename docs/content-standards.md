@@ -10,20 +10,18 @@
 Measured 2026-08-16 from the built export. **Site chrome is ~169 words** on every page (the `/404/`
 page total, which is chrome and nothing else), so "unique" below is the measured total minus that.
 
-| Page type                               | Minimum unique words | Today                    |
-| --------------------------------------- | -------------------- | ------------------------ |
-| Homepage                                | 800                  | ~733 ❌                  |
-| Service page                            | 450                  | ~236–320 ❌              |
-| City page                               | 350                  | ~418–463 ✅ (2026-08-17) |
-| Index (`/services/`, `/service-areas/`) | 250                  | 199 / 139 ❌             |
-| About                                   | 500                  | ~294 ❌                  |
-| Flagship (`/construction/`)             | 600                  | ~369 ❌                  |
-| Article / guide                         | 900                  | none exist               |
-| Legal, `/contact/`                      | no minimum           | fine as-is               |
+| Page type                               | Minimum unique words | Today                     |
+| --------------------------------------- | -------------------- | ------------------------- |
+| Homepage                                | 800                  | ~775 ❌ (25 short)        |
+| Service page                            | 450                  | ~550–655 ✅ (2026-08-17)  |
+| City page                               | 350                  | ~418–463 ✅ (2026-08-17)  |
+| Index (`/services/`, `/service-areas/`) | 250                  | 346 / 257 ✅ (2026-08-17) |
+| About                                   | 500                  | ~294 ❌                   |
+| Flagship (`/construction/`)             | 600                  | ~674 ✅ (2026-08-17)      |
+| Article / guide                         | 900                  | none exist                |
+| Legal, `/contact/`                      | no minimum           | fine as-is                |
 
-**Every content page type is currently under its floor.** The thinnest are the two index pages and
-`/services/intercom/`, `/services/access-control/` and `/services/infrastructure/` — the three services
-that also receive zero internal sibling links (see `/internal-linking`).
+**As of 2026-08-17, 19 of 21 measured pages clear their floor.** The two that don't: `/about/` (blocked on owner facts — a named owner, credentials, warranty) and the homepage, 25 words short.
 
 **"Unique" excludes anything rendered identically on another route.** A service page that reuses the
 homepage's process steps gets no credit for those words.

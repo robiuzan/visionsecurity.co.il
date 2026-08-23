@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
@@ -24,6 +26,39 @@ export default function ServicesPage() {
           { name: "שירותים", path: "/services" },
         ]}
       />
+      {/* Answer block + orientation — the hub explains how the six services relate */}
+      <section className="bg-white py-16 sm:py-20">
+        <Container className="max-w-3xl">
+          <h2 className="font-heading text-2xl font-bold text-primary">
+            איך בוחרים את שירות האבטחה הנכון?
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-slate-700">
+            מתחילים מהשאלה מה רוצים לדעת ומה רוצים למנוע: לראות מי מגיע ומה קרה — מצלמות אבטחה;
+            להתריע כשמישהו נכנס כשלא צריך — מערכת אזעקה; לשלוט מי נכנס לבניין או למשרד — אינטרקום
+            ובקרת כניסה. מתחת לכולן יושבת תשתית מתח נמוך, ובבנייה חדשה — ליווי שמתכנן הכול מראש.
+            באפיון קצר בנכס נגיד בכנות מה נדרש ומה לא.
+          </p>
+
+          <h2 className="mt-12 font-heading text-2xl font-bold text-primary">
+            איך השירותים משתלבים זה בזה
+          </h2>
+          <p className="mt-4 leading-relaxed text-slate-700">
+            מערכת טובה מתוכננת כך שתוכל לגדול: המקליט של המצלמות עם מקום לנקודות נוספות, פאנל
+            האינטרקום שמוכן לקורא כרטיסים, ולוח האזעקה שמתחבר למצלמות. כשמתכננים יחד — מצלמות,
+            אזעקה, אינטרקום ובקרת כניסה על תשתית אחת — ההתקנה נקייה יותר והתפעול פשוט יותר: אפליקציה
+            אחת, איש קשר אחד, ותיעוד אחד של כל הנקודות בנכס.
+          </p>
+          <p className="mt-4 leading-relaxed text-slate-700">
+            בבנייה חדשה או בשיפוץ יסודי הסדר מתהפך: קודם מתכננים את כל התשתית על התוכניות, ורק אחר
+            כך מתקינים. זה{" "}
+            <Link href="/construction/" className="font-semibold text-secondary hover:underline">
+              שירות הליווי בבנייה
+            </Link>{" "}
+            שלנו — ואיתו כדאי להתחיל לפני שהקירות נסגרים.
+          </p>
+        </Container>
+      </section>
+
       <ServicesGrid
         title="בחרו את השירות המתאים לכם"
         subtitle="כל שירות כולל אפיון, תכנון, התקנה מקצועית ושירות אחרי מכירה."

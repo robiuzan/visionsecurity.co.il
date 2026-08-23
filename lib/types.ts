@@ -18,6 +18,14 @@ export interface Service {
   icon: string;
   /** Who the service is for (Hebrew). */
   audience: string;
+  /** Question-form heading for the answer block, e.g. "מה כולל שירות התקנת מצלמות אבטחה?" */
+  answerQuestion: string;
+  /** The answer block (content-standards.md §5): 40–60 words, self-contained, verified facts only. */
+  answer: string;
+  /** Concrete scope — equipment class, what a typical install covers, what is and isn't included. */
+  scope: string;
+  /** When this service is the right call, written for its actual buyer. */
+  whenYouNeedIt: string[];
   /** Benefit/spec bullets. */
   highlights: string[];
   /** Optional per-service process steps. */

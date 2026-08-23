@@ -83,6 +83,26 @@ export default function ConstructionPage() {
         </div>
       </PageHeader>
 
+      {/* Answer block (content-standards.md §5) + scope — this page is the canonical owner
+          of the flagship term, so the extractable answer lives here. */}
+      <section className="bg-white pt-16 sm:pt-20">
+        <Container className="max-w-3xl">
+          <h2 className="font-heading text-2xl font-bold text-primary">{service.answerQuestion}</h2>
+          <p className="mt-4 text-lg leading-relaxed text-slate-700">{service.answer}</p>
+          <h2 className="mt-12 font-heading text-2xl font-bold text-primary">איך זה עובד בפועל</h2>
+          <p className="mt-4 leading-relaxed text-slate-700">{service.scope}</p>
+          <h2 className="mt-12 font-heading text-2xl font-bold text-primary">מתי זה נכון לכם</h2>
+          <ul className="mt-5 flex flex-col gap-3">
+            {service.whenYouNeedIt.map((item) => (
+              <li key={item} className="flex items-start gap-3 text-slate-700">
+                <ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-secondary" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
       {/* Problem / solution */}
       <section className="bg-white py-16 sm:py-20">
         <Container>

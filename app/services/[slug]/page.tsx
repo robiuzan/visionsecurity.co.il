@@ -77,7 +77,13 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
           <div className="grid gap-10 lg:grid-cols-3">
             {/* Main */}
             <div className="lg:col-span-2">
-              <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-accent">
+              {/* Answer block (content-standards.md §5) — the unit a snippet or an AI assistant lifts */}
+              <h2 className="font-heading text-2xl font-bold text-primary">
+                {service.answerQuestion}
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-slate-700">{service.answer}</p>
+
+              <span className="mt-10 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-accent">
                 <ServiceIcon name={service.icon} className="h-8 w-8" />
               </span>
               <p className="mt-6 text-lg leading-relaxed text-slate-700">{service.description}</p>
@@ -94,6 +100,26 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
                       aria-hidden="true"
                     />
                     <span className="text-sm text-slate-700">{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <h2 className="mt-12 font-heading text-2xl font-bold text-primary">
+                איך זה עובד בפועל
+              </h2>
+              <p className="mt-4 leading-relaxed text-slate-700">{service.scope}</p>
+
+              <h2 className="mt-12 font-heading text-2xl font-bold text-primary">
+                מתי זה נכון לכם
+              </h2>
+              <ul className="mt-5 flex flex-col gap-3">
+                {service.whenYouNeedIt.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-slate-700">
+                    <CheckCircle2
+                      className="mt-1 h-5 w-5 shrink-0 text-secondary"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
