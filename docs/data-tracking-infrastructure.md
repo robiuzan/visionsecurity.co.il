@@ -1,0 +1,321 @@
+# Data and tracking infrastructure
+
+Measurement for a static export with no backend. What exists, the event contract, the PII line, and an
+honest assessment of server-side tagging and CRM integration for a business at this scale.
+
+`/tracking-analytics` carries the operational playbook. This file is the architecture and the rules.
+
+---
+
+## 1. What exists today
+
+| Piece               | State                                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------------------------ |
+| GTM container       | `GTM-KWGGH438` — **fleet-shared across all sites**, from `manifest.analytics.gtmId`                          |
+| Loader              | `gtmHeadSnippet()` / `gtmNoScriptSrc()` in `app/layout.tsx`; **inert (renders nothing) when the id is null** |
+| Per-site GA4 id     | **none in the manifest** — routing happens inside the container                                              |
+| Event push          | `trackEvent()` from `@ishub/site-kit/analytics` — safe no-op without `dataLayer`                             |
+| Click tracking      | `data-cta` attributes, read by GTM triggers — **zero JS shipped for them**                                   |
+| Conversion page     | `/contact/thank-you/` — a real route, `noindex`, giving GTM a countable pageview                             |
+| Form delivery       | Web3Forms → `info@visionsecurity.co.il`                                                                      |
+| Server-side tagging | none                                                                                                         |
+| CRM                 | none — the inbox **is** the CRM                                                                              |
+
+### The fleet container, and why there is no GA4 id here
+
+One container serves every site in the fleet. Per-site GA4 routing lives in a **RegEx Table variable
+keyed on `{{Page Hostname}}`** inside the container. That is why you will not find a GA4 measurement
+id in this repo, and adding one here is the wrong fix.
+
+> **A snippet in the HTML proves nothing.** Whenever the container id changes, assert the container
+> actually exists:
+>
+> ```bash
+> curl -sS -o /dev/null -w '%{http_code}\n' "https://www.googletagmanager.com/gtm.js?id=GTM-KWGGH438"
+> ```
+>
+> Expect **200**. A fabricated or mistyped id renders a perfectly normal-looking `<script>` tag and
+> collects nothing. That failure mode once cost this fleet 18 days of silent data loss.
+
+---
+
+## 2. The `data-cta` convention
+
+The substrate for all click tracking. A GTM trigger listens for clicks on `[data-cta]` and reads the
+attribute as the event label — **no per-CTA JavaScript, no listener in React, no bundle cost.**
+
+### Naming contract
+
+```
+{context}-{channel}              chrome:      header-call, hero-call, sticky-whatsapp, footer-call
+{template}-{slug}-{channel}      page-scoped: service-cctv-call, city-ramat-gan-call
+{template}-{slug}-{position}-{channel}        service-cctv-sidebar-call
+{state}-{channel}                states:      form-error-call, thankyou-whatsapp
+```
+
+Lowercase, hyphen-separated, English. **The slug is the route slug** — never a translated or
+prettified variant, so the label joins cleanly to the page path in analysis.
+
+### Current coverage — measured 2026-08-26
+
+| Measure                             | Value                                              |
+| ----------------------------------- | -------------------------------------------------- |
+| `data-cta` occurrences in source    | 21 (some are template literals expanded per route) |
+| Unique labels emitted across `out/` | **50**                                             |
+| Total tagged anchors across `out/`  | **334**                                            |
+| `tel:` anchors carrying `data-cta`  | **100%**                                           |
+| `wa.me` anchors carrying `data-cta` | **100%**                                           |
+
+Coverage is complete. The one thing to know about the shape of it: **45 of the 50 unique labels are
+`-call`.** Page-scoped WhatsApp labels do not exist — every WhatsApp CTA comes from chrome
+(`sticky-whatsapp`, `footer-whatsapp`, `contact-whatsapp`, `thankyou-whatsapp`, `form-error-whatsapp`).
+
+That is a reasonable design, not a defect: **attribute WhatsApp clicks to a page using the GA4
+`page_path` dimension, not the label.** Do not "fix" it by minting per-page WhatsApp labels — you
+would double the label space to recover a dimension GA4 already has.
+
+### The rule
+
+> **Every `tel:` and `wa.me` anchor carries a `data-cta`. No exceptions.**
+
+An untagged CTA is an unmeasurable one, and a CTA nobody can measure is one nobody can defend in a
+budget conversation. Verify after any template change:
+
+```bash
+node -e "
+const fs=require('fs'),path='out/services/cctv/index.html';
+const a=(fs.readFileSync(path,'utf8').match(/<a\b[^>]*>/g)||[])
+  .filter(x=>/href=\"tel:|wa\.me/.test(x));
+console.log(a.filter(x=>/data-cta=/.test(x)).length+'/'+a.length+' tagged');
+"
+```
+
+---
+
+## 3. The event taxonomy
+
+Fixed vocabulary. Adding an event means adding it here first.
+
+| Event            | Fires when                               | Source                           | Conversion          |
+| ---------------- | ---------------------------------------- | -------------------------------- | ------------------- |
+| `cta_click`      | any `[data-cta]` clicked                 | GTM trigger                      | no                  |
+| `call_click`     | a `tel:` link clicked                    | GTM, `data-cta` ends `-call`     | **yes**             |
+| `whatsapp_click` | a `wa.me` link clicked                   | GTM, `data-cta` ends `-whatsapp` | **yes**             |
+| `lead_submit`    | **confirmed** Web3Forms success          | `trackEvent()` in `LeadForm`     | **yes**             |
+| `form_error`     | submit failed after validation passed    | to be added                      | no                  |
+| `page_view`      | every route, incl. `/contact/thank-you/` | GTM                              | thank-you = **yes** |
+
+### `lead_submit` — the three things it deliberately does not do
+
+Documented so a future refactor does not "simplify" them away:
+
+1. **It does not fire on the honeypot path.** A bot hitting `bot_trap` gets the same redirect a human
+   gets — indistinguishable client-side — and **no event**. Firing here would pollute conversions with
+   bot traffic.
+2. **It does not fire on the local-dev simulation.** That path is gated to
+   `NODE_ENV !== "production"`.
+3. **It fires only on a confirmed `success: true` from the API**, not on optimistic submit. An event
+   on a send that failed is a phantom conversion, and phantom conversions are worse than missing ones
+   — they get optimised toward.
+
+### Double-counting
+
+`lead_submit` **and** the `/contact/thank-you/` pageview both mark the same conversion. Pick **one** as
+the GA4 conversion event, in the container. Marking both inflates every downstream number by 2×.
+Recommended: use `lead_submit` (it carries context) and keep the thank-you pageview as the
+cross-check.
+
+---
+
+## 4. The `dataLayer` contract
+
+### The hard rule
+
+> **No PII in `dataLayer`. Ever.**
+>
+> Not name. Not phone. Not email. Not the free-text message. Not a hash of any of them.
+
+`dataLayer` is readable by **every tag in the container**, including third-party tags added later by
+someone who never read this file. Pushing a phone number there ships it to every vendor the container
+touches. This is a security rule as much as a privacy one
+([ux-cro-security.md](ux-cro-security.md) §11).
+
+### Allowed shape
+
+```ts
+trackEvent("lead_submit", {
+  form: "lead", // which form
+  service: "cctv", // the SLUG, never the Hebrew title the user picked
+  page_type: "service", // service | city | solution | guide | pricing | home | contact
+});
+```
+
+```ts
+// ❌ NEVER
+trackEvent("lead_submit", { name, phone, message, email });
+```
+
+Note `service` uses the **slug**, not `service.title`. The title is user-selected Hebrew free-ish text;
+the slug is a closed vocabulary that joins to the route.
+
+### Verify before every deploy
+
+```bash
+grep -rn "trackEvent(" app components lib
+```
+
+Read every call site. Confirm no argument can contain user input.
+
+---
+
+## 5. GA4 configuration
+
+Inside the container, not in this repo.
+
+**Conversions:** `lead_submit`, `call_click`, `whatsapp_click`.
+
+**Custom dimensions** (event-scoped): `cta_label`, `page_type`, `service`.
+
+**Reports worth building:**
+
+- Conversions by `page_type` → which template earns leads. Settles roadmap arguments.
+- Conversions by landing page → which city and service pages pay for themselves.
+- Channel split (call vs WhatsApp vs form) by device → validates the mobile-first bet in
+  [mobile-ux-and-personalization.md](mobile-ux-and-personalization.md).
+- `cta_label` frequency → which placements work; retire the ones that never fire.
+
+**Link Google Search Console to GA4.** For a site this size, GSC query data is the more actionable
+half of the picture.
+
+**Retention: set data retention to 14 months** (the maximum). The default of 2 months makes
+year-over-year analysis impossible and cannot be applied retroactively.
+
+---
+
+## 6. Server-side tagging — the honest assessment
+
+**Recommendation: not yet. Revisit above ~500 sessions/month or when a paid-ads budget starts.**
+
+### What it would buy
+
+- Resilience to ad blockers and ITP/tracking-prevention (a meaningful share of Israeli traffic).
+- Fewer third-party requests in the browser — a real Core Web Vitals win.
+- One controlled egress point for data, instead of N vendor tags.
+
+### What it costs
+
+- A server: sGTM on Cloud Run (~$40–120/month) or a Cloudflare Worker (cheaper, more custom work).
+- Ongoing maintenance of infrastructure this project otherwise does not have. **The site is a static
+  export precisely so that there is no server to operate.**
+- A first-party tagging subdomain, and DNS work.
+
+### The proportionality argument
+
+This site's total third-party load today is **one origin** (`googletagmanager.com`) and its
+conversions are phone calls. Server-side tagging solves a data-loss problem that mainly matters when
+you are optimising paid spend. **Fix the measurement gaps that cost nothing first** — GA4 conversions
+configured correctly, data retention at 14 months, GSC linked — and revisit this when there is spend
+to protect.
+
+### If it is ever built
+
+Cloudflare Worker at `https://t.visionsecurity.co.il`, because the site is already on Cloudflare and
+the Worker is a fraction of sGTM's cost. It receives events, forwards to GA4 Measurement Protocol,
+and **enforces the PII rule at the boundary** — strip any unexpected field rather than trusting the
+client. Requires updating `connect-src` in the CSP.
+
+---
+
+## 7. CRM integration
+
+### Today
+
+**The inbox is the CRM.** Web3Forms → `info@visionsecurity.co.il`. No pipeline, no attribution beyond
+what GA4 sees, no closed loop between a lead and a job won.
+
+That is genuinely adequate at current volume, and it is worth saying so rather than proposing a
+Salesforce integration for a business fielding a handful of leads a week.
+
+### The real gap
+
+**No connection between a lead and its outcome.** GA4 knows a form was submitted. It does not know
+whether it became a ₪12,000 installation or a wrong number. Which means the site can optimise for
+_lead count_ but not for _lead value_ — and those diverge sharply here: one flagship construction
+lead outweighs many camera enquiries.
+
+### The lightweight closed loop — do this before any CRM
+
+1. Generate a **non-PII lead reference** client-side (`VS-{yyyymmdd}-{random}`).
+2. Include it in the Web3Forms payload **and** in the `lead_submit` event. It contains no personal
+   data, so it may live in `dataLayer`.
+3. The owner records the reference against the outcome — a spreadsheet is fine.
+4. Periodically join outcomes back to GA4 by reference.
+
+This yields cost-per-_won-job_ by landing page, which is the number that should drive the roadmap. It
+needs one extra field and a spreadsheet.
+
+### If a real CRM arrives
+
+Web3Forms supports webhooks. Route to the CRM **server-side from the CRM's endpoint**, never by
+adding a second client-side POST — that would put lead PII into a second browser request and into
+whatever tag reads it. The browser posts once, to Web3Forms, and nowhere else.
+
+---
+
+## 8. Consent and privacy
+
+**Israeli law (חוק הגנת הפרטיות) is the governing regime, and the audience is Israeli.** GDPR does not
+strictly apply, but the site should behave as if it broadly does — it is cheap and it is the direction
+of travel.
+
+Current posture:
+
+- Analytics is anonymous. No PII in `dataLayer` (§4), no user id, no cross-site identity.
+- Lead data is collected with obvious purpose — the user is asking to be called back.
+- The privacy policy must accurately describe: what the form collects, that it transits Web3Forms,
+  where it is delivered, and how long it is kept. **Retention is the mailbox's retention** — say so
+  rather than inventing a policy nobody enforces.
+- The form's inline notice ("הפרטים שלכם נשמרים אצלנו בלבד…") must remain **true**. If a CRM or a
+  webhook is ever added, that sentence changes in the same commit.
+
+**If a consent banner is ever added:** implement **Google Consent Mode v2** in the container, not a
+homegrown blocker. Default `analytics_storage` to `denied`, update on consent. And weigh it honestly —
+a banner over the fold is a measurable conversion cost, and the current tracking is anonymous enough
+that the trade may not be worth it. That is a decision for the owner with legal advice, not a default
+to adopt.
+
+---
+
+## 9. Performance budget for tags
+
+**Exactly one third-party origin at load: `www.googletagmanager.com`.** That is the budget
+([performance-guidelines.md](performance-guidelines.md) §10).
+
+> **Every tag added in the container is a performance decision taken outside this repo.** It appears
+> in no diff, breaks no budget check, and passes every gate here. A chat widget or a heatmap tool
+> added in GTM can cost more than every optimisation in this repo combined.
+
+Rules for whoever administers the container:
+
+- No Custom HTML tag without measuring its impact on INP and LCP.
+- No synchronous third-party script, ever.
+- No session-recording or heatmap tool on a permanent basis — sample, then remove.
+- Adding a tag that introduces a new origin requires a CSP `connect-src`/`script-src` update. **The
+  CSP will block it otherwise, silently, and the tag will appear to be "not working".**
+
+---
+
+## 10. Verification protocol
+
+Before any deploy that touches analytics:
+
+- [ ] `gtm.js?id=<current-id>` returns **200**.
+- [ ] `grep -rn "trackEvent(" app components lib` — every call reviewed, no PII possible.
+- [ ] `data-cta` coverage 100% on `tel:`/`wa.me` anchors (§2 command).
+- [ ] GTM Preview: click a `tel:` link, a `wa.me` link, submit the form — confirm `call_click`,
+      `whatsapp_click`, `lead_submit` fire **once each**.
+- [ ] Submit with the honeypot filled — confirm **no** `lead_submit`.
+- [ ] GA4 Realtime shows the events with correct labels.
+- [ ] Exactly one conversion event marked for the form (not both `lead_submit` and the thank-you
+      pageview).
+- [ ] Third-party origin count unchanged.
