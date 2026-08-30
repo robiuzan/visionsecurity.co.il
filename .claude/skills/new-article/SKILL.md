@@ -1,7 +1,15 @@
 ---
 name: new-article
-description: Build the editorial surface this site does not yet have and publish a long-form Hebrew guide on it — the typed article data model, the /guides/[slug] static-export route, the hand-maintained sitemap entry it will otherwise miss, the Article JSON-LD that has to be written by hand because the shared kit has no builder, and the depth bar that keeps a guide from cannibalising a service page. Use when adding editorial content for topical authority and AEO. Triggers: "write an article", "add a guide", "מדריך", "blog post", "knowledge hub", "topical authority", "אין לנו בלוג", "content for SEO".
+description: Add a long-form Hebrew guide to the EXISTING /guides/ silo — a Guide entry in data/guides.ts (question-form title, 60-word answer block, sections with paragraphs/bullets/tables), automatic sitemap + Article JSON-LD via articleJsonLd (author = the business entity), the 900-word depth bar, and in-copy links into services and cities. Use when adding editorial content for topical authority and AEO. Triggers: "write an article", "add a guide", "מדריך", "blog post", "knowledge hub", "topical authority", "content for SEO".
 ---
+
+> **Status update (2026-08-24):** the editorial surface this skill originally scoped now EXISTS —
+> `/guides/` hub + `/guides/[slug]/` route, the typed `Guide` model in `data/guides.ts`,
+> `articleJsonLd` in `lib/structured-data.ts` (author = the business entity per business-facts §B),
+> and guide URLs derived in `app/sitemap.ts` with real `dateModified`. **Adding a guide is now a
+> data-only change:** add a `Guide` entry to `data/guides.ts` and the route, sitemap and JSON-LD
+> pick it up. The build-the-route instructions below are kept as a record of how it was built —
+> do not scaffold a second route.
 
 # Publish a guide
 

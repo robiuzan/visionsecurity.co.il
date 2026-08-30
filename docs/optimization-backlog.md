@@ -54,7 +54,7 @@ against the section that matches its remit.
 | 3.1 | — ✅  | **Fixed 2026-08-17.** City pages rebuilt on real substance: per-city answer block, building-stock section naming actual neighbourhoods, a local working note and 2 city FAQs (`data/cities.ts`). Measured: 418–463 unique words each (floor 350), 9 distinct totals across 10 pages — the two-value doorway signature is gone. | measured from `out/`      |
 | 3.2 | P2 🔶 | **Largely fixed 2026-08-17.** Services 550–655 (floor 450), cities 418–463 (350), `/construction/` 674 (600), `/services/` 346 and `/service-areas/` 257 (250). Still under: `/about/` 300/500 — blocked on a named owner, credentials and warranty facts (business-facts §B, §D) — and the homepage at 775/800.               | measured from `out/`      |
 | 3.3 | — ✅  | **Fixed 2026-08-17.** Every service page, the flagship page, both index pages and every city page open with a 40–60-word answer block under a question-form H2.                                                                                                                                                                | `content-standards.md` §5 |
-| 3.4 | P2 🔧 | **No editorial surface exists.** No `/guides/`, no articles, nothing that could earn a link or answer an informational query. The five FAQ questions are the obvious seeds.                                                                                                                                                    | `/new-article`            |
+| 3.4 | — ✅  | **Fixed 2026-08-24.** `/guides/` exists with four long-form guides (902–1045 unique words each), Article JSON-LD with the business entity as author, real dateModified in the sitemap, and in-copy links into services and the pricing page. Seeded exactly from the FAQ questions as planned.                                 | `data/guides.ts`          |
 | 3.5 | — ✅  | **Fixed 2026-08-17.** Related services now come from the hand-curated `RELATED_SERVICES` relevance map (`data/services.ts`); every service receives inbound sibling links, with `infrastructure` linked from most (it is the substrate the rest run on).                                                                       | `getRelatedServices()`    |
 
 ---
@@ -84,13 +84,13 @@ against the section that matches its remit.
 
 ## §6 AEO / GEO
 
-| #   | P     | Finding                                                                                                                                                  | Evidence |
-| --- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| 6.1 | P2 👤 | Training crawlers (ClaudeBot, GPTBot, Google-Extended) blocked by the zone's managed `robots.txt`. Owner decision; state the trade-off, don't assume it. | §1.5     |
-| 6.2 | P3 🔧 | No `public/llms.txt`. Cheap, unproven, and worth **nothing** while 6.1 stands — sequence accordingly.                                                    | —        |
-| 6.3 | — ✅  | **Fixed 2026-08-17** — see §3.3. Answer blocks on all service, city, index and flagship pages.                                                           | —        |
-| 6.4 | P3 🔧 | No `dateModified`, no author entity, no editorial surface. Nothing signals freshness.                                                                    | §3.4     |
-| 6.5 | — ✅  | **Fixed 2026-08-17.** The flagship service page no longer emits `FAQPage`; `/construction/` is the single owner of that FAQ set.                         | §1.3     |
+| #   | P     | Finding                                                                                                                                                                                                               | Evidence                 |
+| --- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| 6.1 | P2 👤 | Training crawlers (ClaudeBot, GPTBot, Google-Extended) blocked by the zone's managed `robots.txt`. Owner decision; state the trade-off, don't assume it.                                                              | §1.5                     |
+| 6.2 | — ✅  | **Fixed 2026-08-24.** `public/llms.txt` ships — a Markdown map of services, solutions, guides, pricing, coverage and contact, verified facts only. Its value still gates on the zone AI-crawler policy (§6.1, owner). | `public/llms.txt`        |
+| 6.3 | — ✅  | **Fixed 2026-08-17** — see §3.3. Answer blocks on all service, city, index and flagship pages.                                                                                                                        | —                        |
+| 6.4 | P3 🔶 | Partially fixed 2026-08-24: guides carry datePublished/dateModified (real dates, also in the sitemap) and an Organization author. A **named person** as author remains blocked on business-facts §B.                  | `lib/structured-data.ts` |
+| 6.5 | — ✅  | **Fixed 2026-08-17.** The flagship service page no longer emits `FAQPage`; `/construction/` is the single owner of that FAQ set.                                                                                      | §1.3                     |
 
 ---
 

@@ -111,6 +111,9 @@ app/
   not-found.tsx           # 404
   services/               # index + [slug] — 6 services, ENGLISH slugs
   service-areas/          # index + [city] — 10 cities, ENGLISH slugs
+  solutions/              # index + [slug] — 6 property-type pages (growth-plan §3.2)
+  guides/                 # index + [slug] — long-form guides, Article JSON-LD (§3.3)
+  pricing/                # cost-driver explainer — no prices until business-facts §E confirms (§3.1)
   construction/ about/ projects/ reviews/ faq/ contact/
   legal/privacy/ legal/accessibility/ legal/terms/
 components/
@@ -120,7 +123,7 @@ components/
               PageHeader Breadcrumbs
   layout/     Navbar Footer StickyContact
   forms/      LeadForm
-data/         services.ts (6) cities.ts (10) faqs.ts process.ts testimonials.ts
+data/         services.ts (6) cities.ts (10) solutions.ts (6) guides.ts (4) faqs.ts process.ts testimonials.ts
 lib/
   site.ts             # ⭐ NAP, SITE, TEL_HREF, whatsappUrl(), NAV_LINKS, BRANDS, BRAND
   seo.ts              # buildMetadata() — canonical + OG
@@ -234,9 +237,10 @@ All five must pass before any commit or deploy. The `qa-build-gate` skill adds t
 on `out/` (route count, unique titles, one H1, canonical presence, JSON-LD, sitemap parity, orphans,
 chunk weight).
 
-Current baseline: **30 emitted `index.html`** (28 content + the noindex `/contact/thank-you/` +
-404), **27 `<url>` in sitemap.xml** (the flagship service page canonicalises to `/construction/`
-and is therefore excluded; the thank-you page is noindex and excluded).
+Current baseline: **43 emitted `index.html`** (41 content + the noindex `/contact/thank-you/` +
+404), **40 `<url>` in sitemap.xml** (the flagship service page canonicalises to `/construction/`
+and is therefore excluded; the thank-you page is noindex and excluded). Content routes: 28
+original + `/pricing` + `/solutions` hub + 6 solutions + `/guides` hub + 4 guides.
 
 ---
 
@@ -288,9 +292,24 @@ Agents live in [`.claude/agents/`](./.claude/agents/) and are mirrored for Curso
 [`.cursor/rules/`](./.cursor/rules/). Skills live in [`.claude/skills/`](./.claude/skills/) — start
 with `vision-security-architecture`, then the specialist skill for the task.
 
-The acceptance bars live in `docs/`: [optimization-backlog.md](docs/optimization-backlog.md),
-[content-standards.md](docs/content-standards.md), [keyword-map.md](docs/keyword-map.md),
-[schema-graph.md](docs/schema-graph.md), [business-facts.md](docs/business-facts.md).
+`docs/` holds two layers. **Strategy** decides what exists and why; **acceptance bars** decide whether
+a specific change may ship. Read the strategy doc for the area once, then work to the bar.
+
+| Layer          | File                                                                      | Answers                                                 |
+| -------------- | ------------------------------------------------------------------------- | ------------------------------------------------------- |
+| **Strategy**   | [seo-geo-aeo-strategy.md](docs/seo-geo-aeo-strategy.md)                   | silo architecture, clustering, local, AEO/GEO, entity   |
+|                | [eeat-and-trust.md](docs/eeat-and-trust.md)                               | the proof ladder, case studies, the fabrication line    |
+|                | [ux-cro-security.md](docs/ux-cro-security.md)                             | conversion hierarchy, form doctrine, CSP plan           |
+|                | [performance-guidelines.md](docs/performance-guidelines.md)               | **hard byte budgets** + measurement protocol            |
+|                | [accessibility-and-i18n.md](docs/accessibility-and-i18n.md)               | WCAG/IS 5568 + the bilingual architecture               |
+|                | [mobile-ux-and-personalization.md](docs/mobile-ux-and-personalization.md) | thumb zone, sticky bar, what personalization is safe    |
+|                | [data-tracking-infrastructure.md](docs/data-tracking-infrastructure.md)   | event taxonomy, the no-PII rule, server-side verdict    |
+|                | [growth-plan.md](docs/growth-plan.md)                                     | the agreed phase sequencing                             |
+| **Acceptance** | [optimization-backlog.md](docs/optimization-backlog.md)                   | the ranked findings and their priorities                |
+|                | [content-standards.md](docs/content-standards.md)                         | word floors, doorway test, answer-block shape           |
+|                | [keyword-map.md](docs/keyword-map.md)                                     | term lists, title/H1/description formulas               |
+|                | [schema-graph.md](docs/schema-graph.md)                                   | the target JSON-LD node graph                           |
+|                | [business-facts.md](docs/business-facts.md)                               | **what is and is not verified — check before claiming** |
 
 ---
 

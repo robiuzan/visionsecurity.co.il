@@ -39,7 +39,7 @@ consumer term is worth pursuing locally (city × service), not nationally.
 
 **Tier 2 — service × city** (the local layer; see §6 for the expansion rule)
 
-**Tier 3 — informational** (no route exists yet — this is the `/guides/` opportunity)
+**Tier 3 — informational** (live since 2026-08-24 on `/guides/` — four of the five below have a guide)
 
 - כמה עולה מערכת מצלמות אבטחה לבית
 - מצלמות אבטחה חוטי או אלחוטי — מה עדיף
@@ -134,24 +134,27 @@ Do not treat it like the consumer services.
 
 ## 7. Route → primary keyword
 
-| Route                              | Primary                           |
-| ---------------------------------- | --------------------------------- |
-| `/`                                | התקנת מצלמות אבטחה                |
-| `/services/`                       | שירותי אבטחה ומתח נמוך            |
-| `/services/cctv/`                  | התקנת מצלמות אבטחה                |
-| `/services/alarm-systems/`         | מערכות אזעקה                      |
-| `/services/intercom/`              | אינטרקום                          |
-| `/services/access-control/`        | בקרת כניסה                        |
-| `/services/infrastructure/`        | תשתיות מתח נמוך                   |
-| `/construction/`                   | ליווי פרויקטים ואבטחה בבנייה      |
-| `/services/construction-guidance/` | canonicalises to `/construction/` |
-| `/service-areas/`                  | אזורי שירות                       |
-| `/service-areas/{city}/`           | מצלמות אבטחה ב{city}              |
-| `/about/`                          | brand                             |
-| `/projects/`                       | פרויקטים מצלמות אבטחה             |
-| `/reviews/`                        | brand                             |
-| `/faq/`                            | long-tail informational           |
-| `/contact/`                        | brand + navigational              |
+| Route                              | Primary                                                                 |
+| ---------------------------------- | ----------------------------------------------------------------------- |
+| `/`                                | התקנת מצלמות אבטחה                                                      |
+| `/services/`                       | שירותי אבטחה ומתח נמוך                                                  |
+| `/services/cctv/`                  | התקנת מצלמות אבטחה                                                      |
+| `/services/alarm-systems/`         | מערכות אזעקה                                                            |
+| `/services/intercom/`              | אינטרקום                                                                |
+| `/services/access-control/`        | בקרת כניסה                                                              |
+| `/services/infrastructure/`        | תשתיות מתח נמוך                                                         |
+| `/construction/`                   | ליווי פרויקטים ואבטחה בבנייה                                            |
+| `/services/construction-guidance/` | canonicalises to `/construction/`                                       |
+| `/service-areas/`                  | אזורי שירות                                                             |
+| `/service-areas/{city}/`           | מצלמות אבטחה ב{city}                                                    |
+| `/about/`                          | brand                                                                   |
+| `/projects/`                       | פרויקטים מצלמות אבטחה                                                   |
+| `/reviews/`                        | brand                                                                   |
+| `/faq/`                            | long-tail informational                                                 |
+| `/contact/`                        | brand + navigational                                                    |
+| `/pricing/`                        | כמה עולה מערכת אבטחה / מצלמות                                           |
+| `/solutions/{slug}/`               | מצלמות אבטחה לפי סוג נכס — לבית פרטי, לעסק, לבניין מגורים, למשרד, למחסן |
+| `/guides/{slug}/`                  | the guide question, verbatim                                            |
 
 ### The `/construction/` conflict — resolved 2026-08-17
 

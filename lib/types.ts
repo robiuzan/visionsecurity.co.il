@@ -62,6 +62,69 @@ export interface Faq {
   category?: string;
 }
 
+/**
+ * Audience / property-type page (growth-plan §3.2). Buyers search by property
+ * type, not by service — these pages own those clusters and route into the
+ * service pages.
+ */
+export interface Solution {
+  /** English kebab-case slug under /solutions/. */
+  slug: string;
+  /** Short label for cards and nav (Hebrew). */
+  name: string;
+  /** H1 and title base — the search phrase, e.g. "מצלמות אבטחה לבית פרטי". */
+  title: string;
+  /** Meta description, 140–160 chars. */
+  description: string;
+  /** Icon key resolved in components/ui/ServiceIcon.tsx. */
+  icon: string;
+  /** Question-form heading for the answer block. */
+  answerQuestion: string;
+  /** 40–60 word answer block. */
+  answer: string;
+  /** The buyer's situation — what is actually at stake for this property type. */
+  situation: string;
+  /** What a typical setup for this property type includes. */
+  typicalSetup: string[];
+  /** What to watch for / decide — the non-obvious part. */
+  considerations: string;
+  /** Service slugs this solution draws on, in relevance order. */
+  services: string[];
+  /** City slugs where this buyer type is most common (links, not claims). */
+  cities: string[];
+  faqs: ServiceFaq[];
+}
+
+/** One block of a guide body. Exactly one of the content kinds is set per block. */
+export interface GuideSection {
+  /** Question-form <h2>. */
+  heading: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  /** A comparison a reader would screenshot. */
+  table?: { headers: string[]; rows: string[][] };
+}
+
+/** Long-form guide (growth-plan §3.3). Author is the business entity until a named person exists. */
+export interface Guide {
+  /** English kebab-case slug under /guides/. */
+  slug: string;
+  /** The question, verbatim — doubles as H1 and headline. */
+  title: string;
+  /** Meta description, 140–160 chars. */
+  description: string;
+  /** ISO date, dd/mm/yyyy is for display only. */
+  datePublished: string;
+  dateModified: string;
+  /** Answer block — the whole answer in the first 60 words. */
+  answer: string;
+  sections: GuideSection[];
+  /** Service slugs to link in-copy, relevance order. */
+  relatedServices: string[];
+  /** Guide slugs to link at the end. */
+  relatedGuides: string[];
+}
+
 export interface Testimonial {
   author: string;
   role: string;

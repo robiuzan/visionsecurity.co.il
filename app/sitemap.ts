@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 import { services } from "@/data/services";
 import { cities } from "@/data/cities";
+import { solutions } from "@/data/solutions";
+import { guides } from "@/data/guides";
 
 /**
  * Absolute URL with a trailing slash, matching `trailingSlash: true` in
@@ -25,6 +27,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq",
     "/contact",
     "/service-areas",
+    "/solutions",
+    "/guides",
+    "/pricing",
     "/legal/privacy",
     "/legal/accessibility",
     "/legal/terms",
@@ -49,5 +54,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: now,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...cityRoutes];
+  const solutionRoutes: MetadataRoute.Sitemap = solutions.map((solution) => ({
+    url: url(`/solutions/${solution.slug}`),
+    lastModified: now,
+  }));
+
+  // Guides carry a real dateModified — the one place lastModified is not "now".
+  const guideRoutes: MetadataRoute.Sitemap = guides.map((guide) => ({
+    url: url(`/guides/${guide.slug}`),
+    lastModified: new Date(guide.dateModified),
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...cityRoutes, ...solutionRoutes, ...guideRoutes];
 }

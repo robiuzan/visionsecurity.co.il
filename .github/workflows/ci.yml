@@ -49,15 +49,16 @@ jobs:
         run: |
           set -euo pipefail
 
-          # 30 = 28 content + /contact/thank-you/ (noindex, deliberately NOT in the
-          # sitemap) + 404. 27 sitemap URLs = 28 routes minus the flagship service
-          # page, which canonicalises to /construction/ — a sitemap lists canonical
-          # URLs only.
+          # 43 = 41 content + /contact/thank-you/ (noindex, deliberately NOT in the
+          # sitemap) + 404. 40 sitemap URLs = 41 content routes minus the flagship
+          # service page, which canonicalises to /construction/ — a sitemap lists
+          # canonical URLs only. Content routes: 28 original + /pricing + /solutions
+          # hub + 6 solutions + /guides hub + 4 guides (growth-plan Phase 3).
           routes=$(find out -name index.html | wc -l)
           urls=$(grep -c '<url>' out/sitemap.xml)
           echo "routes=$routes sitemap_urls=$urls"
-          test "$routes" -ge 30 || { echo "::error::expected >=30 emitted routes, got $routes"; exit 1; }
-          test "$urls" -ge 27 || { echo "::error::expected >=27 sitemap URLs, got $urls"; exit 1; }
+          test "$routes" -ge 43 || { echo "::error::expected >=43 emitted routes, got $routes"; exit 1; }
+          test "$urls" -ge 40 || { echo "::error::expected >=40 sitemap URLs, got $urls"; exit 1; }
 
           # app/layout.tsx applies "%s | וויז'ן סקיוריטי". A page that names the brand in its
           # own title gets it twice — /about/ did exactly this.

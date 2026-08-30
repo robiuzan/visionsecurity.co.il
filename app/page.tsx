@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Hero } from "@/components/sections/Hero";
 import { TrustBar } from "@/components/sections/TrustBar";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
+import { SolutionsBand } from "@/components/sections/SolutionsBand";
 import { FlagshipSpotlight } from "@/components/sections/FlagshipSpotlight";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -26,6 +27,7 @@ export default function HomePage() {
       <Hero />
       <TrustBar />
       <ServicesGrid />
+      <SolutionsBand />
       <FlagshipSpotlight />
       <HowItWorks />
       <Testimonials />

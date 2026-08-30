@@ -1,0 +1,86 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { buildMetadata } from "@/lib/seo";
+import { solutions } from "@/data/solutions";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { Container } from "@/components/ui/Container";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { Reveal } from "@/components/ui/Reveal";
+import { ServiceIcon } from "@/components/ui/ServiceIcon";
+import { PageHeader } from "@/components/sections/PageHeader";
+import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
+
+export const metadata: Metadata = buildMetadata({
+  title: "פתרונות אבטחה לפי סוג נכס",
+  description:
+    "אבטחה שמתאימה לנכס שלכם: בית פרטי, עסק וחנות, בניין מגורים וועד בית, משרדים, אתר בנייה, מחסן ותעשייה — מה כולל כל פתרון ומאיפה מתחילים. חייגו 055-6601006.",
+  path: "/solutions",
+});
+
+const breadcrumbs = [
+  { name: "בית", path: "/" },
+  { name: "פתרונות לפי סוג נכס", path: "/solutions" },
+];
+
+export default function SolutionsPage() {
+  return (
+    <>
+      <PageHeader
+        title="פתרונות אבטחה לפי סוג נכס"
+        subtitle="אותן מערכות, תכנון שונה לגמרי: מה שנכון לבית פרטי לא נכון למחסן, ומה שמתאים למשרד לא מתאים לוועד בית."
+        breadcrumbs={breadcrumbs}
+      />
+
+      {/* Answer block */}
+      <section className="bg-white py-16 sm:py-20">
+        <Container className="max-w-3xl">
+          <h2 className="font-heading text-2xl font-bold text-primary">
+            איך בוחרים פתרון אבטחה לפי סוג הנכס?
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-slate-700">
+            מתחילים מהנכס, לא מהציוד: בבית פרטי השאלה היא ההיקף — חצר, שערים וכניסות; בעסק — הקופה,
+            המחסן ומה קורה אחרי שעות הפעילות; בבניין מגורים — מי נכנס ומי מנהל; במשרד — הרשאות
+            לעובדים ולאורחים; באתר בנייה — התזמון לפני סגירת הקירות; ובמחסן — עמידות וכיסוי של שערים
+            ורציפים. כל עמוד כאן מסביר מה כולל הפתרון לנכס שלכם, על מה שמים לב, ומאיפה מתחילים.
+          </p>
+        </Container>
+      </section>
+
+      <section className="bg-slate-50 py-16 sm:py-20">
+        <Container>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {solutions.map((solution, index) => (
+              <Reveal key={solution.slug} delay={index * 0.05}>
+                <Link
+                  href={`/solutions/${solution.slug}/`}
+                  className="group flex h-full flex-col rounded-card bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:ring-secondary focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
+                >
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-accent">
+                    <ServiceIcon name={solution.icon} className="h-6 w-6" />
+                  </span>
+                  <h3 className="mt-4 font-heading text-lg font-bold text-primary">
+                    {solution.name}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                    {solution.answer.split("—")[0]?.trim() ?? solution.answer}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-secondary">
+                    לפתרון המלא
+                    <ArrowLeft
+                      className="h-4 w-4 transition group-hover:-translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <LeadCaptureSection />
+      <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
+    </>
+  );
+}

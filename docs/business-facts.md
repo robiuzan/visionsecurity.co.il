@@ -128,7 +128,9 @@ are exactly what a cautious buyer checks. Every one is currently absent.
 | Response / lead-time SLA               | 🔶 unconfirmed |
 | Service or maintenance contracts       | 🔶 unconfirmed |
 
-There is no pricing page. `/faq/` should not imply a price the business has not set.
+`/pricing/` exists and explains **cost drivers**, not prices — deliberately, and it carries a
+`TODO(confirm)` at `app/pricing/page.tsx:21`. Neither it nor `/faq/` may imply a price the business
+has not set. The moment a real range is confirmed here, that page can carry it.
 
 ---
 

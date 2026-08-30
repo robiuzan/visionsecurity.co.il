@@ -2,7 +2,7 @@ import * as kit from "@ishub/site-kit/seo";
 import { ogImageMeta } from "@ishub/site-kit";
 
 import { manifest, SITE } from "@/lib/site";
-import type { Faq, Service } from "@/lib/types";
+import type { Faq, Guide, Service } from "@/lib/types";
 
 /**
  * JSON-LD builders. Emit via the <JsonLd> component.
@@ -65,4 +65,37 @@ export function breadcrumbJsonLd(
   items: Array<{ name: string; path: string }>,
 ): Record<string, unknown> {
   return kit.breadcrumbJsonLd(manifest, items);
+}
+
+/**
+ * Article node for /guides/{slug}/. The shared kit has no Article builder, so
+ * this one is hand-written here (schema-graph.md §7).
+ *
+ * Author and publisher are the BUSINESS ENTITY (by @id) until a named person is
+ * confirmed in business-facts.md §B. An invented author is the same class of
+ * problem as an invented testimonial — never add one to look more citable.
+ */
+export function articleJsonLd(guide: Guide): Record<string, unknown> {
+  const url = `${SITE.url}/guides/${guide.slug}/`;
+  const businessRef = {
+    "@type": "Organization",
+    "@id": `${SITE.url}/#business`,
+    name: SITE.nameEn,
+  };
+  const og = ogImageMeta(manifest.images);
+  const image = og?.[0]?.url;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: guide.title,
+    description: guide.description,
+    inLanguage: "he",
+    datePublished: guide.datePublished,
+    dateModified: guide.dateModified,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    author: businessRef,
+    publisher: businessRef,
+    ...(image ? { image } : {}),
+  };
 }

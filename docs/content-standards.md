@@ -10,18 +10,20 @@
 Measured 2026-08-16 from the built export. **Site chrome is ~169 words** on every page (the `/404/`
 page total, which is chrome and nothing else), so "unique" below is the measured total minus that.
 
-| Page type                               | Minimum unique words | Today                     |
-| --------------------------------------- | -------------------- | ------------------------- |
-| Homepage                                | 800                  | ~775 ❌ (25 short)        |
-| Service page                            | 450                  | ~550–655 ✅ (2026-08-17)  |
-| City page                               | 350                  | ~418–463 ✅ (2026-08-17)  |
-| Index (`/services/`, `/service-areas/`) | 250                  | 346 / 257 ✅ (2026-08-17) |
-| About                                   | 500                  | ~294 ❌                   |
-| Flagship (`/construction/`)             | 600                  | ~674 ✅ (2026-08-17)      |
-| Article / guide                         | 900                  | none exist                |
-| Legal, `/contact/`                      | no minimum           | fine as-is                |
+| Page type                               | Minimum unique words | Today                                    |
+| --------------------------------------- | -------------------- | ---------------------------------------- |
+| Homepage                                | 800                  | ✅ (2026-08-24, with the solutions band) |
+| Service page                            | 450                  | ~550–655 ✅ (2026-08-17)                 |
+| City page                               | 350                  | ~418–463 ✅ (2026-08-17)                 |
+| Index (`/services/`, `/service-areas/`) | 250                  | 346 / 257 ✅ (2026-08-17)                |
+| About                                   | 500                  | ~294 ❌                                  |
+| Flagship (`/construction/`)             | 600                  | ~674 ✅ (2026-08-17)                     |
+| Article / guide                         | 900                  | 4 guides, 902–1045 ✅ (2026-08-24)       |
+| Solution / property-type page           | 450                  | 493–545 ✅ (2026-08-24)                  |
+| Pricing (`/pricing/`)                   | 400                  | 683 ✅ (2026-08-24)                      |
+| Legal, `/contact/`                      | no minimum           | fine as-is                               |
 
-**As of 2026-08-17, 19 of 21 measured pages clear their floor.** The two that don't: `/about/` (blocked on owner facts — a named owner, credentials, warranty) and the homepage, 25 words short.
+**As of 2026-08-24, 33 of 34 measured pages clear their floor.** The one that doesn't: `/about/` (307/500), blocked on owner facts — a named owner, credentials, warranty (business-facts §B, §D).
 
 **"Unique" excludes anything rendered identically on another route.** A service page that reuses the
 homepage's process steps gets no credit for those words.
