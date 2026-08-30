@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
-import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { services } from "@/data/services";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/sections/PageHeader";
@@ -64,6 +65,23 @@ export default function ServicesPage() {
         subtitle="כל שירות כולל אפיון, תכנון, התקנה מקצועית ושירות אחרי מכירה."
       />
       <LeadCaptureSection />
+      <JsonLd
+        data={collectionPageJsonLd({
+          name: "השירותים שלנו",
+          description:
+            "ששת השירותים של וויז'ן סקיוריטי — מצלמות אבטחה, אזעקה, אינטרקום, בקרת כניסה, תשתיות מתח נמוך וליווי פרויקטים בבנייה.",
+          path: "/services",
+          items: services.map((service) => ({
+            name: service.title,
+            // The flagship's own /services/ page canonicalises to /construction/, so the
+            // list points at the canonical URL rather than the one excluded from the sitemap.
+            path:
+              service.slug === "construction-guidance"
+                ? "/construction"
+                : `/services/${service.slug}`,
+          })),
+        })}
+      />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "בית", path: "/" },

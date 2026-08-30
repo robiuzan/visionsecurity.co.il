@@ -2,7 +2,7 @@ import * as kit from "@ishub/site-kit/seo";
 import { ogImageMeta } from "@ishub/site-kit";
 
 import { manifest, SITE } from "@/lib/site";
-import type { Faq, Guide, Service } from "@/lib/types";
+import type { Faq, Guide, Service, Solution } from "@/lib/types";
 
 /**
  * JSON-LD builders. Emit via the <JsonLd> component.
@@ -53,6 +53,74 @@ export function serviceJsonLd(
     name,
   }));
   return node;
+}
+
+/**
+ * `Service` node for /solutions/{slug}/ (schema-graph.md §8).
+ *
+ * A solution is the same trade, scoped to a property type — so it is a `Service`
+ * offered by the same provider, not a second business and not a `Product`. Six of
+ * these alongside the six `/services/` nodes is not duplication: they are distinct
+ * offerings addressed to distinct buyers, all pointing at one `provider` @id.
+ *
+ * `serviceType` is set to the short `name` ("בית פרטי") rather than the long title,
+ * so the type reads as a category while `name` carries the search phrase.
+ */
+export function solutionJsonLd(solution: Solution): Record<string, unknown> {
+  const node = kit.serviceJsonLd(manifest, {
+    name: solution.title,
+    description: solution.description,
+    url: `${SITE.url}/solutions/${solution.slug}/`,
+  });
+  node.serviceType = solution.name;
+  // Same override as serviceJsonLd — the kit's fallback emits one AdministrativeArea
+  // named with the whole comma-joined coverage line, which is not an area name.
+  node.areaServed = SITE.serviceAreas.map((name) => ({
+    "@type": "AdministrativeArea",
+    name,
+  }));
+  return node;
+}
+
+/**
+ * `CollectionPage` + `ItemList` for a hub route (schema-graph.md §9).
+ *
+ * Purely structural: it states what a hub lists and in what order. Every item is a
+ * page that already exists, so nothing here can assert a fact the site does not
+ * already make. Hubs previously carried `BreadcrumbList` alone.
+ */
+export function collectionPageJsonLd(input: {
+  name: string;
+  description: string;
+  /** Hub path, leading slash, no trailing slash — e.g. "/solutions". */
+  path: string;
+  items: Array<{ name: string; path: string }>;
+}): Record<string, unknown> {
+  const url = `${SITE.url}${input.path}/`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": url,
+    name: input.name,
+    description: input.description,
+    url,
+    inLanguage: "he",
+    // `about` points at the business node emitted from app/layout.tsx on every page,
+    // so this reference always resolves. Deliberately no `isPartOf` — there is no
+    // WebSite node in this graph, and pointing at an @id nothing defines is worse
+    // than omitting the property.
+    about: { "@id": `${SITE.url}/#business` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: input.items.length,
+      itemListElement: input.items.map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: item.name,
+        url: `${SITE.url}${item.path}/`,
+      })),
+    },
+  };
 }
 
 export function faqPageJsonLd(

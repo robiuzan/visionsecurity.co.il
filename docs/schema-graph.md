@@ -3,11 +3,11 @@
 What the structured-data graph should look like, and where it currently differs.
 `schema-structured-data` builds against this file; `schema-auditor` validates against it.
 
-All nodes come from the four builders in `lib/structured-data.ts` and are emitted via
+All nodes come from the seven builders in `lib/structured-data.ts` and are emitted via
 `components/ui/JsonLd.tsx`. Never inline JSON-LD in a page; never import `@ishub/site-kit/seo`
 directly.
 
-Audited against the built export on **2026-08-16**.
+Audited against the built export on **2026-08-16**; re-audited after Sprint 1 on **2026-08-30**.
 
 ---
 
@@ -32,22 +32,27 @@ conflicting copies of the entity.
 
 ## 2. Node per route type
 
-| Route                                                  | Target                                              | Emitted today                                           |
-| ------------------------------------------------------ | --------------------------------------------------- | ------------------------------------------------------- |
-| `/`                                                    | business + `FAQPage`                                | ✅ business + `FAQPage`                                 |
-| `/services/{slug}/`                                    | `Service` + `FAQPage` + `BreadcrumbList`            | ✅ all three                                            |
-| `/service-areas/{city}/`                               | `BreadcrumbList` (+ `FAQPage` once city FAQs exist) | ⚠️ `BreadcrumbList` only                                |
-| `/services/`, `/service-areas/`                        | `BreadcrumbList`                                    | ✅                                                      |
-| `/construction/`                                       | `Service` + `FAQPage` + `BreadcrumbList`            | ⚠️ verify — overlaps `/services/construction-guidance/` |
-| `/about/` `/projects/` `/reviews/` `/faq/` `/contact/` | `BreadcrumbList` (+ `FAQPage` on `/faq/`)           | ✅                                                      |
-| `/legal/*`                                             | `BreadcrumbList`                                    | ❌ **absent on all three**                              |
-| `/404`                                                 | none                                                | ✅ none                                                 |
+Re-audited against the export on **2026-08-30**, after Sprint 1.
 
-The business node is emitted from `app/layout.tsx`, so **every** page inherits it. That is intended.
+| Route                                                   | Target                                                | Emitted today                                                         |
+| ------------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------- |
+| `/`                                                     | business only — **no `FAQPage`**, see §4              | ✅ business (FAQ node removed 2026-08-30)                             |
+| `/services/{slug}/`                                     | `Service` + `FAQPage` + `BreadcrumbList`              | ✅ all three                                                          |
+| `/solutions/{slug}/`                                    | `Service` + `FAQPage` + `BreadcrumbList` — §8         | ✅ all three (added 2026-08-30)                                       |
+| `/guides/{slug}/`                                       | `Article` + `BreadcrumbList` — §7                     | ✅ both                                                               |
+| `/service-areas/{city}/`                                | `BreadcrumbList` (+ `FAQPage` once city FAQs exist)   | ⚠️ `BreadcrumbList` only                                              |
+| `/services/` `/solutions/` `/service-areas/` `/guides/` | `CollectionPage` + `ItemList` + `BreadcrumbList` — §9 | ✅ all three (added 2026-08-30)                                       |
+| `/construction/`                                        | `Service` + `FAQPage` + `BreadcrumbList`              | ✅ — owns the flagship node; the `/services/` twin canonicalises here |
+| `/about/` `/projects/` `/reviews/` `/faq/` `/contact/`  | `BreadcrumbList` (+ `FAQPage` on `/faq/`)             | ✅                                                                    |
+| `/pricing/`                                             | `FAQPage` + `BreadcrumbList`                          | ✅ both                                                               |
+| `/legal/*`                                              | `BreadcrumbList`                                      | ✅ present on all three                                               |
+| `/404`, `/contact/thank-you/`                           | none                                                  | ✅ none                                                               |
 
-**`BreadcrumbList` reaches 24 of 29 pages.** The five without it are `/`, `/404/` — both correct — and
-`/legal/privacy/`, `/legal/accessibility/`, `/legal/terms/`, which are nested two levels deep and
-**should** have it. That is the one concrete breadcrumb gap.
+The business node is emitted from `app/layout.tsx`, so **every** page inherits it. That is intended,
+and it is why `about: { "@id": …/#business }` on a `CollectionPage` always resolves.
+
+**`BreadcrumbList` reaches 40 of 43 pages.** The three without it are `/`, `/404/` and
+`/contact/thank-you/` — all correct. **The `/legal/*` gap recorded in the 2026-08-16 audit is closed.**
 
 ---
 
@@ -84,8 +89,8 @@ graph.
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `address` (`PostalAddress`) | ❌ no street address exists in the manifest — [business-facts.md](business-facts.md) §A1. **Do not invent one.** |
 | `sameAs`                    | ❌ `schema.sameAs` is `[]` — no external profile exists. Leave empty until one does. §B                          |
-| `image` / `logo`            | ❌ the site ships no raster imagery; the manifest's OG asset could serve here                                    |
-| `description`               | ❌ absent — a one-sentence Hebrew description would strengthen entity resolution                                 |
+| `image`                     | ✅ **present** — the manifest OG asset, set in `localBusinessJsonLd()`. `logo` still absent.                     |
+| `description`               | ✅ **present** — one Hebrew sentence, hand-set in `localBusinessJsonLd()`; every fact in it verified.            |
 | `aggregateRating`           | ❌ **correctly absent.** See §4                                                                                  |
 | `geo`, `hasMap`             | ❌ blocked on the address decision                                                                               |
 
@@ -107,8 +112,41 @@ stop-ship in `/qa-build-gate`.
 **`FAQPage` must match FAQs visible on that same URL.** Marking up hidden Q&A is a guidelines
 violation.
 
-**Never emit the same FAQ set on two URLs.** `/construction/` and `/services/construction-guidance/`
-target the same service from the same data — decide which owns the `FAQPage`.
+**Never emit the same FAQ set on two URLs.** Two cases have arisen, both now resolved:
+
+1. **`/` and `/faq/`** both rendered `data/faqs.ts` and both emitted `FAQPage` — all **7** questions
+   were in the graph twice. **Fixed 2026-08-30:** `/faq/` owns the node; the homepage keeps the
+   visible accordion and emits nothing. The visible content was never the problem.
+2. **`/construction/` and `/services/construction-guidance/`** target the same service from the same
+   data. `/construction/` owns both the `Service` and the `FAQPage`; the twin canonicalises to it and
+   is excluded from the sitemap.
+
+> **The rule generalises:** when two routes render the same question, the one whose _primary purpose_
+> is that question owns the node. **Enforced, not just documented** — `scripts/faq-duplication-check.mjs`
+> compares every `FAQPage` node pairwise across the export and runs in CI after the build:
+>
+> ```bash
+> npm run build && node scripts/faq-duplication-check.mjs
+> ```
+
+### Two accepted overlaps, on file
+
+The checker carries an `ACCEPTED` list so a known, reasoned overlap does not mask a new one. Both
+current entries are single questions shared between `/faq/` and a service page:
+
+| Question                       | URLs                                 | Why it stands                                                                         |
+| ------------------------------ | ------------------------------------ | ------------------------------------------------------------------------------------- |
+| מאיזה מרחק אפשר לצפות במצלמות? | `/faq/` · `/services/cctv/`          | The service-page answer is strictly better — it names the internet-connection caveat. |
+| חוטי או אלחוטי — מה עדיף?      | `/faq/` · `/services/alarm-systems/` | The service page distinguishes new-build from existing property.                      |
+
+**Why they are not simply deleted from `/faq/`:** that page sits at **261 unique words** with no
+floor in [content-standards.md](content-standards.md), and cutting two Q&A blocks would take it to
+roughly 220 — thin for a standalone indexable route. **Degrading a page to tidy a minor schema
+overlap is the wrong trade.**
+
+The real fix is to _replace_ them on `/faq/` with genuinely general questions, which is copywriting,
+not schema — roadmap **Sprint 2**. Nothing goes on the `ACCEPTED` list without a reason and a route
+out; it is not a silencer.
 
 **Never state a gated fact in schema.** No warranty term, licence, certification or price that
 [business-facts.md](business-facts.md) has not confirmed.
@@ -148,18 +186,64 @@ Not before — schema should describe substance that exists, never substitute fo
 
 ---
 
-## 7. Article schema
+## 7. Article schema — shipped
 
-`lib/structured-data.ts` has **no Article/BlogPosting builder**, and no editorial route exists. When
-`/guides/` ships (`/new-article`), add a builder rather than inlining, and include `headline`,
-`datePublished`, `dateModified`, `author`, `publisher` → `@id` of the business, and `mainEntityOfPage`.
+`articleJsonLd()` exists in `lib/structured-data.ts` and emits on all four `/guides/{slug}/` routes.
+Hand-written, because the shared kit has no Article builder. Carries `headline`, `description`,
+`inLanguage`, `datePublished`, `dateModified`, `url`, `mainEntityOfPage`, `image`, and both `author`
+and `publisher`.
 
-`author` needs a real named person — see [business-facts.md](business-facts.md) §B. An invented author
-is the same class of problem as an invented testimonial.
+**`author` and `publisher` are the business entity by `@id`**, not a person, because no named person
+is confirmed — [business-facts.md](business-facts.md) §B. **An invented author is the same class of
+problem as an invented testimonial**, and the AEO argument for having one does not change that.
+
+**`dateModified` must reflect a real edit.** Bumping it to look fresh fabricates a freshness signal.
 
 ---
 
-## 8. Verification
+## 8. Solution schema — shipped 2026-08-30
+
+Each `/solutions/{slug}/` emits a `Service` node via `solutionJsonLd()`.
+
+**Why `Service` and not something else.** A solution is the same trade scoped to a property type —
+not a second business (that would be entity spam, §6) and not a `Product` (nothing here is sold as a
+SKU). Six solution `Service` nodes alongside the six service `Service` nodes is **not** duplication:
+they are distinct offerings addressed to distinct buyers, and all twelve point at the same
+`provider` `@id`.
+
+- `name` = the solution's `title` (the search phrase, e.g. "מצלמות אבטחה ומערכת אזעקה לבית פרטי")
+- `serviceType` = the short `name` ("בית פרטי"), so the type reads as a category
+- `areaServed` = the same four `AdministrativeArea` nodes as everywhere else (§5)
+- `provider` = `@id` of the business — never inlined
+
+---
+
+## 9. Hub schema — shipped 2026-08-30
+
+`/services/`, `/solutions/`, `/service-areas/` and `/guides/` each emit `CollectionPage` +
+`ItemList` via `collectionPageJsonLd()`, alongside their existing `BreadcrumbList`.
+
+Purely structural: it states what a hub lists and in what order. **Every item is a page that already
+exists**, so nothing here can assert a fact the site does not already make.
+
+Two rules learned building it:
+
+1. **`about` points at `@id` `…/#business`**, which resolves because `app/layout.tsx` emits the
+   business node on every page. An `@id` reference that nothing defines is worse than omitting the
+   property — this is why there is **no `isPartOf`**: there is no `WebSite` node in this graph, and
+   a stub one would be a dangling reference dressed up as completeness.
+2. **List canonical URLs only.** The `/services/` list points the flagship at `/construction/`, not
+   at `/services/construction-guidance/`, which canonicalises away and is excluded from the sitemap.
+
+Verify no item dangles:
+
+```bash
+node -e "const fs=require('fs');let bad=0;for(const h of ['services','solutions','service-areas','guides']){const n=(fs.readFileSync('out/'+h+'/index.html','utf8').match(/<script type=\"application\/ld\+json\">([\s\S]*?)<\/script>/g)||[]).map(s=>JSON.parse(s.replace(/^<script[^>]*>/,'').replace(/<\/script>$/,''))).find(o=>o['@type']==='CollectionPage');for(const i of n.mainEntity.itemListElement)if(!fs.existsSync('out'+i.url.replace('https://visionsecurity.co.il','')+'index.html')){bad++;console.log('DANGLING '+i.url)}}console.log(bad+' dangling')"
+```
+
+---
+
+## 10. Verification
 
 ```bash
 # every page carries JSON-LD

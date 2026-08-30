@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { solutions } from "@/data/solutions";
-import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
@@ -80,6 +80,18 @@ export default function SolutionsPage() {
       </section>
 
       <LeadCaptureSection />
+      <JsonLd
+        data={collectionPageJsonLd({
+          name: "פתרונות אבטחה לפי סוג נכס",
+          description:
+            "ששת סוגי הנכסים שוויז'ן סקיוריטי מאבטחת — בית פרטי, עסק וחנות, בניין מגורים, משרדים, אתר בנייה ומחסן ותעשייה.",
+          path: "/solutions",
+          items: solutions.map((solution) => ({
+            name: solution.title,
+            path: `/solutions/${solution.slug}`,
+          })),
+        })}
+      />
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
     </>
   );

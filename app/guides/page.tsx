@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, BookOpen, CalendarDays } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { formatGuideDate, guides } from "@/data/guides";
-import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
@@ -81,6 +81,18 @@ export default function GuidesPage() {
       </section>
 
       <LeadCaptureSection />
+      <JsonLd
+        data={collectionPageJsonLd({
+          name: "מדריכים",
+          description:
+            "מדריכים מעשיים על אבטחה לבית, לעסק ולבניין — מה משפיע על המחיר, חוטי מול אלחוטי, תשתית בבנייה ובקרת כניסה לוועד בית.",
+          path: "/guides",
+          items: guides.map((guide) => ({
+            name: guide.title,
+            path: `/guides/${guide.slug}`,
+          })),
+        })}
+      />
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
     </>
   );

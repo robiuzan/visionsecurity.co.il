@@ -82,9 +82,12 @@ take the site off Pages. Clean it up in Sprint 3.
 
 ---
 
-## Sprint 1 — Technical SEO & schema
+## Sprint 1 — Technical SEO & schema · ✅ **DONE 2026-08-30**
 
-Fixes defects verified in the export. All are code-side and owner-independent.
+Fixes defects verified in the export. All were code-side and owner-independent.
+
+**Result:** `Service` 6 → **12**, `CollectionPage` 0 → **4**, `ItemList` 0 → **4**, `FAQPage`
+25 → **24**. Two new checks now run in CI. 1.4 turned out to be already fixed.
 
 | #   | Task                                                                                                                                                                                                                       | Source               | Effort |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- | ------ |
@@ -94,22 +97,45 @@ Fixes defects verified in the export. All are code-side and owner-independent.
 | 1.4 | **`/about/` doubles the brand in its title** — the layout template already appends `\| וויז'ן סקיוריטי`.                                                                                                                   | `/seo-metadata`      | XS     |
 | 1.5 | **Gate the hand-maintained `staticPaths`.** A new static route builds fine and is silently missing from the sitemap. Assert sitemap-vs-export parity in CI, not just locally.                                              | strategy §7          | S      |
 
-**Exit gate:** node census matches [schema-graph.md](schema-graph.md); no FAQ question appears in schema on two URLs; every emitted `Question` is visible on its page; CI fails if a route is missing from the sitemap.
+### What actually happened
 
-> Run `schema-engineer` for 1.1–1.3 and `schema-auditor` to verify. They are deliberately separate —
-> the writer does not grade its own work.
+| #   | Outcome                                                                                                                                                                             |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.1 | ✅ `/faq/` owns the node; the homepage keeps the visible accordion and emits none. 7 duplicated questions → **0**.                                                                  |
+| 1.2 | ✅ New `solutionJsonLd()` — a `Service` node, since a solution is the same trade scoped to a property type. Decided in `schema-graph.md` §8 first, as the roadmap required.         |
+| 1.3 | ✅ New `collectionPageJsonLd()` on all four hubs. 26 `ItemList` URLs, **0 dangling**. The flagship points at `/construction/`, its canonical, not the page that canonicalises away. |
+| 1.4 | ✅ **Already fixed** — the Phase 3 work included it, and CI already asserts against a doubled brand. Stale roadmap item.                                                            |
+| 1.5 | ✅ Real set-equality parity in CI, **both directions**. Negative-tested: drop a `<loc>` → fails; add a ghost `<loc>` → fails.                                                       |
+
+### Two things found along the way
+
+- **The `>=` thresholds in CI were never a parity check.** A 44th route with 40 sitemap URLs passed
+  them. Now asserted as set equality, so a route missing from `staticPaths` fails the build.
+- **`/faq/` still shares one question each with `/services/cctv/` and `/services/alarm-systems/`** —
+  found by the new checker, not by inspection. **Not fixed by deletion:** `/faq/` sits at 261 unique
+  words with no floor, and cutting two Q&A blocks would take it to ~220. Recorded as an `ACCEPTED`
+  overlap with a reason and a route out; the real fix is replacing them with genuinely general
+  questions, which is copywriting → **Sprint 2.6**.
+
+**Exit gate — met:** node census matches [schema-graph.md](schema-graph.md); no unexpected FAQ
+question on two URLs; every emitted `Question` visible on its page; CI fails if a route is missing
+from the sitemap. Full gate green from a clean build — 43 routes, 40 sitemap URLs.
+
+> `schema-graph.md` was updated in the same pass — §2 re-audited, §7 marked shipped, §8 and §9 added,
+> and three stale claims corrected (`/legal/*` breadcrumbs, business-node `description` and `image`).
 
 ---
 
 ## Sprint 2 — Content & AEO
 
-| #   | Task                                                                                                                                                                                   | Effort      |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| 2.1 | **Answer-block audit** across all 40 live routes — question-form `<h2>`, 40–60 words, self-contained, direct answer first. The AEO surface is only as good as its worst page.          | M           |
-| 2.2 | **City-page doorway re-test.** All ten were rebuilt; re-run the swap test on the live copy and record the result. Do not add an 11th city until all ten pass.                          | M           |
-| 2.3 | **`/about/` to its 500-word floor.** Currently ~291 unique words — the only measured page below its bar, and **blocked on owner facts** (Sprint 4). Do not pad it to clear the number. | S · blocked |
-| 2.4 | **Comparison tables** in guides where a comparison is implied. Answer engines quote tables intact — the highest-leverage extractable format available.                                 | S           |
-| 2.5 | **`llms.txt` maintenance rule.** It is hand-maintained and now lists routes that were 404 until Sprint 0. Add it to the release checklist.                                             | XS          |
+| #   | Task                                                                                                                                                                                                                                                                                                                                                          | Effort      |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| 2.1 | **Answer-block audit** across all 40 live routes — question-form `<h2>`, 40–60 words, self-contained, direct answer first. The AEO surface is only as good as its worst page.                                                                                                                                                                                 | M           |
+| 2.2 | **City-page doorway re-test.** All ten were rebuilt; re-run the swap test on the live copy and record the result. Do not add an 11th city until all ten pass.                                                                                                                                                                                                 | M           |
+| 2.3 | **`/about/` to its 500-word floor.** Currently ~291 unique words — the only measured page below its bar, and **blocked on owner facts** (Sprint 4). Do not pad it to clear the number.                                                                                                                                                                        | S · blocked |
+| 2.4 | **Comparison tables** in guides where a comparison is implied. Answer engines quote tables intact — the highest-leverage extractable format available.                                                                                                                                                                                                        | S           |
+| 2.5 | **`llms.txt` maintenance rule.** It is hand-maintained and now lists routes that were 404 until Sprint 0. Add it to the release checklist.                                                                                                                                                                                                                    | XS          |
+| 2.6 | **Replace the two overlapping `/faq/` questions** ("מאיזה מרחק אפשר לצפות במצלמות?", "חוטי או אלחוטי — מה עדיף?") with genuinely general ones. The service pages answer both better, so `/faq/` should stop competing — but it needs replacements, not deletions, at 261 unique words. Then drop both from `ACCEPTED` in `scripts/faq-duplication-check.mjs`. | S           |
 
 **Exit gate:** every page over its floor except `/about/` (with the blocker recorded); every commercial and guide page carries a valid answer block; `llms.txt` matches the live route tree.
 

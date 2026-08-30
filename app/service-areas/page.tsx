@@ -4,7 +4,7 @@ import { MapPin } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { cities } from "@/data/cities";
 import { SITE } from "@/lib/site";
-import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -104,6 +104,17 @@ export default function ServiceAreasPage() {
       </section>
 
       <LeadCaptureSection />
+      <JsonLd
+        data={collectionPageJsonLd({
+          name: "אזורי שירות",
+          description: `הערים שבהן וויז'ן סקיוריטי מתקינה מערכות אבטחה — ${SITE.coverageLine}.`,
+          path: "/service-areas",
+          items: cities.map((city) => ({
+            name: city.name,
+            path: `/service-areas/${city.slug}`,
+          })),
+        })}
+      />
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
     </>
   );

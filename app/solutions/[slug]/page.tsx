@@ -7,7 +7,7 @@ import { getSolutionBySlug, solutions } from "@/data/solutions";
 import { getServiceBySlug } from "@/data/services";
 import { getCityBySlug } from "@/data/cities";
 import { SITE, TEL_HREF } from "@/lib/site";
-import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/structured-data";
+import { breadcrumbJsonLd, faqPageJsonLd, solutionJsonLd } from "@/lib/structured-data";
 import type { City, Service } from "@/lib/types";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
@@ -198,6 +198,7 @@ export default function SolutionPage({ params }: SolutionPageProps) {
       )}
 
       <LeadCaptureSection />
+      <JsonLd data={solutionJsonLd(solution)} />
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
       {solution.faqs.length > 0 && <JsonLd data={faqPageJsonLd(solution.faqs)} />}
     </>

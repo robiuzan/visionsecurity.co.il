@@ -60,6 +60,26 @@ jobs:
           test "$routes" -ge 43 || { echo "::error::expected >=43 emitted routes, got $routes"; exit 1; }
           test "$urls" -ge 40 || { echo "::error::expected >=40 sitemap URLs, got $urls"; exit 1; }
 
+          # SITEMAP PARITY. The counts above are only floors — a 44th route with 40
+          # sitemap URLs still passes them. app/sitemap.ts's staticPaths array is
+          # hand-maintained, so a new static route builds fine and is silently absent
+          # from the sitemap. This asserts set equality in BOTH directions.
+          exclude='^/404/$|^/contact/thank-you/$|^/services/construction-guidance/$'
+          sitemap_routes=$(find out -name index.html | sed 's|^out||; s|index\.html$||' \
+            | grep -Ev "$exclude" | sort -u)
+          sitemap_locs=$(grep -o '<loc>[^<]*</loc>' out/sitemap.xml \
+            | sed 's|<loc>https://visionsecurity.co.il||; s|</loc>||' | sort -u)
+          missing=$(comm -23 <(printf '%s\n' "$sitemap_routes") <(printf '%s\n' "$sitemap_locs"))
+          extra=$(comm -13 <(printf '%s\n' "$sitemap_routes") <(printf '%s\n' "$sitemap_locs"))
+          if [ -n "$missing" ]; then
+            printf '::error::emitted but missing from sitemap.xml (add it to staticPaths): %s\n' $missing
+          fi
+          if [ -n "$extra" ]; then
+            printf '::error::in sitemap.xml but never emitted: %s\n' $extra
+          fi
+          [ -z "$missing" ] && [ -z "$extra" ] || exit 1
+          echo "sitemap parity OK ($(printf '%s\n' "$sitemap_routes" | wc -l) indexable routes)"
+
           # app/layout.tsx applies "%s | וויז'ן סקיוריטי". A page that names the brand in its
           # own title gets it twice — /about/ did exactly this.
           if grep -rl "וויז'ן סקיוריטי | וויז'ן סקיוריטי" out --include=index.html; then
@@ -93,3 +113,8 @@ jobs:
           if grep -rl 'aggregateRating\|"@type": *"Review"' out --include=index.html | grep -q .; then
             echo "::error::Review/AggregateRating present — must be sourced, see /schema-structured-data"; exit 1
           fi
+
+      # Marking up the same Q&A on two URLs asks Google to treat one answer as belonging
+      # to two pages. /  and /faq/ shipped all 7 questions twice until 2026-08-30.
+      - name: FAQ duplication check
+        run: node scripts/faq-duplication-check.mjs

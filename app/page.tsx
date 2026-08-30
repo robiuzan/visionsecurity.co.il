@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { faqs } from "@/data/faqs";
-import { faqPageJsonLd } from "@/lib/structured-data";
-import { JsonLd } from "@/components/ui/JsonLd";
 import { Hero } from "@/components/sections/Hero";
 import { TrustBar } from "@/components/sections/TrustBar";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
@@ -37,7 +35,12 @@ export default function HomePage() {
       />
       <ServiceAreas />
       <LeadCaptureSection />
-      <JsonLd data={faqPageJsonLd(faqs)} />
+      {/*
+       * No FAQPage node here on purpose. /faq/ renders this same `faqs` array and owns
+       * the markup; emitting it on both URLs put all 7 questions into the graph twice
+       * (schema-graph.md §4: never emit the same FAQ set on two URLs). The accordion
+       * above stays — the visible content is good, only the duplicate node is the problem.
+       */}
     </>
   );
 }
