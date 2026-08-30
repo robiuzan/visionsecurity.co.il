@@ -46,8 +46,15 @@ link into the relevant service converts better and ranks better.
 
 - **Every page carries at least one call CTA above the fold.** No exceptions.
 - **Every page carries a WhatsApp CTA reachable without scrolling to the footer.** `StickyContact`
-  handles this below `lg` — it is `lg:hidden`, so **on desktop there is no persistent WhatsApp
-  affordance at all.** That is a real hole; desktop templates must place one explicitly.
+  serves both breakpoints: the two-up bottom bar below `lg`, and — since 2026-08-30 — a floating
+  56px button on `lg` and up, positioned `end-6 bottom-6` (bottom-left under RTL) so it clears the
+  content column. Before that, desktop had **no persistent WhatsApp affordance at all**; the only
+  ones were in the footer and the lead section, both a scroll away. Verify after any chrome change:
+
+  ```bash
+  echo "$(grep -rl 'data-cta="desktop-whatsapp"' out --include=index.html | wc -l) / $(find out -name index.html | wc -l)"
+  ```
+
 - **Every `tel:` and `wa.me` link carries a `data-cta` attribute.** No exceptions — an untagged CTA
   is an unmeasurable one. See [data-tracking-infrastructure.md](data-tracking-infrastructure.md) §4
   for the naming contract.
@@ -192,9 +199,27 @@ upgrade-insecure-requests;
 2. **`script-src` cannot be locked down beyond this** while GTM can inject arbitrary tags. A container
    with a Custom HTML tag will violate any tighter policy. This is a real cost of using GTM and it is
    the owner's trade-off to make.
-3. **`style-src 'unsafe-inline'` is required** by framer-motion, which animates via inline styles.
-   Removing framer-motion (backlog §10.2) would also remove this concession — a security argument for
-   a performance change.
+3. **`style-src 'unsafe-inline'` is required, and framer-motion was never the reason.** This file
+   previously claimed removing framer-motion would remove the concession. **That was wrong**, and it
+   was checked when framer-motion actually came out on 2026-08-30: the export still carries **362
+   elements with a `style` attribute**, from four independent sources —
+
+   | Source                  | Occurrences | What                             |
+   | ----------------------- | ----------- | -------------------------------- |
+   | `EmailOff`              | 170         | `display:contents`               |
+   | `Reveal`                | ~130        | `transition-delay`               |
+   | GTM `<noscript>` iframe | 43          | `display:none;visibility:hidden` |
+   | `BeforeAfterSlider`     | 2 per use   | width / inset offset             |
+
+   Verify before assuming any refactor removes it:
+
+   ```bash
+   grep -rho 'style="[^"]*"' out --include=index.html | sort | uniq -c | sort -rn | head
+   ```
+
+   If the concession is ever genuinely worth removing, `style-src-attr 'unsafe-inline'` with a
+   hashed `style-src` is the narrower form — it permits attributes while still governing `<style>`
+   elements.
 
 ## 10. Form security
 

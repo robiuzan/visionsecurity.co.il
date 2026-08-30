@@ -19,7 +19,6 @@
   "dependencies": {
     "@ishub/site-kit": "file:vendor/ishub-site-kit-0.0.0.tgz",
     "clsx": "^2.1.1",
-    "framer-motion": "^11.11.9",
     "lucide-react": "^0.454.0",
     "next": "^14.2.15",
     "react": "^18.3.1",

@@ -45,6 +45,27 @@ body text, **3:1** large text (≥18.66px bold / ≥24px) and non-text UI.
 | slate-400 #94a3b8    | white        | **2.56:1**  | ❌   | ❌    | ❌  |
 | red-600 #dc2626      | white        | **4.83:1**  | ✅   | ✅    | ✅  |
 
+### Composite backgrounds — audited 2026-08-30
+
+A flat-token table is not enough: several components put `text-accent` on a **translucent layer over
+navy**, and those have to be composited before they can be judged. All measured, all passing:
+
+| Foreground | Background                               | Ratio      | Where                             |
+| ---------- | ---------------------------------------- | ---------- | --------------------------------- |
+| `accent`   | `primary`                                | **6.40:1** | Navbar, Footer, icon squares      |
+| `accent`   | `#07182b` (Hero gradient's darkest stop) | **7.36:1** | `Hero`                            |
+| `accent`   | `bg-accent/15` over `primary`            | **4.88:1** | `FlagshipSpotlight` badge         |
+| `accent`   | `bg-white/10` over `primary`             | **4.75:1** | `LeadCaptureSection` icon circles |
+| `accent`   | `bg-white/5` over `primary`              | **5.56:1** | `FlagshipSpotlight` cards         |
+
+**All 52 `text-accent` usages sit on navy or a navy-derived layer. None is on white.** The lowest is
+4.75:1 — passing AA for body text with modest margin. Backlog §11.1 asked for exactly this audit; it
+is done, and the rule below held everywhere without exception.
+
+> Compositing formula, if you add a new translucent layer:
+> `result = fg × alpha + bg × (1 − alpha)`, per channel, **before** computing the ratio. Judging
+> `text-accent` on `bg-white/10` by the flat `accent`-on-`primary` number would have overstated it.
+
 ### The rules that fall out of this table
 
 1. **`accent` and `accent-alt` are surface colours, never text colours on white.** The site's primary
@@ -62,33 +83,55 @@ body text, **3:1** large text (≥18.66px bold / ≥24px) and non-text UI.
 
 ## 3. Component obligations
 
-| Component           | Obligation                                                                             | Status                                                                                                                             |
-| ------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Skip link           | first focusable, visible on focus, Hebrew label, targets `#main`                       | ✅                                                                                                                                 |
-| `Navbar` dropdown   | keyboard operable, `Escape` closes, focus returns to trigger, `aria-expanded`          | verify                                                                                                                             |
-| `FaqAccordion`      | buttons not divs, `aria-expanded`, `aria-controls`                                     | verify                                                                                                                             |
-| `BeforeAfterSlider` | **keyboard operable** — arrow keys move the divider, `role="slider"` + `aria-valuenow` | ❌ open (backlog §11.3)                                                                                                            |
-| `LeadForm`          | every field labelled; `aria-invalid` + `aria-describedby` + `role="alert"`             | ✅                                                                                                                                 |
-| `LeadForm` honeypot | `aria-hidden="true"` **and** `tabindex="-1"`                                           | ✅                                                                                                                                 |
-| `Reveal`            | must call `useReducedMotion()`                                                         | ✅ verified 2026-08-30 — drops the `y` translation; the opacity fade remains, which is correct (fades are not vestibular triggers) |
-| `StickyContact`     | ≥44px targets, `aria-label` on both actions, height reserved by `<main>`               | ✅                                                                                                                                 |
-| Icons               | decorative → `aria-hidden="true"`; meaningful → accessible name                        | ✅                                                                                                                                 |
+| Component           | Obligation                                                                    | Status                                                                                                                                 |
+| ------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Skip link           | first focusable, visible on focus, Hebrew label, targets `#main`              | ✅                                                                                                                                     |
+| `Navbar` dropdown   | keyboard operable, `Escape` closes, focus returns to trigger, `aria-expanded` | verify                                                                                                                                 |
+| `FaqAccordion`      | buttons not divs, `aria-expanded`, `aria-controls`                            | verify                                                                                                                                 |
+| `BeforeAfterSlider` | keyboard operable, **visible focus**, meaningful announced value              | ✅ 2026-08-30 — see the correction below                                                                                               |
+| `LeadForm`          | every field labelled; `aria-invalid` + `aria-describedby` + `role="alert"`    | ✅                                                                                                                                     |
+| `LeadForm` honeypot | `aria-hidden="true"` **and** `tabindex="-1"`                                  | ✅                                                                                                                                     |
+| `Reveal`            | animation must honour `prefers-reduced-motion`                                | ✅ CSS transition since 2026-08-30 — the global block in `globals.css` now genuinely covers it, plus an explicit `[data-reveal]` reset |
+| `StickyContact`     | ≥44px targets, `aria-label` on both actions, height reserved by `<main>`      | ✅                                                                                                                                     |
+| Icons               | decorative → `aria-hidden="true"`; meaningful → accessible name               | ✅                                                                                                                                     |
 
-### The reduced-motion trap
+### `BeforeAfterSlider` — the defect was real, the diagnosis was not
 
-`app/globals.css` has a global `prefers-reduced-motion` block. **It cannot reach framer-motion**,
-which animates through inline JS styles that the CSS rule does not touch.
+Backlog §11.3 recorded this as _"a drag-only control is a 2.1.1 failure — must be keyboard operable."_
+**That was wrong.** The component was always a native `<input type="range">`, which is keyboard
+operable for free — arrows, Home/End, PageUp/PageDown — and needs no ARIA slider pattern.
 
-> The CSS block creates a **false sense of coverage**. Any component using framer-motion must call
-> `useReducedMotion()` itself and skip the animation.
+The actual defects, found on inspection 2026-08-30:
 
-`Reveal` **does** call it (verified 2026-08-30), so the site is currently conformant. But the rule
-holds for every future framer-motion component, and it is one that is easy to forget.
+| Real issue                                                                                                                                                                | WCAG      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| `appearance-none` stripped the native thumb **and the browser's focus ring**, with no `focus-visible:` replacement — the only interactive element on the site without one | **2.4.7** |
+| The visible hint read `גררו להשוואה` — "drag to compare" — instructing keyboard users to do the one thing they cannot                                                     | 3.3.2     |
+| A bare `aria-label` on a range announces "50", which means nothing                                                                                                        | 4.1.2     |
 
-Replacing `Reveal` with a CSS animation would remove the trap entirely — the global CSS block would
-then genuinely cover it — and takes ~53 KB gzip off every route. See
-[performance-guidelines.md](performance-guidelines.md) §6. That is now a **performance** change with
-an accessibility-robustness bonus, not a defect fix.
+Fixed by removing `appearance-none` (restoring the native thumb and focus ring, with
+`accent-secondary` still colouring the control), adding an explicit `focus-visible:` ring to match
+every other control, rewording the hint to `גררו או השתמשו במקשי החיצים`, and adding `aria-valuetext`
+that announces the actual split.
+
+> **The lesson:** "not keyboard operable" and "no visible focus" look identical in a written audit and
+> are completely different defects. Open the component before fixing what a backlog row claims.
+
+### The reduced-motion trap — closed 2026-08-30
+
+`app/globals.css` has a global `prefers-reduced-motion` block. **A CSS rule cannot reach an animation
+driven by inline JS styles**, which is how framer-motion worked. For as long as `Reveal` used it, that
+block created a **false sense of coverage**: it looked like site-wide protection and covered nothing
+in the one component that animated.
+
+**Resolved by removing framer-motion.** `Reveal` is now a CSS transition toggled by
+`IntersectionObserver`, so the global block genuinely applies, and `globals.css` adds an explicit
+`[data-reveal] { opacity: 1 !important; transform: none !important }` reset under the same media
+query so no element can be left mid-transition.
+
+> **The rule that survives:** a JS-driven animation library must opt into `prefers-reduced-motion`
+> itself, and nothing in CSS will tell you when it hasn't. That is a standing argument against adding
+> one back — see [performance-guidelines.md](performance-guidelines.md) §6.
 
 ## 4. ARIA doctrine
 
@@ -258,7 +301,7 @@ crawl waste.
 - [ ] Every new colour pairing computed against its **real** background and passing.
 - [ ] Full keyboard pass on every changed template; focus visible throughout.
 - [ ] Focus order matches visual order under `dir="rtl"`.
-- [ ] Any framer-motion component calls `useReducedMotion()`.
+- [ ] Any animation is a CSS transition/animation, so the global reduced-motion block reaches it. A JS-driven animation library must opt in explicitly — that gap is why framer-motion was removed.
 - [ ] One `<h1>`, no skipped levels, landmarks correct.
 - [ ] Tap targets ≥44px.
 - [ ] Form fields labelled; errors associated and announced.

@@ -165,7 +165,57 @@ route carries a valid answer block; `llms.txt` matches the export.
 
 ---
 
-## Sprint 3 — UX, performance & security
+## Sprint 3 — UX, performance & security · ✅ **DONE 2026-08-30**
+
+**Result:** total JS **1018 → 756 KB** raw (238 KB gzip), framer-motion removed entirely, CSP shipped
+`Report-Only`, desktop WhatsApp gap closed, and the `wrangler.jsonc` footgun defused.
+
+### What actually happened
+
+| #     | Outcome                                                                                                                                                                                                                                                                                                             |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 3.1   | ✅ Fixed — **but the backlog's diagnosis was wrong.** It is a native `<input type="range">` and always was keyboard operable. The real defect was `appearance-none` stripping the focus ring with no replacement (**2.4.7**, not 2.1.1), a hint reading "drag to compare", and a bare `aria-label` announcing "50". |
+| 3.2   | ✅ Floating 56px WhatsApp button on `lg`+, `end-6 bottom-6` (bottom-left under RTL). Present on **43/43** pages. Navbar's phone CTA stays the primary desktop action.                                                                                                                                               |
+| 3.3   | ✅ CSP shipped **Report-Only** with a real `sha256` for the inline GTM bootstrap, identical across all 43 pages. CI now asserts the hash still matches the shipped script — a stale hash silently kills analytics once enforced.                                                                                    |
+| 3.4   | ✅ framer-motion removed; `Reveal` is now `IntersectionObserver` + a CSS transition. **262 KB raw off the JS total.**                                                                                                                                                                                               |
+| 3.5   | 📋 Measured and reframed — see below. No change made; the remaining choice is a design call.                                                                                                                                                                                                                        |
+| §14.4 | ✅ `wrangler.jsonc` converted from a Workers config to a valid Pages config. Removes the deploy warning **and** makes a bare `wrangler deploy` refuse instead of pushing the site off Pages.                                                                                                                        |
+
+### Three claims corrected by measuring
+
+This sprint's main value was arguably in what it disproved:
+
+1. **framer-motion was not the largest chunk.** That chunk is **react-dom** (168.8 KB / 52.5 KB gzip)
+   and it is still there. The claim came from backlog §10.2 and I repeated it in
+   `performance-guidelines.md` without checking the chunk's contents. framer-motion's real cost was
+   ~262 KB raw spread across route chunks.
+2. **Removing framer-motion did not free `style-src 'unsafe-inline'`.** The export still carries
+   **362 elements with a `style` attribute** from four independent sources — `EmailOff` (170×),
+   `Reveal`, the GTM `<noscript>` iframe, and `BeforeAfterSlider`. The CSP concession was never
+   framer-motion's to remove.
+3. **Fonts are ~85 KB on the wire, not 228 KB.** Rubik alone ships **58.5 KB of Arabic and Cyrillic**
+   that a Hebrew site never fetches — `unicode-range` gates them. And "drop Rubik to the weights
+   actually used" is impossible: both are **variable** fonts, so every weight is already free.
+
+### The real font finding — and it is still open
+
+```bash
+grep -c 'as="font"' out/index.html   # → 0
+```
+
+**No font is preloaded on any page**, so the critical path is HTML → CSS → font: a full extra round
+trip before Hebrew glyphs paint. That is a bigger lever than the choice of families, and it is **not**
+a one-line fix — `next/font` skips auto-preload when a font is consumed as a CSS variable rather than
+via `.className`, and the filenames are content-hashed, so a hand-written `<link rel="preload">` would
+break silently on the next build. **Do not hardcode the paths.** Carried into Sprint 4.
+
+**Exit gate — met:** the one open WCAG defect closed and the accessibility statement is true again;
+every §3 budget met from a clean build; CSP report-only shipped with a verified hash. Full gate green
+— 43 routes, 40 sitemap URLs.
+
+---
+
+## Sprint 3 — original plan
 
 | #   | Task                                                                                                                                                                                                                                                                              | Effort |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |

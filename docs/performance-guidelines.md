@@ -14,17 +14,17 @@ following it wastes effort on a non-problem.
 
 Measured composition, 2026-08-26:
 
-| What                 | Measured                                                     |
-| -------------------- | ------------------------------------------------------------ |
-| `out/` total         | 8.3 MB (43 routes)                                           |
-| **Webfonts**         | **228 KB across 11 `woff2`** — Rubik + Heebo, Hebrew + Latin |
-| Total JS emitted     | 1018 KB across all chunks                                    |
-| Largest single chunk | 168.8 KB raw → **53.6 KB gzip** (framer-motion)              |
-| Total CSS            | 48 KB                                                        |
-| Homepage HTML        | 242.6 KB raw → **27.9 KB gzip**                              |
-| Service page HTML    | 134.2 KB raw                                                 |
-| Guide HTML           | 119–124 KB raw                                               |
-| Per-route JS delta   | ~219 B                                                       |
+| What                 | Measured                                                       |
+| -------------------- | -------------------------------------------------------------- |
+| `out/` total         | 8.3 MB (43 routes)                                             |
+| **Webfonts**         | **228 KB across 11 `woff2`** — Rubik + Heebo, Hebrew + Latin   |
+| Total JS emitted     | **756 KB raw / 238 KB gzip** (was 1018 KB before 2026-08-30)   |
+| Largest single chunk | 168.8 KB raw → **52.5 KB gzip** — **react-dom**, not removable |
+| Total CSS            | 48 KB                                                          |
+| Homepage HTML        | 242.6 KB raw → **27.9 KB gzip**                                |
+| Service page HTML    | 134.2 KB raw                                                   |
+| Guide HTML           | 119–124 KB raw                                                 |
+| Per-route JS delta   | ~219 B                                                         |
 
 **Homepage HTML breakdown** — worth knowing before anyone panics at 242 KB:
 
@@ -40,8 +40,8 @@ two real levers on HTML weight are **the RSC payload** (a function of how much s
 output the page produces) and **inline SVG duplication** (the same lucide icon serialised once per
 occurrence), not the copy.
 
-**The three real costs, ranked:** fonts → framer-motion → inline SVG duplication. Everything else is
-noise.
+**The real costs, ranked (post-2026-08-30):** fonts → react-dom → inline SVG duplication. Fonts are now
+the only one of the three that is actually reducible. Everything else is noise.
 
 ---
 
@@ -66,13 +66,14 @@ become available. That is why §4 matters more than anything else in this file.
 
 **A build that breaks any of these does not ship** without an explicit, recorded decision.
 
-| Budget                       | Limit      | Measured 2026-08-26  | Headroom |
+| Budget                       | Limit      | Measured 2026-08-30  | Headroom |
 | ---------------------------- | ---------- | -------------------- | -------- |
 | Total webfont bytes          | **250 KB** | 228 KB               | 22 KB    |
 | Webfont files                | **12**     | 11                   | 1        |
-| Largest JS chunk (gzip)      | **60 KB**  | 53.6 KB              | 6.4 KB   |
-| Largest JS chunk (raw)       | **200 KB** | 168.8 KB             | 31 KB    |
-| Total JS emitted             | **1.2 MB** | 1018 KB              | ~200 KB  |
+| Largest JS chunk (gzip)      | **60 KB**  | 52.5 KB (react-dom)  | 7.5 KB   |
+| Largest JS chunk (raw)       | **200 KB** | 168.8 KB (react-dom) | 31 KB    |
+| Total JS emitted (raw)       | **1.2 MB** | **756 KB**           | ~470 KB  |
+| Total JS emitted (gzip)      | **300 KB** | **238 KB**           | 62 KB    |
 | Total CSS                    | **60 KB**  | 48 KB                | 12 KB    |
 | HTML per route (gzip)        | **40 KB**  | 27.9 KB (worst)      | 12 KB    |
 | HTML per route (raw)         | **300 KB** | 242.6 KB (worst)     | 57 KB    |
@@ -81,35 +82,85 @@ become available. That is why §4 matters more than anything else in this file.
 | Blocking requests before FCP | **0**      | 0                    | —        |
 | `out/` total                 | **12 MB**  | 8.3 MB               | 3.7 MB   |
 
-**The headroom column is the point.** Several budgets are within 10% of their limit. Adding one more
-font weight, or one more animation library, breaks them. Check before adding, not after.
+**The headroom column is the point.** Fonts and the largest chunk are both within 10% of their limit,
+and **neither is comfortably reducible** — the chunk is react-dom, and the fonts are a design
+decision (§4). Adding one more font weight, or one more animation library, breaks them. Check before
+adding, not after.
+
+> The JS budgets gained real headroom on 2026-08-30 when framer-motion was removed (1018 → 756 KB
+> raw). **Do not spend it on another library** — that is exactly how a site gets slow one reasonable
+> 20 KB decision at a time.
 
 ---
 
-## 4. Font policy — the dominant cost
+## 4. Font policy
 
-228 KB across 11 files is **the single largest byte cost on the site** and the most likely LCP driver.
-Two families (Rubik for headings, Heebo for body), each with Hebrew **and** Latin subsets.
+**Two earlier claims in this file were wrong. Both were corrected on 2026-08-30 by reading the
+emitted `@font-face` rules instead of the directory listing.**
+
+### What actually ships
+
+11 `woff2` files, 228 KB **on disk**. That is not the wire cost. Per family and subset:
+
+| Family    | Subset           | Size        | Fetched on a Hebrew page? |
+| --------- | ---------------- | ----------- | ------------------------- |
+| **Rubik** | latin            | 34.5 KB     | yes                       |
+| Rubik     | **arabic**       | **31.7 KB** | **never**                 |
+| Rubik     | latin-ext        | 18.8 KB     | rarely                    |
+| Rubik     | **cyrillic**     | **14.8 KB** | **never**                 |
+| Rubik     | **cyrillic-ext** | **12.0 KB** | **never**                 |
+| Rubik     | hebrew           | 9.1 KB      | yes                       |
+| **Heebo** | latin            | 29.4 KB     | yes                       |
+| Heebo     | symbols/marks    | 23.2 KB     | rarely                    |
+| Heebo     | latin-ext        | 14.4 KB     | rarely                    |
+| Heebo     | symbols          | 13.9 KB     | rarely                    |
+| Heebo     | hebrew           | 11.7 KB     | yes                       |
+
+**Rubik alone carries 58.5 KB of Arabic and Cyrillic** that this site will never render. Those files
+sit in `out/` but are gated by `unicode-range` and **never downloaded**, so they inflate the 8.3 MB
+export figure and nothing else.
+
+> ❌ **Correction 1:** _"228 KB is the dominant byte cost and the likely LCP driver."_ The realistic
+> wire cost for a Hebrew page is **~85 KB** — Rubik hebrew+latin (43.6) plus Heebo hebrew+latin
+> (41.1). Judging font cost from `du` on the media directory overstates it by 2.7×.
+>
+> ❌ **Correction 2:** _"Drop Rubik to the weights actually used."_ **Not possible, and not needed.**
+> Both are **variable** fonts — the CSS reports `font-weight: 300 900` (Rubik) and `100 900` (Heebo).
+> Every weight is already free inside one file per subset. There are no unused weights to cut.
+
+### The real finding: nothing is preloaded
+
+```bash
+grep -c 'as="font"' out/index.html   # → 0
+```
+
+**Zero fonts are preloaded on any page.** They are discovered only after the stylesheet parses, which
+puts the critical path at HTML → CSS → font — a full extra round trip before Hebrew glyphs can paint.
+With `display: swap` that means a visible FOUT and a late swap, which is both the LCP tail and a CLS
+contributor.
+
+**This is the highest-value remaining font work — larger than the choice of families.** It is not a
+one-line fix: `next/font` skips automatic preloading when a font is consumed as a CSS variable
+(`variable:`) rather than through `.className`, which is exactly how `lib/fonts.ts` wires it. And the
+filenames are content-hashed, so a hand-written `<link rel="preload">` would break silently on the
+next build. **Do not hardcode the paths.** Investigate the `next/font` route first.
 
 ### Rules
 
 1. **No third font family.** Two is already one more than this site needs.
-2. **No additional weights** without removing one. Every weight × subset is another file.
-3. **`display: swap` stays.** FOUT is correct here: Hebrew text rendering in a fallback and then
-   swapping beats an invisible heading. It costs a small CLS, which §5 addresses.
-4. **`next/font` self-hosts** — no request to `fonts.gstatic.com`, no third-party origin, no
-   `preconnect` needed. Do not "optimise" this back into a Google Fonts `<link>`.
-5. Keep the `latin` subset. Brand names, model numbers and the phone number all need it.
+2. **`display: swap` stays.** Hebrew text in a fallback then swapping beats an invisible heading.
+3. **`next/font` self-hosts** — no `fonts.gstatic.com`, no third-party origin. Do not "optimise" this
+   back into a Google Fonts `<link>`.
+4. Keep the `latin` subset. Brand names, model numbers and the phone number need it.
+5. **Measure fonts from the `@font-face` rules and their `unicode-range`, never from `du`.** The
+   command is in §11.
 
-### The open question worth testing
+### Still open, and genuinely a design decision
 
-**Do we need two families?** Heebo alone, across both roles, would plausibly halve the font payload
-and remove the largest LCP variable on the site. That is a design decision, not an engineering one —
-but it is the highest-leverage performance change available and it should be tested and measured
-before it is dismissed.
-
-Second option, lower risk: **drop Rubik to the weights actually used in headings.** Audit
-`font-heading` usages, count distinct weights, and cut the rest.
+**Do we need two families?** Dropping to Heebo alone would save roughly **43 KB on the wire** (not the
+114 KB a naive disk reading suggests). That is real but modest, and it costs the heading/body
+distinction the brand currently has. **Owner/design call, not an engineering one** — and it should be
+weighed _after_ the preload question, which is free and larger.
 
 ---
 
@@ -134,28 +185,41 @@ Second option, lower risk: **drop Rubik to the weights actually used in headings
 `"use client"` is added **only** for state, effects, or browser APIs, and only at the leaf. The
 current client-component register is four files — keep it under six:
 
-| Component           | Why client                     | Cost                                    |
-| ------------------- | ------------------------------ | --------------------------------------- |
-| `LeadForm`          | form state, fetch              | justified — it is the conversion target |
-| `Navbar`            | dropdown / mobile menu state   | justified                               |
-| `BeforeAfterSlider` | pointer interaction            | justified where used                    |
-| `Reveal`            | framer-motion scroll animation | **not justified — see below**           |
+| Component           | Why client                   | Cost                                    |
+| ------------------- | ---------------------------- | --------------------------------------- |
+| `LeadForm`          | form state, fetch            | justified — it is the conversion target |
+| `Navbar`            | dropdown / mobile menu state | justified                               |
+| `BeforeAfterSlider` | pointer interaction          | justified where used                    |
+| `Reveal`            | IntersectionObserver         | ~300 B since 2026-08-30 (was 262 KB)    |
 
-### framer-motion is the largest chunk on the site
+### framer-motion — removed 2026-08-30
 
-168.8 KB raw / **53.6 KB gzip**, reaching nearly every route through `Reveal`, to produce a fade-and-rise.
+`Reveal` now uses a CSS transition driven by `IntersectionObserver`, and framer-motion is gone from
+`package.json`. **Total JS fell 1018 KB → 756 KB raw** (238 KB gzip).
 
-That is the entire framer-motion runtime paid on every page for an effect a CSS
-`@keyframes` + `IntersectionObserver` (or `animation-timeline: view()`) reproduces in a few hundred
-bytes — and which would then respect `prefers-reduced-motion` natively, fixing a live accessibility
-defect at the same time (backlog §11.2: the global CSS reduced-motion block **cannot** reach
-framer-motion, which animates via inline JS styles).
+**Two claims this file previously made were wrong, and the correction matters more than the win:**
 
-**Replacing `Reveal` with CSS is the single best performance-per-effort change available**, and it
-pays three ways: ~53 KB gzip off every route, one fewer client component, and it removes the need for
-`style-src 'unsafe-inline'` in the CSP ([ux-cro-security.md](ux-cro-security.md) §9).
+1. ❌ _"framer-motion is the largest chunk on the site (168.8 KB / 53.6 KB gzip)."_ **It was not.**
+   That chunk is **react-dom**, and it is still there at 168.8 KB / 52.5 KB gzip after framer-motion
+   was fully removed. The claim came from backlog §10.2 and was repeated here without being checked
+   against the chunk's contents. framer-motion's real weight was ~262 KB raw spread across route
+   chunks, not concentrated in the shared bundle.
+2. ❌ _"Removing it removes the need for `style-src 'unsafe-inline'`."_ **It does not.** The export
+   carries **362 elements with a `style` attribute** from four independent sources: `EmailOff`
+   (`display:contents`, 170×), `Reveal`'s `transition-delay`, the GTM `<noscript>` iframe, and
+   `BeforeAfterSlider`'s width/offset. The CSP concession was never framer-motion's to remove.
 
-Until then: any component using framer-motion **must** call `useReducedMotion()` itself.
+**What the change did buy, genuinely:** 262 KB raw off the JS total, one dependency gone, and
+`prefers-reduced-motion` that actually applies — the global CSS block could never reach framer-motion's
+inline JS styles, so the old component had to call `useReducedMotion()` itself and remember to. A CSS
+transition is covered with no cooperation.
+
+> **The lesson worth keeping:** a chunk's size was attributed to a library by assumption. Always
+> confirm what is _in_ a chunk before planning work around removing it:
+>
+> ```bash
+> node -e "const s=require('fs').readFileSync(process.argv[1],'utf8');for(const k of ['react-dom','framer','motion','lucide'])console.log(k, s.includes(k))" "$(find out -name '*.js' -exec ls -S {} + | head -1)"
+> ```
 
 ### Rules
 
@@ -242,9 +306,27 @@ Then, from the repo root:
 # Route count
 find out -name index.html | wc -l
 
-# Font payload
+# Font payload — ON DISK. This OVERSTATES the wire cost; see §4.
 find out -name "*.woff2" | wc -l
 du -ch $(find out -name "*.woff2") | tail -1
+
+# Font payload — BY FAMILY AND SUBSET, which is what actually gets fetched.
+# Anything whose unicode-range excludes Hebrew and Latin is never downloaded here.
+node -e "
+const fs=require('fs'),cp=require('child_process');
+const css=cp.execSync('cat out/_next/static/css/*.css',{encoding:'utf8'});
+for(const m of css.matchAll(/@font-face\{([^}]*)\}/g)){
+  const f=m[1];
+  const fam=(f.match(/font-family:\s*'?([^;']+)'?/)||[])[1];
+  const src=(f.match(/url\(([^)]+)\)/)||[])[1];
+  const uni=(f.match(/unicode-range:([^;]+)/)||[])[1]||'all';
+  if(!src) continue;
+  const kb=(fs.statSync('out'+src).size/1024).toFixed(1);
+  console.log(kb.padStart(6)+' KB  '+fam.trim().padEnd(22)+uni.trim().slice(0,44));
+}"
+
+# Are fonts preloaded at all? 0 means an extra round trip before Hebrew paints (§4).
+grep -c 'as="font"' out/index.html
 
 # Total JS, largest chunk raw
 du -ch $(find out -name "*.js") | tail -1

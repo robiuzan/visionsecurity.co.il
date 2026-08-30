@@ -135,3 +135,23 @@ jobs:
       # ten city pages sat under the 40-word floor until 2026-08-30.
       - name: Answer-block check
         run: node scripts/answer-block-check.mjs
+
+      # The CSP hash covers the inline GTM bootstrap, which contains the container id in
+      # its body. Change the id and the hash goes stale — and a stale hash silently blocks
+      # all analytics once the policy is enforced. Assert they still match.
+      - name: CSP hash matches the inline GTM script
+        run: |
+          set -euo pipefail
+          node -e "
+            const fs = require('fs'), crypto = require('crypto');
+            const m = fs.readFileSync('out/index.html','utf8')
+              .match(/<script id=\"gtm-init\"[^>]*>([\s\S]*?)<\/script>/);
+            if (!m) { console.log('no inline GTM script — nothing to check'); process.exit(0); }
+            const actual = 'sha256-' + crypto.createHash('sha256').update(m[1],'utf8').digest('base64');
+            const policy = (fs.readFileSync('out/_headers','utf8').match(/'(sha256-[^']+)'/) || [])[1];
+            if (actual !== policy) {
+              console.error('::error::CSP hash is stale. script=' + actual + ' policy=' + policy);
+              process.exit(1);
+            }
+            console.log('CSP hash matches: ' + actual);
+          "

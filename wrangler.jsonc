@@ -1,10 +1,21 @@
 {
-  // Cloudflare Workers static-assets config — serves the Next.js static export.
-  // `npm run build` produces ./out; `npx wrangler deploy` uploads it as assets.
+  // Cloudflare PAGES config. Production is Cloudflare Pages (project `visionsecurity`),
+  // deployed by direct upload — `wrangler pages deploy ./out`, driven by
+  // ops/deploy-site.ps1 in the "Israeli services sites" hub. See CLAUDE.md §10.
+  //
+  // This file used to declare a Workers static-assets deployment, left over from the
+  // 2026-08-02 fleet migration off Workers. Two things were wrong with that:
+  //
+  //   1. Every `wrangler pages deploy` printed a warning and ignored the file, because a
+  //      Pages config requires `pages_build_output_dir`. Confirmed live in the 2026-08-30
+  //      deploy log.
+  //   2. Worse, it made a bare `npx wrangler deploy` look valid — which would have pushed
+  //      the site to Workers and taken it OFF Pages, silently, while apex and www still
+  //      pointed at visionsecurity.pages.dev.
+  //
+  // Declaring `pages_build_output_dir` fixes both: the warning is gone, and `wrangler
+  // deploy` now refuses and points at `wrangler pages deploy` instead of doing damage.
   "name": "visionsecurity",
   "compatibility_date": "2024-11-01",
-  "assets": {
-    "directory": "./out",
-    "not_found_handling": "404-page",
-  },
+  "pages_build_output_dir": "./out",
 }

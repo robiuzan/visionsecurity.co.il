@@ -1,11 +1,52 @@
 # Cloudflare Pages headers (copied into ./out at build).
 # Conservative security headers + long-cache for immutable build assets.
+#
+# NOTE: HSTS is NOT here. It is applied by the Cloudflare ZONE
+# (Strict-Transport-Security: max-age=15552000). Never report a header missing because it
+# is absent from this file — verify on the wire:
+#   curl -sSI https://visionsecurity.co.il/ | sort
 
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-yv5DS78/cWzWyS6Hn67Y79tZksjVm2/M+z3ngRIxSE8=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://imgquarry.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self' https://api.web3forms.com; frame-src https://www.googletagmanager.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'
 
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CSP notes — read before changing the policy above.
+#
+# It is REPORT-ONLY on purpose. A first-draft CSP is never enforced on a live lead-gen
+# site: a mistake takes the form offline silently, and the form is the conversion target.
+# Promote to `Content-Security-Policy` only after a full traffic cycle with a real GTM
+# container load and no unexpected violations.
+#
+# There is no report collector — this is a static site with no backend, and adding a
+# third-party one would introduce exactly the kind of origin the policy exists to limit.
+# Violations therefore surface in the browser console. Verify manually, on the live site,
+# on at least: / , /contact/ (submit the form), /projects/ (the slider), /guides/<any>.
+#
+# 1. THE HASH IS TIED TO THE GTM CONTAINER ID.
+#    'sha256-yv5DS78/...' covers the inline bootstrap in app/layout.tsx, which contains
+#    GTM-KWGGH438 in its body. Change the container id and the hash changes with it — a
+#    stale hash silently blocks all analytics. Recompute from the BUILT output:
+#
+#      node -e "const fs=require('fs'),c=require('crypto');const m=fs.readFileSync('out/index.html','utf8').match(/<script id=\"gtm-init\"[^>]*>([\s\S]*?)<\/script>/);console.log('sha256-'+c.createHash('sha256').update(m[1],'utf8').digest('base64'))"
+#
+#    Confirmed 2026-08-30: one identical hash across all 43 pages.
+#
+# 2. script-src CANNOT be tightened further while GTM can inject arbitrary tags.
+#    A Custom HTML tag added in the container will violate any stricter policy. That is a
+#    real cost of using GTM and it is the owner's trade-off, not a bug to fix here.
+#
+# 3. style-src 'unsafe-inline' IS REQUIRED, and framer-motion was never the reason.
+#    The export carries ~362 elements with a style attribute from four independent
+#    sources: EmailOff (display:contents, 170x), Reveal (transition-delay), the GTM
+#    <noscript> iframe, and BeforeAfterSlider. Removing any one does not free it. See
+#    docs/ux-cro-security.md §9.
+#
+# 4. NO upgrade-insecure-requests. Every asset is same-origin over HTTPS already, and the
+#    zone sets HSTS. It would add nothing here.

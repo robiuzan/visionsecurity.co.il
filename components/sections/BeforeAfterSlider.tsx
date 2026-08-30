@@ -48,7 +48,18 @@ export function BeforeAfterSlider({
       </div>
 
       <label className="flex items-center gap-3 bg-white p-3">
-        <span className="text-xs font-medium text-slate-500">גררו להשוואה</span>
+        <span className="text-xs font-medium text-slate-500">גררו או השתמשו במקשי החיצים</span>
+        {/*
+         * A native range input, deliberately: it is keyboard-operable for free (arrows,
+         * Home/End, PageUp/PageDown) and needs no ARIA slider pattern.
+         *
+         * `appearance-none` was removed on 2026-08-30. It stripped the native thumb and,
+         * with it, the browser's focus ring — leaving the only interactive element on the
+         * site with no visible focus (WCAG 2.4.7). `accent-secondary` colours the native
+         * control instead, and the focus-visible ring below matches every other control here.
+         *
+         * `dir="ltr"` keeps arrow-key direction matching the visual track inside an RTL page.
+         */}
         <input
           type="range"
           min={0}
@@ -56,8 +67,9 @@ export function BeforeAfterSlider({
           value={value}
           dir="ltr"
           onChange={(event) => setValue(Number(event.target.value))}
-          className="h-2 flex-1 cursor-pointer appearance-none rounded-full bg-slate-200 accent-secondary"
+          className="flex-1 cursor-pointer accent-secondary focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:outline-none"
           aria-label={`השוואה בין ${beforeLabel} ל${afterLabel}`}
+          aria-valuetext={`${value}% ${beforeLabel}, ${100 - value}% ${afterLabel}`}
         />
       </label>
     </div>
