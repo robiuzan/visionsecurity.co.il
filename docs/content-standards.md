@@ -10,20 +10,27 @@
 Measured 2026-08-16 from the built export. **Site chrome is ~169 words** on every page (the `/404/`
 page total, which is chrome and nothing else), so "unique" below is the measured total minus that.
 
-| Page type                               | Minimum unique words | Today                                    |
-| --------------------------------------- | -------------------- | ---------------------------------------- |
-| Homepage                                | 800                  | ✅ (2026-08-24, with the solutions band) |
-| Service page                            | 450                  | ~550–655 ✅ (2026-08-17)                 |
-| City page                               | 350                  | ~418–463 ✅ (2026-08-17)                 |
-| Index (`/services/`, `/service-areas/`) | 250                  | 346 / 257 ✅ (2026-08-17)                |
-| About                                   | 500                  | ~294 ❌                                  |
-| Flagship (`/construction/`)             | 600                  | ~674 ✅ (2026-08-17)                     |
-| Article / guide                         | 900                  | 4 guides, 902–1045 ✅ (2026-08-24)       |
-| Solution / property-type page           | 450                  | 493–545 ✅ (2026-08-24)                  |
-| Pricing (`/pricing/`)                   | 400                  | 683 ✅ (2026-08-24)                      |
-| Legal, `/contact/`                      | no minimum           | fine as-is                               |
+| Page type                                                     | Minimum unique words | Measured 2026-08-30 |
+| ------------------------------------------------------------- | -------------------- | ------------------- |
+| Homepage                                                      | 800                  | ✅                  |
+| Service page                                                  | 450                  | **548–656** ✅      |
+| City page                                                     | 350                  | **434–462** ✅      |
+| Hub (`/services/` `/service-areas/` `/solutions/` `/guides/`) | 250                  | **253–386** ✅      |
+| About                                                         | 500                  | **291** ❌          |
+| Flagship (`/construction/`)                                   | 600                  | ✅                  |
+| Article / guide                                               | 900                  | **919–1058** ✅     |
+| Solution / property-type page                                 | 450                  | **488–537** ✅      |
+| Pricing (`/pricing/`)                                         | 400                  | ✅                  |
+| `/faq/`                                                       | no minimum           | **301**             |
+| Legal, `/contact/`                                            | no minimum           | fine as-is          |
 
-**As of 2026-08-24, 33 of 34 measured pages clear their floor.** The one that doesn't: `/about/` (307/500), blocked on owner facts — a named owner, credentials, warranty (business-facts §B, §D).
+**Every measured page clears its floor except `/about/`** (291/500), which is blocked on owner facts —
+a named owner, credentials, warranty (business-facts §B, §D). It is the last page below its bar and
+**no amount of writing unblocks it**; padding it to reach 500 would defeat the point of the floor.
+
+> `/faq/` moved 261 → 301 in the Sprint 2 pass, because two service-specific questions were replaced
+> with general ones rather than deleted. Fixing a schema problem made the page longer, not shorter —
+> that is the shape a content fix should have.
 
 **"Unique" excludes anything rendered identically on another route.** A service page that reuses the
 homepage's process steps gets no credit for those words.
@@ -39,6 +46,19 @@ Word count is a floor, not a goal. A 450-word page that says five specific true 
 > page for that other city?
 >
 > **If yes, it is a doorway page and must not ship.**
+
+**Enforced mechanically since 2026-08-30.** `scripts/doorway-check.mjs` removes every city name —
+bare and with the ב/ל/מ/ה/ו/כ/ש prefixes — from all ten pages and compares what remains pairwise. Two
+pages still near-identical once the names are gone differ _only_ by the name, which is the definition
+above. It runs in CI.
+
+```bash
+npm run build && node scripts/doorway-check.mjs
+```
+
+**Current state (2026-08-30): passes.** 592–619 words remain per page after name removal, and no pair
+exceeds 85% vocabulary overlap. Compare that spread with the pre-rebuild signature below — two
+identical totals across ten pages — and the difference is the whole point.
 
 **Fixed 2026-08-17 — the numeric proof of failure below is kept as the cautionary tale.** Before the
 rebuild, the ten pages split into exactly two totals:
@@ -138,6 +158,22 @@ same cameras, and the copy should treat it that way.
 
 Every service page, city page and article opens with one. This is the unit an AI assistant or a
 featured snippet lifts.
+
+**Enforced mechanically since 2026-08-30** — `scripts/answer-block-check.mjs`, in CI. It finds the
+first question-form `<h2>` on each route and measures the prose beneath it. Required on service, city,
+guide and solution pages plus `/pricing/`; everything else is reported but never fails the build.
+
+```bash
+npm run build && node scripts/answer-block-check.mjs
+```
+
+**Current state: 28/28 required routes pass.** Nine of the ten city pages sat at 33–38 words — under
+the floor — until the Sprint 2 pass; only Tel Aviv cleared it. They were extended using facts already
+asserted in each city's own `buildingStock` and `localNote`, so nothing new was claimed.
+
+> ⚠️ **One trap the checker had to be taught:** the `LeadCaptureSection` CTA heading
+> (`מוכנים לשקט נפשי אמיתי?`) is chrome, ends in a question mark, and appears on every page. A naive
+> scan reports it as the answer block and every page looks fine. It is excluded by name.
 
 - Sits **directly under** a question-form heading.
 - **40–60 words.** Shorter reads as thin; longer stops being extractable.

@@ -111,11 +111,12 @@ Fixes defects verified in the export. All were code-side and owner-independent.
 
 - **The `>=` thresholds in CI were never a parity check.** A 44th route with 40 sitemap URLs passed
   them. Now asserted as set equality, so a route missing from `staticPaths` fails the build.
-- **`/faq/` still shares one question each with `/services/cctv/` and `/services/alarm-systems/`** —
-  found by the new checker, not by inspection. **Not fixed by deletion:** `/faq/` sits at 261 unique
-  words with no floor, and cutting two Q&A blocks would take it to ~220. Recorded as an `ACCEPTED`
-  overlap with a reason and a route out; the real fix is replacing them with genuinely general
-  questions, which is copywriting → **Sprint 2.6**.
+- **`/faq/` shared one question each with `/services/cctv/` and `/services/alarm-systems/`** — found
+  by the new checker, not by inspection. **Not fixed by deletion:** `/faq/` sat at 261 unique words
+  with no floor, and cutting two Q&A blocks would have taken it to ~220. Recorded as an `ACCEPTED`
+  overlap with a reason and a route out.
+  **→ Resolved in Sprint 2.6:** both replaced with general questions, `/faq/` grew to 301 words, and
+  the `ACCEPTED` list is now empty.
 
 **Exit gate — met:** node census matches [schema-graph.md](schema-graph.md); no unexpected FAQ
 question on two URLs; every emitted `Question` visible on its page; CI fails if a route is missing
@@ -126,7 +127,7 @@ from the sitemap. Full gate green from a clean build — 43 routes, 40 sitemap U
 
 ---
 
-## Sprint 2 — Content & AEO
+## Sprint 2 — Content & AEO · ✅ **DONE 2026-08-30**
 
 | #   | Task                                                                                                                                                                                                                                                                                                                                                          | Effort      |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
@@ -137,7 +138,30 @@ from the sitemap. Full gate green from a clean build — 43 routes, 40 sitemap U
 | 2.5 | **`llms.txt` maintenance rule.** It is hand-maintained and now lists routes that were 404 until Sprint 0. Add it to the release checklist.                                                                                                                                                                                                                    | XS          |
 | 2.6 | **Replace the two overlapping `/faq/` questions** ("מאיזה מרחק אפשר לצפות במצלמות?", "חוטי או אלחוטי — מה עדיף?") with genuinely general ones. The service pages answer both better, so `/faq/` should stop competing — but it needs replacements, not deletions, at 261 unique words. Then drop both from `ACCEPTED` in `scripts/faq-duplication-check.mjs`. | S           |
 
-**Exit gate:** every page over its floor except `/about/` (with the blocker recorded); every commercial and guide page carries a valid answer block; `llms.txt` matches the live route tree.
+### What actually happened
+
+| #   | Outcome                                                                                                                                                                                                                                                                                                    |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2.1 | ✅ **Nine of ten city pages were under the 40-word answer-block floor** (33–38w); only Tel Aviv passed. All ten now sit at 41–54w, extended using facts already asserted in each city's own `buildingStock` / `localNote` — no new claims. `/solutions/` trimmed 63 → 57w. **28/28 required routes pass.** |
+| 2.2 | ✅ **Doorway test passes.** 592–619 words remain per city page after removing every city name, and no pair exceeds 85% vocabulary overlap. Compare the pre-rebuild signature: two identical totals across ten pages.                                                                                       |
+| 2.3 | ⏸️ **Blocked, as expected.** `/about/` is 291/500 and gated on owner facts (business-facts §B, §D). Not padded.                                                                                                                                                                                            |
+| 2.4 | ✅ **Already satisfied** — all four guides ship a comparison table, each wrapped in `overflow-x-auto` with a `min-w`, so they scroll rather than break the mobile layout.                                                                                                                                  |
+| 2.5 | ✅ Mechanical instead of a checklist line: CI now fails if `llms.txt` lists a URL the export does not contain. All 21 currently resolve.                                                                                                                                                                   |
+| 2.6 | ✅ Both overlapping `/faq/` questions replaced with general ones. **`/faq/` went 261 → 301 unique words** — the fix made the page stronger, and the `ACCEPTED` list is now empty.                                                                                                                          |
+
+### Three checks added, all negative-tested
+
+`scripts/answer-block-check.mjs`, `scripts/doorway-check.mjs`, and an `llms.txt` block in CI — joining
+Sprint 1's `scripts/faq-duplication-check.mjs` and the sitemap parity assertion. **Every one was
+tested by breaking the thing it watches**, because a check that cannot fail is worse than no check:
+it reads as coverage.
+
+One trap worth recording: the first answer-block audit reported six pages as carrying a valid block
+that did not have one. The `LeadCaptureSection` CTA heading (`מוכנים לשקט נפשי אמיתי?`) ends in a
+question mark and sits on every page, so a naive scan finds it and stops. It is excluded by name.
+
+**Exit gate — met:** every page over its floor except `/about/` (blocker recorded); every required
+route carries a valid answer block; `llms.txt` matches the export.
 
 ---
 

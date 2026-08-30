@@ -114,7 +114,24 @@ jobs:
             echo "::error::Review/AggregateRating present — must be sourced, see /schema-structured-data"; exit 1
           fi
 
+          # public/llms.txt is hand-maintained and is the file answer engines read to
+          # find us. A stale entry points a crawler at a 404 — the same failure that
+          # left 13 routes dead in production until 2026-08-30, in miniature.
+          llms_bad=0
+          while read -r u; do
+            [ -f "out${u}index.html" ] || [ -f "out${u}" ] || {
+              echo "::error::llms.txt lists ${u}, which is not in the export"; llms_bad=1
+            }
+          done < <(grep -o 'https://visionsecurity\.co\.il/[^)]*' out/llms.txt \
+                    | sed 's|https://visionsecurity.co.il||' | sort -u)
+          [ "$llms_bad" -eq 0 ] || exit 1
+
       # Marking up the same Q&A on two URLs asks Google to treat one answer as belonging
       # to two pages. /  and /faq/ shipped all 7 questions twice until 2026-08-30.
       - name: FAQ duplication check
         run: node scripts/faq-duplication-check.mjs
+
+      # The answer block is what an AI assistant or featured snippet lifts. Nine of the
+      # ten city pages sat under the 40-word floor until 2026-08-30.
+      - name: Answer-block check
+        run: node scripts/answer-block-check.mjs

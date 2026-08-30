@@ -19,19 +19,16 @@
 import { readFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 
-/** Question text that is knowingly on two URLs, with the reason and the fix. */
-const ACCEPTED = [
-  {
-    question: "מאיזה מרחק אפשר לצפות במצלמות?",
-    urls: ["/faq/", "/services/cctv/"],
-    why: "The /services/cctv/ answer is strictly better (it names the internet-connection caveat). Removing it from /faq/ would drop that page to ~220 unique words. Resolution: replace it on /faq/ with a genuinely general question — a copywriting task, roadmap Sprint 2.",
-  },
-  {
-    question: "חוטי או אלחוטי — מה עדיף?",
-    urls: ["/faq/", "/services/alarm-systems/"],
-    why: "Same shape — the service page distinguishes new-build from existing property. Same resolution.",
-  },
-];
+/**
+ * Question text that is knowingly on two URLs, with the reason and the fix.
+ *
+ * Empty, and that is the goal state. It held two entries between 2026-08-30 and the
+ * Sprint 2 content pass: `/faq/` shared one question each with `/services/cctv/` and
+ * `/services/alarm-systems/`. Both were replaced on `/faq/` with general questions
+ * rather than deleted, because deleting would have dropped that page below a
+ * publishable length. Add an entry here only with a reason and a route out.
+ */
+const ACCEPTED = [];
 
 const files = execSync(`grep -rl '"@type":"FAQPage"' out --include=index.html`, {
   encoding: "utf8",
