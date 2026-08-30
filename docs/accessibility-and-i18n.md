@@ -62,17 +62,17 @@ body text, **3:1** large text (≥18.66px bold / ≥24px) and non-text UI.
 
 ## 3. Component obligations
 
-| Component           | Obligation                                                                             | Status                  |
-| ------------------- | -------------------------------------------------------------------------------------- | ----------------------- |
-| Skip link           | first focusable, visible on focus, Hebrew label, targets `#main`                       | ✅                      |
-| `Navbar` dropdown   | keyboard operable, `Escape` closes, focus returns to trigger, `aria-expanded`          | verify                  |
-| `FaqAccordion`      | buttons not divs, `aria-expanded`, `aria-controls`                                     | verify                  |
-| `BeforeAfterSlider` | **keyboard operable** — arrow keys move the divider, `role="slider"` + `aria-valuenow` | ❌ open (backlog §11.3) |
-| `LeadForm`          | every field labelled; `aria-invalid` + `aria-describedby` + `role="alert"`             | ✅                      |
-| `LeadForm` honeypot | `aria-hidden="true"` **and** `tabindex="-1"`                                           | ✅                      |
-| `Reveal`            | must call `useReducedMotion()`                                                         | ❌ open (backlog §11.2) |
-| `StickyContact`     | ≥44px targets, `aria-label` on both actions, height reserved by `<main>`               | ✅                      |
-| Icons               | decorative → `aria-hidden="true"`; meaningful → accessible name                        | ✅                      |
+| Component           | Obligation                                                                             | Status                                                                                                                             |
+| ------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Skip link           | first focusable, visible on focus, Hebrew label, targets `#main`                       | ✅                                                                                                                                 |
+| `Navbar` dropdown   | keyboard operable, `Escape` closes, focus returns to trigger, `aria-expanded`          | verify                                                                                                                             |
+| `FaqAccordion`      | buttons not divs, `aria-expanded`, `aria-controls`                                     | verify                                                                                                                             |
+| `BeforeAfterSlider` | **keyboard operable** — arrow keys move the divider, `role="slider"` + `aria-valuenow` | ❌ open (backlog §11.3)                                                                                                            |
+| `LeadForm`          | every field labelled; `aria-invalid` + `aria-describedby` + `role="alert"`             | ✅                                                                                                                                 |
+| `LeadForm` honeypot | `aria-hidden="true"` **and** `tabindex="-1"`                                           | ✅                                                                                                                                 |
+| `Reveal`            | must call `useReducedMotion()`                                                         | ✅ verified 2026-08-30 — drops the `y` translation; the opacity fade remains, which is correct (fades are not vestibular triggers) |
+| `StickyContact`     | ≥44px targets, `aria-label` on both actions, height reserved by `<main>`               | ✅                                                                                                                                 |
+| Icons               | decorative → `aria-hidden="true"`; meaningful → accessible name                        | ✅                                                                                                                                 |
 
 ### The reduced-motion trap
 
@@ -82,8 +82,13 @@ which animates through inline JS styles that the CSS rule does not touch.
 > The CSS block creates a **false sense of coverage**. Any component using framer-motion must call
 > `useReducedMotion()` itself and skip the animation.
 
-Replacing `Reveal` with a CSS animation fixes this natively and takes ~53 KB gzip off every route —
-see [performance-guidelines.md](performance-guidelines.md) §6. One change, two defects closed.
+`Reveal` **does** call it (verified 2026-08-30), so the site is currently conformant. But the rule
+holds for every future framer-motion component, and it is one that is easy to forget.
+
+Replacing `Reveal` with a CSS animation would remove the trap entirely — the global CSS block would
+then genuinely cover it — and takes ~53 KB gzip off every route. See
+[performance-guidelines.md](performance-guidelines.md) §6. That is now a **performance** change with
+an accessibility-robustness bonus, not a defect fix.
 
 ## 4. ARIA doctrine
 
