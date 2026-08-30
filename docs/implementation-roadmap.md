@@ -9,11 +9,12 @@ starting from what is actually in production.
 
 ---
 
-## Sprint 0 — Ship what is already built
+## Sprint 0 — Ship what is already built · ✅ **DONE 2026-08-30**
 
-> **This is the next step, and nothing else in this file should start before it.**
+> Committed as `c64a319`, deployed to Cloudflare Pages, and verified on the wire. All 13 routes plus
+> `llms.txt` are live; the sitemap went 27 → **40**. See the exit gate below for the evidence.
 
-### The gap
+### The gap _(as it stood before the deploy)_
 
 Thirteen routes plus `llms.txt` are built, gated, and returning **404 in production**:
 
@@ -61,17 +62,23 @@ powershell -File "c:/Users/robiu/antigravity/Projects/Israeli services sites/ops
 powershell -File ".../ops/deploy-site.ps1" -Domain visionsecurity.co.il -Confirm
 ```
 
-### Exit gate
+### Exit gate — verified on the wire 2026-08-30
 
-- [ ] All 13 routes return **200** live.
-- [ ] Live `sitemap.xml` has **40** `<loc>` entries.
-- [ ] Live `/llms.txt` returns 200.
-- [ ] Live `/robots.txt` contains the AI-crawler allow list.
-- [ ] `gtm.js?id=GTM-KWGGH438` returns **200**.
-- [ ] `mailto:` links are not rewritten (Email Obfuscation still off).
-- [ ] Sitemap resubmitted in Search Console.
+- [x] All 13 routes return **200** live.
+- [x] Live `sitemap.xml` has **40** `<loc>` entries (was 27).
+- [x] Live `/llms.txt` returns 200.
+- [x] Live `/robots.txt` contains the AI-crawler allow list — all 11 agents.
+- [x] `gtm.js?id=GTM-KWGGH438` returns **200**.
+- [x] `mailto:` links intact — zero `cdn-cgi/l/email-protection` rewrites.
+- [x] Apex **and** `www` both serve the new routes.
+- [x] Headers on the wire: HSTS `max-age=15552000` (from the zone), plus the four from `_headers`.
+- [ ] Sitemap resubmitted in Search Console. ← **owner action, still open**
 
-**Effort: under a day. Impact: 13 indexable pages go from zero to live.**
+**One thing surfaced during the deploy:** wrangler warned that `wrangler.jsonc` lacks
+`pages_build_output_dir` and ignored the file. That is backlog §14.4 — the Workers-era config still
+sitting in the repo — confirming it is live and not theoretical. It was harmless here because the
+deploy script passes the output directory explicitly, but a stray bare `wrangler deploy` could still
+take the site off Pages. Clean it up in Sprint 3.
 
 ---
 
