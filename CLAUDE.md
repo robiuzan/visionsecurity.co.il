@@ -340,7 +340,8 @@ not the minor fasts; Shabbat and chag silence the seasonal lines) and by the fle
 `<dialog>`, the pilot's rules: never from search, 2nd page or 20 s + scroll, once per 14 days,
 never on calm or no-card pages, never over the open mobile menu, a bottom sheet above the sticky
 call bar on phones). The homepage shows an updates strip after "how it works"; it hides itself 45
-days after the newest item.
+days after the newest item — that is 30/08/2026, so the strip is hidden from 14/10/2026 until a
+newer real item is added (the owner added none on 2026-10-12: it ships as is).
 
 - **Edit here:** `content/live/_campaigns.mjs` (lines, windows, the card) and
   `content/live/_updates.mjs` — wording only from sentences the site already shows, each quoted in
@@ -350,11 +351,16 @@ days after the newest item.
   counts or reviews. Calm / no-card pages and this site's own ⛔ stems: `live.config.mjs` — written
   against near-misses (final letters both ways, plurals, synonyms; mutation-tested 2026-10-12, see
   its comment); after changing a stem, feed it reworded 🔶 claims and the site's own sentences,
-  and see it fail the first and pass the second. Never quote `data/testimonials.ts` (invented
-  copy): its `pageOfSource` answer fails any linked tip that cites it.
-- **Approval:** both registers need the owner's `approved: "YYYY-MM-DD — who, how"`, or the build
-  fails — CI included, so until then the §9 gate's `npm run build` fails by design. Only the owner
-  approves: never write `approved` yourself, least of all to make the gate pass.
+  and see it fail the first and pass the second. Never quote what the site cannot vouch for:
+  `forbiddenSources` in `live.config.mjs` lists `data/testimonials.ts` (invented copy, still live —
+  golden rule 2), the section and stars that present it, `/reviews/`, `/projects/`, the trust bar
+  and the about page, and the register gate fails any line that cites one, linked or not
+  (mutation-tested 2026-10-12). It is the only source guard an unlinked line (evergreen, wartime)
+  has. The gate does not read an updates-strip item's source against it — check that by eye.
+- **Approval:** both registers carry the owner's approval of 2026-10-12 (fleet wording sign-off
+  page, fingerprint `3dd60aa1ed3e`). A register without `approved: "YYYY-MM-DD — who, how"` fails
+  the build — CI included — and a wording change needs a new approval. Only the owner approves:
+  never write `approved` yourself, least of all to make the gate pass.
   `LIVE_DRAFT=1 npm run build` previews a draft locally; it writes the draft into `out/` and marks
   it with `out/.live-draft`, which `check-live-out` keeps while either register lacks `approved`
   (a standalone re-run cannot clear it). `deploy-site.ps1` refuses any `out/` that carries the
@@ -381,12 +387,20 @@ days after the newest item.
   `app/not-found.tsx`: it answers every unknown URL, so no path in `live.config.mjs` can name it.
   No seasonal line and no card there; keep the marker if the page is rewritten.
 - **Popups:** `docs/ux-cro-security.md` §6 said "no interstitials, no popups". The card is the
-  owner's 2026-10-11 fleet decision and is recorded there as the one exception.
-- **Before the first deploy (owner):** approve the wording; commit the kit in 3locksmiths and
-  re-sync (the lock must not say `+dirty`); add this site's three origins to the status switch's
-  CORS list BEFORE the deploy (without it every seasonal line and the card stay off — and not
-  silently: on a phone each first page view paints the seasonal bar, then drops it when the read
-  fails, a ~0.04 layout shift; measured 2026-10-11); widen the GTM trigger
-  `CE - popup events (3locksmiths)` to this hostname; give the weekly reminder
+  owner's 2026-10-11 fleet decision and is recorded there as the one exception — and, since
+  2026-10-12, that it may open at any hour, outside this business's hours too (fleet decision).
+- **The owner's answers of 2026-10-12** (fleet wording sign-off page;
+  [business-facts.md](docs/business-facts.md) §I): the wording approved as drafted; the wartime
+  line ״פועלים בכפוף להנחיות פיקוד העורף״ confirmed for this business (it shows only while the
+  switch says `reduced`); the card may open at all hours (fleet); ONE shared GTM trigger for the
+  fleet; the updates strip ships as is, with no new item.
+- **Before the first deploy:** done — the wording approved (2026-10-12); the kit committed in
+  3locksmiths and re-synced (the lock names `cf3a5460aa8b`, no `+dirty`). Still open, each a step
+  of its own outside this repo: add this site's three origins to the status switch's CORS list
+  BEFORE the deploy (without it every seasonal line and the card stay off — and not silently: on
+  a phone each first page view paints the seasonal bar, then drops it when the read fails, a
+  ~0.04 layout shift; measured 2026-10-11); widen the ONE shared GTM trigger
+  `CE - popup events (3locksmiths)` so its hostname condition matches every fleet site, this one
+  included (owner decision 2026-10-12 — not a trigger per site); give the weekly reminder
   (`.github/workflows/remind.yml`) its secret:
   `gh secret set NTFY_TOPIC -R robiuzan/visionsecurity.co.il`.

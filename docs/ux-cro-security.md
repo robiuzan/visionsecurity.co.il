@@ -125,6 +125,10 @@ Recheck these whenever a template changes:
       construction pages; never over the open mobile menu; on a phone — and up to 1023px, where
       the sticky bar still shows — a bottom sheet that stops above the sticky bar.
       It carries call and WhatsApp itself, so it never stands between the user and a CTA.
+      **Its hours — owner decision 2026-10-12, fleet-wide** (fleet wording sign-off page): it may
+      open at any hour the calendar allows — never on Shabbat, chag or a memorial day — so also
+      outside this business's hours (business-facts §A): weekday evenings, Friday afternoon and
+      Saturday night. Its WhatsApp button works then; the phone may not be answered.
 - [ ] Form is visible without horizontal scroll at 320px.
 - [ ] No CTA whose destination is ambiguous.
 - [ ] Hours visible where a user decides whether to call now.

@@ -217,6 +217,42 @@ export default {
   ],
 
   /**
+   * Files this site renders but cannot vouch for: no bar line or card may cite them — the register
+   * gate fails a line whose source quotes one, linked or not (exact files, or folders ending in
+   * "/"). pageOfSource only reaches a LINKED line; for an unlinked one (the evergreen line, the
+   * wartime line) this list is the only source guard (kit README, 2026-10-12). MUTATION-TESTED
+   * 2026-10-12 on a scratch copy: a quote from each entry, planted in the evergreen, wartime,
+   * linked and card lines, failed the gate; Hero.tsx still passed; with this list switched off,
+   * the planted testimonial passed. The kit does NOT read an _updates.mjs item's source against
+   * it (that names a commit or a deploy) — read an update's source by eye. Each entry is invented
+   * or unsourced showcase content in docs/business-facts.md:
+   *   - data/testimonials.ts (§C) — five invented five-star testimonials, STILL LIVE on / and
+   *     /reviews/: replacing or removing them is the owner's call, not part of this change;
+   *   - components/sections/Testimonials.tsx, components/ui/StarRating.tsx (§C) — the section
+   *     that presents them ("לקוחות ממליצים") and the stars that draw their invented ratings;
+   *   - app/reviews/ (§B, §C) — the page built on them; its highlights promise punctuality,
+   *     after-sales support and warranty (🔶 §D, §E);
+   *   - app/projects/, components/sections/BeforeAfterSlider.tsx (§G) — work shown with no
+   *     verifiable provenance, gradient stand-ins for project photos;
+   *   - components/sections/TrustBar.tsx (§B, §D — "trust-bar badges") — certified technicians,
+   *     the owner's supervision, leading brands with warranty: all 🔶;
+   *   - app/about/ (§B, §D name it) — the same 🔶 claims, and a stats block whose "מאות" satisfied
+   *     projects and "5.0" rating have no source (§B: no real reviews exist; §G).
+   * components/sections/Hero.tsx shows the same 🔶 badges but stays citable: the approved
+   * evergreen line quotes its claim-free headline, and the stems above guard the rest.
+   */
+  forbiddenSources: [
+    "data/testimonials.ts",
+    "components/sections/Testimonials.tsx",
+    "components/ui/StarRating.tsx",
+    "app/reviews/",
+    "app/projects/",
+    "components/sections/BeforeAfterSlider.tsx",
+    "components/sections/TrustBar.tsx",
+    "app/about/",
+  ],
+
+  /**
    * The page a quoted file renders, so a tip must link to the page that shows its sentences (the
    * gate checks it). A static page file renders one page. A data file renders one page per entry:
    * the entry is the last `slug: "…"` above each quoted sentence — EVERY quote of that file (each
@@ -230,8 +266,8 @@ export default {
    * folder (ROOT) — the kit README's alternative to process.cwd().
    *
    * data/testimonials.ts is invented copy (docs/business-facts.md §C) and never a source: its
-   * answer can never equal a link, so a linked tip quoting it fails the gate. (A line without a
-   * link is never asked — read its source by eye.)
+   * answer can never equal a link, so a linked tip quoting it fails the gate. A line without a
+   * link is never asked here — forbiddenSources above is what stops it (since 2026-10-12).
    */
   pageOfSource: (file, source = "") => {
     if (file === "data/testimonials.ts")

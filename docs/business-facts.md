@@ -60,6 +60,7 @@ decision to run address-free and record it here.
 | Real reviews           | 🔶 none exist   | see C                                                                                                                         |
 | Named owner            | 🔶 none         | `app/about/page.tsx` says "בפיקוח אישי של בעל החברה" — never named                                                            |
 | Named technicians      | 🔶 none         |                                                                                                                               |
+| Rating / volume stats  | ❌ unsourced    | `app/about/page.tsx` stats: "5.0 — שירות בדירוג מלא", "מאות — פרויקטים מרוצים"; nothing backs either (seen 2026-10-12)        |
 
 **Nothing outside this site corroborates a single claim it makes.** That is the ceiling on both E-E-A-T
 and AI citability, and no amount of copy fixes it.
@@ -97,6 +98,14 @@ out --include=index.html` returns nothing.
 - remove the section until real reviews exist.
 
 **Do not deepen, extend or rewrite these.** Do not add ratings.
+
+> **2026-10-12 — still live, and fenced off from the live surfaces.** The five testimonials still
+> render on `/` and `/reviews/`: the live-kit change (CLAUDE.md §14) did not touch them, and the
+> resolution above is still the owner's to choose. `live.config.mjs` `forbiddenSources` now lists
+> this file — with the section and stars that present it, `/reviews/`, `/projects/` (§G), the trust
+> bar (§D) and the about page (§B) — so no announcement-bar line or seasonal card may cite them: the
+> register gate fails one that does, linked or not (mutation-tested 2026-10-12). It does not read
+> an updates-strip item's source, which names a commit or a deploy — check that one by eye.
 
 ---
 
@@ -188,6 +197,25 @@ our installation is the same category of problem as an invented testimonial.
 | Email Address Obfuscation    | ✅ must stay **off** (it 404s `mailto:` links)                                                                              |
 | GTM container `GTM-KWGGH438` | ✅ fleet-shared; per-site GA4 routing lives in the container                                                                |
 | Google site verification     | ✅ token in `app/layout.tsx`                                                                                                |
+
+---
+
+## I. Live surfaces — the owner's answers of 2026-10-12
+
+Asked on the fleet wording sign-off page for the announcement bar, the seasonal card and the
+updates strip (CLAUDE.md §14); all five answered by the owner on **2026-10-12**.
+
+| Question                                                                                  | Owner's answer                                                            | Status                                         | Where it lives                                                                                                                  |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Does Vision Security keep installing and servicing under Home Front Command restrictions? | Yes — keep the wartime line ״פועלים בכפוף להנחיות פיקוד העורף״            | ✅                                             | `reduced` in `content/live/_campaigns.mjs` — on every page, only while the fleet switch says `reduced`                          |
+| The bar's lines, the card and the updates, as drafted?                                    | Approved (fingerprint `3dd60aa1ed3e`)                                     | ✅                                             | `approved` in both registers                                                                                                    |
+| May the card open outside the hours in §A?                                                | Yes — at all hours (fleet-wide); never on Shabbat, chag or a memorial day | ✅                                             | [ux-cro-security.md](ux-cro-security.md) §6                                                                                     |
+| One GTM trigger for the card's events across the fleet, or one per site?                  | One shared trigger for the whole fleet                                    | ✅ decided — the container edit is still to do | [data-tracking-infrastructure.md](data-tracking-infrastructure.md) §3                                                           |
+| Anything real and recent for the homepage updates strip?                                  | Nothing — the strip ships as is                                           | ✅                                             | `content/live/_updates.mjs`: newest item 30/08/2026, so the strip hides itself from 14/10/2026 until a newer real item is added |
+
+**What the wartime answer covers.** Only that the business keeps working under Home Front Command
+restrictions. It confirms no wartime hours, response time or coverage — those stay as §A, §E and §F
+record them.
 
 ---
 

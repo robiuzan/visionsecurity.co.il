@@ -115,8 +115,15 @@ Fixed vocabulary. Adding an event means adding it here first.
 
 `surface_view` / `surface_dismiss` (fleet live-kit, 2026-10-11) carry `surface: "dialog"`, the
 line's id as `variant` and, on dismiss, `method` — never anything about the visitor. The GTM tag
-that forwards them, `CE - popup events (3locksmiths)`, is hostname-scoped to 3locksmiths.co.il:
-**the owner widens it to this hostname before the first deploy**, or they reach nothing.
+that forwards them, `CE - popup events (3locksmiths)`, is hostname-scoped to 3locksmiths.co.il.
+
+**Owner decision 2026-10-12 (fleet wording sign-off page): ONE shared trigger for the whole
+fleet** — its hostname condition is widened to match every fleet site, this one included, rather
+than a trigger per site. The events carry no `site` parameter and need none here: they reach this
+site's GA4 property through the `{{Page Hostname}}` lookup like every other event (§1). Until that
+container edit is made — before this site's first deploy — they reach nothing. Per the kit
+README, the GA4 property also needs the custom dimensions `surface`, `variant`, `method` and
+`cta_id`.
 
 ### `lead_submit` — the three things it deliberately does not do
 
