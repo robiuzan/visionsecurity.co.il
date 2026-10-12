@@ -7,5 +7,6 @@
       { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }
     ],
     "react/no-unescaped-entities": "off"
-  }
+  },
+  "ignorePatterns": ["lib/live/**", "scripts/live/**", "public/assets/live.js"]
 }

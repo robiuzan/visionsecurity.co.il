@@ -47,8 +47,19 @@ const THRESHOLD = 0.85;
 /** Hebrew single-letter prefixes that attach directly to a proper noun (ב/ל/מ/ה/ו + city). */
 const PREFIXES = ["ב", "ל", "מ", "ה", "ו", "כ", "ש"];
 
+/**
+ * The fleet live-kit's announcement bar and seasonal card (components/live/Live.tsx) are on every
+ * page, word for word — sitewide chrome added after this check's baseline. Left in, they add the
+ * same ~80 words to every city page and lift every pair's overlap (56% → 61% on 2026-10-11) without
+ * saying anything about a city. Stripped, the measure is what it was before they existed.
+ */
+const stripLiveChrome = (html) =>
+  html
+    .replace(/<div class="live-topbar"[\s\S]*?<\/div><\/div>/g, " ")
+    .replace(/<div class="live-dialogs"[\s\S]*?<\/dialog><\/div>/g, " ");
+
 const textOf = (file) =>
-  readFileSync(file, "utf8")
+  stripLiveChrome(readFileSync(file, "utf8"))
     .replace(/<script[\s\S]*?<\/script>/g, " ")
     .replace(/<style[\s\S]*?<\/style>/g, " ")
     .replace(/<[^>]+>/g, " ")

@@ -8,7 +8,9 @@ import { Footer } from "@/components/layout/Footer";
 import { StickyContact } from "@/components/layout/StickyContact";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { gtmHeadSnippet, gtmNoScriptSrc } from "@ishub/site-kit/analytics";
+import { LiveDialogs, LiveHead, LiveTopBar } from "@/components/live/Live";
 import "./globals.css";
+import "@/lib/live/live-core.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -56,8 +58,16 @@ const gtmNoScript = gtmNoScriptSrc(manifest.analytics?.gtmId);
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang={SITE.languageCode} dir={SITE.dir} className={fontVariables}>
+    <html
+      lang={SITE.languageCode}
+      dir={SITE.dir}
+      className={fontVariables}
+      // the live head scripts set data-live* on <html> before hydration
+      suppressHydrationWarning
+    >
       <head>
+        {/* The live surfaces pick the line before first paint — first in <head>. */}
+        <LiveHead />
         {manifest.images?.mediaHost && (
           <link rel="preconnect" href={`https://${manifest.images.mediaHost}`} crossOrigin="" />
         )}
@@ -81,6 +91,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           דלג לתוכן הראשי
         </a>
+        {/* The announcement bar (fleet live-kit): after the skip link, before the sticky header — it scrolls away. */}
+        <LiveTopBar />
         <Navbar />
         <main id="main" className="flex-1 pb-16 lg:pb-0">
           {children}
@@ -88,6 +100,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer />
         <StickyContact />
         <JsonLd data={localBusinessJsonLd()} />
+        {/* The seasonal card — closed <dialog>s, opened by /assets/live.js. Last in <body>. */}
+        <LiveDialogs />
       </body>
     </html>
   );

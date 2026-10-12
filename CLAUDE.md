@@ -123,6 +123,7 @@ components/
               PageHeader Breadcrumbs
   layout/     Navbar Footer StickyContact
   forms/      LeadForm
+  live/       Live.tsx — the fleet live-kit's bar, card and updates strip (§14)
 data/         services.ts (6) cities.ts (10) solutions.ts (6) guides.ts (4) faqs.ts process.ts testimonials.ts
 lib/
   site.ts             # ⭐ NAP, SITE, TEL_HREF, whatsappUrl(), NAV_LINKS, BRANDS, BRAND
@@ -130,6 +131,9 @@ lib/
   structured-data.ts  # JSON-LD builders wrapping @ishub/site-kit/seo
   types.ts utils.ts validation.ts fonts.ts
 scripts/preflight-rtl-check.mjs      # the RTL guard
+content/live/         # §14: _campaigns.mjs + _updates.mjs (edit) · _calendar*.json (locked)
+live.config.mjs       # §14: calm / no-card pages, this site's ⛔ claim stems
+lib/live/ scripts/live/ public/assets/live.js   # §14: fleet live-kit copies — byte-locked
 site.config.json      # SiteManifest — SYNCED FROM THE ROSTER, do not edit here
 docs/                 # the acceptance bars every agent cites
 ```
@@ -322,3 +326,67 @@ a specific change may ship. Read the strategy doc for the area once, then work t
 - Don't put PII in `dataLayer`.
 - Cloudflare zone settings (AI crawler policy, Scrape Shield, cache rules) are **the owner's to
   change**. Document the exact toggle; never assume it was done.
+
+---
+
+## 14. Live surfaces — the announcement bar, the seasonal card, the updates strip
+
+Fleet live-kit (owner decision 2026-10-11; canonical in `../3locksmiths.co.il/fleet/live-kit/`,
+see its README). Every page carries a thin announcement bar between the skip link and the sticky
+header — it is **not** sticky and scrolls away — whose line is chosen **before first paint** by the
+Israeli calendar (memorial days, Yom Kippur, Tisha B'Av, election day and Rabin day silence it —
+not the minor fasts; Shabbat and chag silence the seasonal lines) and by the fleet status switch
+(`https://imgquarry.com/status/fleet.json`: quiet / reduced / off). One seasonal card (a native
+`<dialog>`, the pilot's rules: never from search, 2nd page or 20 s + scroll, once per 14 days,
+never on calm or no-card pages, never over the open mobile menu, a bottom sheet above the sticky
+call bar on phones). The homepage shows an updates strip after "how it works"; it hides itself 45
+days after the newest item.
+
+- **Edit here:** `content/live/_campaigns.mjs` (lines, windows, the card) and
+  `content/live/_updates.mjs` — wording only from sentences the site already shows, each quoted in
+  `source` with its file (the gate checks the quote is still there and is on the page the line
+  links to). Nothing 🔶 in [business-facts.md](docs/business-facts.md): no hours, availability,
+  emergency, speed, warranty, price, free survey, instalments, coverage, credentials, brands,
+  counts or reviews. Calm / no-card pages and this site's own ⛔ stems: `live.config.mjs` — written
+  against near-misses (final letters both ways, plurals, synonyms; mutation-tested 2026-10-12, see
+  its comment); after changing a stem, feed it reworded 🔶 claims and the site's own sentences,
+  and see it fail the first and pass the second. Never quote `data/testimonials.ts` (invented
+  copy): its `pageOfSource` answer fails any linked tip that cites it.
+- **Approval:** both registers need the owner's `approved: "YYYY-MM-DD — who, how"`, or the build
+  fails — CI included, so until then the §9 gate's `npm run build` fails by design. Only the owner
+  approves: never write `approved` yourself, least of all to make the gate pass.
+  `LIVE_DRAFT=1 npm run build` previews a draft locally; it writes the draft into `out/` and marks
+  it with `out/.live-draft`, which `check-live-out` keeps while either register lacks `approved`
+  (a standalone re-run cannot clear it). `deploy-site.ps1` refuses any `out/` that carries the
+  marker, `-DeployOnly` included (fixed 2026-10-12 — before that, `-DeployOnly` skipped the check),
+  and discards a draft `out/` instead of rotating it into `out.prev/`, the rollback copy. After a
+  draft preview, rebuild without it once both registers are approved.
+- **Never edit:** `lib/live/**`, `scripts/live/**`, `public/assets/live.js`,
+  `content/live/_calendar*.json`, `live-kit.lock.json` — byte-locked kit copies;
+  `scripts/live/check-live-copy.mjs` fails the build if they change. Fix the kit upstream and
+  re-sync. `components/live/Live.tsx` is this site's own (the kit template, reading `manifest`).
+- **Gates, inside `npm run build`:** `prebuild` = check-live-copy → check-live-register →
+  check-live-schedule → `scripts/csp-live-hashes.mjs` (writes the two inline live scripts' hashes
+  into `public/_headers` — commit it with the register change); `postbuild` = check-live-out (the
+  built pages carry exactly what the registers say) → `csp-live-hashes.mjs --check`.
+  `scripts/doorway-check.mjs` strips the live regions as chrome.
+- **Breakpoint:** this site's phone layout runs to 1023px (`lg`), the kit's to 991px —
+  `app/globals.css` keeps the phone rules between the two: the bar opens only for a live line (and
+  stays shut on calm pages and the 404), and the card is the bottom sheet above the sticky call
+  bar (`--live-sticky-offset` = the bar's 49px, border included, + 16px). Colours: `--live-*`
+  there. Tap targets need nothing from the site: since 2026-10-12 the kit ships this site's floor
+  (44px, 8px apart) — the card's ✕, its link and the strip's links at 44px, the card link 8px
+  under the buttons. Do not re-add site overrides for them.
+- **The 404 page marks itself calm** — `<div data-live-calm-page hidden />` in
+  `app/not-found.tsx`: it answers every unknown URL, so no path in `live.config.mjs` can name it.
+  No seasonal line and no card there; keep the marker if the page is rewritten.
+- **Popups:** `docs/ux-cro-security.md` §6 said "no interstitials, no popups". The card is the
+  owner's 2026-10-11 fleet decision and is recorded there as the one exception.
+- **Before the first deploy (owner):** approve the wording; commit the kit in 3locksmiths and
+  re-sync (the lock must not say `+dirty`); add this site's three origins to the status switch's
+  CORS list BEFORE the deploy (without it every seasonal line and the card stay off — and not
+  silently: on a phone each first page view paints the seasonal bar, then drops it when the read
+  fails, a ~0.04 layout shift; measured 2026-10-11); widen the GTM trigger
+  `CE - popup events (3locksmiths)` to this hostname; give the weekly reminder
+  (`.github/workflows/remind.yml`) its secret:
+  `gh secret set NTFY_TOPIC -R robiuzan/visionsecurity.co.il`.

@@ -112,9 +112,14 @@ export function Navbar() {
         </button>
       </Container>
 
-      {/* Mobile menu */}
+      {/* Mobile menu. It exists only while open, so it always carries data-live-block: the
+          seasonal card (public/assets/live.js) never opens over it. */}
       {mobileOpen && (
-        <div id="mobile-menu" className="border-t border-white/10 bg-primary lg:hidden">
+        <div
+          id="mobile-menu"
+          className="border-t border-white/10 bg-primary lg:hidden"
+          data-live-block=""
+        >
           <Container className="flex flex-col gap-1 py-4">
             {NAV_LINKS.map((link) => (
               <Link

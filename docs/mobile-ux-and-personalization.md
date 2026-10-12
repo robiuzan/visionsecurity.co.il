@@ -190,6 +190,14 @@ Permissible only when **all** of these hold:
 4. **Degrades to something correct.** JS off, or the API failing, leaves a valid page.
 5. **No PII in `dataLayer`** as a side effect.
 
+> **The announcement bar is not a Tier 2 swap** (2026-10-11, fleet live-kit, CLAUDE.md §14). It
+> sits above the fold, but nothing changes it after hydration: every line is in the static HTML,
+> and an inline `<head>` script picks one by the clock **before first paint** — no layout shift.
+> It varies by date, never by visitor; it is `data-nosnippet`; with JS off a desktop shows the
+> evergreen line and a phone shows no bar. The seasonal card is a closed `<dialog>` opened in the
+> top layer, so it moves no layout either. Owner decision 2026-10-11: the card is allowed on the
+> pilot's rules (see [ux-cro-security.md](ux-cro-security.md) §6).
+
 Reasonable uses: a "recently viewed service" strip, remembering a chosen service in the form select,
 a returning-visitor nudge. **Unreasonable uses:** the H1, the hero copy, NAP, prices, the phone number.
 

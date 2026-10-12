@@ -6,6 +6,10 @@ import { ButtonLink } from "@/components/ui/Button";
 export default function NotFound() {
   return (
     <section className="bg-slate-50 py-24 sm:py-32">
+      {/* Fleet live-kit: this page answers every unknown URL, so no path in live.config.mjs can
+          mark it calm — it marks itself: no seasonal line, no card (lib/live/live-core.css,
+          public/assets/live.js). */}
+      <div data-live-calm-page hidden />
       <Container className="max-w-xl text-center">
         <p className="font-heading text-6xl font-extrabold text-primary">404</p>
         <h1 className="mt-4 font-heading text-2xl font-bold text-primary">הדף לא נמצא</h1>

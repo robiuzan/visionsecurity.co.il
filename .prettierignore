@@ -5,3 +5,10 @@ build
 coverage
 package-lock.json
 *.log
+
+# fleet live-kit copies (byte-locked)
+lib/live/
+scripts/live/
+content/live/_calendar*.json
+public/assets/live.js
+live-kit.lock.json

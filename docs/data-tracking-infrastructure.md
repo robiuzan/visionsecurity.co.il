@@ -51,7 +51,13 @@ attribute as the event label — **no per-CTA JavaScript, no listener in React, 
 {template}-{slug}-{channel}      page-scoped: service-cctv-call, city-ramat-gan-call
 {template}-{slug}-{position}-{channel}        service-cctv-sidebar-call
 {state}-{channel}                states:      form-error-call, thankyou-whatsapp
+{surface}-{channel}              live-kit:    topbar-call, topbar-whatsapp, topbar-link,
+                                              popup-call, popup-whatsapp, popup-link, update-link
 ```
+
+The live-kit values (CLAUDE.md §14) are fixed by the fleet kit — identical on every fleet site, so
+one GTM setup reads them all. The `-call` / `-whatsapp` suffixes feed `call_click` /
+`whatsapp_click` like every other surface.
 
 Lowercase, hyphen-separated, English. **The slug is the route slug** — never a translated or
 prettified variant, so the label joins cleanly to the page path in analysis.
@@ -96,14 +102,21 @@ console.log(a.filter(x=>/data-cta=/.test(x)).length+'/'+a.length+' tagged');
 
 Fixed vocabulary. Adding an event means adding it here first.
 
-| Event            | Fires when                               | Source                           | Conversion          |
-| ---------------- | ---------------------------------------- | -------------------------------- | ------------------- |
-| `cta_click`      | any `[data-cta]` clicked                 | GTM trigger                      | no                  |
-| `call_click`     | a `tel:` link clicked                    | GTM, `data-cta` ends `-call`     | **yes**             |
-| `whatsapp_click` | a `wa.me` link clicked                   | GTM, `data-cta` ends `-whatsapp` | **yes**             |
-| `lead_submit`    | **confirmed** Web3Forms success          | `trackEvent()` in `LeadForm`     | **yes**             |
-| `form_error`     | submit failed after validation passed    | to be added                      | no                  |
-| `page_view`      | every route, incl. `/contact/thank-you/` | GTM                              | thank-you = **yes** |
+| Event             | Fires when                                                        | Source                           | Conversion          |
+| ----------------- | ----------------------------------------------------------------- | -------------------------------- | ------------------- |
+| `cta_click`       | any `[data-cta]` clicked                                          | GTM trigger                      | no                  |
+| `call_click`      | a `tel:` link clicked                                             | GTM, `data-cta` ends `-call`     | **yes**             |
+| `whatsapp_click`  | a `wa.me` link clicked                                            | GTM, `data-cta` ends `-whatsapp` | **yes**             |
+| `lead_submit`     | **confirmed** Web3Forms success                                   | `trackEvent()` in `LeadForm`     | **yes**             |
+| `form_error`      | submit failed after validation passed                             | to be added                      | no                  |
+| `page_view`       | every route, incl. `/contact/thank-you/`                          | GTM                              | thank-you = **yes** |
+| `surface_view`    | the seasonal card opens                                           | `/assets/live.js` → `dataLayer`  | no                  |
+| `surface_dismiss` | the card closes (button, backdrop, Esc, a link, or its line ends) | `/assets/live.js` → `dataLayer`  | no                  |
+
+`surface_view` / `surface_dismiss` (fleet live-kit, 2026-10-11) carry `surface: "dialog"`, the
+line's id as `variant` and, on dismiss, `method` — never anything about the visitor. The GTM tag
+that forwards them, `CE - popup events (3locksmiths)`, is hostname-scoped to 3locksmiths.co.il:
+**the owner widens it to this hostname before the first deploy**, or they reach nothing.
 
 ### `lead_submit` — the three things it deliberately does not do
 
@@ -290,6 +303,12 @@ to adopt.
 
 **Exactly one third-party origin at load: `www.googletagmanager.com`.** That is the budget
 ([performance-guidelines.md](performance-guidelines.md) §10).
+
+> **One addition, 2026-10-11 — fleet live-kit (CLAUDE.md §14):** after first paint,
+> `/assets/live.js` makes one small GET to `https://imgquarry.com/status/fleet.json` (the fleet
+> status switch; revalidated, 1.5 s timeout, fails closed). It sends no cookie and no page data
+> (the owner's own media host sees only what any request carries), and it is not a tag — but it is
+> a second origin at load, and `connect-src` lists it.
 
 > **Every tag added in the container is a performance decision taken outside this repo.** It appears
 > in no diff, breaks no budget check, and passes every gate here. A chat widget or a heatmap tool

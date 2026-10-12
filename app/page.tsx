@@ -11,6 +11,7 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { ServiceAreas } from "@/components/sections/ServiceAreas";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
+import { LiveUpdates } from "@/components/live/Live";
 
 export const metadata: Metadata = buildMetadata({
   title: "אבטחה שמתוכננת נכון — מהיסודות",
@@ -28,6 +29,8 @@ export default function HomePage() {
       <SolutionsBand />
       <FlagshipSpotlight />
       <HowItWorks />
+      {/* The updates strip (fleet live-kit): well below the fold, as mobile-ux §7 Tier 2 requires. */}
+      <LiveUpdates />
       <Testimonials />
       <FaqAccordion
         items={faqs}

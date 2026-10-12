@@ -11,7 +11,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: geolocation=(), microphone=(), camera=()
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-yv5DS78/cWzWyS6Hn67Y79tZksjVm2/M+z3ngRIxSE8=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://imgquarry.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self' https://api.web3forms.com; frame-src https://www.googletagmanager.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-yv5DS78/cWzWyS6Hn67Y79tZksjVm2/M+z3ngRIxSE8=' https://www.googletagmanager.com 'sha256-+SRXrYfrfr0Lx+pCI/rLQMa1lYGV5ijpJa3n7l/avj4=' 'sha256-c5j+xI5PnQ88AW1xpL1LMtDiZWTvh5RMSdPdQ8MYrGw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://imgquarry.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://imgquarry.com; form-action 'self' https://api.web3forms.com; frame-src https://www.googletagmanager.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'
 
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
@@ -50,3 +50,5 @@
 #
 # 4. NO upgrade-insecure-requests. Every asset is same-origin over HTTPS already, and the
 #    zone sets HSTS. It would add nothing here.
+
+# live-kit script hashes, kept by scripts/csp-live-hashes.mjs — never edit by hand: 'sha256-+SRXrYfrfr0Lx+pCI/rLQMa1lYGV5ijpJa3n7l/avj4=' 'sha256-c5j+xI5PnQ88AW1xpL1LMtDiZWTvh5RMSdPdQ8MYrGw='

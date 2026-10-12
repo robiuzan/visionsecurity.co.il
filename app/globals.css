@@ -111,3 +111,59 @@
     }
   }
 }
+
+/*
+ * Fleet live-kit theme (lib/live/live-core.css owns the behaviour; these are the colours only).
+ * Contrast, WCAG AA (≥ 4.5:1 for the 13–16px text these surfaces use):
+ *   bar     white on #07182b — the hero's deep navy, one shade under the header — ≈ 17.9:1
+ *   card    navy #0a2540 on white ≈ 15.5:1; links tech blue #1d75bd on white ≈ 4.9:1
+ *   buttons white on navy ≈ 15.5:1 (call, the site's sticky-call colour); white on the fleet's
+ *           WhatsApp green #075e54 ≈ 7.7:1 (the site's cyan WhatsApp colour fails with white text)
+ *   strip   navy on the cyan-50 tint #ecfeff ≈ 15:1; the items are white cards
+ * --live-sticky-offset is the sticky call bar (components/layout/StickyContact.tsx) INCLUDING its
+ * border — 48px of buttons + the 1px border-t = 49px, measured — plus 16px: the card stops 16px
+ * above it.
+ */
+:root {
+  --live-bar-bg: #07182b;
+  --live-bar-ink: #ffffff;
+  --live-ink: #0a2540;
+  --live-accent: #1d75bd;
+  --live-soft-bg: #ecfeff;
+  --live-call-bg: #0a2540;
+  --live-wa-bg: #075e54;
+  --live-max: 72rem;
+  --live-sticky-offset: 65px;
+}
+
+/*
+ * This site's mobile layout runs to 1023px (Tailwind lg = 1024px: the sticky call bar, the menu
+ * toggle and main's bottom padding all switch there), the live-kit's to 991px. Between the two
+ * the sticky call bar is still showing, so the phone rules hold there too: the bar opens only
+ * while a seasonal, safety or wartime line is live (calm pages — by path, or the 404 page that
+ * marks itself with [data-live-calm-page] — keep it closed), and the card is the bottom sheet
+ * that stops above the sticky call bar. Unlayered on purpose — live-core.css is unlayered, and a
+ * layered rule would lose to it whatever its specificity; the `html` prefix out-specifies its
+ * one-class `.live-dialog` rule, which loads after this file.
+ */
+@media (min-width: 992px) and (max-width: 1023.98px) {
+  html:not([data-live]) .live-topbar,
+  html[data-live="evergreen"] .live-topbar,
+  html[data-live-calm]:not([data-live^="safety-"]):not([data-live="reduced"]) .live-topbar,
+  html:has([data-live-calm-page]):not([data-live^="safety-"]):not([data-live="reduced"])
+    .live-topbar {
+    display: none;
+  }
+  html .live-dialog {
+    margin: auto auto calc(var(--live-sticky-offset, 65px) + env(safe-area-inset-bottom));
+    max-height: calc(100% - var(--live-sticky-offset, 65px) - env(safe-area-inset-bottom) - 16px);
+  }
+}
+
+/*
+ * Tap targets — nothing to add here. This site's floor is 44 × 44 CSS px, 8px apart
+ * (docs/mobile-ux-and-personalization.md §4, docs/accessibility-and-i18n.md §5), and since
+ * 2026-10-12 the kit ships it: the card's ✕, its link and the strip's links at 44px, the card link
+ * 8px under the buttons. The bar's links are inline text in a sentence (WCAG 2.5.5's inline
+ * exception). Do not re-add overrides for them — fix the kit instead.
+ */

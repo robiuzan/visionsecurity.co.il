@@ -118,6 +118,13 @@ Recheck these whenever a template changes:
 - [ ] Phone reachable in ≤1 interaction at any scroll position, any device.
 - [ ] Nothing between the user and a CTA that is not load-bearing (no interstitials, no popups, no
       cookie wall over the fold).
+      **One exception — owner decision 2026-10-11, fleet live-kit** (CLAUDE.md §14): a single
+      seasonal card, a native `<dialog>` on the 3locksmiths pilot's rules — never on a search
+      landing; on the 2nd page view, or after 20 s and a scroll; at most once per 14 days; never on
+      the calm pages (`/contact/thank-you/`, `/legal/*`, the 404 page), on `/contact/` or the
+      construction pages; never over the open mobile menu; on a phone — and up to 1023px, where
+      the sticky bar still shows — a bottom sheet that stops above the sticky bar.
+      It carries call and WhatsApp itself, so it never stands between the user and a CTA.
 - [ ] Form is visible without horizontal scroll at 320px.
 - [ ] No CTA whose destination is ambiguous.
 - [ ] Hours visible where a user decides whether to call now.
@@ -220,6 +227,18 @@ upgrade-insecure-requests;
    If the concession is ever genuinely worth removing, `style-src-attr 'unsafe-inline'` with a
    hashed `style-src` is the narrower form — it permits attributes while still governing `<style>`
    elements.
+
+> **2026-10-11 — the fleet live-kit (CLAUDE.md §14).** Two more inline scripts ship in every
+> page's `<head>`: `#live-calm` and `#live-head`. Their hashes change with every register edit (a
+> new updates-strip item moves `#live-calm`), so `scripts/csp-live-hashes.mjs` writes them into
+> `public/_headers` in `prebuild` — after the GTM hash, which the CI step reads first — and checks
+> the built pages in `postbuild`. `connect-src` gains `https://imgquarry.com`: `/assets/live.js`
+> reads the fleet status switch there.
+>
+> **Found while doing it:** "exactly one inline script" above was never true of the export. Next's
+> App Router writes several inline `self.__next_f.push(…)` scripts into every page (7–11 here: the
+> RSC payload, different on every route), and the Report-Only policy flags them today. Enforcing the policy as
+> written would block hydration on every page — enforcement needs an owner decision first.
 
 ## 10. Form security
 

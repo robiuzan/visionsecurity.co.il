@@ -91,6 +91,18 @@ adding, not after.
 > raw). **Do not spend it on another library** — that is exactly how a site gets slow one reasonable
 > 20 KB decision at a time.
 
+> **2026-10-11 — the fleet live-kit (CLAUDE.md §14), measured on its draft build.** Every budget
+> still holds, and two lost real headroom:
+>
+> - **HTML per route:** +17 KB raw / +5.9 KB gzip / +3.2 KB brotli on every page — the kit prints
+>   each live part twice (in the HTML and again in the RSC payload). Worst is still the homepage:
+>   257.5 KB raw (limit 300), **33.8 KB gzip (limit 40)**.
+> - **Third-party origins at load: 2 of 2** — googletagmanager, plus the one status-switch read
+>   from `imgquarry.com` after first paint. No headroom left: a third origin breaks the budget.
+> - JS +15.5 KB raw / 5.9 KB gzip (`/assets/live.js`, deferred, no framework): 771 KB / 244 KB.
+>   CSS +4.4 KB (51.6 KB). `out/` +0.95 MB (9.2 MB). Client components unchanged (the live
+>   components are server-only); blocking requests unchanged (the two live scripts are inline).
+
 ---
 
 ## 4. Font policy
