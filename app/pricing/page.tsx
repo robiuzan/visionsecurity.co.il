@@ -10,6 +10,8 @@ import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
+import { Figure } from "@/components/images/Figure";
+import { imageFor, leadSlotOf } from "@/lib/images";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
@@ -111,12 +113,18 @@ const faqs: ServiceFaq[] = [
 ];
 
 export default function PricingPage() {
+  // Page images (CLAUDE.md §15). No price, quote or document in either frame.
+  const survey = imageFor("/pricing/", "survey");
+  const layers = imageFor("/pricing/", "layers");
+  const lead = leadSlotOf("/pricing/", ["survey", "layers"]);
+
   return (
     <>
       <PageHeader
         title="כמה עולה מערכת אבטחה לבית או לעסק?"
         subtitle="אין מחיר אחד — אבל יש תשובה ברורה למה קובע אותו. כאן היא כתובה, שירות אחרי שירות."
         breadcrumbs={breadcrumbs}
+        media={survey && <Figure image={survey} priority={lead === "survey"} tone="dark" />}
       >
         <ButtonLink href={TEL_HREF} data-cta="pricing-call" variant="accent" size="lg">
           <Phone className="h-5 w-5" aria-hidden="true" />
@@ -201,6 +209,7 @@ export default function PricingPage() {
             ונפח האחסון, העבודה והחיווט כסעיף נפרד, ורשימה מפורשת של מה לא כלול. כך אפשר להשוות,
             לשאול ולהחליט איפה להשקיע. מה שלא כתוב בהצעה לא מופיע בחשבון.
           </p>
+          {layers && <Figure image={layers} priority={lead === "layers"} className="mt-8" />}
 
           <h2 className="mt-12 font-heading text-2xl font-bold text-primary">
             מה בדרך כלל לא כלול

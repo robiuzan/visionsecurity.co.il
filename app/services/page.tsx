@@ -6,6 +6,7 @@ import { breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/sections/PageHeader";
+import { FieldStrip } from "@/components/images/FieldStrip";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
 
@@ -27,6 +28,7 @@ export default function ServicesPage() {
           { name: "שירותים", path: "/services" },
         ]}
       />
+      <FieldStrip route="/services/" cols={2} band />
       {/* Answer block + orientation — the hub explains how the six services relate */}
       <section className="bg-white py-16 sm:py-20">
         <Container className="max-w-3xl">

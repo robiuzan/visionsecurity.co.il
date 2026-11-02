@@ -16,6 +16,11 @@
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Page images (CLAUDE.md §15). An installed file is never edited in place: a replacement is a
+# NEW slug and the old file stays 60 days, so 30 days at the edge and in browsers is safe.
+/images/*
+  Cache-Control: public, max-age=2592000
+
 # ─────────────────────────────────────────────────────────────────────────────
 # CSP notes — read before changing the policy above.
 #
@@ -27,7 +32,7 @@
 # There is no report collector — this is a static site with no backend, and adding a
 # third-party one would introduce exactly the kind of origin the policy exists to limit.
 # Violations therefore surface in the browser console. Verify manually, on the live site,
-# on at least: / , /contact/ (submit the form), /projects/ (the slider), /guides/<any>.
+# on at least: / , /contact/ (submit the form), /gallery/, /guides/<any>.
 #
 # 1. THE HASH IS TIED TO THE GTM CONTAINER ID.
 #    'sha256-yv5DS78/...' covers the inline bootstrap in app/layout.tsx, which contains
@@ -45,7 +50,7 @@
 # 3. style-src 'unsafe-inline' IS REQUIRED, and framer-motion was never the reason.
 #    The export carries ~362 elements with a style attribute from four independent
 #    sources: EmailOff (display:contents, 170x), Reveal (transition-delay), the GTM
-#    <noscript> iframe, and BeforeAfterSlider. Removing any one does not free it. See
+#    <noscript> iframe and the inline styles of the page images. Removing any one does not free it. See
 #    docs/ux-cro-security.md §9.
 #
 # 4. NO upgrade-insecure-requests. Every asset is same-origin over HTTPS already, and the

@@ -8,13 +8,16 @@ import { Reveal } from "@/components/ui/Reveal";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
+import { Figure } from "@/components/images/Figure";
+import { imageFor, leadSlotOf } from "@/lib/images";
+import imagesNote from "@/content/images/notice.json";
 
 export const metadata: Metadata = buildMetadata({
   // The layout title template already appends "| וויז'ן סקיוריטי"; naming the
   // brand here too produced a doubled suffix. Asserted against in CI.
   title: "אודות",
   description:
-    "וויז'ן סקיוריטי הוקמה ב-2014 מתוך אמונה שאבטחה טובה מתחילה בתכנון נכון. צוות טכנאים מוסמך למתח נמוך, בפיקוח אישי של בעל החברה, הנדסת ערך ומחיר הוגן.",
+    "וויז'ן סקיוריטי הוקמה ב-2014 מתוך אמונה שאבטחה טובה מתחילה בתכנון נכון. טכנאים ומתקינים למתח נמוך, בפיקוח אישי של בעל החברה, הנדסת ערך ומחיר הוגן.",
   path: "/about",
 });
 
@@ -28,7 +31,7 @@ const values = [
   {
     icon: GraduationCap,
     title: "מקצועיות מתח נמוך",
-    text: 'טכנאים מוסמכים, בוגרי בי"ס ללימודי מתח נמוך.',
+    text: "טכנאים ומתקינים שמתמחים במערכות מתח נמוך.",
   },
   { icon: Wallet, title: "מחיר הוגן", text: "משלמים רק על מה שצריך — הנדסת ערך אמיתית." },
 ];
@@ -36,8 +39,6 @@ const values = [
 const stats = [
   { value: "2014", label: "שנת הקמה" },
   { value: "+10", label: "שנות ניסיון" },
-  { value: "מאות", label: "פרויקטים מרוצים" },
-  { value: "5.0", label: "שירות בדירוג מלא" },
 ];
 
 export default function AboutPage() {
@@ -46,6 +47,12 @@ export default function AboutPage() {
     { name: "אודות", path: "/about" },
   ];
 
+  // Page images (CLAUDE.md §15). The note sits under the team figure, exactly when it renders.
+  const team = imageFor("/about/", "team");
+  const story = imageFor("/about/", "story");
+  const work = imageFor("/about/", "work");
+  const lead = leadSlotOf("/about/", ["team", "story", "work"]);
+
   return (
     <>
       <PageHeader
@@ -53,6 +60,19 @@ export default function AboutPage() {
         subtitle="אבטחה טובה מתחילה בתכנון נכון — לא אחרי שהבטון כבר יצוק."
         breadcrumbs={breadcrumbs}
       />
+
+      {team && (
+        <section className="bg-white pt-16 sm:pt-20">
+          <Container className="max-w-3xl">
+            <Figure image={team} priority={lead === "team"} />
+            {team.people.length > 0 && (
+              <p data-images-notice="about" className="mt-3 text-sm leading-relaxed text-slate-500">
+                {imagesNote.about}
+              </p>
+            )}
+          </Container>
+        </section>
+      )}
 
       {/* Story */}
       <section className="bg-white py-16 sm:py-20">
@@ -65,10 +85,10 @@ export default function AboutPage() {
                 את הלקוח באופן אישי כבר משלב התכנון והבנייה, בצמוד ליזם ולמנהל העבודה בשטח, באמצעות
                 מנהל פרויקטים מטעמנו.
               </p>
+              {story && <Figure image={story} priority={lead === "story"} />}
               <p>
-                אנחנו משווקים ומתקינים את מיטב המוצרים מהחברות המובילות בעולם. הצוות שלנו — טכנאים
-                ומתקינים מקצועיים, אמינים ואדיבים, בוגרי בית ספר ללימודי מתח נמוך — עובד בפיקוח
-                וניהול אישי של בעל החברה, כדי שכל התקנה תצא מושלמת.
+                אנחנו משווקים ומתקינים את מיטב המוצרים מהחברות המובילות בעולם. ההתקנות מתבצעות בידי
+                טכנאים ומתקינים למתח נמוך, בפיקוח וניהול אישי של בעל החברה.
               </p>
               <p>
                 אנחנו מתמחים במתן פתרונות טכנולוגיים חכמים המותאמים אישית לכל לקוח, ומציעים אבטחה
@@ -83,7 +103,7 @@ export default function AboutPage() {
       {/* Stats */}
       <section className="bg-primary py-14 text-white">
         <Container>
-          <dl className="grid grid-cols-2 gap-8 lg:grid-cols-4">
+          <dl className="mx-auto grid max-w-xl grid-cols-2 gap-8">
             {stats.map((stat) => (
               <div key={stat.label} className="text-center">
                 <dt className="sr-only">{stat.label}</dt>
@@ -124,11 +144,14 @@ export default function AboutPage() {
             ))}
           </div>
 
+          {work && (
+            <Figure image={work} priority={lead === "work"} className="mx-auto mt-12 max-w-3xl" />
+          )}
+
           <Reveal className="mx-auto mt-12 max-w-3xl rounded-card border border-slate-200 bg-white p-8 text-center">
             <BadgeCheck className="mx-auto h-10 w-10 text-secondary" aria-hidden="true" />
             <p className="mt-3 text-slate-700">
-              כל העבודות מבוצעות לפי תקן ובקרת איכות, בהתאם לדרישות הבטיחות והנגישות המחייבות
-              בישראל.
+              בסיום העבודה בודקים הכול יחד איתכם ומלמדים אתכם להשתמש במערכת.
             </p>
           </Reveal>
         </Container>

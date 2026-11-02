@@ -14,6 +14,8 @@ import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { PageHeader } from "@/components/sections/PageHeader";
+import { Figure } from "@/components/images/Figure";
+import { imageFor, leadSlotOf } from "@/lib/images";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
 
@@ -60,9 +62,20 @@ export default function SolutionPage({ params }: SolutionPageProps) {
     .map((slug) => getCityBySlug(slug))
     .filter((c): c is City => c !== undefined);
 
+  // Page images (CLAUDE.md §15)
+  const route = `/solutions/${solution.slug}/`;
+  const main = imageFor(route, "main");
+  const detail = imageFor(route, "detail");
+  const lead = leadSlotOf(route, ["main", "detail"]);
+
   return (
     <>
-      <PageHeader title={solution.title} subtitle={solution.description} breadcrumbs={breadcrumbs}>
+      <PageHeader
+        title={solution.title}
+        subtitle={solution.description}
+        breadcrumbs={breadcrumbs}
+        media={main && <Figure image={main} priority={lead === "main"} tone="dark" />}
+      >
         <div className="flex flex-col gap-3 sm:flex-row">
           <ButtonLink
             href={TEL_HREF}
@@ -93,6 +106,7 @@ export default function SolutionPage({ params }: SolutionPageProps) {
                 מה עומד על הפרק
               </h2>
               <p className="mt-4 leading-relaxed text-slate-700">{solution.situation}</p>
+              {detail && <Figure image={detail} priority={lead === "detail"} className="mt-8" />}
 
               <h2 className="mt-12 font-heading text-2xl font-bold text-primary">
                 מה כולל פתרון טיפוסי

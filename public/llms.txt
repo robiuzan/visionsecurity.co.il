@@ -39,6 +39,12 @@
 - [What determines the price](https://visionsecurity.co.il/pricing/) — cost
   drivers per service; quotes are itemised after an on-site survey.
 
+## Gallery
+
+- [Gallery](https://visionsecurity.co.il/gallery/) — how an installation of cameras,
+  alarms, intercom, access control and low-voltage infrastructure looks. Every image on the
+  site is an AI rendering for illustration, not a record of a specific job, customer or place.
+
 ## Service areas
 
 - [All cities](https://visionsecurity.co.il/service-areas/) — Tel Aviv, Ramat

@@ -10,6 +10,8 @@ import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/sections/PageHeader";
+import { Figure } from "@/components/images/Figure";
+import { imageFor, leadSlotOf } from "@/lib/images";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
@@ -29,7 +31,7 @@ export function generateMetadata({ params }: CityPageProps): Metadata {
   }
   return buildMetadata({
     title: `מצלמות אבטחה ומערכות אזעקה ב${city.name}`,
-    description: `התקנת מצלמות אבטחה, אזעקה, אינטרקום ובקרת כניסה ב${city.name} — עם ליווי אישי, טכנאים מוסמכים ומחיר הוגן. וויז'ן סקיוריטי. חייגו 055-6601006.`,
+    description: `התקנת מצלמות אבטחה, אזעקה, אינטרקום ובקרת כניסה ב${city.name} — עם ליווי אישי, התמחות במתח נמוך ומחיר הוגן. וויז'ן סקיוריטי. חייגו 055-6601006.`,
     path: `/service-areas/${city.slug}`,
   });
 }
@@ -46,12 +48,19 @@ export default function CityPage({ params }: CityPageProps) {
     { name: city.name, path: `/service-areas/${city.slug}` },
   ];
 
+  // Page images (CLAUDE.md §15): the city's building type, never a person, never a shared file.
+  const route = `/service-areas/${city.slug}/`;
+  const main = imageFor(route, "main");
+  const detail = imageFor(route, "detail");
+  const lead = leadSlotOf(route, ["main", "detail"]);
+
   return (
     <>
       <PageHeader
         title={`מצלמות אבטחה ומערכות אזעקה ב${city.name}`}
         subtitle={`מתקינים ומלווים לקוחות ב${city.name} והסביבה — מצלמות אבטחה, אזעקה, אינטרקום ובקרת כניסה, עם שירות אישי ותכנון שמתאים לנכס.`}
         breadcrumbs={breadcrumbs}
+        media={main && <Figure image={main} priority={lead === "main"} tone="dark" />}
       >
         <ButtonLink href={TEL_HREF} data-cta={`city-${city.slug}-call`} variant="accent" size="lg">
           <Phone className="h-5 w-5" aria-hidden="true" />
@@ -71,6 +80,7 @@ export default function CityPage({ params }: CityPageProps) {
             אבטחה שמתאימה לבנייה של {city.name}
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-slate-700">{city.buildingStock}</p>
+          {detail && <Figure image={detail} priority={lead === "detail"} className="mt-8" />}
           <p className="mt-4 leading-relaxed text-slate-600">{city.localNote}</p>
         </Container>
       </section>

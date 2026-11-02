@@ -12,3 +12,6 @@ scripts/live/
 content/live/_calendar*.json
 public/assets/live.js
 live-kit.lock.json
+
+# page images: the toolkit writes the manifest as stable JSON
+content/images/manifest.json

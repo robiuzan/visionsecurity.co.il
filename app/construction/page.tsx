@@ -19,6 +19,8 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/sections/PageHeader";
+import { Figure } from "@/components/images/Figure";
+import { imageFor, leadSlotOf } from "@/lib/images";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
 
@@ -65,12 +67,22 @@ export default function ConstructionPage() {
     { name: "ליווי בבנייה", path: "/construction" },
   ];
 
+  // Page images (CLAUDE.md §15). People-free here: the subtitle names a project manager (D19).
+  const route = "/construction/";
+  const main = imageFor(route, "main");
+  const pair1 = imageFor(route, "pair-1");
+  const pair2 = imageFor(route, "pair-2");
+  const detail = imageFor(route, "detail");
+  const work = imageFor(route, "work");
+  const lead = leadSlotOf(route, ["main", "pair-1", "pair-2", "detail", "work"]);
+
   return (
     <>
       <PageHeader
         title="ליווי פרויקטים ואבטחה בבנייה"
         subtitle="שירות הדגל שלנו: מנהל פרויקטים אישי שמלווה אתכם מהתכנון והשלד ועד המסירה — כדי שהאבטחה תיבנה נכון מהיסודות."
         breadcrumbs={breadcrumbs}
+        media={main && <Figure image={main} priority={lead === "main"} tone="dark" />}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <ButtonLink href={TEL_HREF} data-cta="construction-call" variant="accent" size="lg">
@@ -109,6 +121,7 @@ export default function ConstructionPage() {
           <div className="grid gap-8 lg:grid-cols-2">
             <Reveal>
               <div className="h-full rounded-card border border-red-100 bg-red-50/60 p-8">
+                {pair1 && <Figure image={pair1} priority={lead === "pair-1"} className="mb-6" />}
                 <div className="flex items-center gap-2 text-red-700">
                   <TriangleAlert className="h-6 w-6" aria-hidden="true" />
                   <h2 className="font-heading text-xl font-bold">הבעיה: אבטחה בדיעבד</h2>
@@ -123,6 +136,7 @@ export default function ConstructionPage() {
 
             <Reveal delay={0.1}>
               <div className="h-full rounded-card border border-emerald-100 bg-emerald-50/60 p-8">
+                {pair2 && <Figure image={pair2} priority={lead === "pair-2"} className="mb-6" />}
                 <div className="flex items-center gap-2 text-emerald-700">
                   <ShieldCheck className="h-6 w-6" aria-hidden="true" />
                   <h2 className="font-heading text-xl font-bold">הפתרון: תכנון מראש</h2>
@@ -186,6 +200,7 @@ export default function ConstructionPage() {
                 </Reveal>
               ))}
             </ol>
+            {detail && <Figure image={detail} priority={lead === "detail"} className="mt-10" />}
           </Container>
         </section>
       )}
@@ -206,6 +221,9 @@ export default function ConstructionPage() {
               </Reveal>
             ))}
           </div>
+          {work && (
+            <Figure image={work} priority={lead === "work"} className="mx-auto mt-10 max-w-3xl" />
+          )}
         </Container>
       </section>
 

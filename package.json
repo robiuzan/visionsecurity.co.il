@@ -10,14 +10,18 @@
     "dev": "next dev",
     "prebuild": "node scripts/live/check-live-copy.mjs && node scripts/live/check-live-register.mjs && node scripts/live/check-live-schedule.mjs && node scripts/csp-live-hashes.mjs",
     "build": "next build",
-    "postbuild": "node scripts/live/check-live-out.mjs && node scripts/csp-live-hashes.mjs --check",
+    "postbuild": "node scripts/live/check-live-out.mjs && node scripts/csp-live-hashes.mjs --check && node scripts/images/check-images-out.mjs out",
     "start": "next start",
     "lint": "next lint",
     "format": "prettier --write \"**/*.{ts,tsx,css,md,json}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,css,md,json}\"",
     "preflight": "node scripts/preflight-rtl-check.mjs",
     "typecheck": "tsc --noEmit",
-    "live:remind": "node scripts/live/check-reminders.mjs"
+    "live:remind": "node scripts/live/check-reminders.mjs",
+    "images:check": "node scripts/images/check-images-out.mjs out",
+    "images:status": "node scripts/images/images-status.mjs",
+    "dev:images": "node scripts/images/images-dev.mjs",
+    "gate": "npm run preflight && npm run lint && npm run typecheck && npm run format:check && npm run build"
   },
   "dependencies": {
     "@ishub/site-kit": "file:vendor/ishub-site-kit-0.0.0.tgz",

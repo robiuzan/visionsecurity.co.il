@@ -103,6 +103,8 @@ export interface GuideSection {
   bullets?: string[];
   /** A comparison a reader would screenshot. */
   table?: { headers: string[]; rows: string[][] };
+  /** The guide's `mid` image renders at the end of this section (CLAUDE.md §15). */
+  figure?: "mid";
 }
 
 /** Long-form guide (growth-plan §3.3). Author is the business entity until a named person exists. */

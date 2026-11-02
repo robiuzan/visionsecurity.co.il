@@ -44,6 +44,16 @@ jobs:
       - name: Build static export
         run: npm run build
 
+      # postbuild already runs it; this is the named line that says what a red run means.
+      - name: Page-images gate
+        run: npm run images:check
+
+      - name: og:image on every page, and /projects/ gone (it is a redirect now)
+        run: |
+          missing=$(grep -rL 'property="og:image"' out --include=index.html || true)
+          test -z "$missing" || { echo "::error::pages without og:image: $missing"; exit 1; }
+          test ! -e out/projects || { echo '::error::out/projects still emitted'; exit 1; }
+
       # Assertions on the artifact that actually ships. Full gate: /qa-build-gate.
       - name: Assert the export
         run: |

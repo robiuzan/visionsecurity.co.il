@@ -9,6 +9,8 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
+import { Figure } from "@/components/images/Figure";
+import { thumbsFor } from "@/lib/images";
 
 export const metadata: Metadata = buildMetadata({
   title: "מדריכים",
@@ -43,39 +45,53 @@ export default function GuidesPage() {
           </Reveal>
 
           <ul className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {guides.map((guide, index) => (
-              <li key={guide.slug}>
-                <Reveal delay={index * 0.05}>
-                  <Link
-                    href={`/guides/${guide.slug}/`}
-                    className="group flex h-full flex-col rounded-card bg-slate-50 p-6 ring-1 ring-slate-200 transition hover:bg-white hover:ring-secondary focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
-                  >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-accent">
-                      <BookOpen className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-4 font-heading text-xl font-bold text-primary">
-                      {guide.title}
-                    </h3>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
-                      {guide.description}
-                    </p>
-                    <div className="mt-5 flex items-center justify-between text-sm">
-                      <span className="inline-flex items-center gap-1.5 text-slate-500">
-                        <CalendarDays className="h-4 w-4" aria-hidden="true" />
-                        <span dir="ltr">{formatGuideDate(guide.dateModified)}</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-semibold text-secondary">
-                        לקריאה
-                        <ArrowLeft
-                          className="h-4 w-4 transition group-hover:-translate-x-0.5"
-                          aria-hidden="true"
+            {guides.map((guide, index) => {
+              // the card's own title and text are the description of its thumbnail (D18)
+              const thumb = thumbsFor("/guides/").find((t) => t.route === `/guides/${guide.slug}/`);
+              const firstThumb = thumbsFor("/guides/")[0]?.id;
+              return (
+                <li key={guide.slug}>
+                  <Reveal delay={index * 0.05}>
+                    <Link
+                      href={`/guides/${guide.slug}/`}
+                      className="group flex h-full flex-col rounded-card bg-slate-50 p-6 ring-1 ring-slate-200 transition hover:bg-white hover:ring-secondary focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
+                    >
+                      {thumb ? (
+                        <Figure
+                          image={thumb}
+                          thumbnail
+                          caption={false}
+                          priority={thumb.id === firstThumb}
                         />
-                      </span>
-                    </div>
-                  </Link>
-                </Reveal>
-              </li>
-            ))}
+                      ) : (
+                        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-accent">
+                          <BookOpen className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                      )}
+                      <h3 className="mt-4 font-heading text-xl font-bold text-primary">
+                        {guide.title}
+                      </h3>
+                      <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">
+                        {guide.description}
+                      </p>
+                      <div className="mt-5 flex items-center justify-between text-sm">
+                        <span className="inline-flex items-center gap-1.5 text-slate-500">
+                          <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                          <span dir="ltr">{formatGuideDate(guide.dateModified)}</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-semibold text-secondary">
+                          לקריאה
+                          <ArrowLeft
+                            className="h-4 w-4 transition group-hover:-translate-x-0.5"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </div>
+                    </Link>
+                  </Reveal>
+                </li>
+              );
+            })}
           </ul>
         </Container>
       </section>

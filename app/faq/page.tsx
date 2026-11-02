@@ -4,6 +4,7 @@ import { faqs } from "@/data/faqs";
 import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/structured-data";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/sections/PageHeader";
+import { FieldStrip } from "@/components/images/FieldStrip";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
 
@@ -27,6 +28,7 @@ export default function FaqPage() {
         subtitle="כל מה שחשוב לדעת לפני שמתחילים — בשקיפות מלאה."
         breadcrumbs={breadcrumbs}
       />
+      <FieldStrip route="/faq/" cols={2} band />
       <FaqAccordion items={faqs} title="התשובות שחיפשתם" />
       <LeadCaptureSection />
       <JsonLd data={faqPageJsonLd(faqs)} />

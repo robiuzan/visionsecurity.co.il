@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "site": "visionsecurity.co.il",
+  "gates": {
+    "minPerContentPage": 0,
+    "maxImageBytes": 204800,
+    "maxPageImageBytes": 614400,
+    "maxTotalBytes": 16777216,
+    "pageBudgets": {
+      "/gallery/": 2621440,
+      "/construction/": 819200
+    }
+  },
+  "images": []
+}

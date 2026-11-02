@@ -13,6 +13,8 @@ import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
+import { Figure } from "@/components/images/Figure";
+import { imageFor, leadSlotOf } from "@/lib/images";
 
 interface GuidePageProps {
   params: { slug: string };
@@ -56,6 +58,12 @@ export default function GuidePage({ params }: GuidePageProps) {
     .map((slug) => getGuideBySlug(slug))
     .filter((g): g is Guide => g !== undefined);
 
+  // Page images (CLAUDE.md §15). The answer stays first; the lead image follows it.
+  const route = `/guides/${guide.slug}/`;
+  const leadImage = imageFor(route, "lead");
+  const mid = imageFor(route, "mid");
+  const lead = leadSlotOf(route, ["lead", "mid"]);
+
   return (
     <>
       <PageHeader title={guide.title} subtitle={guide.description} breadcrumbs={breadcrumbs}>
@@ -71,6 +79,7 @@ export default function GuidePage({ params }: GuidePageProps) {
           <p className="rounded-card border-s-4 border-accent bg-slate-50 p-6 text-lg leading-relaxed text-slate-800">
             {guide.answer}
           </p>
+          {leadImage && <Figure image={leadImage} priority={lead === "lead"} className="mt-10" />}
 
           {guide.sections.map((section) => (
             <section key={section.heading} className="mt-12">
@@ -133,6 +142,9 @@ export default function GuidePage({ params }: GuidePageProps) {
                   {paragraph}
                 </p>
               ))}
+              {section.figure === "mid" && mid && (
+                <Figure image={mid} priority={lead === "mid"} className="mt-8" />
+              )}
             </section>
           ))}
 

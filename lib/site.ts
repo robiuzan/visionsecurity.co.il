@@ -68,7 +68,7 @@ export const NAV_LINKS = [
   { href: "/service-areas", label: "אזורי שירות" },
   { href: "/pricing", label: "מחירים" },
   { href: "/about", label: "אודות" },
-  { href: "/projects", label: "פרויקטים" },
+  { href: "/gallery", label: "גלריה" },
   { href: "/contact", label: "צור קשר" },
 ] as const;
 

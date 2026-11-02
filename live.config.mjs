@@ -232,8 +232,8 @@ export default {
    *     that presents them ("לקוחות ממליצים") and the stars that draw their invented ratings;
    *   - app/reviews/ (§B, §C) — the page built on them; its highlights promise punctuality,
    *     after-sales support and warranty (🔶 §D, §E);
-   *   - app/projects/, components/sections/BeforeAfterSlider.tsx (§G) — work shown with no
-   *     verifiable provenance, gradient stand-ins for project photos;
+   *   - app/gallery/, content/images/ (§G, CLAUDE.md §15) — renderings and their captions are
+   *     illustrations, never a source a tip may quote;
    *   - components/sections/TrustBar.tsx (§B, §D — "trust-bar badges") — certified technicians,
    *     the owner's supervision, leading brands with warranty: all 🔶;
    *   - app/about/ (§B, §D name it) — the same 🔶 claims, and a stats block whose "מאות" satisfied
@@ -246,8 +246,8 @@ export default {
     "components/sections/Testimonials.tsx",
     "components/ui/StarRating.tsx",
     "app/reviews/",
-    "app/projects/",
-    "components/sections/BeforeAfterSlider.tsx",
+    "app/gallery/",
+    "content/images/",
     "components/sections/TrustBar.tsx",
     "app/about/",
   ],

@@ -10,6 +10,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
+import { Figure } from "@/components/images/Figure";
+import { thumbsFor } from "@/lib/images";
 
 export const metadata: Metadata = buildMetadata({
   title: "פתרונות אבטחה לפי סוג נכס",
@@ -50,31 +52,47 @@ export default function SolutionsPage() {
       <section className="bg-slate-50 py-16 sm:py-20">
         <Container>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {solutions.map((solution, index) => (
-              <Reveal key={solution.slug} delay={index * 0.05}>
-                <Link
-                  href={`/solutions/${solution.slug}/`}
-                  className="group flex h-full flex-col rounded-card bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:ring-secondary focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
-                >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-accent">
-                    <ServiceIcon name={solution.icon} className="h-6 w-6" />
-                  </span>
-                  <h3 className="mt-4 font-heading text-lg font-bold text-primary">
-                    {solution.name}
-                  </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-                    {solution.answer.split("—")[0]?.trim() ?? solution.answer}
-                  </p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-secondary">
-                    לפתרון המלא
-                    <ArrowLeft
-                      className="h-4 w-4 transition group-hover:-translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
+            {solutions.map((solution, index) => {
+              // the card's own title and text are the description of its thumbnail (D18)
+              const thumb = thumbsFor("/solutions/").find(
+                (t) => t.route === `/solutions/${solution.slug}/`,
+              );
+              const firstThumb = thumbsFor("/solutions/")[0]?.id;
+              return (
+                <Reveal key={solution.slug} delay={index * 0.05}>
+                  <Link
+                    href={`/solutions/${solution.slug}/`}
+                    className="group flex h-full flex-col rounded-card bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:ring-secondary focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
+                  >
+                    {thumb ? (
+                      <Figure
+                        image={thumb}
+                        thumbnail
+                        caption={false}
+                        priority={thumb.id === firstThumb}
+                      />
+                    ) : (
+                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-accent">
+                        <ServiceIcon name={solution.icon} className="h-6 w-6" />
+                      </span>
+                    )}
+                    <h3 className="mt-4 font-heading text-lg font-bold text-primary">
+                      {solution.name}
+                    </h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                      {solution.answer.split("—")[0]?.trim() ?? solution.answer}
+                    </p>
+                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-secondary">
+                      לפתרון המלא
+                      <ArrowLeft
+                        className="h-4 w-4 transition group-hover:-translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                </Reveal>
+              );
+            })}
           </div>
         </Container>
       </section>

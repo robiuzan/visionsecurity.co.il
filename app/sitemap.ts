@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services",
     "/construction",
     "/about",
-    "/projects",
+    "/gallery",
     "/reviews",
     "/faq",
     "/contact",

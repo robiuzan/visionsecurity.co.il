@@ -35,7 +35,13 @@
       "Skill(new-section)",
       "Skill(new-article)",
       "Skill(qa-build-gate)",
-      "Skill(deploy-vision-security)"
+      "Skill(deploy-vision-security)",
+      "Bash(npm run images:check)",
+      "Bash(npm run images:status)",
+      "Bash(npm run dev:images)",
+      "Bash(npm run gate)",
+      "Skill(page-imagery)",
+      "Skill(page-images-pipeline)"
     ]
   },
   "hooks": {

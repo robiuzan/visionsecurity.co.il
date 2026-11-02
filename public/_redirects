@@ -1,0 +1,4 @@
+# /projects/ became /gallery/ on the page-images rollout (CLAUDE.md §15). Both forms, as the
+# request form is not guaranteed.
+/projects/ /gallery/ 301
+/projects /gallery/ 301

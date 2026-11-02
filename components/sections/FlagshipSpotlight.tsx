@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Building2, HardHat, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
@@ -10,7 +11,8 @@ const points = [
   "מעטפת אחת: מצלמות, אזעקה, תקשורת ובקרה — במפרט אחיד",
 ];
 
-export function FlagshipSpotlight() {
+/** `figure` (CLAUDE.md §15): the shell-stage image, above the stage list. */
+export function FlagshipSpotlight({ figure }: { figure?: ReactNode } = {}) {
   return (
     <section className="bg-primary py-16 text-white sm:py-20 lg:py-24">
       <Container>
@@ -47,6 +49,7 @@ export function FlagshipSpotlight() {
 
           <Reveal delay={0.1}>
             <div className="relative rounded-card bg-gradient-to-br from-secondary/30 to-accent/10 p-8 ring-1 ring-white/10">
+              {figure && <div className="mb-6">{figure}</div>}
               <div className="flex flex-col gap-5">
                 {[
                   { icon: Building2, title: "שלב התכנון", text: "אפיון תשתית מול התוכניות והיזם" },

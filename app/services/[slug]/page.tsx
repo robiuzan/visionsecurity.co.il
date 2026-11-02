@@ -12,6 +12,9 @@ import { ButtonLink } from "@/components/ui/Button";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/sections/PageHeader";
+import { Figure } from "@/components/images/Figure";
+import { imageFor, leadSlotOf } from "@/lib/images";
+import { FigurePair } from "@/components/images/FigurePair";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
 
@@ -53,9 +56,22 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
 
   const otherServices = getRelatedServices(service.slug);
 
+  // Page images (CLAUDE.md §15). Intercom and infrastructure show detail + work as one pair.
+  const route = `/services/${service.slug}/`;
+  const paired = service.slug === "intercom" || service.slug === "infrastructure";
+  const main = imageFor(route, "main");
+  const detail = imageFor(route, "detail");
+  const work = imageFor(route, "work");
+  const lead = leadSlotOf(route, ["main", "detail", "work"]);
+
   return (
     <>
-      <PageHeader title={service.title} subtitle={service.tagline} breadcrumbs={breadcrumbs}>
+      <PageHeader
+        title={service.title}
+        subtitle={service.tagline}
+        breadcrumbs={breadcrumbs}
+        media={main && <Figure image={main} priority={lead === "main"} tone="dark" />}
+      >
         <div className="flex flex-col gap-3 sm:flex-row">
           <ButtonLink
             href={TEL_HREF}
@@ -104,10 +120,17 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
                 ))}
               </ul>
 
+              {!paired && detail && (
+                <Figure image={detail} priority={lead === "detail"} className="mt-8" />
+              )}
+
               <h2 className="mt-12 font-heading text-2xl font-bold text-primary">
                 איך זה עובד בפועל
               </h2>
               <p className="mt-4 leading-relaxed text-slate-700">{service.scope}</p>
+              {!paired && work && (
+                <Figure image={work} priority={lead === "work"} className="mt-8" />
+              )}
 
               <h2 className="mt-12 font-heading text-2xl font-bold text-primary">
                 מתי זה נכון לכם
@@ -123,6 +146,15 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
                   </li>
                 ))}
               </ul>
+
+              {paired && (
+                <FigurePair
+                  first={detail}
+                  second={work}
+                  priority={lead === "detail" ? "first" : lead === "work" ? "second" : undefined}
+                  className="mt-8"
+                />
+              )}
 
               {service.process && service.process.length > 0 && (
                 <>

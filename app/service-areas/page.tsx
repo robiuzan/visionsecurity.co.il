@@ -9,6 +9,7 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/sections/PageHeader";
+import { FieldStrip } from "@/components/images/FieldStrip";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
 
 export const metadata: Metadata = buildMetadata({
@@ -34,6 +35,7 @@ export default function ServiceAreasPage() {
         subtitle={`אנחנו נותנים שירות ב${SITE.coverageLine}.`}
         breadcrumbs={breadcrumbs}
       />
+      <FieldStrip route="/service-areas/" band />
 
       {/* Answer block (content-standards.md §5) */}
       <section className="bg-white py-16 sm:py-20">

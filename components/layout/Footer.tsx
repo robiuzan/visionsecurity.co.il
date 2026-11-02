@@ -2,8 +2,14 @@ import Link from "next/link";
 import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { BRANDS, SITE, TEL_HREF, whatsappUrl } from "@/lib/site";
 import { services } from "@/data/services";
+import imagesNote from "@/content/images/notice.json";
+import { hasApprovedRenderings } from "@/lib/images";
 import { Container } from "@/components/ui/Container";
 import { EmailOff } from "@/components/ui/EmailOff";
+
+/** The site-wide image note (CLAUDE.md §15), split around its link so the sentence stays one text. */
+const noteLinkAt = imagesNote.footer.indexOf(imagesNote.footerLinkLabel);
+if (noteLinkAt < 0) throw new Error("notice.json: `footer` must contain `footerLinkLabel`");
 
 const quickLinks = [
   { href: "/services", label: "שירותים" },
@@ -13,7 +19,7 @@ const quickLinks = [
   { href: "/pricing", label: "מחירים" },
   { href: "/guides", label: "מדריכים" },
   { href: "/about", label: "אודות" },
-  { href: "/projects", label: "פרויקטים" },
+  { href: "/gallery", label: "גלריה" },
   { href: "/reviews", label: "המלצות" },
   { href: "/faq", label: "שאלות נפוצות" },
   { href: "/contact", label: "צור קשר" },
@@ -139,8 +145,18 @@ export function Footer() {
           </div>
         </div>
 
+        {hasApprovedRenderings() && (
+          <p data-images-notice="footer" className="mt-12 text-xs leading-relaxed text-slate-400">
+            {imagesNote.footer.slice(0, noteLinkAt)}
+            <Link href="/gallery/" className="underline underline-offset-2 hover:text-accent">
+              {imagesNote.footerLinkLabel}
+            </Link>
+            {imagesNote.footer.slice(noteLinkAt + imagesNote.footerLinkLabel.length)}
+          </p>
+        )}
+
         {/* Bottom bar */}
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {SITE.name}. כל הזכויות שמורות.
           </p>

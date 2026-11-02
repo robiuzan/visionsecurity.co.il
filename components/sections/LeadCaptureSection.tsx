@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SITE, TEL_HREF, whatsappUrl } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
@@ -5,7 +6,8 @@ import { EmailOff } from "@/components/ui/EmailOff";
 import { Reveal } from "@/components/ui/Reveal";
 import { LeadForm } from "@/components/forms/LeadForm";
 
-export function LeadCaptureSection() {
+/** `aside` (only /contact/ passes it): images under the contact details at `lg`, after the form on phones. */
+export function LeadCaptureSection({ aside }: { aside?: ReactNode } = {}) {
   return (
     <section id="lead-form" className="scroll-mt-24 bg-primary py-16 sm:py-20 lg:py-24">
       <Container>
@@ -95,9 +97,10 @@ export function LeadCaptureSection() {
           </Reveal>
 
           {/* Form */}
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className={aside ? "lg:row-span-2" : undefined}>
             <LeadForm />
           </Reveal>
+          {aside && <div>{aside}</div>}
         </div>
       </Container>
     </section>
