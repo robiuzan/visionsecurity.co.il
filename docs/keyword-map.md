@@ -148,7 +148,7 @@ Do not treat it like the consumer services.
 | `/service-areas/`                  | אזורי שירות                                                             |
 | `/service-areas/{city}/`           | מצלמות אבטחה ב{city}                                                    |
 | `/about/`                          | brand                                                                   |
-| `/projects/`                       | פרויקטים מצלמות אבטחה                                                   |
+| `/gallery/`                        | גלריה — התקנת מערכות אבטחה (illustrations; no portfolio claim)          |
 | `/reviews/`                        | brand                                                                   |
 | `/faq/`                            | long-tail informational                                                 |
 | `/contact/`                        | brand + navigational                                                    |

@@ -63,8 +63,10 @@ consumer-protection exposure, not a content gap.
    copy claims _installation of_ these brands, not _authorization by_ them.
 7. **Superlatives and quantified claims.** Grep for מוביל, הטוב, מומחה, מספר 1, `\d+\+? שנים`,
    `\d+ פרויקטים`, and every price or duration literal.
-8. **The projects page.** `/projects/` presents work. Check whether any image or case study is
-   presented as this company's work without provenance.
+8. **The page images (CLAUDE.md §15).** Every image is a rendering under one site-wide note. Check the
+   words, not the pixels: no alt, caption, heading or nearby sentence presents an image as a job we did,
+   a place, a customer, a result or a member of staff; the note is on every page; no person sits within
+   one screen of the testimonials or of a sentence naming the owner, a project manager or a contact.
 
 ## Method
 

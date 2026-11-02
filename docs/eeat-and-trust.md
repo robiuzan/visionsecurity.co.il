@@ -125,6 +125,7 @@ H1     — what was built, where, for whom  (no adjectives)
 - Anonymise to the level consent permits: "ועד בית בבניין מגורים ברמת גן" is still rung-3 proof.
   "לקוח מרוצה" is rung 1 and worth nothing.
 - **Real photos only.** A stock photo in a case study is a fabricated business fact with a lens on it.
+  An illustration (CLAUDE.md §15) is not a case study and never sits inside one.
 - **Never invent a case study**, not even as a plausible composite illustration.
 - Minimum three before a `/projects/` index earns its place as a silo rather than a page.
 
@@ -247,11 +248,12 @@ with no terms is rung 1 pretending to be rung 3.
 
 Powerful, and a fabrication trap.
 
-- Real photos, from real jobs, **with client consent**.
+- Real photos, from real jobs, **with client consent**. An illustrated pair (CLAUDE.md §15) is two
+  separate frames in the same light, never «לפני ואחרי», never one job.
 - Same framing and lighting for both frames — a "before" shot deliberately made to look worse is
   deceptive.
 - Caption every pair with what actually changed. An uncaptioned slider is decoration.
-- `BeforeAfterSlider` must be **keyboard operable** — a drag-only control is a WCAG 2.1.1 failure
+- A future before/after slider (the old one went on 2026-11-02) must be **keyboard operable** — a drag-only control is a WCAG 2.1.1 failure
   (backlog §11.3). See [accessibility-and-i18n.md](accessibility-and-i18n.md).
 - Stock imagery in a before/after slot is a fabricated business fact. Never.
 
@@ -266,7 +268,8 @@ Run before any content ships:
 - [ ] No new testimonial, rating, review count, or `aggregateRating` anywhere.
 - [ ] `Review` / `AggregateRating` absent from the JSON-LD graph.
 - [ ] No named author invented; guide authorship remains the entity `@id`.
-- [ ] Every photo is real and from this business, or is explicitly non-representational decoration.
+- [ ] Every image is `owner-supplied`, or an `ai-generated` rendering under the site-wide note (CLAUDE.md §15).
+- [ ] The chest emblem is the company's own mark, not a certification.
 - [ ] Every rung-1 adjective either upgraded to a specific, or cut.
 - [ ] Case studies carry written consent at the level of attribution used.
 - [ ] `dateModified` reflects a real edit.

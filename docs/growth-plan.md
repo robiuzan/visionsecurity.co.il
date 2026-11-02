@@ -283,8 +283,9 @@ All must be static-export compatible (client components, no API routes) and keyb
 
 ### 4.5 Real photography
 
-The site ships **zero raster images**. Real installation photography would improve conversion, E-E-A-T
-and engagement simultaneously. When it lands, use the already-provisioned Cloudflare pipeline —
+Since 2026-11-02 the site carries AI renderings on 37 routes (CLAUDE.md §15), local `/images/` WebP
+through the fleet page-images toolkit. Real installation photography would still improve conversion,
+E-E-A-T and engagement; each real photo enters as `owner-supplied`. The provisioned Cloudflare pipeline —
 `@ishub/site-kit`'s `SiteImage`, `mediaUrl`, `srcsetFor` are all present and unused, and there is
 already a `preconnect` to `imgquarry.com` that nothing currently requests. **Never** `next/image`
 optimization — `output: "export"` forbids it.
@@ -335,7 +336,7 @@ Current: `out/` ≈ 5.2 MB, 87.4 kB gzipped shared JS, per-route JS 219 B — al
 | **Dangling preconnect**       | `imgquarry.com` is preconnected and never requested. Note the deploy script's output gate _requires_ it, so removing it fails the deploy by design — resolve deliberately                                                  |
 | **Clean builds**              | `rm -rf .next out` before any production build; a polluted `.next/` can emit dev chunks                                                                                                                                    |
 
-Do not add images without the Cloudflare pipeline (§4.5).
+Add images only through the page-images toolkit and its gate (CLAUDE.md §15).
 
 ---
 

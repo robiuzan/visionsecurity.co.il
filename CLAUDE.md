@@ -35,7 +35,8 @@
    insurance, ratings, reviews, certifications, customer names. If it is not in the roster manifest,
    `lib/site.ts`, or `data/*.ts`, mark it `// TODO(confirm)` and add a row to
    [docs/business-facts.md](docs/business-facts.md). Fabricated reviews or ratings are a Google
-   policy violation, not merely a style problem.
+   policy violation, not merely a style problem. A rendering under the §15 note is not a business
+   fact; a sentence that turns it into one is.
 2. **`data/testimonials.ts` currently holds five invented five-star testimonials** carrying a
    `TODO(client): replace with real, verified Google reviews` comment. They render live on `/` and
    `/reviews/`. They are **not** in the JSON-LD graph and **must never be put there** — that is the
@@ -114,23 +115,28 @@ app/
   solutions/              # index + [slug] — 6 property-type pages (growth-plan §3.2)
   guides/                 # index + [slug] — long-form guides, Article JSON-LD (§3.3)
   pricing/                # cost-driver explainer — no prices until business-facts §E confirms (§3.1)
-  construction/ about/ projects/ reviews/ faq/ contact/
+  gallery/                # §15: hand-written; the renderings, the gallery note. /projects/ is a 301 to it
+  construction/ about/ reviews/ faq/ contact/
   legal/privacy/ legal/accessibility/ legal/terms/
 components/
-  ui/         Button Container Prose Reveal JsonLd EmailOff ServiceIcon StarRating
+  ui/         Button Container Prose Reveal JsonLd EmailOff ServiceIcon StarRating Section
   sections/   Hero TrustBar ServicesGrid ServiceCard FlagshipSpotlight HowItWorks
-              Testimonials FaqAccordion LeadCaptureSection BeforeAfterSlider
-              PageHeader Breadcrumbs
+              Testimonials FaqAccordion LeadCaptureSection PageHeader Breadcrumbs
+  images/     Figure FigurePair FieldStrip TeamTeaser — §15; the only way a content image renders
   layout/     Navbar Footer StickyContact
   forms/      LeadForm
   live/       Live.tsx — the fleet live-kit's bar, card and updates strip (§14)
 data/         services.ts (6) cities.ts (10) solutions.ts (6) guides.ts (4) faqs.ts process.ts testimonials.ts
 lib/
   site.ts             # ⭐ NAP, SITE, TEL_HREF, whatsappUrl(), NAV_LINKS, BRANDS, BRAND
-  seo.ts              # buildMetadata() — canonical + OG
+  seo.ts              # buildMetadata() — canonical + OG (+ the brand og:image on every page)
   structured-data.ts  # JSON-LD builders wrapping @ishub/site-kit/seo
+  images.ts           # §15: the manifest accessor — imageFor, imagesFor, stripFor, thumbsFor, leadSlotOf
   types.ts utils.ts validation.ts fonts.ts
 scripts/preflight-rtl-check.mjs      # the RTL guard
+scripts/images/       # §15: check-images-out.mjs (the gate) · images-status.mjs · images-dev.mjs · lib/
+content/images/       # §15: manifest.json (toolkit-written) · notice.json (the note) · plan.json (the slots)
+public/images/        # §15: approved files only, written by the toolkit's install; _candidates/ gitignored
 content/live/         # §14: _campaigns.mjs + _updates.mjs (edit) · _calendar*.json (locked)
 live.config.mjs       # §14: calm / no-card pages, this site's ⛔ claim stems
 lib/live/ scripts/live/ public/assets/live.js   # §14: fleet live-kit copies — byte-locked
@@ -237,14 +243,15 @@ review those by eye. See the `hebrew-rtl` skill for the full rule set.
 npm run preflight && npm run lint && npm run typecheck && npm run format:check && npm run build
 ```
 
-All five must pass before any commit or deploy. The `qa-build-gate` skill adds the output assertions
+`npm run gate` runs all five; `postbuild` adds the page-images gate (§15). All five must pass before any commit or deploy. The `qa-build-gate` skill adds the output assertions
 on `out/` (route count, unique titles, one H1, canonical presence, JSON-LD, sitemap parity, orphans,
 chunk weight).
 
 Current baseline: **43 emitted `index.html`** (41 content + the noindex `/contact/thank-you/` +
 404), **40 `<url>` in sitemap.xml** (the flagship service page canonicalises to `/construction/`
 and is therefore excluded; the thank-you page is noindex and excluded). Content routes: 28
-original + `/pricing` + `/solutions` hub + 6 solutions + `/guides` hub + 4 guides.
+original + `/pricing` + `/solutions` hub + 6 solutions + `/guides` hub + 4 guides; `/gallery/` replaced
+`/projects/` one for one (§15). 37 routes carry images.
 
 ---
 
@@ -277,14 +284,18 @@ API — it contradicts the document's own Pages framing. Don't follow it.
 
 ## 11. Commands
 
-| Task             | Command                                   |
-| ---------------- | ----------------------------------------- |
-| Dev server       | `npm run dev`                             |
-| Production build | `npm run build`                           |
-| RTL guard        | `npm run preflight`                       |
-| Lint             | `npm run lint`                            |
-| Type-check       | `npm run typecheck`                       |
-| Format / check   | `npm run format` · `npm run format:check` |
+| Task             | Command                                    |
+| ---------------- | ------------------------------------------ |
+| Dev server       | `npm run dev`                              |
+| Production build | `npm run build`                            |
+| RTL guard        | `npm run preflight`                        |
+| Lint             | `npm run lint`                             |
+| Type-check       | `npm run typecheck`                        |
+| Format / check   | `npm run format` · `npm run format:check`  |
+| Full gate        | `npm run gate`                             |
+| Image gate       | `npm run images:check` (also in postbuild) |
+| Image coverage   | `npm run images:status`                    |
+| Draft images     | `npm run dev:images`                       |
 
 There is **no** `image:optimize` script in this repo.
 
@@ -316,6 +327,10 @@ a specific change may ship. Read the strategy doc for the area once, then work t
 |                | [business-facts.md](docs/business-facts.md)                               | **what is and is not verified — check before claiming** |
 
 ---
+
+Page images (§15): agents `image-art-director` (owns the slot plan) and `image-qa-reviewer` (the
+blind, installer's-eye pass before the owner's board); skills `page-imagery` (what words may say about
+a picture) and `page-images-pipeline` (the operator runbook).
 
 ## 13. Scope guardrails
 
@@ -395,8 +410,8 @@ newer real item is added (the owner added none on 2026-10-12: it ships as is).
   switch says `reduced`); the card may open at all hours (fleet); ONE shared GTM trigger for the
   fleet; the updates strip ships as is, with no new item.
 - **Before the first deploy:** done — the wording approved (2026-10-12); the kit committed in
-  3locksmiths and re-synced (the lock names `cf3a5460aa8b`, no `+dirty`). Still open, each a step
-  of its own outside this repo: add this site's three origins to the status switch's CORS list
+  3locksmiths and re-synced (the lock names `cf3a5460aa8b`, no `+dirty`). Since checked on the wire (2026-11-01): the status switch answers this site's three origins, the
+  shared GTM trigger matches this hostname, and `NTFY_TOPIC` is set. The steps, for the record: add this site's three origins to the status switch's CORS list
   BEFORE the deploy (without it every seasonal line and the card stay off — and not silently: on
   a phone each first page view paints the seasonal bar, then drops it when the read fails, a
   ~0.04 layout shift; measured 2026-10-11); widen the ONE shared GTM trigger
@@ -404,3 +419,60 @@ newer real item is added (the owner added none on 2026-10-12: it ships as is).
   included (owner decision 2026-10-12 — not a trigger per site); give the weekly reminder
   (`.github/workflows/remind.yml`) its secret:
   `gh secret set NTFY_TOPIC -R robiuzan/visionsecurity.co.il`.
+
+---
+
+## 15. Page images — illustrations under one note
+
+**Images here are illustrations under one site-wide note, and the honesty rule lives in the words.** Every image is an AI rendering of how this kind of work looks, unless its manifest entry says `owner-supplied`. A rendering may show a figure, a device, a building type or a typical fault. No alt, caption, heading or nearby sentence may present it as a job we did, a place, a customer, a date, a count, a result, a device we supply or a member of our staff. The two figures are synthetic characters, never named, never called staff, never given a company role (owner, manager, team member) or a quote. One note carries the disclosure: footer, `/gallery/`, under the team figure. There is no per-image label. A rendering, or a sentence, that presents an image as our real installation remains the same category of problem as an invented testimonial.
+
+**The owner's decisions (2026-11-01 and 2026-11-02, in chat; [business-facts.md](docs/business-facts.md) §J):**
+
+| #   | Decision                                                                                                                                                                         |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1  | Two AI characters, `tech-a` (older) and `tech-b` (younger), never named, never called staff. The owner's file labels for them never enter this repo, a config or a page (D6).    |
+| D2  | `/gallery/` replaces `/projects/` (301 in `public/_redirects`); the nav label is גלריה.                                                                                          |
+| D3  | The «5.0» and «מאות פרויקטים מרוצים» stats are gone, «מוסמכים» is softened, no person near the testimonials.                                                                     |
+| D4  | 37 routes carry images. None on `/reviews/`, `/legal/*`, `/contact/thank-you/`, the 404. The footer note is on every page.                                                       |
+| D5  | The note says «התמונות באתר …», never «חלק מהתמונות» (every image is a rendering; the gate fails it).                                                                            |
+| D7  | The text-free shield emblem on the left chest of every figure.                                                                                                                   |
+| D9  | The logo bottom-right on every image, tagline dropped, plates cut from `visionsecurity_logo2.png`.                                                                               |
+| D10 | Every screen is dark. No lit monitor, no sample footage.                                                                                                                         |
+| D11 | Two-state pairs are two separate frames in the same light, with fixed captions. Never a split image, never «לפני ואחרי».                                                         |
+| D15 | Renderings never in `og:image`, JSON-LD, an image sitemap or Google Business Profile.                                                                                            |
+| D18 | Every image shows a description; card thumbnails on `/solutions/` and `/guides/` use the card's own text.                                                                        |
+| D19 | No person within one screen of a sentence naming a project manager, the owner or a contact person, or of an unconfirmed claim. `/construction/` and `/contact/` are people-free. |
+
+**Where things live.** The plan: `content/images/plan.json` (72 renders, 39 reuses), generated from
+`Media Studio/sites/visionsecurity/slots.json` by its `plan-generator.mjs`. The manifest:
+`content/images/manifest.json`, written only by the toolkit's `stage` and `install`. The notes:
+`content/images/notice.json`, the same texts as `site.json disclosure.texts` (`doctor` compares).
+Approved files: `public/images/<group>/`. Candidates: `public/images/_candidates/` (gitignored).
+
+**How an image renders.** Only through `components/images/Figure.tsx` (or `FieldStrip`,
+`FigurePair`, `TeamTeaser`), from `lib/images.ts`. Each template computes its one priority image with
+`leadSlotOf(route, [slots in DOM order])`; a priority image never sits inside a `Reveal`. A lead image
+beside the H1 goes through `PageHeader media` (after the CTA row on phones) and the hero through
+`Hero figure`. Dark bands use `Figure tone="dark"`.
+
+**Budgets.** large / half / tile / thumb 200 / 170 / 120 / 80 KB; a page 600 KB (`/construction/` 800 KB,
+`/gallery/` 2.5 MB); `out/images/` 16 MB; `out/` 26 MB.
+
+**The pipeline** (from `Media Studio`, `node page-images/cli.mjs <cmd> --site visionsecurity`):
+`brief` → `digest` → the owner's yes in chat → `approve --batch <id> --by "owner in chat"` →
+`generate` → `qa` → `alt` → set the eight pair captions → `finish` → `stage` → the
+`image-qa-reviewer` pass and regenerate loop → `review` (the owner's board, `http://localhost:4310`)
+→ `install`. Batches holding people add `,*-nopeople` to `--only`. `--cap` counts the whole
+ledger. The `page-images-pipeline` skill has every command.
+
+**Draft mode.** `npm run dev:images` (or `IMAGES_DRAFT=1 npm run build`) shows candidates in place with
+a «טיוטה» badge and writes `out/.images-draft`; `ops/deploy-site.ps1` refuses that export, including
+with `-DeployOnly` (proven 2026-11-02).
+
+**The gate.** `scripts/images/check-images-out.mjs` runs last in `postbuild`: every content route ≥
+`minPerContentPage` images, one priority per page, width/height/alt on every image, alt and captions
+pass the claim stems, no file shared between city pages, no rendering in JSON-LD or `og:image`, the
+three notes where they belong. `npm run images:status` prints coverage.
+
+**Replace, retire, revoke.** A new picture is a new file name; the old entry gets `retired` and its
+file stays ≥ 60 days. A withdrawn character is replaced by a people-free twin at the same box.

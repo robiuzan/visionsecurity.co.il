@@ -57,12 +57,11 @@ the target; a 16px icon in a 14px-padded button is fine.
 Every interactive surface must be reachable and operable without a pointer, with a **visible** focus
 indicator. The four to check on this site:
 
-| Component                         | Requirement                                                                                              |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `layout/Navbar` services dropdown | opens on focus (it uses `group-focus-within`), all items tabbable, Escape closes                         |
-| `sections/FaqAccordion`           | `<button>` triggers with `aria-expanded` + `aria-controls`, Enter/Space toggle                           |
-| `sections/BeforeAfterSlider`      | **must not be drag-only** — needs a focusable control with arrow-key operation, or it is a 2.1.1 failure |
-| `forms/LeadForm`                  | logical order, labels tied to inputs, errors announced                                                   |
+| Component                         | Requirement                                                                      |
+| --------------------------------- | -------------------------------------------------------------------------------- |
+| `layout/Navbar` services dropdown | opens on focus (it uses `group-focus-within`), all items tabbable, Escape closes |
+| `sections/FaqAccordion`           | `<button>` triggers with `aria-expanded` + `aria-controls`, Enter/Space toggle   |
+| `forms/LeadForm`                  | logical order, labels tied to inputs, errors announced                           |
 
 Focus order follows DOM order; under `dir="rtl"` that reads right-to-left visually. Don't reorder with
 CSS in ways that desynchronise the two (a 1.3.2 / 2.4.3 failure).

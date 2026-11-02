@@ -59,8 +59,8 @@ decision to run address-free and record it here.
 | Google עסק שלי profile | 🔶 unknown      | `SITE.social.googleReviews` is a `google.com/search?q=…` **query URL**, not a profile — the "reviews on Google" CTA dead-ends |
 | Real reviews           | 🔶 none exist   | see C                                                                                                                         |
 | Named owner            | 🔶 none         | `app/about/page.tsx` says "בפיקוח אישי של בעל החברה" — never named                                                            |
-| Named technicians      | 🔶 none         |                                                                                                                               |
-| Rating / volume stats  | ❌ unsourced    | `app/about/page.tsx` stats: "5.0 — שירות בדירוג מלא", "מאות — פרויקטים מרוצים"; nothing backs either (seen 2026-10-12)        |
+| Named technicians      | 🔶 none         | The two figures in the page images are AI characters, never named and never presented as staff (§J)                           |
+| Rating / volume stats  | ✅ removed      | the "5.0" and "מאות פרויקטים מרוצים" stats left `app/about/page.tsx` on 2026-11-02 (owner, §J)                                |
 
 **Nothing outside this site corroborates a single claim it makes.** That is the ceiling on both E-E-A-T
 and AI citability, and no amount of copy fixes it.
@@ -113,11 +113,11 @@ out --include=index.html` returns nothing.
 
 | Claim                              | Where                                 | Status                                                                                                                                                       |
 | ---------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| "צוות טכנאים מוסמך למתח נמוך"      | `app/about/page.tsx` meta description | 🔶 certified by whom, to what standard?                                                                                                                      |
+| "צוות טכנאים מוסמך למתח נמוך"      | `app/about/page.tsx` meta description | ✅ softened 2026-11-02 to «טכנאים ומתקינים למתח נמוך»; every «מוסמך» claim left the site (§J)                                                                |
 | Any licence (רישיון)               | —                                     | 🔶 none recorded                                                                                                                                             |
 | Insurance (ביטוח)                  | —                                     | 🔶 none recorded                                                                                                                                             |
-| Warranty term / scope / exclusions | —                                     | 🔶 none recorded anywhere                                                                                                                                    |
-| Standards compliance (ת״י)         | —                                     | 🔶 none recorded                                                                                                                                             |
+| Warranty term / scope / exclusions | `data/faqs.ts`, `data/process.ts`     | ✅ **1 year** (owner, 2026-11-02, in chat). Read as the installation work, beside the maker's warranty on the equipment — `TODO(confirm)` the scope          |
+| Standards compliance (ת״י)         | —                                     | ❌ owner: no standard to name (2026-11-02). Every «לפי תקן» claim was softened                                                                               |
 | Brand authorization / dealership   | `BRANDS` in `lib/site.ts`             | 🔶 the list is Hikvision, Dahua, Provision-ISR, Risco, Ajax, Pima, Commax. Copy may say _we install these_; it may **not** imply authorization without proof |
 
 For a security installer, licensing and insurance are among the strongest trust signals available and
@@ -178,14 +178,15 @@ rather than padding the page.**
 
 ## G. Portfolio & imagery
 
-| Fact                            | Status                                          |
-| ------------------------------- | ----------------------------------------------- |
-| Real project photography        | 🔶 none — the site ships **zero** raster images |
-| `/projects/` content            | 🔶 presents work with no verifiable provenance  |
-| Permission to show client sites | 🔶 unconfirmed                                  |
+| Fact                            | Status                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------ |
+| Real project photography        | 🔶 none — every image on the site is an AI rendering under the note (§J) |
+| `/projects/` content            | ✅ gone: a 301 to `/gallery/`, whose words claim no job (2026-11-02)     |
+| Permission to show client sites | 🔶 unconfirmed                                                           |
 
-Any photo added later must be genuinely this company's work. A stock or generated image presented as
-our installation is the same category of problem as an invented testimonial.
+**Images here are illustrations under one site-wide note, and the honesty rule lives in the words.** Every image is an AI rendering of how this kind of work looks, unless its manifest entry says `owner-supplied`. A rendering may show a figure, a device, a building type or a typical fault. No alt, caption, heading or nearby sentence may present it as a job we did, a place, a customer, a date, a count, a result, a device we supply or a member of our staff. The two figures are synthetic characters, never named, never called staff, never given a company role (owner, manager, team member) or a quote. One note carries the disclosure: footer, `/gallery/`, under the team figure. There is no per-image label. A rendering, or a sentence, that presents an image as our real installation remains the same category of problem as an invented testimonial.
+
+The owner's personal supervision of the work is confirmed (2026-11-02), so «בפיקוח בעל החברה» stays.
 
 ---
 
@@ -226,3 +227,23 @@ record them.
 - No `NEXT_PUBLIC_*` secret is committed. The Web3Forms key and GTM id are public by design.
 - Every emitted page carries a self-referencing canonical and JSON-LD.
 - Exactly one `<h1>` per route.
+
+---
+
+## J. Page images — the owner's answers of 2026-11-01 and 2026-11-02
+
+Asked in chat while planning AI page images for every page (CLAUDE.md §15).
+
+| Question                                           | Owner's answer                                                                                | Status                   | Where it lives                                                                                                                                               |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Who appears in the images?                         | Two AI characters, never named, never presented as staff                                      | ✅                       | `Media Studio/sites/visionsecurity/site.json` (`personaKind: synthetic-unnamed`); the owner's labels only in the gitignored `refs/visionsecurity/CONSENT.md` |
+| Where does the gallery live?                       | A new `/gallery/`; `/projects/` redirects to it                                               | ✅                       | `app/gallery/`, `public/_redirects`                                                                                                                          |
+| What about the unsourced claims?                   | Remove the stats, soften «מוסמכים», no images on `/reviews/`, no person near the testimonials | ✅                       | §B, §D, CLAUDE.md §15 D3                                                                                                                                     |
+| The plan, its Hebrew and the five image-free pages | Approved                                                                                      | ✅                       | `content/images/notice.json`, CLAUDE.md §15 D4                                                                                                               |
+| A standard you can name?                           | No                                                                                            | ✅                       | §D; «לפי תקן» softened                                                                                                                                       |
+| Warranty terms?                                    | 1 year                                                                                        | ✅ scope `TODO(confirm)` | §D; `data/faqs.ts`, `data/process.ts`                                                                                                                        |
+| Does the owner personally supervise the work?      | Yes                                                                                           | ✅                       | «בפיקוח בעל החברה» stays                                                                                                                                     |
+
+**What it does not cover.** The images are illustrations: they confirm no job, place, customer, count,
+device model or result. Real photographs are still wanted — a cabinet, a conduit run, a finished camera
+— and each would enter as `owner-supplied` and change the note to «חלק מהתמונות».

@@ -64,9 +64,8 @@ subdomain must stay HTTPS indefinitely.
 Before writing a policy, note how little this site actually loads. Verified by grep across `app/` and
 `components/`:
 
-- **Zero `<img>` tags and zero `next/image` imports.** `public/images/` is empty; the only `src=` in
-  the entire tree is the GTM `<noscript>` iframe at `app/layout.tsx:72`. `BeforeAfterSlider.tsx` uses
-  gradient panels, not photos.
+- **Page images are same-origin.** Since 2026-11-02 content images are local `/images/*.webp`
+  (CLAUDE.md §15), covered by `img-src 'self'`, cached 30 days by `public/_headers`. No `next/image`.
 - **Fonts are self-hosted.** `lib/fonts.ts` uses `next/font/google`, which downloads Rubik and Heebo
   at build time and serves them from the origin. `font-src 'self'` is sufficient; no `fonts.gstatic.com`.
 - **One third-party script:** GTM (`GTM-KWGGH438`), via `gtmHeadSnippet` / `gtmNoScriptSrc` from

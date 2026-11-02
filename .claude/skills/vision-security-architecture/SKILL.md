@@ -69,19 +69,19 @@ Unlike other fleet sites, this repo does **not** call `@ishub/site-kit/seo` from
 
 ## Routes — 43 emitted `index.html` (41 content + noindex thank-you + 404), 40 sitemap URLs
 
-| Route                                                                                                  | Source                                               | Count |
-| ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- | ----- |
-| `/`                                                                                                    | `app/page.tsx`                                       | 1     |
-| `/services/` `/service-areas/` `/construction/` `/about/` `/projects/` `/reviews/` `/faq/` `/contact/` | own dirs under `app/`                                | 8     |
-| `/legal/privacy/` `/legal/accessibility/` `/legal/terms/`                                              | `app/legal/*`                                        | 3     |
-| `/services/{slug}/`                                                                                    | `app/services/[slug]/page.tsx`                       | 6     |
-| `/service-areas/{city}/`                                                                               | `app/service-areas/[city]/page.tsx`                  | 10    |
-| `/solutions/` + `/solutions/{slug}/`                                                                   | property-type pages (`data/solutions.ts`)            | 7     |
-| `/guides/` + `/guides/{slug}/`                                                                         | long-form guides, Article JSON-LD (`data/guides.ts`) | 5     |
-| `/pricing/`                                                                                            | cost-driver explainer — no prices until confirmed    | 1     |
-| `/contact/thank-you/`                                                                                  | post-submit landing — **noindex**, not in sitemap    | 1     |
-| `/404`                                                                                                 | `app/not-found.tsx`                                  | —     |
-| `/sitemap.xml` `/robots.txt` `/manifest.webmanifest`                                                   | `app/sitemap.ts` `robots.ts` `manifest.ts`           | —     |
+| Route                                                                                                 | Source                                               | Count |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----- |
+| `/`                                                                                                   | `app/page.tsx`                                       | 1     |
+| `/services/` `/service-areas/` `/construction/` `/about/` `/gallery/` `/reviews/` `/faq/` `/contact/` | own dirs under `app/`                                | 8     |
+| `/legal/privacy/` `/legal/accessibility/` `/legal/terms/`                                             | `app/legal/*`                                        | 3     |
+| `/services/{slug}/`                                                                                   | `app/services/[slug]/page.tsx`                       | 6     |
+| `/service-areas/{city}/`                                                                              | `app/service-areas/[city]/page.tsx`                  | 10    |
+| `/solutions/` + `/solutions/{slug}/`                                                                  | property-type pages (`data/solutions.ts`)            | 7     |
+| `/guides/` + `/guides/{slug}/`                                                                        | long-form guides, Article JSON-LD (`data/guides.ts`) | 5     |
+| `/pricing/`                                                                                           | cost-driver explainer — no prices until confirmed    | 1     |
+| `/contact/thank-you/`                                                                                 | post-submit landing — **noindex**, not in sitemap    | 1     |
+| `/404`                                                                                                | `app/not-found.tsx`                                  | —     |
+| `/sitemap.xml` `/robots.txt` `/manifest.webmanifest`                                                  | `app/sitemap.ts` `robots.ts` `manifest.ts`           | —     |
 
 The sitemap lists 40 of the 41 content routes: `/services/construction-guidance/` canonicalises to
 `/construction/` and is excluded — a sitemap lists canonical URLs only.

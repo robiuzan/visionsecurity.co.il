@@ -216,7 +216,9 @@ until confirmed:
 - Superlatives: "המובילים", "הטובים ביותר", "מספר 1"
 
 **Never permitted:** an invented customer name or quote; a rating without a public source; a
-certification the business doesn't hold; a photo presented as our work that isn't.
+certification the business doesn't hold; a photo, a rendering or a sentence that presents an image as
+our work. Renderings are illustrations under the site-wide note (CLAUDE.md §15) and never count toward
+the doorway test.
 
 > `data/testimonials.ts` already holds five invented five-star testimonials. Do not extend, deepen or
 > rewrite them, and never move them into JSON-LD. See [business-facts.md](business-facts.md) §C.

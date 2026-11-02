@@ -14,7 +14,7 @@ repeated, and the whole house style fits on one screen. Read `Hero.tsx`, `TrustB
 | Shape             | What it is                                                | Files                                                                                                                   | Owns                                                         |
 | ----------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | **Band**          | Full-bleed `<section>` dropped straight into a `page.tsx` | Hero, TrustBar, ServicesGrid, FlagshipSpotlight, HowItWorks, Testimonials, FaqAccordion, LeadCaptureSection, PageHeader | its own background, vertical padding, `<Container>`, heading |
-| **Sub-component** | Rendered _inside_ a band, never by a page                 | ServiceCard, Breadcrumbs, BeforeAfterSlider                                                                             | no background, no padding, no `<Container>`                  |
+| **Sub-component** | Rendered _inside_ a band, never by a page                 | ServiceCard, Breadcrumbs, FigurePair                                                                                    | no background, no padding, no `<Container>`                  |
 
 Nine of the twelve import `<Container>`; the three that don't are exactly the sub-components. If you
 are reaching for `<Container>` inside a card, you are building the wrong shape.
@@ -100,8 +100,8 @@ must be `<li>`. Don't copy that nesting; fix it if you touch the file.
 
 ## `"use client"` — one file in twelve
 
-Only `components/sections/BeforeAfterSlider.tsx:1` is a Client Component, because it holds
-`useState` for the slider position. Every other band is a Server Component.
+No band is a Client Component (the slider went with `/projects/` on 2026-11-02). The page-image
+components in `components/images/` are Server Components too.
 
 Motion is **not** a reason to go client. `components/ui/Reveal.tsx:1` is already `"use client"`, and a
 Server Component may import and render it — seven of the twelve sections do. `Reveal` calls

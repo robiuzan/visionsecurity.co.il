@@ -28,8 +28,9 @@ read-only.
   `images.mediaHost: "imgquarry.com"` and an `og` entry; `app/layout.tsx` emits a `preconnect` to that
   host. But `@ishub/site-kit`'s `mediaUrl`, `srcsetFor`, `preloadPropsFor` and the `SiteImage`
   component are **all unused** — only `ogImageMeta` is called. A `preconnect` to a host the page never
-  requests is a small waste; say so. If real project photography lands on `/projects/`, that pipeline
-  is the route to use.
+  requests is a small waste; say so. Page images (CLAUDE.md §15) are local `/images/`
+  WebP from the page-images toolkit, not that pipeline; check one `fetchpriority="high"` per page and the
+  per-class byte budgets.
 - **Fonts.** Rubik + Heebo via `next/font` (`lib/fonts.ts`). Check the emitted `@font-face` set for
   Hebrew subsetting and `font-display`. Two families with Hebrew coverage is the single biggest byte
   cost on this site.
@@ -53,7 +54,7 @@ read-only.
 2. **Landmarks and skip link.** `app/layout.tsx` provides `<main id="main">` and a Hebrew skip link
    ("דלג לתוכן הראשי") that uses `focus:start-4` — correct under RTL. Verify `<nav>`, `<footer>`,
    heading order, and one `<h1>` per route.
-3. **Keyboard and focus.** The navbar services dropdown, `FaqAccordion`, `BeforeAfterSlider` and
+3. **Keyboard and focus.** The navbar services dropdown, `FaqAccordion` and
    `LeadForm` are the interactive surfaces. Check visible focus, logical tab order under `dir="rtl"`,
    Escape/arrow behaviour on the accordion and dropdown, and that the slider is operable without a
    pointer — a drag-only control is an AA failure.

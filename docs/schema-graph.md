@@ -43,7 +43,7 @@ Re-audited against the export on **2026-08-30**, after Sprint 1.
 | `/service-areas/{city}/`                                | `BreadcrumbList` (+ `FAQPage` once city FAQs exist)   | ⚠️ `BreadcrumbList` only                                              |
 | `/services/` `/solutions/` `/service-areas/` `/guides/` | `CollectionPage` + `ItemList` + `BreadcrumbList` — §9 | ✅ all three (added 2026-08-30)                                       |
 | `/construction/`                                        | `Service` + `FAQPage` + `BreadcrumbList`              | ✅ — owns the flagship node; the `/services/` twin canonicalises here |
-| `/about/` `/projects/` `/reviews/` `/faq/` `/contact/`  | `BreadcrumbList` (+ `FAQPage` on `/faq/`)             | ✅                                                                    |
+| `/about/` `/gallery/` `/reviews/` `/faq/` `/contact/`   | `BreadcrumbList` (+ `FAQPage` on `/faq/`)             | ✅                                                                    |
 | `/pricing/`                                             | `FAQPage` + `BreadcrumbList`                          | ✅ both                                                               |
 | `/legal/*`                                              | `BreadcrumbList`                                      | ✅ present on all three                                               |
 | `/404`, `/contact/thank-you/`                           | none                                                  | ✅ none                                                               |

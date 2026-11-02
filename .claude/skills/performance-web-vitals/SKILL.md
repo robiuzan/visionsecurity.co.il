@@ -1,6 +1,6 @@
 ---
 name: performance-web-vitals
-description: Core Web Vitals for this static export — why the usual LCP-image playbook does not apply to a site that ships zero raster images, the 228 KB of Hebrew webfonts that are the real byte cost, framer-motion as the single largest chunk and the four client components that pull it, the provisioned-but-unused Cloudflare image pipeline and its dangling preconnect, and the clean-build rule. Use when investigating speed or before shipping anything heavy. Triggers: "performance", "Core Web Vitals", "LCP", "CLS", "INP", "the site is slow", "bundle size", "מהירות האתר", "PageSpeed", "lighthouse".
+description: Core Web Vitals for this static export — the page images and their one-priority, per-class budget rules (CLAUDE.md §15), the 228 KB of Hebrew webfonts that are the real byte cost, framer-motion as the single largest chunk and the four client components that pull it, the provisioned-but-unused Cloudflare image pipeline and its dangling preconnect, and the clean-build rule. Use when investigating speed or before shipping anything heavy. Triggers: "performance", "Core Web Vitals", "LCP", "CLS", "INP", "the site is slow", "bundle size", "מהירות האתר", "PageSpeed", "lighthouse".
 ---
 
 # Core Web Vitals
@@ -23,12 +23,13 @@ fonts                                228 KB across 11 woff2 files
 per-route JS                         219 B — genuinely tiny
 ```
 
-**There are zero raster images.** No `<img>`, no `next/image`, anywhere in the tree. Every visual is a
-CSS gradient, a blurred colour blob, or an inline `lucide-react` SVG.
+**Page images since 2026-11-02** (CLAUDE.md §15): local WebP through `components/images/Figure.tsx`, one
+`fetchpriority="high"` image per page, the rest lazy, byte budgets enforced by the image gate.
 
 ## LCP — the usual advice does not apply
 
-With no images, the LCP element is almost certainly the `<h1>` in `components/sections/Hero.tsx`.
+Where a page has no lead image above the fold, the LCP element is the `<h1>`; where `PageHeader media`
+or `Hero figure` renders, it is that image (a `tile`, ≤ 120 KB).
 That means **LCP here is a font-and-CSS problem, not an image problem.** Do not spend effort on image
 preloading, `priority`, or `fetchpriority` — there is nothing to preload.
 
@@ -53,21 +54,20 @@ used from the kit's media module, and OG images are fetched by crawlers, not bro
 
 So the preconnect opens a TLS connection nothing uses. It is a small waste, not a crisis, but it
 should either be removed or become real: `@ishub/site-kit`'s `mediaUrl`, `srcsetFor`,
-`preloadPropsFor` and the `SiteImage` component are **all unused** here. If real project photography
-lands on `/projects/`, that pipeline (Cloudflare `/cdn-cgi/image`) is the supported route — **not**
-`next/image`, which `output: "export"` forbids optimizing.
+`preloadPropsFor` and the `SiteImage` component are **all unused** here. Page images do not use that
+pipeline: they are local `/images/` WebP from the page-images toolkit. **Never** `next/image`, which
+`output: "export"` forbids optimizing.
 
 ## INP and the client-JS budget
 
 Exactly **four** components carry `"use client"`:
 
-| Component                                   | Why                    | Cost                          |
-| ------------------------------------------- | ---------------------- | ----------------------------- |
-| `components/ui/Reveal.tsx`                  | framer-motion entrance | pulls the 173 KB framer chunk |
-| `components/layout/Navbar.tsx`              | dropdown state         | small                         |
-| `components/sections/FaqAccordion.tsx`*     | open/close state       | small                         |
-| `components/forms/LeadForm.tsx`             | form state + fetch     | small                         |
-| `components/sections/BeforeAfterSlider.tsx` | pointer drag           | small                         |
+| Component                               | Why                    | Cost                          |
+| --------------------------------------- | ---------------------- | ----------------------------- |
+| `components/ui/Reveal.tsx`              | framer-motion entrance | pulls the 173 KB framer chunk |
+| `components/layout/Navbar.tsx`          | dropdown state         | small                         |
+| `components/sections/FaqAccordion.tsx`* | open/close state       | small                         |
+| `components/forms/LeadForm.tsx`         | form state + fetch     | small                         |
 
 \*verify the current set with `grep -rl '"use client"' app components` — it changes.
 

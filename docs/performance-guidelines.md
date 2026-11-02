@@ -8,9 +8,9 @@ diagnostic playbook.
 
 ## 1. This site's actual performance profile
 
-Most performance advice assumes an image-heavy page. **This site ships zero raster images.** The
-standard LCP playbook (compress the hero, preload it, set `fetchpriority`) does not apply, and
-following it wastes effort on a non-problem.
+Since 2026-11-02 the site carries AI page images (CLAUDE.md §15): one `fetchpriority="high"` image per
+page, the rest lazy, WebP under per-class byte budgets enforced by `scripts/images/check-images-out.mjs`.
+On pages without a lead image above the fold the LCP is still text.
 
 Measured composition, 2026-08-26:
 
@@ -80,7 +80,7 @@ become available. That is why §4 matters more than anything else in this file.
 | Client components site-wide  | **6**      | 4                    | 2        |
 | Third-party origins at load  | **2**      | 1 (googletagmanager) | 1        |
 | Blocking requests before FCP | **0**      | 0                    | —        |
-| `out/` total                 | **12 MB**  | 8.3 MB               | 3.7 MB   |
+| `out/` total                 | **26 MB**  | 9.4 MB (pre-images)  | —        |
 
 **The headroom column is the point.** Fonts and the largest chunk are both within 10% of their limit,
 and **neither is comfortably reducible** — the chunk is react-dom, and the fonts are a design
@@ -197,12 +197,11 @@ weighed _after_ the preload question, which is free and larger.
 `"use client"` is added **only** for state, effects, or browser APIs, and only at the leaf. The
 current client-component register is four files — keep it under six:
 
-| Component           | Why client                   | Cost                                    |
-| ------------------- | ---------------------------- | --------------------------------------- |
-| `LeadForm`          | form state, fetch            | justified — it is the conversion target |
-| `Navbar`            | dropdown / mobile menu state | justified                               |
-| `BeforeAfterSlider` | pointer interaction          | justified where used                    |
-| `Reveal`            | IntersectionObserver         | ~300 B since 2026-08-30 (was 262 KB)    |
+| Component  | Why client                   | Cost                                    |
+| ---------- | ---------------------------- | --------------------------------------- |
+| `LeadForm` | form state, fetch            | justified — it is the conversion target |
+| `Navbar`   | dropdown / mobile menu state | justified                               |
+| `Reveal`   | IntersectionObserver         | ~300 B since 2026-08-30 (was 262 KB)    |
 
 ### framer-motion — removed 2026-08-30
 
@@ -254,8 +253,9 @@ with `<use>`. Do it opportunistically, not as a dedicated project.
 
 ## 8. Images
 
-The site currently ships **no raster images in page content**. That is a performance advantage and it
-should be spent deliberately, not accidentally.
+Page images (CLAUDE.md §15), decided 2026-11-02: large / half / tile / thumb ≤ 200 / 170 / 120 / 80 KB, a
+page ≤ 600 KB (`/construction/` 800 KB, `/gallery/` 2.5 MB), `out/images/` ≤ 16 MB, so the `out/` line
+above rose from 12 MB to 26 MB as a recorded decision. They are local `/images/` WebP, not imgquarry.
 
 - `next.config.mjs` sets `images: { unoptimized: true }` — mandatory under `output: "export"`.
   `next/image` will not optimise anything. Sizing and format are **entirely manual**.
@@ -266,10 +266,9 @@ should be spent deliberately, not accidentally.
   removing it fails the deploy by design. Either start using the pipeline, or change the gate and the
   layout together in one commit.
 
-**When real project photography arrives** (blocked on [eeat-and-trust.md](eeat-and-trust.md) §5), it
-must go through the `imgquarry.com` pipeline — which resolves the dangling `preconnect` and the unused
-pipeline in the same move. Then: AVIF/WebP, explicit dimensions, `loading="lazy"` below the fold,
-`fetchpriority="high"` on an above-fold LCP image, and a `srcset` covering 360/768/1280.
+**Page images go through the page-images toolkit** (CLAUDE.md §15): WebP at a fixed box, explicit
+dimensions, `loading="lazy"` below the fold, exactly one `fetchpriority="high"`. `SiteImage` emits no
+`srcset` for a local file; 720 px phone copies are the follow-up if a phone LCP misses 2.0 s.
 
 ---
 
