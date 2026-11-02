@@ -19,17 +19,21 @@ Policy: CLAUDE.md §15. Config: `Media Studio/sites/visionsecurity/` (`site.json
 1. `brief` → `node sites/visionsecurity/make-traps.mjs` → `node sites/visionsecurity/make-polo-controls.mjs`
    → `digest`. Send `sites/visionsecurity/plan-digest.md`. **Only after the owner's yes in chat:**
    `approve --batch <id> --by "owner in chat"`. Never stamp `approved:` by hand.
-2. Traps: `generate --only "calib-*"`, open every frame (a trap that came out clean is a wrong label), copy
-   netomazganim's `label-calibration.mjs` with codes[] and also[], then `qa --calibrate`. Every labelled
-   HARD code ≥ 90 % recall.
+2. Traps: `generate --only "calib-*"`, open every frame (a trap that came out clean is a wrong label; a
+   half-shown flaw is `weak`), record the extra flaws each shows in `also`, then
+   `node sites/visionsecurity/label-calibration.mjs` and `qa --calibrate`. Every labelled HARD code ≥ 90 %
+   recall. Done 2026-11-02: 20 traps, 100 % recall on every scored code, 19/19 verdicts. Re-score after any
+   `judge.json` edit (`qa --calibrate --only "visionsecurity-calib-NN,…"` for the codes it touched).
 3. Pilot A (people-free) and pilot B (people, plus `pilotb-*-grey` controls) — the go numbers are in the plan
    §6. Light grey replaces navy only if the emblem reads in two more of the four control frames.
 4. Batches, people-free first. **Any batch holding people:** `--only "<ids>,*-nopeople"`, or a refused slot's
-   people-free twin is never judged. Up to 4 rounds of `generate` → `qa`, then `alt`, then set the eight pair
-   captions (skill `page-imagery`) in the sidecars, then `finish` → `stage --dry-run` → `stage`.
+   people-free twin is never judged. Up to 4 rounds of `generate` → `qa`, then `alt`, then
+   `node sites/visionsecurity/set-pair-captions.mjs` (the eight fixed captions, validated), then `finish` →
+   `stage --dry-run` → `stage`.
 5. The `image-qa-reviewer` agent on every staged frame. Its notes go into `review/visionsecurity/decisions.json`
-   (the one operator carve-out). `install`, then `sweep-finished.mjs` (rejected frames out of `finished/`),
-   `generate --only`, `qa`, `alt`, `finish`, `stage` — until the reviewer returns nothing.
+   (the one operator carve-out). `install` (it moves a regenerated frame's record to `finished/rejected/`
+   itself, so no sweep script is needed), then `generate --only`, `qa`, `alt`, `finish`, `stage` — until the
+   reviewer returns nothing.
 6. `review`: the owner's board at `http://localhost:4310` beside `npm run dev:images`. Then `install`.
 7. In the site repo: `gates.minPerContentPage` to 2, `npm run gate`, the label grep (patterns in the
    gitignored `refs/visionsecurity/labels.txt`) over both repos' tracked files and `out/`, merge into `main`,
@@ -41,15 +45,19 @@ Cap US$60 (`runner.costCapUsd`). `--cap` compares with the **whole ledger**, not
 
 ## Traps
 
-| Trap                                                               | Handling                                                 |
-| ------------------------------------------------------------------ | -------------------------------------------------------- |
-| A rejected frame can return and be bulk-approved                   | sweep after every `install`; prefer regenerate to reject |
-| A retry rejected as a near-duplicate of its own earlier attempt    | `qa.deterministic.dupHamming: 6`                         |
-| A slot at `maxAttempts` (4) gets `needs-owner.json` and is skipped | move attempts and that file to `masters/…/<slot>/_old/`  |
-| A changed scene, a style edit or a polo swap resets approval       | collect them into one bundled digest and ask once        |
-| The alt writer does not know a frame is in a pair                  | the eight fixed captions, set by hand after `alt`        |
-| `altEn` skips `extraBanned`                                        | the reviewer greps it for maker names                    |
-| `IMAGES_DRAFT=1` builds                                            | `deploy-site.ps1` refuses them, `-DeployOnly` included   |
+| Trap                                                               | Handling                                                    |
+| ------------------------------------------------------------------ | ----------------------------------------------------------- |
+| A rejected frame can return and be bulk-approved                   | fixed in the toolkit (install/stage); prefer regenerate     |
+| A judge false alarm amends the prompt with a wrong fix             | `strip-fix.mjs --attempt N <slot>`, then `qa --force`       |
+| `qa --force --only <slot>` re-judges EVERY attempt of that slot    | it re-amends older attempts: strip the duplicates after     |
+| `scene-mismatch` disabled → brief differences filed as HARD codes  | keep it on as a soft note (8 of 9 pilot frames, 2026-11-02) |
+| A fix note that contradicts the SCENE (ladder vs no ladder)        | the model splits the difference: change the scene instead   |
+| A retry rejected as a near-duplicate of its own earlier attempt    | `qa.deterministic.dupHamming: 6`                            |
+| A slot at `maxAttempts` (4) gets `needs-owner.json` and is skipped | move attempts and that file to `masters/…/<slot>/_old/`     |
+| A changed scene, a style edit or a polo swap resets approval       | collect them into one bundled digest and ask once           |
+| The alt writer does not know a frame is in a pair                  | the eight fixed captions, set by hand after `alt`           |
+| `altEn` skips `extraBanned`                                        | the reviewer greps it for maker names                       |
+| `IMAGES_DRAFT=1` builds                                            | `deploy-site.ps1` refuses them, `-DeployOnly` included      |
 
 ## After deploy
 
