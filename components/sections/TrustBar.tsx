@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 
 const pillars = [
   { icon: Award, text: "מעל 10 שנות ניסיון מ-2014" },
-  { icon: Wrench, text: "צוות טכנאים מוסמך למתח נמוך" },
+  { icon: Wrench, text: "התמחות במערכות מתח נמוך" },
   { icon: UserCheck, text: "ליווי אישי בפיקוח בעל החברה" },
   { icon: ShieldCheck, text: "מותגים מובילים עם אחריות" },
 ];
