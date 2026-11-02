@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { SITE } from "@/lib/site";
+import { ogImageMeta } from "@ishub/site-kit";
+import { SITE, manifest } from "@/lib/site";
 
 interface BuildMetadataInput {
   title?: string;
@@ -32,6 +33,8 @@ export function buildMetadata({
       siteName: SITE.name,
       locale: "he_IL",
       type: "website",
+      // the brand share card, never a rendering (CLAUDE.md §15)
+      images: ogImageMeta(manifest.images),
     },
   };
 }
