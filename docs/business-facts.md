@@ -245,6 +245,7 @@ Asked in chat while planning AI page images for every page (CLAUDE.md §15).
 | Does the owner personally supervise the work?      | Yes                                                                                           | ✅     | «בפיקוח בעל החברה» stays                                                                                                                                     |
 | Are the two Gemini sheets the right two men?       | Yes (the Downloads files are good)                                                            | ✅     | the gitignored `refs/visionsecurity/CONSENT.md`                                                                                                              |
 | The prompt digest, batch `213ecea5` (94 prompts)   | Yes                                                                                           | ✅     | `Media Studio/prompts/visionsecurity/*.md` (`approved: 2026-11-02`)                                                                                          |
+| The re-approval, batch `b9357d1b` (19 prompts)     | Yes: light-grey polo on the two figures, 8 people-free scenes simplified                      | ✅     | `Media Studio/sites/visionsecurity/style.md`, `slots.json`                                                                                                   |
 
 **What it does not cover.** The images are illustrations: they confirm no job, place, customer, count,
 device model or result. Real photographs are still wanted — a cabinet, a conduit run, a finished camera
