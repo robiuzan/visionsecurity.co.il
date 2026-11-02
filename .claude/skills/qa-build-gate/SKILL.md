@@ -32,8 +32,10 @@ something bypassed it.
 ## 2. Route count
 
 ```bash
-find out -name index.html | wc -l          # expect 30 (28 content + noindex thank-you + 404)
-grep -c '<url>' out/sitemap.xml            # expect 27
+find out -name index.html | wc -l          # expect 43 (41 content + noindex thank-you + 404)
+grep -c '<url>' out/sitemap.xml            # expect 40
+npm run images:check                       # page images: one priority per page, alt, notes, budgets (CLAUDE.md §15)
+grep -rL 'property="og:image"' out --include=index.html   # expect nothing
 test -f out/robots.txt && echo ok
 test -f out/manifest.webmanifest && echo ok
 ```
