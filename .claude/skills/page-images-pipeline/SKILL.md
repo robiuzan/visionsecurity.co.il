@@ -33,7 +33,13 @@ Policy: CLAUDE.md §15. Config: `Media Studio/sites/visionsecurity/` (`site.json
 5. The `image-qa-reviewer` agent on every staged frame. Its notes go into `review/visionsecurity/decisions.json`
    (the one operator carve-out). `install` (it moves a regenerated frame's record to `finished/rejected/`
    itself, so no sweep script is needed), then `generate --only`, `qa`, `alt`, `finish`, `stage` — until the
-   reviewer returns nothing.
+   reviewer returns nothing. Word-only problems never cost a render: `node sites/visionsecurity/fix-words.mjs
+<edits.json>` (validated by `validateAlt`), then `finish --only` and `stage --only`.
+   **The reviewer's bar** (calibrated 2026-11-02 after round 3 kept 4 of 21): regenerate only for an
+   installer error a viewer can point at (a route ending in nothing, hinge-side devices, a folded ladder,
+   empty switch ports, any mark or reflection). A sound difference from the plan — a lens facing a
+   photographer who stands in the covered area, a D11 pair in two similar rooms — is a note, and the words
+   are fixed instead. Rounds 1–6 took 60 people-free frames to 53 cleared; 8 were re-planned.
 6. `review`: the owner's board at `http://localhost:4310` beside `npm run dev:images`. Then `install`.
 7. In the site repo: `gates.minPerContentPage` to 2, `npm run gate`, the label grep (patterns in the
    gitignored `refs/visionsecurity/labels.txt`) over both repos' tracked files and `out/`, merge into `main`,
@@ -45,19 +51,23 @@ Cap US$60 (`runner.costCapUsd`). `--cap` compares with the **whole ledger**, not
 
 ## Traps
 
-| Trap                                                               | Handling                                                    |
-| ------------------------------------------------------------------ | ----------------------------------------------------------- |
-| A rejected frame can return and be bulk-approved                   | fixed in the toolkit (install/stage); prefer regenerate     |
-| A judge false alarm amends the prompt with a wrong fix             | `strip-fix.mjs --attempt N <slot>`, then `qa --force`       |
-| `qa --force --only <slot>` re-judges EVERY attempt of that slot    | it re-amends older attempts: strip the duplicates after     |
-| `scene-mismatch` disabled → brief differences filed as HARD codes  | keep it on as a soft note (8 of 9 pilot frames, 2026-11-02) |
-| A fix note that contradicts the SCENE (ladder vs no ladder)        | the model splits the difference: change the scene instead   |
-| A retry rejected as a near-duplicate of its own earlier attempt    | `qa.deterministic.dupHamming: 6`                            |
-| A slot at `maxAttempts` (4) gets `needs-owner.json` and is skipped | move attempts and that file to `masters/…/<slot>/_old/`     |
-| A changed scene, a style edit or a polo swap resets approval       | collect them into one bundled digest and ask once           |
-| The alt writer does not know a frame is in a pair                  | the eight fixed captions, set by hand after `alt`           |
-| `altEn` skips `extraBanned`                                        | the reviewer greps it for maker names                       |
-| `IMAGES_DRAFT=1` builds                                            | `deploy-site.ps1` refuses them, `-DeployOnly` included      |
+| Trap                                                               | Handling                                                         |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| A rejected frame can return and be bulk-approved                   | fixed in the toolkit (install/stage); prefer regenerate          |
+| A judge false alarm amends the prompt with a wrong fix             | `strip-fix.mjs --attempt N <slot>`, then `qa --force`            |
+| `qa --force --only <slot>` re-judges EVERY attempt of that slot    | it re-amends older attempts: strip the duplicates after          |
+| `scene-mismatch` disabled → brief differences filed as HARD codes  | keep it on as a soft note (8 of 9 pilot frames, 2026-11-02)      |
+| A fix note that contradicts the SCENE (ladder vs no ladder)        | the model splits the difference: change the scene instead        |
+| A retry rejected as a near-duplicate of its own earlier attempt    | `qa.deterministic.dupHamming: 4` (the contract floor)            |
+| The generator turns every camera toward the photographer           | put the photographer where the camera should look                |
+| It cannot draw a cable or trunking route that reaches a device     | hide every cable in the wall; never name a route to draw         |
+| A scene writer adds a ladder, drill and bag to a people-free frame | say "no ladder, no tool" in the slot subject                     |
+| The digest batch id changes with every QA or reviewer fix note     | describe the owner's yes by its prompts; re-digest, then approve |
+| A slot at `maxAttempts` (4) gets `needs-owner.json` and is skipped | move attempts and that file to `masters/…/<slot>/_old/`          |
+| A changed scene, a style edit or a polo swap resets approval       | collect them into one bundled digest and ask once                |
+| The alt writer does not know a frame is in a pair                  | the eight fixed captions, set by hand after `alt`                |
+| `altEn` skips `extraBanned`                                        | the reviewer greps it for maker names                            |
+| `IMAGES_DRAFT=1` builds                                            | `deploy-site.ps1` refuses them, `-DeployOnly` included           |
 
 ## After deploy
 
