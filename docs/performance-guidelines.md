@@ -270,6 +270,18 @@ above rose from 12 MB to 26 MB as a recorded decision. They are local `/images/`
 dimensions, `loading="lazy"` below the fold, exactly one `fetchpriority="high"`. `SiteImage` emits no
 `srcset` for a local file; 720 px phone copies are the follow-up if a phone LCP misses 2.0 s.
 
+**Measured 2026-11-03, after the images shipped** (Lighthouse 12.6.1 mobile, simulated throttling, two runs
+each, the pre-image build `755895a` and the shipped build served locally side by side):
+
+| Page              | LCP before images | LCP with images | LCP element after    | Score before → after |
+| ----------------- | ----------------- | --------------- | -------------------- | -------------------- |
+| `/`               | 5.8 s             | 6.1 s           | hero paragraph       | 73 → 72              |
+| `/services/cctv/` | 5.2–5.5 s         | 5.5 s           | the PageHeader image | 76–78 → 76           |
+
+The phone LCP misses 2.0 s with or without images: it is gated on the Hebrew webfonts and the client JS
+(§4, §6), and the images add 0.2–0.3 s. Phone copies would trim that share; the fonts are the larger lever.
+CLS stayed at 0.000–0.006 on the live site. PageSpeed Insights could not be used that day (keyless quota 0).
+
 ---
 
 ## 9. Caching and the edge
