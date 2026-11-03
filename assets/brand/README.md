@@ -25,6 +25,10 @@ to 180–512 px would blur it.
 - **Not a page image.** The logo is the business's own artwork, not a rendering: it has no entry
   in `content/images/manifest.json`, never goes under `public/images/`, and the images gate does
   not count it (CLAUDE.md §15).
+- **The tagline stays (owner, 2026-11-03, in chat).** In the header the line
+  «התקנת מצלמות אבטחה, מערכות אזעקה ותקשורת» renders ≈ 5 px tall. The owner was asked and chose
+  to keep the full lockup. Do not crop it out of the header logo (D9's tagline-free plates are for
+  the image logos only).
 - **A new logo is a new file.** Replace the original, re-derive every row above, and check the
   header still fits at 1024 px with a real scrollbar (the desktop row is logo + nav + call button).
 - `logo-on-light.png` is not rendered anywhere yet. It is the variant to use on a white background,
