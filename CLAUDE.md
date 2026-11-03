@@ -443,7 +443,14 @@ newer real item is added (the owner added none on 2026-10-12: it ships as is).
 | D18 | Every image shows a description; card thumbnails on `/solutions/` and `/guides/` use the card's own text.                                                                        |
 | D19 | No person within one screen of a sentence naming a project manager, the owner or a contact person, or of an unconfirmed claim. `/construction/` and `/contact/` are people-free. |
 
-**Where things live.** The plan: `content/images/plan.json` (72 renders, 39 reuses), generated from
+D19 in practice (owner's yes of 2026-11-03, batch `06a1e890`): `/` carries no person (its hero and trust
+bar name the owner); the two-figure frame (`about-team`) sits only on `/about/`, directly above its AI note,
+as the one owner-approved exception. Persons appear on `/services/cctv/`, `/services/alarm-systems/`,
+`/services/access-control/`, `/pricing/`, `/solutions/private-home/`, `/about/` and the gallery.
+
+**Installed 2026-11-03:** 71 of 72 slots (`services-intercom-main` left out); 108 placements; ≈ 5 MB.
+
+**Where things live.** The plan: `content/images/plan.json` (72 renders, 38 reuses), generated from
 `Media Studio/sites/visionsecurity/slots.json` by its `plan-generator.mjs`. The manifest:
 `content/images/manifest.json`, written only by the toolkit's `stage` and `install`. The notes:
 `content/images/notice.json`, the same texts as `site.json disclosure.texts` (`doctor` compares).
