@@ -20,16 +20,18 @@ read-only.
 
 ## Performance — what is actually going on here
 
-- **There are no raster images at all.** Zero `<img>`, zero `next/image` across the tree. Every visual
-  is CSS (gradients, blurred colour blobs) or an inline `lucide-react` SVG. So the usual LCP story
-  doesn't apply — establish what the LCP element actually is (most likely the `<h1>` in
-  `components/sections/Hero.tsx`) before recommending anything.
+- **Few raster images, all local.** The page images (CLAUDE.md §15, WebP under `/images/`, through
+  `Figure.tsx`) and the logo (a 24 KB PNG from `lib/brand.ts`, header and footer). Zero `next/image`.
+  Everything else is CSS or an inline `lucide-react` SVG. Establish what the LCP element actually is
+  (the `<h1>`, or the lead image where `PageHeader media` / `Hero figure` renders) before
+  recommending anything.
 - **The image pipeline is provisioned and unused.** `site.config.json` carries
   `images.mediaHost: "imgquarry.com"` and an `og` entry; `app/layout.tsx` emits a `preconnect` to that
-  host. But `@ishub/site-kit`'s `mediaUrl`, `srcsetFor`, `preloadPropsFor` and the `SiteImage`
-  component are **all unused** — only `ogImageMeta` is called. A `preconnect` to a host the page never
+  host. But `@ishub/site-kit`'s `mediaUrl`, `srcsetFor` and `preloadPropsFor` are **unused**, and
+  `SiteImage` only ever gets local paths, which never touch that host. A `preconnect` to a host the page never
   requests is a small waste; say so. Page images (CLAUDE.md §15) are local `/images/`
-  WebP from the page-images toolkit, not that pipeline; check one `fetchpriority="high"` per page and the
+  WebP from the page-images toolkit, not that pipeline; check one `fetchpriority="high"` per page among
+  the content images (the header logo from `lib/brand.ts` carries its own, by design) and the
   per-class byte budgets.
 - **Fonts.** Rubik + Heebo via `next/font` (`lib/fonts.ts`). Check the emitted `@font-face` set for
   Hebrew subsetting and `font-display`. Two families with Hebrew coverage is the single biggest byte

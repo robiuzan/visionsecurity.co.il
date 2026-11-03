@@ -30,8 +30,9 @@ per-route JS                         219 B — genuinely tiny
 
 Where a page has no lead image above the fold, the LCP element is the `<h1>`; where `PageHeader media`
 or `Hero figure` renders, it is that image (a `tile`, ≤ 120 KB).
-That means **LCP here is a font-and-CSS problem, not an image problem.** Do not spend effort on image
-preloading, `priority`, or `fetchpriority` — there is nothing to preload.
+That means **LCP here is a font-and-CSS problem, not an image problem.** Do not add image preloading,
+`priority`, or `fetchpriority`: the one priority content image and the header logo (24 KB,
+`lib/brand.ts`, eager with its own `fetchpriority`) are already handled; the rest is fonts.
 
 **The 228 KB of fonts is the real cost.** Rubik (headings) and Heebo (body) via `next/font` in
 `lib/fonts.ts`, 11 files covering Hebrew and Latin subsets. `next/font` self-hosts and preloads them,
@@ -53,9 +54,9 @@ grep -o 'font-display:[a-z]*' out/_next/static/css/*.css
 used from the kit's media module, and OG images are fetched by crawlers, not browsers.
 
 So the preconnect opens a TLS connection nothing uses. It is a small waste, not a crisis, but it
-should either be removed or become real: `@ishub/site-kit`'s `mediaUrl`, `srcsetFor`,
-`preloadPropsFor` and the `SiteImage` component are **all unused** here. Page images do not use that
-pipeline: they are local `/images/` WebP from the page-images toolkit. **Never** `next/image`, which
+should either be removed or become real: `@ishub/site-kit`'s `mediaUrl`, `srcsetFor` and
+`preloadPropsFor` are **unused** here, and `SiteImage` only ever gets local paths. Page images do not
+use that pipeline: they are local `/images/` WebP from the page-images toolkit; the logo is a local PNG. **Never** `next/image`, which
 `output: "export"` forbids optimizing.
 
 ## INP and the client-JS budget

@@ -1,0 +1,31 @@
+# assets/brand — the logo and the favicon set
+
+The owner's logo, received 2026-11-03 as three transparent PNGs, kept **as received** in
+`originals/`. Nothing in `assets/` is served. The shipped files were derived from them with sharp:
+cropped and resized, nothing redrawn.
+
+| Original (`originals/`) | What it is                                              | Size     |
+| ----------------------- | ------------------------------------------------------- | -------- |
+| `logo-on-dark.png`      | the lockup with the name in white, for navy backgrounds | 1791×430 |
+| `logo-on-light.png`     | the same lockup with the name in navy, for light ground | 3625×825 |
+| `logo-icon.png`         | the shield-and-eye mark alone                           | 100×100  |
+
+| Shipped file                         | From                                                   | Notes                                                                                                                                             |
+| ------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `assets/brand/logo-on-dark.png`      | `logo-on-dark.png`, alpha box `24,24 → 1771,407`       | 656×144 (3× the phone header's 218×48 box), 256-colour PNG, ≈ 24 KB. Static import in `lib/brand.ts` → `/_next/static/media/`. Header and footer. |
+| `app/favicon.ico`                    | `logo-icon.png`, alpha box `6,3 → 92,97`               | 48 / 32 / 16 px PNG frames, 48 first (Next writes the first frame's size into the `<link>`).                                                      |
+| `app/icon.png`                       | the mark in `logo-on-light.png`, box `39,30 → 748,802` | 192×192 transparent — a multiple of 48, as Google's favicon rule asks.                                                                            |
+| `app/apple-icon.png`                 | the mark in `logo-on-dark.png`, box `25,24 → 358,407`  | 180×180 on navy `#0A2540` (iOS paints transparency black), mark at 78 %.                                                                          |
+| `public/icons/icon-192.png`, `-512`  | the mark in `logo-on-light.png`                        | Web-app manifest, `purpose: any`, transparent, mark at 92 %.                                                                                      |
+| `public/icons/icon-maskable-512.png` | the mark in `logo-on-dark.png`                         | Web-app manifest, `purpose: maskable`, navy, mark at 58 % (inside the 80 % safe circle).                                                          |
+
+The large icons come from the full lockups because `logo-icon.png` is only 100 px; blowing it up
+to 180–512 px would blur it.
+
+- **Not a page image.** The logo is the business's own artwork, not a rendering: it has no entry
+  in `content/images/manifest.json`, never goes under `public/images/`, and the images gate does
+  not count it (CLAUDE.md §15).
+- **A new logo is a new file.** Replace the original, re-derive every row above, and check the
+  header still fits at 1024 px with a real scrollbar (the desktop row is logo + nav + call button).
+- `logo-on-light.png` is not rendered anywhere yet. It is the variant to use on a white background,
+  for example a future `logo` in the JSON-LD business node (Google shows it on white).

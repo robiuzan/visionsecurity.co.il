@@ -286,7 +286,7 @@ All must be static-export compatible (client components, no API routes) and keyb
 Since 2026-11-02 the site carries AI renderings on 37 routes (CLAUDE.md §15), local `/images/` WebP
 through the fleet page-images toolkit. Real installation photography would still improve conversion,
 E-E-A-T and engagement; each real photo enters as `owner-supplied`. The provisioned Cloudflare pipeline —
-`@ishub/site-kit`'s `SiteImage`, `mediaUrl`, `srcsetFor` are all present and unused, and there is
+`@ishub/site-kit`'s `mediaUrl` and `srcsetFor` are present and unused (`SiteImage` renders only local files), and there is
 already a `preconnect` to `imgquarry.com` that nothing currently requests. **Never** `next/image`
 optimization — `output: "export"` forbids it.
 

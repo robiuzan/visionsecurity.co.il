@@ -123,11 +123,12 @@ commit** — this hole is the expensive kind, because nothing errors.
 | `./seo`        | `localBusinessJsonLd`, `serviceJsonLd`, `faqJsonLd`, `breadcrumbJsonLd`, `jsonLdScript` | via `lib/structured-data.ts` |
 | `./analytics`  | `gtmHeadSnippet`, `gtmNoScriptSrc`, `trackEvent`                                        | yes — `app/layout.tsx`       |
 | `./media`      | `mediaUrl`, `srcsetFor`, `ogImageMeta`, `preloadPropsFor`                               | **only `ogImageMeta`**       |
-| `./components` | `SiteImage` (Cloudflare `/cdn-cgi/image` srcset)                                        | **unused**                   |
+| `./components` | `SiteImage` (Cloudflare `/cdn-cgi/image` srcset)                                        | local `src` only — no srcset |
 | `./types`      | `SiteManifest` and friends                                                              | yes                          |
 
-`./media` and `./components` only became available on the Aug-3 kit — see the trap below. The site
-ships **zero** `<img>` and zero `next/image`; every visual is CSS or an inline SVG icon.
+`./media` and `./components` only became available on the Aug-3 kit — see the trap below. Every
+`<img>` is a `SiteImage` with a local path: the page images (`components/images/`, CLAUDE.md §15) and
+the logo (`lib/brand.ts`, Navbar and Footer). Zero `next/image`.
 
 ## The site-kit staleness trap
 

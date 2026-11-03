@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { SiteImage } from "@ishub/site-kit/components";
 import { BRANDS, SITE, TEL_HREF, whatsappUrl } from "@/lib/site";
+import { logo, logoAlt } from "@/lib/brand";
 import { services } from "@/data/services";
 import imagesNote from "@/content/images/notice.json";
 import { hasApprovedRenderings } from "@/lib/images";
@@ -34,10 +36,16 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand + contact */}
           <div>
-            <div className="flex items-center gap-2 text-white">
-              <ShieldCheck className="h-7 w-7 text-accent" aria-hidden="true" />
-              <span className="font-heading text-lg font-bold">{SITE.name}</span>
-            </div>
+            {/* The logo on the navy ground (lib/brand.ts). Below the fold on every page, so the
+                kit's default loading="lazy" is the right one here. Fluid up to 256 px: at lg the
+                column is narrower than that, and width/height keep the box reserved (no CLS). */}
+            <SiteImage
+              src={logo.onDark.src}
+              alt={logoAlt}
+              width={logo.onDark.width}
+              height={logo.onDark.height}
+              className="h-auto w-full max-w-64"
+            />
             <p className="mt-4 text-sm leading-relaxed text-slate-400">
               מערכות אבטחה, מצלמות, אזעקה ותקשורת — עם ליווי אישי מהתכנון ועד ההתקנה.
             </p>

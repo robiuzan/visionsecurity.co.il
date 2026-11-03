@@ -12,6 +12,11 @@ Since 2026-11-02 the site carries AI page images (CLAUDE.md §15): one `fetchpri
 page, the rest lazy, WebP under per-class byte budgets enforced by `scripts/images/check-images-out.mjs`.
 On pages without a lead image above the fold the LCP is still text.
 
+Since 2026-11-03 the header carries the logo (`lib/brand.ts`): a 24 KB PNG under `/_next/static/media/`,
+eager with its own `fetchpriority="high"` (the fleet pattern; the images gate counts priority on
+content images only). So a built page shows two `fetchpriority="high"` images where it has a lead
+image — the logo and that one content image. The footer copy of the same file is lazy.
+
 Measured composition, 2026-08-26:
 
 | What                 | Measured                                                       |
@@ -260,8 +265,9 @@ above rose from 12 MB to 26 MB as a recorded decision. They are local `/images/`
 - `next.config.mjs` sets `images: { unoptimized: true }` — mandatory under `output: "export"`.
   `next/image` will not optimise anything. Sizing and format are **entirely manual**.
 - **A Cloudflare image pipeline is provisioned and completely unused.** `manifest.images.mediaHost`
-  is `imgquarry.com`, and the kit's `mediaUrl`, `srcsetFor`, `preloadPropsFor` and `SiteImage` are
-  all unreferenced. `app/layout.tsx` emits a `preconnect` to a host **nothing requests**.
+  is `imgquarry.com`, and the kit's `mediaUrl`, `srcsetFor` and `preloadPropsFor` are unreferenced;
+  `SiteImage` only ever gets local paths (page images, the logo). `app/layout.tsx` emits a
+  `preconnect` to a host **nothing requests**.
 - ⚠️ **Do not simply delete that `preconnect`.** `ops/deploy-site.ps1`'s output gate **requires** it;
   removing it fails the deploy by design. Either start using the pipeline, or change the gate and the
   layout together in one commit.

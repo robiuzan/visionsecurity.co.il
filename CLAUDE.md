@@ -109,6 +109,7 @@ app/
   layout.tsx              # metadata + title template, fonts, GTM, <html lang="he" dir="rtl">
   page.tsx                # homepage
   sitemap.ts robots.ts manifest.ts    # /sitemap.xml, /robots.txt, /manifest.webmanifest
+  favicon.ico icon.png apple-icon.png # the favicon set — the logo's shield mark (assets/brand/README.md)
   not-found.tsx           # 404
   services/               # index + [slug] — 6 services, ENGLISH slugs
   service-areas/          # index + [city] — 10 cities, ENGLISH slugs
@@ -129,6 +130,7 @@ components/
 data/         services.ts (6) cities.ts (10) solutions.ts (6) guides.ts (4) faqs.ts process.ts testimonials.ts
 lib/
   site.ts             # ⭐ NAP, SITE, TEL_HREF, whatsappUrl(), NAV_LINKS, BRANDS, BRAND
+  brand.ts            # the logo (static import) + its alt — Navbar and Footer; not a §15 image
   seo.ts              # buildMetadata() — canonical + OG (+ the brand og:image on every page)
   structured-data.ts  # JSON-LD builders wrapping @ishub/site-kit/seo
   images.ts           # §15: the manifest accessor — imageFor, imagesFor, stripFor, thumbsFor, leadSlotOf
@@ -137,6 +139,8 @@ scripts/preflight-rtl-check.mjs      # the RTL guard
 scripts/images/       # §15: check-images-out.mjs (the gate) · images-status.mjs · images-dev.mjs · lib/
 content/images/       # §15: manifest.json (toolkit-written) · notice.json (the note) · plan.json (the slots)
 public/images/        # §15: approved files only, written by the toolkit's install; _candidates/ gitignored
+assets/brand/         # the owner's logo files (originals/) + the derived header/footer logo; README says how
+public/icons/         # web-app manifest icons (192, 512, maskable 512)
 content/live/         # §14: _campaigns.mjs + _updates.mjs (edit) · _calendar*.json (locked)
 live.config.mjs       # §14: calm / no-card pages, this site's ⛔ claim stems
 lib/live/ scripts/live/ public/assets/live.js   # §14: fleet live-kit copies — byte-locked
@@ -461,6 +465,12 @@ Approved files: `public/images/<group>/`. Candidates: `public/images/_candidates
 `leadSlotOf(route, [slots in DOM order])`; a priority image never sits inside a `Reveal`. A lead image
 beside the H1 goes through `PageHeader media` (after the CTA row on phones) and the hero through
 `Hero figure`. Dark bands use `Figure tone="dark"`.
+
+**The brand logo is not a §15 image.** `lib/brand.ts` (header and footer, since 2026-11-03) is the
+owner's own artwork: no manifest entry, outside `/images/`, rendered by `SiteImage` directly, and the
+header copy is eager with its own `fetchpriority="high"`. The gate's one-priority rule counts content
+images only, so a page with a lead image carries two high-priority images by design. None of the
+notes is about the logo.
 
 **Budgets.** large / half / tile / thumb 200 / 170 / 120 / 80 KB; a page 600 KB (`/construction/` 800 KB,
 `/gallery/` 2.5 MB); `out/images/` 16 MB; `out/` 26 MB.

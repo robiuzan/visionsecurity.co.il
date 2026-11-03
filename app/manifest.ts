@@ -11,6 +11,17 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#0A2540",
     lang: SITE.languageCode,
     dir: "rtl",
-    icons: [], // TODO: add icons once logo/favicon assets are provided
+    // The shield mark from the owner's logo (lib/brand.ts, assets/brand/README.md). `any` is
+    // transparent; `maskable` sits on the navy ground inside the 80 % safe circle.
+    icons: [
+      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      {
+        src: "/icons/icon-maskable-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable",
+      },
+    ],
   };
 }

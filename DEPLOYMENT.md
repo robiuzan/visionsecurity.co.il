@@ -104,7 +104,8 @@ WhatsApp and click-to-call CTAs need no configuration.
 - GA4 is **not** set per-site here: the fleet shares GTM container `GTM-KWGGH438`, and per-site GA4
   routing happens inside the container via a RegEx Table on `{{Page Hostname}}`. See
   `Israeli services sites/docs/gtm-setup.md`.
-- Replace remaining placeholder assets: logo/favicon, real project photos, verified reviews.
+- Replace remaining placeholder assets: real project photos, verified reviews. (The logo and the
+  favicon arrived 2026-11-03 — `assets/brand/README.md`.)
 - An **orphaned WordPress install** still sits on the old cPanel account for this domain, dormant behind
   the proxy and unpatched. It should be decommissioned via Sys Admin's guarded flow.
 

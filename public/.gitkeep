@@ -1,1 +1,2 @@
-# Static assets (favicon, og-image, robots assets). Logo/favicon pending client handoff.
+# Static assets copied verbatim into out/. The logo and the favicon set arrived 2026-11-03:
+# app/favicon.ico, app/icon.png, app/apple-icon.png, public/icons/ — see assets/brand/README.md.

@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ChevronDown, Menu, Phone, ShieldCheck, X } from "lucide-react";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import { SiteImage } from "@ishub/site-kit/components";
 import { NAV_LINKS, SITE, TEL_HREF } from "@/lib/site";
+import { logo, logoAlt } from "@/lib/brand";
 import { services } from "@/data/services";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
@@ -35,26 +37,39 @@ export function Navbar() {
         scrolled ? "shadow-lg" : "border-b border-white/10",
       )}
     >
-      <Container className="flex h-16 items-center justify-between gap-4 lg:h-20">
-        {/* Brand */}
+      <Container className="flex h-16 items-center justify-between gap-3 sm:gap-4 lg:h-20">
+        {/* Brand — the logo (lib/brand.ts), through the kit's SiteImage like every other <img>.
+            `priority` keeps it eager: it is in view on every page before anything else paints.
+            The images gate counts fetchpriority only on content images (/images/ paths), so the
+            page's single priority content image stays the first figure. The link keeps its own
+            name, so the logo's alt describes the picture and the label says where the link goes.
+            36 px tall under 320 px (a 280 px fold cover screen would otherwise scroll sideways),
+            48 px up to xl, 56 px from 1280 px: at lg the row is logo + nav + call button in
+            960 px, which is why the nav links run tighter (px-2, no gap) until xl. */}
         <Link
           href="/"
-          className="flex items-center gap-2 rounded-lg focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+          className="flex shrink-0 items-center rounded-lg focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
           aria-label={`${SITE.name} — לדף הבית`}
         >
-          <ShieldCheck className="h-8 w-8 text-accent" aria-hidden="true" />
-          <span className="font-heading text-lg font-bold sm:text-xl">{SITE.name}</span>
+          <SiteImage
+            src={logo.onDark.src}
+            alt={logoAlt}
+            width={logo.onDark.width}
+            height={logo.onDark.height}
+            priority
+            className="h-9 w-auto min-[20rem]:h-12 xl:h-14"
+          />
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="ניווט ראשי">
+        <nav className="hidden items-center lg:flex xl:gap-1" aria-label="ניווט ראשי">
           {NAV_LINKS.map((link) =>
             "hasDropdown" in link && link.hasDropdown ? (
               <div key={link.href} className="group relative">
                 <Link
                   href={link.href}
                   className={cn(
-                    "flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none",
+                    "flex items-center gap-1 rounded-lg px-2 py-2 text-sm font-medium transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none xl:px-3",
                     isActive(link.href) && "text-accent",
                   )}
                 >
@@ -79,7 +94,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none",
+                  "rounded-lg px-2 py-2 text-sm font-medium transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none xl:px-3",
                   isActive(link.href) && "text-accent",
                 )}
               >
