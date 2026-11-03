@@ -178,11 +178,11 @@ rather than padding the page.**
 
 ## G. Portfolio & imagery
 
-| Fact                            | Status                                                                   |
-| ------------------------------- | ------------------------------------------------------------------------ |
-| Real project photography        | 🔶 none — every image on the site is an AI rendering under the note (§J) |
-| `/projects/` content            | ✅ gone: a 301 to `/gallery/`, whose words claim no job (2026-11-02)     |
-| Permission to show client sites | 🔶 unconfirmed                                                           |
+| Fact                            | Status                                                                             |
+| ------------------------------- | ---------------------------------------------------------------------------------- |
+| Real project photography        | 🔶 none — the 71 images installed 2026-11-03 are AI renderings under the note (§J) |
+| `/projects/` content            | ✅ gone: a 301 to `/gallery/`, whose words claim no job (2026-11-02)               |
+| Permission to show client sites | 🔶 unconfirmed                                                                     |
 
 **Images here are illustrations under one site-wide note, and the honesty rule lives in the words.** Every image is an AI rendering of how this kind of work looks, unless its manifest entry says `owner-supplied`. A rendering may show a figure, a device, a building type or a typical fault. No alt, caption, heading or nearby sentence may present it as a job we did, a place, a customer, a date, a count, a result, a device we supply or a member of our staff. The two figures are synthetic characters, never named, never called staff, never given a company role (owner, manager, team member) or a quote. One note carries the disclosure: footer, `/gallery/`, under the team figure. There is no per-image label. A rendering, or a sentence, that presents an image as our real installation remains the same category of problem as an invented testimonial.
 
@@ -247,6 +247,13 @@ Asked in chat while planning AI page images for every page (CLAUDE.md §15).
 | The prompt digest, batch `213ecea5` (94 prompts)   | Yes                                                                                           | ✅     | `Media Studio/prompts/visionsecurity/*.md` (`approved: 2026-11-02`)                                                                                          |
 | The re-approval, batch `b9357d1b` (19 prompts)     | Yes: light-grey polo on the two figures, 8 people-free scenes simplified                      | ✅     | `Media Studio/sites/visionsecurity/style.md`, `slots.json`                                                                                                   |
 | The D19 re-approval, batch `06a1e890` (9 prompts)  | Yes: home hero, about work and site detail people-free; the team photo on `/about/` only      | ✅     | CLAUDE.md §15 D19; `content/images/plan.json`                                                                                                                |
+| The board, batch `8143b566` (71 frames)            | Approved all 71 (2026-11-03), no wording changed                                              | ✅     | `content/images/manifest.json` (`approved: 2026-11-03`), `public/images/`                                                                                    |
+
+**Installed 2026-11-03.** 71 AI renderings on 37 routes (each ≥ 2; `/gallery/` 20), 108 placements with
+reuse, ≈ 5 MB. Six show one of the two synthetic figures (light-grey polo, the company emblem), on
+`/services/cctv/`, `/services/alarm-systems/`, `/services/access-control/`, `/pricing/`,
+`/solutions/private-home/` and `/about/` (both figures, above the note). `services-intercom-main` was left
+out after eight failed attempts; `/services/intercom/` keeps its two pair frames. Render spend about US$34.
 
 **What it does not cover.** The images are illustrations: they confirm no job, place, customer, count,
 device model or result. Real photographs are still wanted — a cabinet, a conduit run, a finished camera

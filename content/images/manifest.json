@@ -2,7 +2,7 @@
   "version": 1,
   "site": "visionsecurity.co.il",
   "gates": {
-    "minPerContentPage": 0,
+    "minPerContentPage": 2,
     "maxImageBytes": 204800,
     "maxPageImageBytes": 614400,
     "maxTotalBytes": 16777216,
@@ -11,5 +11,5065 @@
       "/construction/": 819200
     }
   },
-  "images": []
+  "images": [
+    {
+      "id": "about-story",
+      "file": "about/shell-floor-plank-plan-tube-level-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 113970,
+      "sha256": "82cf07e1bcb1ab66ec6b1e18accc5585297eac008b1ad4aacb64a92cf7f02d57",
+      "sizeClass": "half",
+      "alt": "פלס ארוך, גיר ושפופרת תוכניות מונחים על קרש מעץ על גבי בלוקים, ומאחוריהם קיר בלוק עם סימון בגיר בשלד ריק ומואר באור יום",
+      "caption": "בשלב האבחון מסמנים בגיר על קיר הבלוק את מיקומי הצנרת והנקודות לפי התוכניות, ובודקים בפלס ישרות וגובה לפני שמתחילים בעבודה.",
+      "altEn": "Spirit level, chalk and a plan tube on a wooden plank over blocks, with a chalk mark on a block wall in a bare concrete building shell.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/about/",
+          "slot": "story",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "construction-guidance",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/about-story.md",
+        "promptSha": "a247a2e2c582dd2667adb2f9fa87025754b0649451e88d7d724d098e3a041692",
+        "masterSha": "2827b17857aec0853ab42fbc049eccf4a5415bb34af0b1f2fdf388c267b5dbf3",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "photoshoot-look"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-givatayim-main",
+      "file": "cities/1960s-walkup-street-door-reader-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 65812,
+      "sha256": "1f2de3c7004feb7e53252a941c2440705c07c2f4f8dae3a975a9ff62fb612c64",
+      "sizeClass": "tile",
+      "alt": "קורא קרבה שחור עם נקודת אור ירוקה על קיר מטויח לצד דלת זכוכית ואלומיניום סגורה, ובחדר המדרגות מאחורי הזכוכית מדרגות טרצו ומעקה צבוע.",
+      "caption": "קורא קרבה מותקן בצד המנעול, בגובה החזה, כך שאפשר להצמיד כרטיס או צמיד בלי להתכופף. הכבל מוסתר מאחורי הקורא ומחובר לבקר.",
+      "altEn": "Black proximity card reader with a small green light on a rendered wall beside a closed aluminium and glass door, with terrazzo stairs visible inside.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/givatayim/",
+          "slot": "main",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "access-control",
+      "city": "givatayim",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-givatayim-main.md",
+        "promptSha": "314b9bbb5f4db2df7672de10b72ecb40f76e5c8dfd2e052fc25f9e911fe8be84",
+        "masterSha": "bc3a9deb4a89cb7d076d638af0bac83db0b27964aa05901755bc6ce8d2437333",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-raanana-detail",
+      "file": "cities/cottage-hall-indoor-video-unit-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 640,
+      "bytes": 16316,
+      "sha256": "fbf2598cda4a221b7558608bea7f62bb60bdc5c9c2bfebc2da716ddf369a1d06",
+      "sizeClass": "tile",
+      "alt": "מסך פנימי לבן כבוי על קיר צבוע ליד דלת זכוכית, ומתחתיו ספסל עץ עם מקדחה נטענת, פלס ומברג, באור יום בהיר",
+      "caption": "מסך פנימי מותקן בגובה נוח לשימוש לצד הדלת. מיישרים אותו בפלס לפני הקדיחה, והכבל מוסתר מאחורי הבסיס לגימור נקי.",
+      "altEn": "White indoor monitor with a dark screen on a white wall beside a glass door, with a drill, spirit level and screwdriver on a wooden bench below",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/raanana/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "intercom",
+      "city": "raanana",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-raanana-detail.md",
+        "promptSha": "7114aa196473e0a785e87f1919714fdf0ddebe0157a4b8c077accc11010b012a",
+        "masterSha": "dd067488bcc7e3c01b6f085eb72733b140576b7a97dfdc9f18b2a2f44dde145d",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-givatayim-detail",
+      "file": "cities/old-dented-intercom-plate-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 640,
+      "bytes": 99788,
+      "sha256": "a5a3589769d003fff83d775320aca59cc39e866e6b91065860a90ecdc0f98d11",
+      "sizeClass": "tile",
+      "alt": "לוח אלומיניום מחוטט עם לחצנים עגולים וחריצי שמות ריקים על קיר טיח בהיר, עם פסי חלודה מתחת לברגים וסימון בגיר בצורת צלב.",
+      "caption": "באבחון בודקים את מצב הלוח הישן, את הברגים ואת הטיח סביבו, ומסמנים בגיר את מקום פאנל הכניסה החדש לפני הפירוק.",
+      "altEn": "Dented aluminium intercom plate with four round buttons and blank name strips on pale render, rust streaks below the screws and a chalk cross beside it.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/givatayim/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "intercom",
+      "city": "givatayim",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-givatayim-detail.md",
+        "promptSha": "7f090d523c74d86384f166e110dd83cb43d732539fcb24761140d63996b2dd7a",
+        "masterSha": "82add8e0c5f0fd4436e9fb1c57b812e26c6ce986d9780a7faed7549795ca46be",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-herzliya-main",
+      "file": "cities/villa-garden-outdoor-detector-post-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 105292,
+      "sha256": "07f0d37ca042e8f9501e6b7d496e4b1e44f36f4dcd05120d5a2cd4094b54bacb",
+      "sizeClass": "tile",
+      "alt": "גלאי חוץ לבן על עמוד ברזל קצר לצד גדר חיה גזומה, צנרת אפורה יורדת לריצוף, מצלמת טורט בבסיס מתחת לגג הבית, מקדחה וסולם על הריצוף.",
+      "caption": "גלאי חוץ ומצלמה מכסים זה את זה לאורך קו הגדר. הצנרת יורדת אל הקרקע בשולי הריצוף וכבל המצלמה נכנס לקיר דרך הבסיס, כך שהחיווט נשאר מוגן.",
+      "altEn": "White outdoor detector on a short steel post beside a clipped hedge, conduit into the paving, turret camera under the eave, drill and step ladder nearby.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/herzliya/",
+          "slot": "main",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "alarm-systems",
+      "city": "herzliya",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-herzliya-main.md",
+        "promptSha": "ddaad2fbe14650913a1e20338b0aebcb5edf2d98a045757ac0161f037ac5bf62",
+        "masterSha": "7b52e4ad40ff6d5994761ec5c1fecaf5e47b1d995bcfcb3e373ef6225e578d1a",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "gallery-generated-7",
+      "file": "gallery/alarm-kit-on-cloth-workbench-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 90572,
+      "sha256": "08fb5d45b46faff19196af3fda88e5710f31b7ac2c880fca6c57bd221805d2ce",
+      "sizeClass": "tile",
+      "alt": "גלאי תנועה, מגנט לדלת ולחלון בשני חלקים, מסך פנימי כבוי וכבל לבן מגולגל מונחים על בד אפור על שולחן עבודה מעץ באור צד.",
+      "caption": "לפני תחילת העבודה פורשים את רכיבי המערכת במקום אחד, כדי לבדוק שכל גלאי, מגנט, מסך וכבל מוכנים להתקנה.",
+      "altEn": "White motion detector, two-part magnetic contact, dark indoor monitor and coiled white cable laid on a grey cloth on a wooden workbench in side light.",
+      "thumb": {
+        "file": "gallery/alarm-kit-on-cloth-workbench-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 44004,
+        "sha256": "588bf400f09a1286e51cf493744fd80b49b59663c2c6f2e854a74b844daefa7e"
+      },
+      "placements": [
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 15
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "materials",
+      "service": "alarm-systems",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/gallery-generated-7.md",
+        "promptSha": "07602708183e80f37b92f82b1a4be9a946ab56009f06c6a54b1a78e9283dc23f",
+        "masterSha": "2301f8cdc96b28a05f1d563cd13cc0edb0d061e1e14c1243462d89e98bd75752",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "gallery-generated-4",
+      "file": "gallery/service-shaft-conduits-sleeve-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 102592,
+      "sha256": "ee884c9c9c11bb6f47ca511ad9718d2712cee7281ba1f746cfe54bfdbd0d0671",
+      "sizeClass": "tile",
+      "alt": "שרוולים כתומים עולים משרוול פלדה מרובע אל התקרה, קשורים לפרופיל מגולוון בקשרי ניילון שחורים, בתוך שלד בטון עם קיר בלוק חשוף וחוט משיכה על הרצפה.",
+      "caption": "קושרים את השרוולים לפרופיל אנכי כדי שיעלו יחד לאורך הפיר. כך קל יותר למשוך כבלים בחוט משיכה בשלב השלד.",
+      "altEn": "Orange corrugated conduits rise from a square steel sleeve to the ceiling, tied to a galvanised strut, with a draw wire coil and screwdriver on the floor.",
+      "thumb": {
+        "file": "gallery/service-shaft-conduits-sleeve-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 46856,
+        "sha256": "fc5da56470ec6805b1334cc9c42b4ed63d412265f2200f1b75ba8e8ea81e5bca"
+      },
+      "placements": [
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 12
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "infrastructure",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/gallery-generated-4.md",
+        "promptSha": "4e1e1b56e149de0aa8b56e2e7d584f1e851c30465b368c5dfd74d34f26e55967",
+        "masterSha": "8d5f11c4a6d9a21090c7bd19b11d1699681416a3b26bb2989e67cea609daef46",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "gallery-generated-5",
+      "file": "gallery/stairwell-stapled-cables-old-boxes-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 77420,
+      "sha256": "02e6a4032e4a4d962a6002e28aeaec74d4f0fab0c84dfc92c75a6abbe9099b43",
+      "sizeClass": "tile",
+      "alt": "חדר מדרגות ישן עם כבלים מוצמדים לקיר, קופסאות חיבורים, ארון תקשורת סגור, תעלה לבנה על הרצפה ושרוול כתום על המדרגה.",
+      "caption": "לפני סידור: כבלים גלויים לאורך הקיר והתקרה של חדר המדרגות.",
+      "altEn": "Old stairwell with stapled cables, junction boxes, a closed comms cabinet, white trunking on the floor and orange conduit on a step.",
+      "thumb": {
+        "file": "gallery/stairwell-stapled-cables-old-boxes-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 40854,
+        "sha256": "8daf595c37b3d568b0307b15bf57133f5fdb70985951c984d1e7833af73a1956"
+      },
+      "placements": [
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 20
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "infrastructure",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/gallery-generated-5.md",
+        "promptSha": "4b714d5f19bd4519a3ea52dbb15be2f24540df5843bbf8dc1928d2742d633792",
+        "masterSha": "5f0e19f80557e30a95e484a7343f979d9d04338d6ed3b8e17dee250bf4ca5bb8",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "gallery-generated-8",
+      "file": "gallery/three-cameras-on-grey-cloth-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 109202,
+      "sha256": "f0ce14014890f907ec67c56c1a31e6220c0bffc69f0fef79d9d7ff1045fb2206",
+      "sizeClass": "tile",
+      "alt": "מצלמת כיפה, מצלמת טורט ומצלמת בולט על זרועה מונחות בשורה על בד אפור פרוש, ומעליהן סליל כבל רשת בהיר באור יום רך.",
+      "caption": "לפני ההתקנה מניחים את סוגי המצלמות וכבל הרשת יחד על משטח נקי, כדי לבדוק שהחומרים מתאימים לכל נקודת קצה ולבחור את הדגם הנכון לכל מקום.",
+      "altEn": "A dome camera, a turret camera and a bullet camera on its bracket rest on a grey cloth, with a coil of network cable above them in soft daylight.",
+      "thumb": {
+        "file": "gallery/three-cameras-on-grey-cloth-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 58072,
+        "sha256": "b5f7a357c3d0c95ac8b8b1bf885fc177c1fb3f7379982c5976cb8d9ecba3e08d"
+      },
+      "placements": [
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 13
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "materials",
+      "service": "cctv",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/gallery-generated-8.md",
+        "promptSha": "7ac49e03c7af47c621497598fc6fd0be8c024e3420f24e05e57c7c0ead36da24",
+        "masterSha": "d48f8e50eaf157ee4b79be7102b4e4259297081960366a4a369fedd0d1e88e40",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "season-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "guides-access-control-for-residential-buildings-lead",
+      "file": "guides/brass-key-and-blue-tag-ledge-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 61418,
+      "sha256": "893d07dc6f225d72969ece28f6dd66d05fa3ebf66f933b51e64edb353183a9fc",
+      "sizeClass": "half",
+      "alt": "קורא קרבה שחור עם נורית ירוקה על קיר טיח בהיר ליד דלת, ומתחתיו על אדן אבן מפתח פליז וצמיד קרבה כחול זה לצד זה.",
+      "caption": "קורא קרבה מותקן בגובה החזה ליד הדלת, והכבל מוסתר מאחורי הבסיס. צמיד קרבה מחליף מפתח רגיל, ובקר מאחורי הקיר מחליט מי נכנס.",
+      "altEn": "Black proximity reader with a green light on a pale plaster wall beside a door, with a brass key and a blue tag side by side on a stone ledge.",
+      "thumb": {
+        "file": "guides/brass-key-and-blue-tag-ledge-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 18844,
+        "sha256": "45856273c756ca2e989bfefe9f877b440850a6bb8681c6b0df64b4ce09718557"
+      },
+      "placements": [
+        {
+          "route": "/guides/access-control-for-residential-buildings/",
+          "slot": "lead",
+          "order": 1
+        },
+        {
+          "route": "/guides/",
+          "slot": "thumb",
+          "order": 4
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 14
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "materials",
+      "service": "access-control",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/guides-access-control-for-residential-buildings-lead.md",
+        "promptSha": "f01a60c3582250ee3a00f7bf982e0ae742805d31d53f0fc8fbcce55fa2b53f3e",
+        "masterSha": "6c4baa01a7d654973f92853b3bee729f08c01ed59d6bc6d9904a8e1bac086110",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "pricing-layers",
+      "file": "pricing/kit-on-dust-sheet-camera-recorder-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 121992,
+      "sha256": "addf7bce2d58c424514823775053624ec2a4c1af63854c9623706c78bfeff8b3",
+      "sizeClass": "half",
+      "alt": "מצלמת טורט לבנה, מקליט שחור, סליל כבל רשת אפור ואורך תעלה לבנה מונחים בשורה על יריעת הגנה אפורה מעל רצפת אריחים.",
+      "caption": "לפני תחילת העבודה פורשים את הציוד על יריעה ובודקים שהמצלמה, המקליט, כבל הרשת והתעלה מוכנים, כדי שהחומרים יהיו בהישג יד בזמן ההתקנה.",
+      "altEn": "White turret camera, black recorder, coil of grey network cable and a white trunking piece in a row on a grey dust sheet over a tiled floor.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/pricing/",
+          "slot": "layers",
+          "order": 2
+        },
+        {
+          "route": "/guides/what-affects-security-camera-cost/",
+          "slot": "mid",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "materials",
+      "service": "cctv",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/pricing-layers.md",
+        "promptSha": "c55522474d014493623bc99ed57fcda4eda0df631b82ce54b95fe83ea6ffeb8a",
+        "masterSha": "139e61bc828b0430f77cf9159d838a88c16043409cf68b111ae6dec959132981",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "construction-pair-1",
+      "file": "services/hallway-surface-cable-afterthought-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 640,
+      "bytes": 14746,
+      "sha256": "071f754d31b8570dc06794176a69190d0476d8599ee053a928ef65a5df1fcb55",
+      "sizeClass": "tile",
+      "alt": "מסדרון בדירה גמורה עם מצלמת כיפה על בסיס עגול מתחת לתקרה, כבל שחור לאורך הקיר, תעלה לבנה, טלאי טיח, פלס ופנס עבודה על הרצפה",
+      "caption": "בלי תכנון: הכבל נשאר גלוי על הקיר, והתעלה נוספת אחרי סיום הבנייה.",
+      "altEn": "Hallway of a finished flat with a dome camera under the ceiling, black cable along the wall, white trunking, a plaster patch, a spirit level and a work lamp.",
+      "thumb": {
+        "file": "services/hallway-surface-cable-afterthought-01-thumb.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 8644,
+        "sha256": "d025a7001ee0ffdb04f9c510d31a1efbf76d0726ff084480afce157320bbb407"
+      },
+      "placements": [
+        {
+          "route": "/construction/",
+          "slot": "pair-1",
+          "order": 2
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 16
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "construction-guidance",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/construction-pair-1.md",
+        "promptSha": "5cc8f8fb8d5e758c5269855f95d6226bb5756c64f11ce8bc6ea413cf747f1bca",
+        "masterSha": "d82ff7069ac2535bc08f8e4c808d51ebc5161d4a4d0d94eb31f4253f0c641c72",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "near-duplicate-note",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "construction-detail",
+      "file": "services/shell-block-wall-conduits-wall-boxes-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 173466,
+      "sha256": "3cdda5bae587122efd4176a3e146eed1fac13db2474fd73c1d5e715349d88146",
+      "sizeClass": "half",
+      "alt": "קיר בלוק אפור ועליו שרוולים כתומים שמסתיימים בקופסאות חיבורים עגולות לאורך קו סימון, חוט משיכה מגולגל ופלס נשען בצד.",
+      "caption": "שרוולים מקובעים בחוט קשירה ומתיישרים לפי קו סימון, וחוט משיכה שמשאירים ליד הקופסה מאפשר להשחיל כבלים אחר כך בלי לפתוח את הבלוק.",
+      "altEn": "Grey block wall with orange corrugated conduits ending in round junction boxes along a line, a coiled draw wire and a spirit level.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/construction/",
+          "slot": "detail",
+          "order": 4
+        },
+        {
+          "route": "/",
+          "slot": "story",
+          "order": 3
+        },
+        {
+          "route": "/services/construction-guidance/",
+          "slot": "detail",
+          "order": 2
+        },
+        {
+          "route": "/guides/security-infrastructure-in-new-construction/",
+          "slot": "mid",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "construction-guidance",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/construction-detail.md",
+        "promptSha": "714ae1dcdba9a56c6b4b8606964ef2424c5d794c13dceb121479d3a4a2023d5c",
+        "masterSha": "6ce6fb06e73c0a100526824093d98b69a97d3256aa1f28c519e44dfa87c8563c",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "construction-main",
+      "file": "services/shell-floor-chalk-marks-plan-tube-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 118880,
+      "sha256": "713f93c105645579a52e31d1f38bca78cbc3838ea4d886e040b2ec6d241b21cf",
+      "sizeClass": "tile",
+      "alt": "קיר בלוק חשוף עם סימון בגיר של נקודת קצה וקו ישר, גליל תוכניות נשען עליו, מטר סרט וגיר על רצפת בטון חשוף ונייר דבק כחול",
+      "caption": "בסיור לפני הקמת צנרת מסמנים בגיר את נקודות הקצה ואת התוואי על הבלוק, ומשווים אותם לתוכניות כדי לבדוק את המסלול לפני כל חציבה.",
+      "altEn": "Bare block wall with chalk marks for an end point and a straight route line, a plan tube, tape measure and chalk on a concrete slab, and blue tape.",
+      "thumb": {
+        "file": "services/shell-floor-chalk-marks-plan-tube-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 54930,
+        "sha256": "8b8e6cfcf45f43ed8801abb39886e0eeeaaae3ce87a0669c1ca3a26319bbfce2"
+      },
+      "placements": [
+        {
+          "route": "/construction/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/services/construction-guidance/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 10
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "construction-guidance",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/construction-main.md",
+        "promptSha": "56093529848383998f3d78dc46a019a6560c1693e8553e7b6f8df9c148879c21",
+        "masterSha": "20887487f34b387a9d4cb5925bbe6332ea6419a2fa57645a53e8e50a3a4939d6",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "services-alarm-systems-detail",
+      "file": "services/sliding-door-magnetic-contact-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 29412,
+      "sha256": "09d1b399b193b988259688120fdb02f66b5b1b5d7eb971748a6f2e73bb428f6e",
+      "sizeClass": "half",
+      "alt": "מגנט לדלת ולחלון בפינה העליונה של דלת הזזה מאלומיניום בצבע ברונזה, ומעליו ארגז תריס לבן, ומרפסת נראית דרך הזכוכית.",
+      "caption": "מגנט לדלת ולחלון מורכב משני חלקים, אחד על הכנף הקבועה ואחד על הכנף הנעה, מקבילים זה לזה, והכבל עולה אל פרופיל המסגרת.",
+      "altEn": "Two small white magnetic contacts on the upper corner of a bronze aluminium sliding balcony door, with a shutter box above and a balcony beyond the glass.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/alarm-systems/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "alarm-systems",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/services-alarm-systems-detail.md",
+        "promptSha": "d80f69e81816c0204803c28d88f7f1b61e8b44561f810fa704fef608151a097b",
+        "masterSha": "8af2c9f622a7172bb99c10ad2abc662a8fefa014d77a25bcc4c4fdd8a538351f",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "services-cctv-work",
+      "file": "services/turret-camera-drip-loop-sealed-entry-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 65290,
+      "sha256": "8969ae583b5a7875c71e58a52ff66dc6e10be9caff0d864efeca3173c631f8ef",
+      "sizeClass": "half",
+      "alt": "מצלמת טורט אפורה על קופסת חיבורים עגולה מתחת לגג בטון, כבל לבן בלולאת U נכנס לחור בקיר מטויח וסביבו חומר איטום אפור",
+      "caption": "לולאת טפטוף בכבל לפני הכניסה לקיר גורמת למים לטפטף בתחתית הלולאה, והחדרת הכבל נאטמת בחומר איטום כדי שהלחות לא תיכנס לצנרת.",
+      "altEn": "Grey turret camera on a round white junction box under a concrete slab, with a white cable looping in a U into a sealed hole in the wet rendered wall.",
+      "thumb": {
+        "file": "services/turret-camera-drip-loop-sealed-entry-01-thumb.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 18292,
+        "sha256": "c2bc0e9dbdb047c51910e29758bb87a6b684859dd91388ed0b99bc4359428214"
+      },
+      "placements": [
+        {
+          "route": "/services/cctv/",
+          "slot": "work",
+          "order": 3
+        },
+        {
+          "route": "/guides/wired-vs-wireless-security-cameras/",
+          "slot": "mid",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/services-cctv-work.md",
+        "promptSha": "5a62bea4c655263779aeba378fd396712713f1f7ee7f33b3692ac22d32a22cb7",
+        "masterSha": "205cd5405408c723b5f2cf75c460d340c2ee55b1cba2a08ddfac1a2316c7a859",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "services-infrastructure-detail",
+      "file": "services/wall-cabinet-tangled-leads-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 42716,
+      "sha256": "e0f2157c2c86e67dfe699627eaef88fe0e2d0d0a3b34eca27318ea9d36b47805",
+      "sizeClass": "half",
+      "alt": "ארון תקשורת פתוח על קיר טיח בהיר, כבלי רשת אפורים וכחולים משתלשלים בסבך ומתג רשת שחור תלוי על הכבלים, ושרוול כתום ומברג על הרצפה.",
+      "caption": "לפני סידור: כבלים באורכים שונים מסתבכים בארון, וקשה לעקוב אחרי כל נקודה.",
+      "altEn": "A small open wall cabinet with tangled grey and blue network cables, a black switch hanging by its leads, and orange conduit on the floor",
+      "thumb": {
+        "file": "services/wall-cabinet-tangled-leads-01-thumb.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 17796,
+        "sha256": "c4ecf652c43528a6c0c576db1c789ef8ced78a8221614e59620e7c7bffc0bc4b"
+      },
+      "placements": [
+        {
+          "route": "/services/infrastructure/",
+          "slot": "detail",
+          "order": 2
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 18
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "infrastructure",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/services-infrastructure-detail.md",
+        "promptSha": "339f6b5d994a94a59b2be034713130680bdde8ffde6f44039e931aa05dd28328",
+        "masterSha": "0e81e4f549d15d1268eada4071bdd85ad0a96aba6420a21d9f2fb6c6db678340",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "scene-mismatch",
+            "personal-effects"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "solutions-warehouse-main",
+      "file": "solutions/loading-dock-bullet-camera-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 37798,
+      "sha256": "d7fd2a9e7e382d2dff2deed1d312821a0096229248906c0b51c33e105915e862",
+      "sizeClass": "tile",
+      "alt": "מצלמת בולט לבנה על זרוע קצרה גבוה בקיר מחסן אפור, לצד דלת גלילה סגורה ופגושי גומי שחורים, מול רחבת בטון ריקה",
+      "caption": "ברציף פריקה מתקינים מצלמת בולט גבוה על הקיר, בזווית כלפי מטה, כדי לכסות את אזור הדלת והרחבה ולהרחיק אותה מהישג יד.",
+      "altEn": "White bullet camera on a short bracket high on a grey warehouse wall above a closed roller door and two black buffers, facing an empty concrete apron.",
+      "thumb": {
+        "file": "solutions/loading-dock-bullet-camera-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 16206,
+        "sha256": "a418e5471f49ff583cb0c280cf992026e60327e1dad4578415af20c5d73aa534"
+      },
+      "placements": [
+        {
+          "route": "/solutions/warehouse/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/solutions/",
+          "slot": "thumb",
+          "order": 6
+        },
+        {
+          "route": "/service-areas/",
+          "slot": "strip-3",
+          "order": 3
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/solutions-warehouse-main.md",
+        "promptSha": "a5d4337f7368b32e5fd14088c9a5a5133e013a0a8bc9eb34527f6b4de41be995",
+        "masterSha": "5fc4402c4b720d01e781b0fda3adb00002971bc03e5a2e24c134385672e7b243",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-ramat-gan-detail",
+      "file": "cities/1950s-block-old-coax-dead-camera-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 640,
+      "bytes": 73534,
+      "sha256": "0ff3402ab18ae2164f5202d7429910a6fee13db02631d5d1d26977be2ad1c427",
+      "sizeClass": "tile",
+      "alt": "מצלמת בולט אפורה על זרוע חלודה בחדר מדרגות, כבל שחור מהודק בסיכות לאורך קיר עם טיח מתקלף, ומקדחה וסולם על המפלס",
+      "caption": "לפני החלפת מצלמה בחדר מדרגות ישן בוחנים את מצב הקיר, את תושבת ההרכבה ואת תוואי הכבל הקיים, כדי להחליט מה אפשר להשאיר ומה מחליפים.",
+      "altEn": "Grey bullet camera on a rusty bracket in a stairwell, old black cable stapled along flaking plaster, with a drill and step ladder on the landing.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/ramat-gan/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "cctv",
+      "city": "ramat-gan",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-ramat-gan-detail.md",
+        "promptSha": "44d9992b7852768aa92bf57a0ada4aa510e5f6caa7e1044e4c22ef3f102b25c5",
+        "masterSha": "3dbfdba64590b79d69dcbd8b7244d7d39ce2dbe058fd39adfba652fafdecd051",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-raanana-main",
+      "file": "cities/cottage-back-yard-turret-siren-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 45550,
+      "sha256": "8e8a77545282cbcbda18ec54685d683a6cbbcaeedb8e7f4736d947fdd25fe6a8",
+      "sizeClass": "tile",
+      "alt": "קיר אחורי בצבע שמנת עם מצלמת טורט מעל דלת שחורה, צופר לבן בצד, עץ לימון בעציץ, מקדחה אלחוטית וסולם פתוח על הריצוף",
+      "caption": "מצלמת טורט מעל דלת אחורית מכסה את הסף והשביל, והצופר מותקן גבוה מתחת לכרכוב, רחוק מהישג יד. כך קובעים את זווית העדשה לפני ההידוק.",
+      "altEn": "Cream rear wall with a turret camera above a dark back door, a white siren box, a potted lemon tree, a cordless drill and an open step ladder on the paving.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/raanana/",
+          "slot": "main",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "alarm-systems",
+      "city": "raanana",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-raanana-main.md",
+        "promptSha": "2926de2563fd7570110433cfe4c5398da6bc5217015b0af0c464973ddd0ba80b",
+        "masterSha": "e0f27ae8f891f8b57de17960ac819f5e96a5c41705e6cea49eb33e1df5c097a9",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "near-duplicate-note",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-petah-tikva-detail",
+      "file": "cities/storage-canopy-column-bullet-camera-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 640,
+      "bytes": 58436,
+      "sha256": "06ca19a10f5b5cc71d6e7e2949812b80263bb90e8b1c0369fa482707969b76f2",
+      "sizeClass": "tile",
+      "alt": "מצלמת בולט לבנה על זרוע פלדה בעמוד עגול אפור, מכוונת כלפי מטה אל משטח בטון וערימות פרופילי ברזל מגולוונים מתחת לסככה פתוחה",
+      "caption": "בחצר אחסון מקורה מצלמת בולט מותקנת בגובה על בסיס יציב, והכבל יורד בצינור ישר לאורך העמוד כדי להישאר מוגן, בזווית שמכסה את אזור הציוד.",
+      "altEn": "White bullet camera on a steel bracket on a grey round column, aimed down at a concrete yard and stacked galvanised steel sections under an open canopy.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/petah-tikva/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": "petah-tikva",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-petah-tikva-detail.md",
+        "promptSha": "b5d29d86ebea3aa5f4781d8cf1944474ef8c21a831fb245938835de87aaf81a7",
+        "masterSha": "a5b25574bc1ee0b2cfb961ea622d3c597382e89067583620c69f915743f98386",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-rishon-lezion-main",
+      "file": "cities/underground-car-park-ramp-turret-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 46042,
+      "sha256": "31a95b644f90962004b41fb0704ae563fdcd4af43db072a70bdccd498d467ce5",
+      "sizeClass": "tile",
+      "alt": "מסדרון בחניון תת־קרקעי עם עמודי בטון וסימון צהוב ושחור, קווי חניה לבנים, מצלמת כיפה בתקרה ומקדחה ופלס על שמיכת הגנה",
+      "caption": "בחניון מתקינים את בסיס המצלמה על תקרת הבטון ומעבירים את הכבל דרך הבסיס, כך שהמצלמה מכוונת אל נתיב הנסיעה וקורא הקרבה שליד הרמפה.",
+      "altEn": "Underground car park aisle with concrete columns, white bay lines, a ceiling camera, and a drill and spirit level on a dust sheet.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/rishon-lezion/",
+          "slot": "main",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": "rishon-lezion",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-rishon-lezion-main.md",
+        "promptSha": "b94042d60b803f7a3ad304b68cd2867f170ad886d3e0df8f8815358b0d9daf7a",
+        "masterSha": "2410ce716725aaefa7524f18db5308e122dfad27e07486310f935e403309fd61",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "gallery-generated-2",
+      "file": "gallery/bakery-back-door-turret-detector-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 31754,
+      "sha256": "96c7b6bacbb65030ac6bb545b3461c8e6e0ed1e3695ee84ec3c2fc5792b68c46",
+      "sizeClass": "tile",
+      "alt": "מטבח קטן עם דלת פלדה סגורה, מצלמת טורט אפורה מעליה, גלאי תנועה בפינת התקרה, מגנט לדלת, מקדחה על שולחן נירוסטה וסולם פתוח.",
+      "caption": "בחדר עבודה פעיל מכסים את הדלת בשכבות: מגנט לדלת בשפת הפתח, מצלמה מעליה וגלאי תנועה בפינה גבוהה, כך שהחדר נצפה מכמה זוויות.",
+      "altEn": "Small kitchen with a shut steel door, a grey turret camera above it, a motion detector in the ceiling corner, a drill on a steel table and a step ladder.",
+      "thumb": {
+        "file": "gallery/bakery-back-door-turret-detector-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 16356,
+        "sha256": "a0eb95327eb3b0fc2612462f6a0cc42a06b815540987c52c77f10494bfc25c83"
+      },
+      "placements": [
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 5
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "alarm-systems",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/gallery-generated-2.md",
+        "promptSha": "a070d9f35ebe324b7bc6a80fdc9667ef82661df351206b71df1f390e3d1778fa",
+        "masterSha": "5c04b0f212272de4917ec2a35371a5ca2022ffe3c074cb697ef7061e9d4aeee5",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "gallery-generated-3",
+      "file": "gallery/side-entrance-steel-door-reader-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 44136,
+      "sha256": "f7ddba1f01ac4fbd1de5a7d2b03001f4477094b7e4cc3b292d7c43e16a958a01",
+      "sizeClass": "tile",
+      "alt": "דלת פלדה בפתח צדדי של בניין, ולצידה קורא קרבה שחור עם נקודת אור ירוקה, ומעליה מצלמת בולט לבנה מכוונת מטה אל הכניסה",
+      "caption": "קורא קרבה בגובה החזה בצד המנעול ומצלמה מעל הדלת משלימים זה את זה: הקורא מתיר כניסה, והמצלמה מביטה אל הפתח ואל הריצוף שלפניו.",
+      "altEn": "Steel side door in a plastered wall with a black proximity reader showing a green light beside it and a white bullet camera mounted above.",
+      "thumb": {
+        "file": "gallery/side-entrance-steel-door-reader-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 21216,
+        "sha256": "86dae13595a3798b83bd1674505bb4eebf9e582e33f6e37e44bbdb51d2c0e4a3"
+      },
+      "placements": [
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 9
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "access-control",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/gallery-generated-3.md",
+        "promptSha": "f702782b26ae81428c9c299238faebb9523b45bd8f085ae106bca10958e7513e",
+        "masterSha": "202397bfd6541e2fe8ce32d1ee51dbf52d30574e29b5d4ecef8446680866aef6",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "guides-security-infrastructure-in-new-construction-lead",
+      "file": "guides/slab-formwork-conduits-rebar-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 166094,
+      "sha256": "c45bc7cfd41e0ce21ebc45987e205562c6c0e3d7c54e12aec27a3ec66021f801",
+      "sizeClass": "half",
+      "alt": "שרוולים כתומים קשורים בחוט לרשת ברזל זיון על תבנית עץ, עולים יחד דרך שרוול פלסטיק עגול, עם סימון בגיר ופלס בצד",
+      "caption": "לפני היציקה מקבעים את השרוולים לברזל הזיון בכל חיבור ומוציאים אותם יחד דרך שרוול במיקום הקיר העתידי. חוט משיכה מוכן להמשך העבודה.",
+      "altEn": "Orange corrugated conduits tied to rebar mesh on plywood formwork, rising through a round plastic sleeve, with a chalk mark and a spirit level nearby.",
+      "thumb": {
+        "file": "guides/slab-formwork-conduits-rebar-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 72874,
+        "sha256": "18d6db81ace5d5b8d5c831156ba72bb78ca3eef7d7bd99ab6f1ae6581cc0b82f"
+      },
+      "placements": [
+        {
+          "route": "/guides/security-infrastructure-in-new-construction/",
+          "slot": "lead",
+          "order": 1
+        },
+        {
+          "route": "/guides/",
+          "slot": "thumb",
+          "order": 3
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "construction-guidance",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/guides-security-infrastructure-in-new-construction-lead.md",
+        "promptSha": "c5092e5cdd6cea6ba0a867d2bdd39dbf1dd224ce844e53279e5b241bc366f0f6",
+        "masterSha": "9223a7070246eed2ed1ff8ffa8d44f4473defa5f528eb97f8f08c1d6b44cee87",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "busy-corner",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "construction-work",
+      "file": "services/low-voltage-room-handover-cabinet-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 29720,
+      "sha256": "6e3f57fc6238e4258885a6e67a6c9dff20d009cb41f657e29496a90e6469b7b3",
+      "sizeClass": "half",
+      "alt": "ארון תקשורת אפור סגור על קיר צבוע בחדר ריק, ומעליו שרוולים כתומים בשורה ישרה מהתקרה, עם פלס ארוך ותאורת עבודה על הרצפה",
+      "caption": "שרוולים מיושרים ומקובעים במרווחים קבועים מקלים על משיכת כבלים עתידית אל ארון התקשורת, ובדיקה מסודרת של החדר נעשית לפני מסירה.",
+      "altEn": "Closed grey cabinet on a painted wall with a straight row of orange corrugated conduits from the ceiling, a spirit level and a work lamp on the floor.",
+      "thumb": {
+        "file": "services/low-voltage-room-handover-cabinet-01-thumb.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 13976,
+        "sha256": "55a2a9b7df3bc29d1b15f9017cd78a6670f40ea3b18d94ccdcf190c9d3b8b24a"
+      },
+      "placements": [
+        {
+          "route": "/construction/",
+          "slot": "work",
+          "order": 5
+        },
+        {
+          "route": "/services/construction-guidance/",
+          "slot": "work",
+          "order": 3
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "construction-guidance",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/construction-work.md",
+        "promptSha": "da1fe00eb8f8dff2e815d60611ea20e562b320a5f2012a1d14884085b16d0384",
+        "masterSha": "5dd139ac6f880c653d1001c84eda5927d7e4b4611f7d4b3514130015c28add74",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "services-intercom-detail",
+      "file": "services/old-intercom-handset-stapled-cable-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 104188,
+      "sha256": "05e891110eb24d2da03ca841342a53f25dea519b298283114f78116f3727e7f2",
+      "sizeClass": "half",
+      "alt": "שפופרת אינטרקום צהובה ישנה על קיר מלוכלך עם כבל אפור מהודק, ומקדחה, מברג ופלס מונחים על רצפת טראצו ליד משקוף הדלת.",
+      "caption": "לפני החלפה: שפופרת ישנה על הקיר, וכבל גלוי עולה לאורך הצבע.",
+      "altEn": "Old yellowed intercom handset on a grimy wall with stapled grey cable, and a drill, screwdriver and spirit level on a terrazzo floor by a door frame.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/intercom/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "intercom",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/services-intercom-detail.md",
+        "promptSha": "b76b2bc2d12685628b70008d5572616b0d168b2f8db87c90334a36937c82dc90",
+        "masterSha": "b1f472af7ce6ac426b517bfbe5a5d06d8b692308819c2ab4b4a020a41c82daf9",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "services-access-control-detail",
+      "file": "services/reader-maglock-exit-button-tag-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 115474,
+      "sha256": "1d64e8f8eaa68ddcaba74c143424319f4553ea1ba209192dc9b4f78e07ca5b7f",
+      "sizeClass": "half",
+      "alt": "קורא קרבה שחור, מנעול מגנטי מפלדה עם לוחית, לחצן יציאה עגול וצמיד קרבה כחול מונחים על בד אפור ליד מקדחה ומברג על שולחן עץ.",
+      "caption": "לפני תחילת העבודה פורשים את רכיבי בקרת הכניסה יחד על משטח נקי, כדי לוודא שכל רכיב נמצא בהישג יד לפני שמתחילים בהתקנה.",
+      "altEn": "Black reader, steel magnetic lock with plate, round exit button and blue tag laid on grey cloth on a wooden desk beside a cordless drill and screwdriver.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/access-control/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "materials",
+      "service": "access-control",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/services-access-control-detail.md",
+        "promptSha": "282cd72b50459245459ae5d3e6bf3bae427276e60dfe546824279bf1549ea8e5",
+        "masterSha": "98b24664db6a3284e98fb3078b1a806cbad976e0e712c7b93b45d700e328bc97",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "scene-mismatch",
+            "season-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "services-cctv-detail",
+      "file": "services/recorder-in-service-cupboard-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 21120,
+      "sha256": "42c404b08dc914e22e65f8334392636336afe3034e7e7fbe38b660e915d962a9",
+      "sizeClass": "half",
+      "alt": "ארון לבן פתוח ובו מקליט שחור ומתג רשת על מדף, כבלי רשת אפורים יורדים דרך פתחון עגול, ומקדחה ירוקה ומברג מונחים על המדף התחתון.",
+      "caption": "מקליט ומתג רשת מותקנים במקום מוגן בתוך ארון, וכבלי הרשת מרוכזים בצרור אחד ומועברים דרך פתחון עגול כדי לשמור על סדר ועל גישה נוחה לתחזוקה.",
+      "altEn": "Open white cupboard with a black recorder and network switch on a shelf, grey cables dropping through a round grommet, and a green drill and screwdriver below.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/cctv/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/services-cctv-detail.md",
+        "promptSha": "35ca807c5f324751f409fe0eee1e4d5247ec56c76721024ddab913ef62d66a69",
+        "masterSha": "a252399f40ef77695a78cc8343b6ecf7e59a1bc015851304555ae99addd0eb97",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "near-duplicate-note",
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "services-intercom-work",
+      "file": "services/slim-indoor-monitor-tidy-wall-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 31056,
+      "sha256": "8115473f345f5357c12cdd0df734431c16bcead526e0555358d9abac78cd0f41",
+      "sizeClass": "half",
+      "alt": "מסך פנימי לבן ושטוח עם זכוכית כהה על קיר צבוע בהיר, מוקף כתם צבע חדש יותר, פלס על אדן החלון ומקדחה על רצפת טראצו.",
+      "caption": "אחרי החלפה: מסך פנימי דק על הקיר, בלי כבל גלוי לידו.",
+      "altEn": "Slim white indoor monitor with a dark screen on a pale wall, a newer paint patch around it, a spirit level on a ledge and a drill on terrazzo.",
+      "thumb": {
+        "file": "services/slim-indoor-monitor-tidy-wall-01-thumb.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 11420,
+        "sha256": "ac12fb5f3e9750ef86d467e835c54cf26364c73bb0c17f1c0d9e288913b2dcb9"
+      },
+      "placements": [
+        {
+          "route": "/services/intercom/",
+          "slot": "work",
+          "order": 3
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "intercom",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/services-intercom-work.md",
+        "promptSha": "87bf0629dcb1891f8a6d73cbaec76150b4a768c58d3ecc20d9b61a7c2c01e8a0",
+        "masterSha": "4902a388703a6885466dd698d48d4f1a8283f4f0f49f79a4c54797d9f0f8cd13",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "near-duplicate-note",
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "solutions-residential-building-main",
+      "file": "solutions/building-lobby-turret-reader-mailboxes-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 53308,
+      "sha256": "35c68b7ebfa04e6fbd2ed2c39d0d932d8bbd7ef9f88ab884a625d32c2d7353c5",
+      "sizeClass": "tile",
+      "alt": "לובי משותף עם רצפת טרצו בהירה, תיבות דואר מפלדה, מצלמת טורט אפורה גבוה על הקיר וקורא קרבה שחור ליד דלת זכוכית סגורה מול חדר מדרגות.",
+      "caption": "בלובי משותף מציבים מצלמה גבוה על הקיר ומכוונים אותה אל הכניסה ותיבות הדואר, וקורא קרבה בגובה החזה ליד הדלת הפנימית.",
+      "altEn": "Shared lobby with pale terrazzo floor, steel mailboxes, a grey turret camera high on the wall and a black reader beside a closed glass door to the stairs.",
+      "thumb": {
+        "file": "solutions/building-lobby-turret-reader-mailboxes-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 26852,
+        "sha256": "681528f4d299c6c24fb4da83fa59f13e93ee9163d9e06cf83244a5894898c788"
+      },
+      "placements": [
+        {
+          "route": "/solutions/residential-building/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/solutions/",
+          "slot": "thumb",
+          "order": 3
+        },
+        {
+          "route": "/service-areas/",
+          "slot": "strip-2",
+          "order": 2
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 8
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "intercom",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/solutions-residential-building-main.md",
+        "promptSha": "09eac1da3eea466b0e2fa26da76da57b39176f196f137d6aebd107ff6f1c0d04",
+        "masterSha": "0068f9b54e66d818417b176b2da02bc86ef147bc930a8dbac40e66d2ec053d1d",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "near-duplicate-note",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "solutions-residential-building-detail",
+      "file": "solutions/car-park-ramp-reader-post-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 84004,
+      "sha256": "3b7734ca6945af523da02150453b024d017ec72aafcc1ec2932def4043dab9cd",
+      "sizeClass": "half",
+      "alt": "קורא קרבה שחור על עמוד פלדה בחזית שער סורגים סגור ברמפה, ומצלמת בולט לבנה מותקנת גבוה על קיר בטון אפור",
+      "caption": "קורא קרבה על עמוד בגובה חלון הרכב מאפשר פתיחת שער בלי לצאת מהרכב, ומצלמה גבוהה על הקיר מכסה את אזור הגישה אל החניון.",
+      "altEn": "Black proximity reader on a steel post in front of a closed barred gate on a ramp, with a white bullet camera high on a grey concrete wall.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/solutions/residential-building/",
+          "slot": "detail",
+          "order": 2
+        },
+        {
+          "route": "/guides/access-control-for-residential-buildings/",
+          "slot": "mid",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "access-control",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/solutions-residential-building-detail.md",
+        "promptSha": "f774814f48a3c1440b55d20963984ede2f0968e7a910db05ef940a4c6d9bf996",
+        "masterSha": "5034ba507d215c60821bc508a75574b2a41536e39944eecb94af2232da02dfd2",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "busy-corner",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "solutions-warehouse-detail",
+      "file": "solutions/rack-aisle-long-range-detector-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 118148,
+      "sha256": "d915d15737f82b1e3b9306f581be45c0d497816cc2d8d17a3aec6ddee3fdccb0",
+      "sizeClass": "half",
+      "alt": "מעבר רחב בין מדפי פלדה גבוהים עם צינורות מגולוונים וסלילי שרוול שחור, ובקיר האפור שבסוף גלאי לבן ומצלמת טורט מותקנים גבוה",
+      "caption": "בחלל אחסון גבוה מותקנים הגלאי והמצלמה גבוה על הקיר שבקצה המעבר, כך שהם מביטים לאורכו. תעלה ישרה מובילה את הכבל אל קו התקרה.",
+      "altEn": "Wide aisle between tall steel racks of galvanised pipe and black hose coils, with a white detector and a turret camera high on the grey end wall.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/solutions/warehouse/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "alarm-systems",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/solutions-warehouse-detail.md",
+        "promptSha": "18bd5177af4014bdf8b52e8f2c0d914ec08eafabed3a9291436a5928d3791c49",
+        "masterSha": "7f30c22197f740ea753329f205cf252d2214d7dd706285e35516b5e8561f529f",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-tel-aviv-detail",
+      "file": "cities/renewal-stairwell-new-conduit-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 640,
+      "bytes": 106478,
+      "sha256": "06b5ba832097975545cbb73e306e294818d9e3d1e58fb79aae42b8db18cb317b",
+      "sizeClass": "tile",
+      "alt": "צנרת לבנה מקובעת בחיבוקים לקיר בלוק חשוף עולה אל קופסת חיבורים עגולה, ובסמוך קיר צבוע ישן, כבל רשת מגולגל ומברג על יריעת הגנה.",
+      "caption": "בחדר מדרגות בשיפוץ מסירים את הטיח עד הבלוק ומקבעים צנרת ישרה בחיבוקים עד קופסת חיבורים. חוט משיכה בקצה הצנרת מכין את שלב משיכת הכבלים.",
+      "altEn": "White conduit fixed with saddles to bare block wall rises to a round junction box, with network cable coil and screwdriver on a dust sheet below.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/tel-aviv/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "infrastructure",
+      "city": "tel-aviv",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-tel-aviv-detail.md",
+        "promptSha": "ac82771d52516d1ed34537537bf6a165a35889d9e4f034cc13b7c80ac7ce93a8",
+        "masterSha": "6418eb4a0b15981ef3ca156545330825dd793cdd0052571a6436f98b03b257a9",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch",
+            "busy-corner",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "gallery-generated-6",
+      "file": "gallery/stairwell-straight-trunking-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 36750,
+      "sha256": "e118f490756ed79813a2548c18646c62e1ef683862b1af7b0861eca3c8808c8a",
+      "sizeClass": "tile",
+      "alt": "תעלה לבנה ישרה בקו המפגש של הקיר והתקרה בחדר מדרגות, מארון תקשורת אפור ועד קופסת חיבורים קטנה, מעל טיח בגוון שמנת ומעקה אפור.",
+      "caption": "אחרי סידור: תעלה אחת ישרה לאורך קו התקרה, והכבלים בתוכה.",
+      "altEn": "Straight white trunking along the wall-ceiling line of a stairwell, from a grey cabinet to a small junction box, above cream plaster and a grey rail.",
+      "thumb": {
+        "file": "gallery/stairwell-straight-trunking-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 20532,
+        "sha256": "e326796e36bb8cec9865beb0cd8e06cce9285bff9c22d1053aa7a35e1515863a"
+      },
+      "placements": [
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 21
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "infrastructure",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/gallery-generated-6.md",
+        "promptSha": "de8a5bc5e4d7caf166bbd5eb6f85f340cce5e7ca35c7d35933a3ebf5cd84783d",
+        "masterSha": "017b460d8409bda8b44657a4943761ec0a1bb91f32b4130af49460cff6774134",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "services-pair-1",
+      "file": "services/entrance-panel-reader-turret-one-line-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 26502,
+      "sha256": "bda24dc69a275940c89a72af10a89276e6f766eec9c9178778bfac50f3ae2d84",
+      "sizeClass": "tile",
+      "alt": "פאנל כניסה מפלדה מוברשת, קורא קרבה שחור ומצלמת טורט אפורה מותקנים בקו אנכי על חיפוי אבן בהירה ליד דלת זכוכית, ופס נייר דבק כחול על המשקוף",
+      "caption": "פאנל כניסה, קורא קרבה ומצלמה על קו אנכי אחד מאפשרים לראות את הפנים ולהפעיל את הדלת מנקודה אחת. הכבלים נכנסים לקיר מאחורי הבסיס, כך שלא נראה חיווט גלוי.",
+      "altEn": "Brushed-steel entrance panel, black proximity reader and grey turret camera stacked vertically on pale limestone beside a glass door with blue tape.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/",
+          "slot": "pair-1",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "intercom",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/services-pair-1.md",
+        "promptSha": "934401a7160b69e6430882c847fe1069f29eb784ba41dfa8c7d938a1fdffa1b8",
+        "masterSha": "1b12344eeaa989651540ff0d6ea822a0dc7e6e967436d1c90d1d94e8f18ce5e0",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "near-duplicate-note",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "construction-pair-2",
+      "file": "services/hallway-hidden-cable-turret-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 640,
+      "bytes": 10640,
+      "sha256": "8b7f15d41856adb6522cdb82998bcdeb17d19431c4e1dc362896a9b174801d19",
+      "sizeClass": "tile",
+      "alt": "מצלמת טורט אפורה על בסיס עגול מעל דלת סגורה בקצה מסדרון צבוע לבן, עם לוח לבן חלק בקיר ורצפת אריחים בהירה באור יום רך.",
+      "caption": "בתכנון מראש: הכבל עובר בתוך הקיר, ועל הקיר נשארת רק נקודת הקצה.",
+      "altEn": "Grey turret camera on a round base above a closed door at the end of a white hallway, with a blank wall plate and light tile floor in soft daylight.",
+      "thumb": {
+        "file": "services/hallway-hidden-cable-turret-01-thumb.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 6840,
+        "sha256": "2b0a5949020d874b44ccff46e8f601cbc06c3e6af526fd19f04c624b93e7280f"
+      },
+      "placements": [
+        {
+          "route": "/construction/",
+          "slot": "pair-2",
+          "order": 3
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 17
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "construction-guidance",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/construction-pair-2.md",
+        "promptSha": "49d0e9c0498dc97e99ab7d61e162d80692ba75978fd2485f15e386a13ce07a02",
+        "masterSha": "159673c5bbf50059bc3640c9b90c3b83b674590097b4a7e57c9ace1e2b7bca5e",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "near-duplicate-note",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "solutions-office-detail",
+      "file": "solutions/office-wall-trunking-network-plates-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 19424,
+      "sha256": "bd856df1c332607b29d2e1e7664c3473a16fa0a8d9478eab7f176fea7530b9d2",
+      "sizeClass": "half",
+      "alt": "תעלה לבנה ישרה על קיר טיח בהיר בגובה שולחן, עם שלוחות רשת חלקות ובכל אחת כבל רשת אפור שיורד אל שולחן עץ, ומברג על פינת השולחן.",
+      "caption": "תעלה בגובה השולחן מאפשרת להוביל כבל רשת אל כל נקודת קצה בקו אחד מסודר, כשהמכסים צמודים לאורך התעלה וכבלי המגשר מקובצים בקשרים.",
+      "altEn": "Straight white trunking on a pale plaster wall at desk height with three network plates, grey leads dropping to a wooden desk corner with a screwdriver.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/solutions/office/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "infrastructure",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/solutions-office-detail.md",
+        "promptSha": "7021fd92b3e656d674a4427a5206a5e333cbd8010b99863b90dd54add364e126",
+        "masterSha": "0c3a719fc8d127674211973d8b958176fd4e438092353233329cb1b7bd304aa9",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "near-duplicate-note",
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "solutions-construction-site-main",
+      "file": "solutions/site-pole-bullet-camera-fence-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 83286,
+      "sha256": "66cb7f67ea010560a05865d99bdb0cc338c4e3a74938ed2204d51700fc565954",
+      "sizeClass": "tile",
+      "alt": "מצלמת בולט לבנה על עמוד פלדה מגולוון מעל קופסת חיבורים אפורה וצנרת ישרה, ומקדחה ופלס מונחים על בלוק בטון באתר בנייה פתוח",
+      "caption": "בהתקנת מצלמה על עמוד באתר בנייה מעגנים את העמוד ליסוד יציב, מכוונים אותו בפלס ומוליכים את הכבלים בצנרת סגורה אל קופסת חיבורים אטומה.",
+      "altEn": "White bullet camera on a galvanised steel pole above a grey junction box and conduit, with a drill and spirit level on a concrete block at a building site.",
+      "thumb": {
+        "file": "solutions/site-pole-bullet-camera-fence-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 46272,
+        "sha256": "1280dc1884815edc8ac47b4fbc8aaaa107abe2e5c65c0813599a88032a947f49"
+      },
+      "placements": [
+        {
+          "route": "/solutions/construction-site/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/solutions/",
+          "slot": "thumb",
+          "order": 5
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 11
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "cctv",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/solutions-construction-site-main.md",
+        "promptSha": "d912c6a73db13519e86fd22b6d883d40a6bdc7804035738f18bc34ffd8058b54",
+        "masterSha": "aa95f6f96ea3e40bf30ee10f5b454bf9e87c2633b63563f998df578739bc308d",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-holon-main",
+      "file": "cities/carpentry-workshop-bullet-camera-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 62526,
+      "sha256": "6c7a3cf5d5f71140ee1444c6fc976b7e1684f7dceba52661caa2fcfd22a1f0e2",
+      "sizeClass": "tile",
+      "alt": "סדנת נגרות עם ערימות קרשי אורן ולוחות דיקט על קיר בלוק, שולחן עבודה עם מקדחה ופלס, סולם פתוח ומצלמת בולט לבנה גבוה על קיר הבלוק ליד הפתח.",
+      "caption": "מצלמת בולט מותקנת גבוה על בסיס ליד הפתח, בזווית מטה אל הרצפה ואל שולחן העבודה, כדי לכסות את אזור הכניסה והעבודה. הכבל יורד אל הבסיס בצינור לבן קצר מקורת הפתח.",
+      "altEn": "Carpentry workshop with pine planks and plywood leaning on a block wall, a workbench with drill and level, a step ladder and a white bullet camera.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/holon/",
+          "slot": "main",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": "holon",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-holon-main.md",
+        "promptSha": "0ee5d67b74f2bacbfee56d4df88713379c1df24abafdb5d842a50c6bbfd7196c",
+        "masterSha": "b1efbce724eca8ec6c80f5ec990f4b6eb14df22f807b1829acf6a78d84995d83",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "busy-corner",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-rishon-lezion-detail",
+      "file": "cities/commercial-hall-side-door-turret-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 640,
+      "bytes": 24268,
+      "sha256": "dfd2740b67bcb0898c1d2c901701206487afe3232257e0e2aae47e89b6e44e5d",
+      "sizeClass": "tile",
+      "alt": "אולם ריק עם ריצוף אפור בהיר, מצלמת טורט לבנה על בסיס מעל דלת אלומיניום סגורה, תעלה לבנה בקיר ומקדחה וסולם על הרצפה באור שמש.",
+      "caption": "בחלל גדול מתקינים את מצלמת הטורט מעל הדלת ומטים אותה אל הרצפה שלפניה, והכבל מוסתר מאחורי הבסיס. תעלה לאורך הקיר מסדרת את המעבר אל התקרה.",
+      "altEn": "Empty tiled hall with a white turret camera on a base above a closed aluminium door, white trunking on the wall, a drill and step ladder on the floor.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/rishon-lezion/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": "rishon-lezion",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-rishon-lezion-detail.md",
+        "promptSha": "7d2f597633b4bfd61c2f4dbbd10237cb18e53715f387b8a6bbb681345052ef5d",
+        "masterSha": "bc23649d32902d5b9b28e7361db8882e5c1e8963ba6321ad537209bee355020c",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-netanya-detail",
+      "file": "cities/flat-door-frame-magnetic-contact-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 640,
+      "bytes": 13084,
+      "sha256": "13b2835c7857322e152d175932901c193a696c7277d861f18c9520d0f63f1335",
+      "sizeClass": "tile",
+      "alt": "מגנט לדלת ולחלון בשני חלקים לבנים על משקוף פלדה אפור ועל כנף הדלת, וכבל דק עולה בתעלה לבנה לאורך המשקוף, לצד קיר מטויח בהיר.",
+      "caption": "חלקי המגנט מותקנים זה לצד זה בצד הידית, במרווח צר, והכבל עולה מהחלק שעל המשקוף בתעלה לבנה כלפי מעלה, כדי שהחיווט יישאר מסודר ומוגן.",
+      "altEn": "Two-part white magnetic contact on a grey steel door frame and door edge, with a thin cable rising in white trunking beside a plastered wall.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/netanya/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "alarm-systems",
+      "city": "netanya",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-netanya-detail.md",
+        "promptSha": "4aeabed32780c476cd574c71e7d9b72bad44ad3bcb0fd030be5639f22ca3a61c",
+        "masterSha": "bd64b75959b31db8d19fe64cd3c698551a5a96b2c7d99e577c63e2ecce9f22bf",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "near-duplicate-note",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-kfar-saba-main",
+      "file": "cities/new-flat-blue-tape-points-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 25780,
+      "sha256": "95b809c8f8177001000dfedbfd386a45a15a0b1ff837741819ac6de0a7ae09f4",
+      "sizeClass": "tile",
+      "alt": "חדר ריק עם קירות לבנים, רצפה מכוסה בנייר הגנה חום, מלבן וסימני איקס מנייר דבק כחול על הקיר, וגליל שרוול כתום וגליל כבל ליד חלון גדול.",
+      "caption": "בדירה חדשה מסמנים בנייר דבק כחול את נקודות הקצה ואת מקום ארון התקשורת עוד לפני קבלת המפתח, כדי לבדוק מראש את תוואי השרוול והכבלים.",
+      "altEn": "Empty room, floor under brown paper, a blue tape rectangle and crosses on the white wall, and orange conduit and a cable reel by a tall window.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/kfar-saba/",
+          "slot": "main",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "infrastructure",
+      "city": "kfar-saba",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-kfar-saba-main.md",
+        "promptSha": "b1b5dc356d53a1608fe46caea2c42e77be9d6e184844c9145098c0fe01919222",
+        "masterSha": "bf13f4a5eeb03dea5c4ad6acffc84926629ac9d937d66c151407e7aaa95276bd",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "near-duplicate-note",
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-holon-detail",
+      "file": "cities/pillar-parking-blue-tape-point-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 640,
+      "bytes": 48330,
+      "sha256": "b988cd28bb152dcf4d78bb39d8f3df05615dd9aef651a3f3dcf20ccdabbd8e50",
+      "sizeClass": "tile",
+      "alt": "עמוד בטון חשוף בחניון עם פס נייר דבק כחול, מקדחה אלחוטית ופלס על הרצפה, וצנרת ישנה ומצלמת טורט לבנה בתקרה",
+      "caption": "לפני קדיחה בבטון מסמנים בנייר דבק כחול את נקודת המצלמה, בודקים אותה בפלס ובוחנים את קו הצנרת שבתקרה כדי לתכנן את מעבר הכבלים.",
+      "altEn": "Bare concrete pillar in a car park marked with blue tape, a cordless drill and spirit level on the floor, old pipes and a white turret camera overhead.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/holon/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "cctv",
+      "city": "holon",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-holon-detail.md",
+        "promptSha": "6c08264fec6138b9c6ca096f46a3e19f2b60eb43ca7e19cf794b8ca3abd0db29",
+        "masterSha": "9bd0a69a65899d0802d663129b7490f59cede48a8adce6eab5e75f06a0049a91",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "near-duplicate-note",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-herzliya-detail",
+      "file": "cities/villa-gate-pillar-turret-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 640,
+      "bytes": 98632,
+      "sha256": "b3e8ec376b86220e9a1c3fff7aab830676996ac721fe8dc1d4e05e3f4c1f83e7",
+      "sizeClass": "tile",
+      "alt": "מצלמת טורט אפורה על בסיס עגול מותקנת מתחת לכיפת בטון של עמוד טיח בהיר, ולידה גדר חיה גבוהה ומשטח אבן משתלבת עם עלים יבשים.",
+      "caption": "מצלמת טורט מותקנת מתחת לכיפת עמוד הכניסה, והעדשה מוטה מטה אל פתח השער ואל הגישה אליו. הבסיס צמוד לתחתית הכיפה, והכבל עובר מהבסיס ישר אל תוך העמוד.",
+      "altEn": "Grey turret camera on a round base fixed under the concrete cap of a plastered pillar, with a tall hedge and paved drive with dry leaves beyond.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/herzliya/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": "herzliya",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-herzliya-detail.md",
+        "promptSha": "f5a87f905affb739bb0fb3a94bc6af5c27d90ecc7319511aed608a54e053f24e",
+        "masterSha": "e4f38ffad050301c5800466b5fd6543af156ffec7f2453ae881cbeb7775c8c94",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "near-duplicate-note",
+            "scene-mismatch",
+            "busy-corner",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "gallery-generated-1",
+      "file": "gallery/terrace-overhang-turret-garden-gate-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 51296,
+      "sha256": "0e8be9d55f5d6ea56e1e18e53b65de88b6450faf31fda8b28f431567d94fc038",
+      "sizeClass": "tile",
+      "alt": "חצר מרוצפת מאחורי בית חד־קומתי, מצלמת טורט אפורה בתחתית גג בטון בולט, פרגולה שמטילה פסי צל, שער גינה פתוח ומקדחה ופלס על הריצוף.",
+      "caption": "מצלמת טורט מותקנת בתחתית הגג הבולט על בסיס צמוד לטיח, והעדשה מוטה מטה אל המרפסת ואל שער הגינה כדי לכסות את המעבר מהשער אל הבית.",
+      "altEn": "Grey-tiled back terrace with a turret camera under the concrete overhang, a pergola casting striped shadows, an open garden gate and a drill on the tiles.",
+      "thumb": {
+        "file": "gallery/terrace-overhang-turret-garden-gate-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 26894,
+        "sha256": "5cb75759c7b9851a0c0e0d5e44832c60d5c205b0459c750b4edb946e79b6d83b"
+      },
+      "placements": [
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 3
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/gallery-generated-1.md",
+        "promptSha": "a6fbe2ceb9be08fc686be30deec20d141301ed81caca8b0f081b78c844837438",
+        "masterSha": "e32fc52d4bd608c4db2a1cc8b9624bbf5cc5cd6eb8a43efeabece60af40cfaca",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch",
+            "busy-corner",
+            "busy-corner",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "guides-wired-vs-wireless-security-cameras-lead",
+      "file": "guides/garden-shed-wifi-bullet-camera-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 34996,
+      "sha256": "be6bd2fc59f1eecaaf12fb5dc01e748bc8fe2c4fa692115fb7ac22c8b6deb37c",
+      "sizeClass": "half",
+      "alt": "מצלמת בולט לבנה עם אנטנה קצרה על זרוע בקיר סככת גינה אפורה, כבל הזנה לבן יורד בתפסים אל קופסת חיבורים סגורה, ומקדחה ופלס מונחים על הריצוף",
+      "caption": "בהתקנת מצלמה אלחוטית מקבעים את הכבל בתפסים קטנים ומובילים אותו לקופסת חיבורים אטומה, והפלס עוזר ליישר את הזרוע לפני שמקדחים.",
+      "altEn": "White bullet camera with a short antenna on a bracket on a grey shed wall, power lead clipped down to a closed junction box, drill and spirit level on paving.",
+      "thumb": {
+        "file": "guides/garden-shed-wifi-bullet-camera-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 14956,
+        "sha256": "738bdfd04835c4d20877da1da6d9edd60de019d9f24859a6addbc837fb5c6327"
+      },
+      "placements": [
+        {
+          "route": "/guides/wired-vs-wireless-security-cameras/",
+          "slot": "lead",
+          "order": 1
+        },
+        {
+          "route": "/guides/",
+          "slot": "thumb",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/guides-wired-vs-wireless-security-cameras-lead.md",
+        "promptSha": "a05db97983a9a887912696187f2ea051ddaac6adce5ae6cc9be924db35799050",
+        "masterSha": "85ce55ee23b54fc5b41b5d1caf8a38f06a2abd58bc6059d46e7eda9706f2f55c",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "guides-what-affects-security-camera-cost-lead",
+      "file": "guides/hallway-trunking-mitre-turret-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 27140,
+      "sha256": "20657c07581c58ff4aecfb817ae17b958cdc4123aff02f85e55afe9107bf436f",
+      "sizeClass": "half",
+      "alt": "מסדרון ארוך עם תעלה לבנה לאורך קו התקרה, שיורדת לקופסת חיבורים מעל משקוף, ומצלמת טורט אפורה על בסיס עגול, ומקדחה על הרצפה.",
+      "caption": "תעלה ישרה בקו התקרה מסתירה את הכבל ומובילה אותו לקופסת חיבורים ליד המצלמה. סימון בעיפרון ופלס עוזרים ליישר את ההתקנה.",
+      "altEn": "Long hallway with white trunking along the ceiling line leading to a junction box and a grey turret camera above a door, drill and level on the floor.",
+      "thumb": {
+        "file": "guides/hallway-trunking-mitre-turret-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 11570,
+        "sha256": "b33e826a3b3faa705c6964667bdcd386fc737d6a19fcd6bf7924528cf181fd22"
+      },
+      "placements": [
+        {
+          "route": "/guides/what-affects-security-camera-cost/",
+          "slot": "lead",
+          "order": 1
+        },
+        {
+          "route": "/guides/",
+          "slot": "thumb",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/guides-what-affects-security-camera-cost-lead.md",
+        "promptSha": "ebd604e0e62d0dfe4d4430e79eab8a9289c28c3fddb91e67c45a3c1c7bc74787",
+        "masterSha": "b403e30c0b3d2198bd31d6951cf08555ca00918cf995311be86347690168f8e2",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "scene-mismatch",
+            "busy-corner",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "solutions-business-main",
+      "file": "solutions/flower-shop-closing-turret-counter-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 80116,
+      "sha256": "627e600cbe59c08b2f1cd513e87361f4e0368b31aa487c0a7625fc38eb0042ba",
+      "sizeClass": "tile",
+      "alt": "חנות פרחים ריקה עם מצלמת טורט אפורה על בסיס עגול בתקרה, דלי אבץ עם פרחים, דלפק עץ, סולם ומקדחה על יריעת הגנה.",
+      "caption": "מצלמת טורט מותקנת על בסיס שטוח בתקרה, לפני הדלפק, ועדשתה מוטה מטה אל דלת הכניסה כדי לכסות את מי שנכנס לחנות.",
+      "altEn": "Empty flower shop with a grey turret camera on a round ceiling base, zinc buckets of flowers, a wooden counter, a step ladder and a drill on a dust sheet.",
+      "thumb": {
+        "file": "solutions/flower-shop-closing-turret-counter-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 39908,
+        "sha256": "0c6c91c0a866e3ac5e9c3f5d621f2cfe55efe3beee27b8ae8eb1e6f4cd32bfa2"
+      },
+      "placements": [
+        {
+          "route": "/solutions/business/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/solutions/",
+          "slot": "thumb",
+          "order": 2
+        },
+        {
+          "route": "/faq/",
+          "slot": "strip-2",
+          "order": 2
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 4
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/solutions-business-main.md",
+        "promptSha": "e18f8ec4e83c7e6127dda0b1cbe98dbec6c54ace092f7a63bbcb6c4e1ffdec7f",
+        "masterSha": "8757de212481f1e0d93621d9afec029974559078caf14970e3dc2e57333601bf",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch",
+            "busy-corner",
+            "scene-mismatch",
+            "low-quality"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "solutions-private-home-main",
+      "file": "solutions/house-eave-turret-side-path-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 61642,
+      "sha256": "41013a90ed593adc06e40dfc00be58503c077f0a3bbd76886a5c142786e0caa0",
+      "sizeClass": "tile",
+      "alt": "מצלמת טורט אפורה על בסיס עגול בתחתית גג מטויח לבן בפינת הבית, מכוונת אל שער צדדי סגור בראש שביל מרוצף, תחת אור בוקר רך.",
+      "caption": "מצלמת טורט מתחת לגג בולט מוגנת מגשם ושמש ישירה, והעדשה מוטה כלפי מטה אל השער הצדדי ואל תחילת השביל. הכבל עובר מהבסיס בצינור קצר לאורך תחתית הגג ונכנס לקיר בפינה.",
+      "altEn": "Grey turret camera on a round base fixed under a white plastered eave, aimed at a closed side gate at the head of a paved path in soft morning light.",
+      "thumb": {
+        "file": "solutions/house-eave-turret-side-path-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 32648,
+        "sha256": "f99e77821d2ce7a0d1c5a6a2424fa2ebf4ed9730527257c2ca2f941a0b46badb"
+      },
+      "placements": [
+        {
+          "route": "/solutions/private-home/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/services/",
+          "slot": "pair-2",
+          "order": 2
+        },
+        {
+          "route": "/solutions/",
+          "slot": "thumb",
+          "order": 1
+        },
+        {
+          "route": "/service-areas/",
+          "slot": "strip-1",
+          "order": 1
+        },
+        {
+          "route": "/contact/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/solutions-private-home-main.md",
+        "promptSha": "79c715d2f6ea5f64fec3b2420a01251929935baadeb0725f82fc6081358c9e96",
+        "masterSha": "932c0adb90f18a8f9a4dfd37feba1c22528d9d8377121635c580011f98ce0fb9",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "busy-corner",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-ramat-gan-main",
+      "file": "cities/office-tower-riser-cable-tray-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 28520,
+      "sha256": "562f36d5faed7c2adfc9b34cc3ae930d1717a7ec04d758cc1f7c89b91e771e29",
+      "sizeClass": "tile",
+      "alt": "פתח חדר שירות עם דלת פלדה פתוחה, ובתוכו תעלה מגולוונת עם צרור כבלי רשת אפורים היורד אל ארון תקשורת קטן על הקיר, ומברג על הסף.",
+      "caption": "בחדר שירות כבלי הרשת עוברים בתעלה מחוררת ויורדים אל ארון התקשורת, וקשירה מסודרת שומרת על סדר הכבלים ועל גישה נוחה לתחזוקה.",
+      "altEn": "Open steel door of a service riser showing a perforated cable tray with grey network cable running down to a small wall-mounted communications cabinet.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/ramat-gan/",
+          "slot": "main",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "infrastructure",
+      "city": "ramat-gan",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-ramat-gan-main.md",
+        "promptSha": "ee7998904d31c969b06c66fd4b32ebeab02d025f241bab92903df2a563fa3dfa",
+        "masterSha": "d40da5784739b74b14b220b9fc7b81e9eeaec507f53884db447d13d32fa4c6d7",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "near-duplicate-note",
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "solutions-business-detail",
+      "file": "solutions/shop-back-room-locked-cabinet-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 26668,
+      "sha256": "878ee972f738c88b8a7f40bb0ab37e6d64e63cf6b9e93321cd37cfe141d910b6",
+      "sizeClass": "half",
+      "alt": "ארון קטן אפור על קיר מטויח עם צרור כבלי רשת אפורים היוצא מהתחתית, ליד דלת סגורה עם מגנט לדלת ולחלון, מקדחה על הרצפה וקרטונים לצד ימין.",
+      "caption": "כבלי רשת יוצאים מתחתית הארון דרך גומי מעבר וממשיכים בתעלה סגורה לאורך הקיר, ומגנט לדלת ולחלון מותקן כששני חלקיו מיושרים זה מול זה, כדי שהחיווי יפעל באופן אמין.",
+      "altEn": "Grey wall cabinet on a plastered wall with a bundle of grey network cables, a closed door with a magnetic contact, a drill on the floor and stacked cartons.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/solutions/business/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/solutions-business-detail.md",
+        "promptSha": "c0e3031875ea9ec9c218d6dad1d5ae07e6898cbb6f63b0e5c4457ab87b20b914",
+        "masterSha": "82546ff19cf3cdc0206a633360891cd97518536381e9bd272f73ffd20680a106",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "near-duplicate-note",
+            "scene-mismatch",
+            "scene-mismatch",
+            "busy-corner",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "services-infrastructure-work",
+      "file": "services/wall-cabinet-dressed-leads-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 30628,
+      "sha256": "c3bb15a57db1b2b9cd59abdd9f5c6e5a8e0e26bd47a31f42d40ca284f0b1e9ed",
+      "sizeClass": "half",
+      "alt": "ארון תקשורת אפור פתוח על קיר טיח בהיר, עם פאנל ניתוב ומתג רשת וכבלי מגשר אפורים וכחולים אסופים ברצועות קשירה",
+      "caption": "אחרי סידור: כבלי מגשר קצרים באגדים נפרדים, וכל נקודה קלה למעקב.",
+      "altEn": "Open grey communications cabinet on a pale plaster wall with a patch panel, network switch and neatly strapped grey and blue patch leads.",
+      "thumb": {
+        "file": "services/wall-cabinet-dressed-leads-01-thumb.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 14254,
+        "sha256": "5f436851b69a81a3c38f1cbdde474dcc602e7d4f8a0f3714cf0ccad32a2c4fcf"
+      },
+      "placements": [
+        {
+          "route": "/services/infrastructure/",
+          "slot": "work",
+          "order": 3
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 19
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "infrastructure",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/services-infrastructure-work.md",
+        "promptSha": "5972915fec8b47a0038a38fbd65b88648779d0629bec3582996d7a7ab30e561c",
+        "masterSha": "f099a51cdcad2dc7223342e81fa87c0eb3ba39a35a3d8f2187b95aba34a35125",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "near-duplicate-note",
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "about-work",
+      "file": "about/swept-room-detector-bag-by-door-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 21140,
+      "sha256": "b9058ecf9b049d780b58005a3f5234016b2f0e70f293be6d7e7cc6768e5a4628",
+      "sizeClass": "half",
+      "alt": "חדר ריק עם ריצוף פורצלן בהיר, גלאי תנועה לבן בפינת התקרה, דלת לבנה סגורה ותיק כלים כהה עם יריעת הגנה מקופלת על הרצפה.",
+      "caption": "גלאי תנועה מורכב גבוה בפינה כדי שהעדשה תסקור את החדר מלמעלה. הכבל יוצא מגב הבסיס אל תוך הקיר, כך שהמתקן נראה נקי.",
+      "altEn": "Empty white room with pale porcelain tiles, a white motion detector high in the far corner, a closed door, and a dark tool bag with a folded dust sheet.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/about/",
+          "slot": "work",
+          "order": 3
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": null,
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/about-work.md",
+        "promptSha": "8df000ed2cf213dcd2a00236347152bc754f7c04684459afe81f90d066015428",
+        "masterSha": "fd95dcf740d1cefb7fc3e881c49ec858253ed16a395778e0610732cd89813912",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "near-duplicate-note",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-netanya-main",
+      "file": "cities/holiday-flat-dust-sheets-ceiling-turret-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 24704,
+      "sha256": "38a4fb0d5c692db44e9d8c92b08c08ee2d6ed25c5ffee7589a08bb2d6af1b2f4",
+      "sizeClass": "tile",
+      "alt": "מצלמת טורט אפורה על בסיס עגול בתקרה הלבנה ליד הקיר, ובחדר ספה וכיסאות מכוסים בסדינים בהירים ליד דלת מרפסת עם תריסי גלילה.",
+      "caption": "מצלמת טורט בתקרה ליד הקיר צופה לרוחב החדר אל הכניסה. הכבל מוסתר בתוך התקרה, וזווית ההטיה נבחרת כך שהמבט יכסה את הדלת ואת המעבר.",
+      "altEn": "Grey turret camera on a round base in a white ceiling corner, with a sofa and chairs under dust sheets near a balcony door with roller shutters.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/netanya/",
+          "slot": "main",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": "netanya",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-netanya-main.md",
+        "promptSha": "b7302972627341261cdc8df016dd4cccb1433696539b9363b3ece3acc19bdf28",
+        "masterSha": "e1f4394113b24b3bf5752c7d1e029a0e8bd9e1ffeded3bb4d52c3d42c01c6c10",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "near-duplicate-note",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-petah-tikva-main",
+      "file": "cities/industrial-yard-gate-bullet-camera-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 63658,
+      "sha256": "c42fca07491bc477c5b6647fd10cbecc4441a907a255500c3f4dcc780aea6555",
+      "sizeClass": "tile",
+      "alt": "מצלמת בולט לבנה על זרוע קצרה ליד קופסת חיבורים אפורה בראש עמוד בטון, וצנרת ישרה יורדת לאורך העמוד ליד שער הזזה סגור מפלדה.",
+      "caption": "הצבת המצלמה על עמוד ליד השער נותנת זווית לאורך הכניסה, והצנרת המקובעת בחבקים במרווחים קבועים מגינה על הכבל בדרך מקופסת החיבורים אל הקרקע.",
+      "altEn": "White bullet camera on a short bracket beside a grey junction box on a concrete post, conduit running down, facing a closed steel sliding gate.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/petah-tikva/",
+          "slot": "main",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": "petah-tikva",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-petah-tikva-main.md",
+        "promptSha": "231f73ef3c9ec8f21c7d063461d24c65456dcd9a6bc1383bfd7028f40bda2302",
+        "masterSha": "38970ce0850805ce1418b61f935f82e87b79c9d3e24147bc877b7dd248e6855b",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-kfar-saba-detail",
+      "file": "cities/new-flat-low-voltage-enclosure-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 640,
+      "bytes": 25308,
+      "sha256": "dc2393f110c70146e356f63cd692c24fb1599e231ff7175386cb2dd7ba2e70bc",
+      "sizeClass": "tile",
+      "alt": "קופסת חיבורים אפורה שקועה בקיר טיח לבן, ובתוכה כבלים אפורים מגולגלים בלולאות וקשורים ברצועות שחורות, והמכסה נשען על הקיר מתחת.",
+      "caption": "קצות הכבלים נאספים בלולאות מסודרות וקשורים ברצועות בתוך הקופסה, והמכסה מוסר עד לשלב החיבור הבא.",
+      "altEn": "Grey flush enclosure in a white plastered wall with grey network cable ends coiled in loops tied with straps, its lid leaning against the wall below.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/kfar-saba/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "infrastructure",
+      "city": "kfar-saba",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-kfar-saba-detail.md",
+        "promptSha": "81dd55ed4192a5d5c890b73fc49a696ac421dd8c395f6c7e576b5b4d8dbbf7c6",
+        "masterSha": "16a7c2ee618850f2adb3d70878481538e5e3aed4c6838d9921661e2ab59233a9",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "near-duplicate-note",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "cities-tel-aviv-main",
+      "file": "cities/restored-1930s-walkup-canopy-turret-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 38504,
+      "sha256": "696f95286514a579e8530baa8c5a039df01056232aec9cb4c14c540ae52ed858",
+      "sizeClass": "tile",
+      "alt": "מצלמת טורט אפורה על בסיס עגול מקובעת לתחתית גגון בטון מוצל, ועל הקיר המטויח הלבן ליד הדלת פאנל כניסה שטוח עם פנים זכוכית כהה.",
+      "caption": "מצלמת טורט מותקנת מתחת לסוכך כך שהעדשה מוטה כלפי שביל הכניסה, והכבל נכנס לבטון דרך גב הבסיס. פאנל הכניסה ממוקם בגובה פנים ליד הדלת.",
+      "altEn": "Grey turret camera on a round base fixed under a shaded concrete canopy, with a flush entrance panel with a dark glass face on a white rendered wall.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/tel-aviv/",
+          "slot": "main",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": "tel-aviv",
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/cities-tel-aviv-main.md",
+        "promptSha": "5e00b49d656c183c5453107463bf377ae8cfe33ba9a69146fdfe1c09de556a63",
+        "masterSha": "402ad5759bef3c11d413a3db53cee8c69507053238c757a645df9811a7efb2b7",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "contact-main",
+      "file": "contact/stairwell-landing-tool-bag-cable-coil-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 93856,
+      "sha256": "c3d91ffa31883e69598ad0d09021170c06d9f8554a64bd6ba873bc357e7a66c0",
+      "sizeClass": "tile",
+      "alt": "תיק כלים אפור סגור נשען על קיר צבוע בחדר מדרגות, לצידו סדין הגנה מקופל וסליל כבל לבן על רצפת טרצו מבריקה.",
+      "caption": "לפני תחילת עבודה בחדר מדרגות פורסים סדין הגנה ומסדרים את הציוד בצד, כך שהמעבר נשאר פנוי והרצפה והקירות נשארים נקיים.",
+      "altEn": "Closed grey tool bag leaning on a painted stairwell wall, with a folded dust sheet and a coil of white cable on a polished terrazzo floor.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/contact/",
+          "slot": "main",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": null,
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/contact-main.md",
+        "promptSha": "2571efb693a371d2f7444deae9730c3f6ba4040387e58c71f6fd26ecf7060e43",
+        "masterSha": "6a49ea297d433ec05570b62fd5ba98c68d6d0f7ff2c4d065d86b33d6f3cb6a5b",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "home-main",
+      "file": "home/porch-turret-camera-path-gate-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 72702,
+      "sha256": "ab3ec0d89969dbb7f0492c9f86a182c7a9cc0c9b5d48a840fdeeba09d426b87d",
+      "sizeClass": "half",
+      "alt": "מצלמת טורט אפורה על בסיס עגול מתחת לתקרת בטון מטויחת במבואה מקורה, צמודה לקיר ומוטה אל תוך המבואה, ומאחוריה שביל מרוצף ושער סגור.",
+      "caption": "מצלמת טורט מותקנת בתקרת המבואה צמוד לקיר. הכבל יוצא מצד הבסיס ונכנס לקיר מיד מתחת לתקרה, והעדשה מוטה כלפי מטה אל השטח המקורה.",
+      "altEn": "Grey turret camera on a round base under a plastered porch ceiling, beside the wall and tilted down into the covered porch, a closed gate behind it.",
+      "thumb": {
+        "file": "home/porch-turret-camera-path-gate-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 27904,
+        "sha256": "2349c144220d3723ef26274fcc975c911d9791c09bfa940ce4e24db3fcc4515a"
+      },
+      "placements": [
+        {
+          "route": "/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "cctv",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/home-main.md",
+        "promptSha": "3f8b12ed7ffca0a0a62138cf432f6df9f059c720c5fb0946b10af3efa22034aa",
+        "masterSha": "aa94cc031bd05f45599ec949d3e27761310b7f9ab8d9abe8facc4c9bb19ea767",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "pricing-survey",
+      "file": "pricing/hall-survey-laser-meter-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 42432,
+      "sha256": "3d0a44d5908a2064d9a2da9de7668120652d6720dc16087fbe3c8e4ff32de9ed",
+      "sizeClass": "tile",
+      "alt": "גבר בחולצת פולו מצמיד מד מרחק לייזר לקיר טיח בקו התקרה, ונייר דבק כחול מסמן את הקיר, וברקע סולם פתוח ומקדחה על הרצפה",
+      "caption": "בסקר מקדים מודדים את מסלול הכבל לאורך קו התקרה ומסמנים בנייר דבק כחול את נקודות הפנייה, כדי לתכנן את אורך הכבל והצנרת לפני הקידוח.",
+      "altEn": "Man in a polo shirt holds a laser distance meter to a plaster wall at the ceiling line, with blue tape marking the wall, a step ladder and drill nearby.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/pricing/",
+          "slot": "survey",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "tech-a"
+      ],
+      "phase": "diagnosis",
+      "service": "cctv",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/pricing-survey.md",
+        "promptSha": "3a079fd6dc9c53ec6f92497f5a811ebd549ac33b95d3e007a453ffb632d2d279",
+        "masterSha": "72c8a9f2e9931231cc6775071ae78dcdbd3289555e0ff69638a5b5add19ad095",
+        "refs": [
+          "tech-a-01",
+          "tech-a-02",
+          "tech-a-03",
+          "badge-light"
+        ]
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "near-duplicate-note",
+            "scene-mismatch",
+            "busy-corner",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "services-alarm-systems-work",
+      "file": "services/house-eave-siren-box-porch-detector-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 48686,
+      "sha256": "f6d254acd645c79497b11579da8238fd21d1947f3ddeed5575e35caf54849046",
+      "sizeClass": "half",
+      "alt": "קיר בית מטויח בגוון בהיר, ובחלקו העליון מתחת לגג צופר חוץ לבן; ברקע גלאי תנועה לבן בפינת המרפסת המקורה מעל רצפה מרוצפת.",
+      "caption": "צופר חוץ מותקן גבוה על הקיר, מתחת לבליטת הגג, כדי שיישמע למרחוק ויקשה על הגעה אליו. גלאי תנועה בפינת המרפסת מוטה כלפי הרצפה כדי לכסות את שטח המעבר.",
+      "altEn": "Pale rendered house wall with a white outdoor siren high under the eave and a white motion detector in the corner of the covered porch.",
+      "thumb": {
+        "file": "services/house-eave-siren-box-porch-detector-01-thumb.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 15136,
+        "sha256": "8c13d07559275bf171093098fb20460089a052966cc06b502a3b2c5fdb18b406"
+      },
+      "placements": [
+        {
+          "route": "/services/alarm-systems/",
+          "slot": "work",
+          "order": 3
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "alarm-systems",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/services-alarm-systems-work.md",
+        "promptSha": "1dbc70ea454b75a00294e94bf677e1bcc0cd39f69f4dccd934b7d1ad9c977f0c",
+        "masterSha": "35075b17ee54e18c39443c103cdf8d683ba615c5464aa2b2974638e828095519",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "near-duplicate-note",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "services-alarm-systems-main",
+      "file": "services/living-room-detector-walk-test-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 29842,
+      "sha256": "a86c6eda3f65726fb6631dbf96d1eadab7a60da0f97d9e36e5c8a4589ea8c986",
+      "sizeClass": "tile",
+      "alt": "גבר בחולצת פולו עומד באמצע סלון מרוצף ומביט למעלה אל גלאי תנועה לבן בפינת הקירות, כשטלפון בידו ותיק כלים על הרצפה",
+      "caption": "בבדיקת הליכה בחלל מסתכלים על זווית ההתקנה של גלאי התנועה ועל הכיסוי שלו, ובודקים את התגובה שלו תוך כדי תנועה בחדר.",
+      "altEn": "Man in a polo shirt stands in a tiled living room looking up at a white motion detector high in a wall corner, phone in hand, tool bag on the floor.",
+      "thumb": {
+        "file": "services/living-room-detector-walk-test-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 17920,
+        "sha256": "c576ef2041de7f32f3e225f327759efaab747086634a820d16a0d8f35787a202"
+      },
+      "placements": [
+        {
+          "route": "/services/alarm-systems/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "tech-b"
+      ],
+      "phase": "done",
+      "service": "alarm-systems",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/services-alarm-systems-main.md",
+        "promptSha": "859c7b91af1af93f447eee356919796538bfa3f27b503300c72e2c32f0705f2e",
+        "masterSha": "5c760f66750f1166520cdb0eda6d890d235ef3a3f745aa7470b29492f3c1af61",
+        "refs": [
+          "tech-b-01",
+          "tech-b-02",
+          "tech-b-03",
+          "badge-light"
+        ]
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "near-duplicate-note",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "solutions-construction-site-detail",
+      "file": "solutions/shell-wall-box-pull-cord-coil-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 158170,
+      "sha256": "3292cc42114c04b2370fdd9dc3a74981a9243d939db6d311f73e262ed63b3593",
+      "sizeClass": "half",
+      "alt": "שרוול כתום בחריץ בקיר בלוק מוביל לקופסה עגולה, חוט משיכה מגולגל על רצפת בטון חשוף ומברג מונח לידו, וקו סימון כחול לאורך הקיר.",
+      "caption": "בשלב השלד, לפני הטיח, השרוול נטמן בחריץ בבלוק וחוט משיכה נשאר בתוכו, כך שאפשר להשחיל כבל אחר כך בלי לפתוח את הקיר שוב.",
+      "altEn": "Orange corrugated conduit in a chase in a block wall leads to a round box, with a draw wire coiled on a bare concrete slab and a screwdriver beside it.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/solutions/construction-site/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "infrastructure",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/solutions-construction-site-detail.md",
+        "promptSha": "3bacb1092b7c38569d85bfac9e871286144c2c93851dd597d6e59234a6a44b74",
+        "masterSha": "4480ae1a31b0c1e4b857e66967a93ead0ef30eeac479c5f9309498f1881bf7df",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "busy-corner",
+            "scene-mismatch",
+            "season-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "services-access-control-work",
+      "file": "services/equipment-room-maglock-exit-button-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 18858,
+      "sha256": "103f58a8c2a8b88eb0bcf314e3779337ce444b5aecf81860e8b1d7568397bcd6",
+      "sizeClass": "half",
+      "alt": "דלת אפורה סגורה עם ידית לחיצה, מנעול מגנטי מפלדה בראש המשקוף מעל צד הידית, ולצד הדלת על הקיר הבהיר לחצן יציאה עגול בלוח לבן שטוח.",
+      "caption": "במערכת בקרת כניסה לחצן היציאה מותקן בגובה יד ליד המשקוף, והכבלים עוברים בתוך הקיר והמשקוף כך שהמעבר נשאר נקי וקל לשימוש.",
+      "altEn": "Closed grey door with a lever handle, a steel magnetic lock under the frame head above it, and a round steel exit button on a white plate beside it.",
+      "thumb": {
+        "file": "services/equipment-room-maglock-exit-button-01-thumb.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 7844,
+        "sha256": "9843d7079560daf03935b76879a0bb65082d8d14ca9d4c1a96e96fb700381e24"
+      },
+      "placements": [
+        {
+          "route": "/services/access-control/",
+          "slot": "work",
+          "order": 3
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "access-control",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/services-access-control-work.md",
+        "promptSha": "2a4e891ae8138adcfafd31718c5e1092867fb0d4f0cb35ef47c281148acdb12f",
+        "masterSha": "2c4dc4b2c9a20375c972b1f2c8cbc66fbcd1171429c071667b64c99790da1572",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "near-duplicate-note",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "solutions-office-main",
+      "file": "solutions/office-glass-door-maglock-reader-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 21106,
+      "sha256": "4dad9dbc4d9ba468526c5e5218aff248eadde2abdb16e678f38ba8155e78a60c",
+      "sizeClass": "tile",
+      "alt": "דלת זכוכית ללא מסגרת עם ידית פלדה, ולצידה על קיר הטיח קורא קרבה שחור עם נורית ירוקה, ובתוך המשרד מצלמת כיפה בתקרה.",
+      "caption": "קורא קרבה מותקן בגובה החזה סמוך לידית, וכבלו עובר מגב הבסיס אל תוך הקיר. כך הוא נוח לשימוש ונשאר נקי מכבלים חשופים.",
+      "altEn": "Frameless glass door with a steel bar handle, a black proximity reader with a green light on the wall beside it, and a dome camera on the ceiling inside.",
+      "thumb": {
+        "file": "solutions/office-glass-door-maglock-reader-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 12540,
+        "sha256": "5e709b613572dea51749638a28f4866bc24930bfbe36a7d38ec98e42505ad1f7"
+      },
+      "placements": [
+        {
+          "route": "/solutions/office/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/solutions/",
+          "slot": "thumb",
+          "order": 4
+        },
+        {
+          "route": "/faq/",
+          "slot": "strip-1",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "access-control",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/solutions-office-main.md",
+        "promptSha": "d022a19d8b139b9d1abe7f43ac1cd7546fb662a870d87cd3903b4bd1b0d8912b",
+        "masterSha": "9c17e2d1cc43a7adee60b7c22a8d5ef08f779683d30cabedad40633d1c646137",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "near-duplicate-note",
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "solutions-private-home-detail",
+      "file": "solutions/side-path-survey-blue-tape-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 66928,
+      "sha256": "ba1c136ff86d31440a60fb71e8bf0609c5b6375fc4a3c19b6c2a15db03be5890",
+      "sizeClass": "half",
+      "alt": "גבר בחולצת פולו קורע פיסת נייר דבק כחול ומביט אל צלב מסומן על קיר טיח בהיר מתחת לגג, ולרגליו מקדחה ופלס על הריצוף.",
+      "caption": "לפני הקידוח מסמנים את מיקום המצלמה על הקיר בצלב מנייר דבק כחול, ובודקים מהקרקע את זווית הצפייה והגובה. כך אפשר להזיז את הסימון בקלות.",
+      "altEn": "Man in a polo shirt tears blue tape and looks up at a tape cross on a cream rendered wall under the eave, with a drill and spirit level on the paving.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/solutions/private-home/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "tech-a"
+      ],
+      "phase": "diagnosis",
+      "service": "cctv",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/solutions-private-home-detail.md",
+        "promptSha": "2c05326ec650d6b92d4acfbb80866e60d3eb604fe83ba12e5597a9815cd6f052",
+        "masterSha": "ab28c55fddf8932b88a968676faf137b3761933b7a591955fbfa02ccb2c84583",
+        "refs": [
+          "tech-a-01",
+          "tech-a-02",
+          "tech-a-03",
+          "badge-light"
+        ]
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "services-access-control-main",
+      "file": "services/office-door-card-reader-cover-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 27622,
+      "sha256": "6c583b2232b3aa610e071b944e6910c76269036713dafeda0d24038b92daa633",
+      "sizeClass": "tile",
+      "alt": "גבר בחולצת פולו אפורה עומד במסדרון ומהדק במברג קטן את קורא הקרבה השחור על הקיר ליד ידית דלת הזכוכית, ותיק כלים פתוח על הרצפה.",
+      "caption": "סגירת מכסה הקורא היא השלב האחרון בהתקנת קורא קרבה: הבורג מהודק בעדינות כדי שהגוף ישב צמוד לקיר והכבל יישאר מוסתר מאחורי הבסיס.",
+      "altEn": "Man in a polo shirt stands in a corridor tightening the cover screw of a black card reader beside a glass door, tool bag on the tiled floor.",
+      "thumb": {
+        "file": "services/office-door-card-reader-cover-01-thumb.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 16332,
+        "sha256": "16eacd7fc6dc8d62264a906a9a9faf8736dfa127fab25a030f330aca0b1c13af"
+      },
+      "placements": [
+        {
+          "route": "/services/access-control/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 6
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "tech-b"
+      ],
+      "phase": "in-progress",
+      "service": "access-control",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/services-access-control-main.md",
+        "promptSha": "fd243580525370c08feecb4c21c3847c3fa78b87d76bc5b7bc9ed43a4e52bb55",
+        "masterSha": "d6f272855411e2914117c346aeb501238af6e539b839ef6c4c443d8387cee77f",
+        "refs": [
+          "tech-b-01",
+          "tech-b-02",
+          "tech-b-03",
+          "badge-light"
+        ]
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "about-team",
+      "file": "about/lobby-cabinet-two-figures-plan-tube-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 87900,
+      "sha256": "abd9aaba731a5e50a8c932091c8ca1e144c7713d93a8cb474fef8deffaee5ec0",
+      "sizeClass": "half",
+      "alt": "שני גברים בחולצות פולו עומדים בלובי ליד ארון תקשורת אפור סגור על קיר טיח, אחד מחזיק שפופרת תוכניות והשני סליל כבל רשת לבן.",
+      "caption": "לפני תחילת העבודה עוברים על התוכניות ליד ארון התקשורת ומתאמים את מסלול כבל הרשת בבניין.",
+      "altEn": "Two men in polo shirts talk in a building lobby beside a closed grey communications cabinet, one with a plan tube, the other with white network cable.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/about/",
+          "slot": "team",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "tech-a",
+        "tech-b"
+      ],
+      "phase": "materials",
+      "service": null,
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/about-team.md",
+        "promptSha": "ea507c3cc20b53153bf37881f7b463294afa11891a943760a07c103fb42c84f0",
+        "masterSha": "08968d214aacaf046d4bd4d3a6324fe2ffdbc23824d594220c5ac8367574bddf",
+        "refs": [
+          "tech-a-01",
+          "tech-a-02",
+          "tech-b-01",
+          "tech-b-02",
+          "badge-light"
+        ]
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "services-infrastructure-main",
+      "file": "services/acoustic-ceiling-open-tile-cable-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 20470,
+      "sha256": "fdfe45d7c8646e03153727ec8bb7e0ebb7a8e7e72b10817a6ae71b5d4254b9ee",
+      "sizeClass": "tile",
+      "alt": "כבל רשת כחול יורד מפתח בתקרה אקוסטית ומסתיים בסליל על שמיכת הגנה אפורה, כשהלוח שהורם נשען על הקיר.",
+      "caption": "הכבל מושחל דרך פתח בתקרה האקוסטית אל התעלה שמעליה. הסליל נשאר על בד הגנה כדי שייפרש חלק ולא ילכלך את הרצפה.",
+      "altEn": "Blue network cable drops from an opening in a suspended ceiling to a coil on a grey dust sheet, with the lifted tile leaning on the wall.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/infrastructure/",
+          "slot": "main",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "infrastructure",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/services-infrastructure-main.md",
+        "promptSha": "40d7f7530771fb6ceb4d717f2cc04d3c4873e6dda19d18c92274e9aae828ae85",
+        "masterSha": "8d045b3213f157aa98cc1cd4b9d235eb7df4de081aae0a2fe9ad01711f3b4d40",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "scene-mismatch",
+            "photoshoot-look"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    },
+    {
+      "id": "services-cctv-main",
+      "file": "services/shop-corridor-turret-camera-seating-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 33864,
+      "sha256": "6dde6557c7efaf80897b6f3bab57ac3e12931bf9e623a8e00110f9f63c2b54e9",
+      "sizeClass": "tile",
+      "alt": "גבר בחולצת פולו אפורה מרים שתי ידיים ומצמיד מצלמת טורט אפורה אל בסיס לבן בתקרה נמוכה של מסדרון צר עם קיר אפור וריצוף לבן",
+      "caption": "בהרכבה מצמידים את המצלמה אל הבסיס רק אחרי שהכבל הגיע אליו בתעלה שעל התקרה, כשהחשמל כבוי. כך מיישרים את הגוף בלי למתוח את הכבל, ויריעת כיסוי על הרצפה שומרת על ניקיון הריצוף.",
+      "altEn": "A man in a grey polo shirt raises both hands to seat a grey turret camera onto a white ceiling base in a narrow corridor with grey walls and white tiles.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/cctv/",
+          "slot": "main",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "tech-a"
+      ],
+      "phase": "in-progress",
+      "service": "cctv",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-11-02",
+        "prompt": "prompts/visionsecurity/services-cctv-main.md",
+        "promptSha": "b16c1e3d0d943b49ae4aeb6059d78f34359168e1b8ce027529e0f1470bbe54bd",
+        "masterSha": "88393d4269e8c79f767390e5cef35f821aced7a642e64264ad3991c1737b291e",
+        "refs": [
+          "tech-a-01",
+          "tech-a-02",
+          "tech-a-03",
+          "badge-light"
+        ]
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 24
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-02"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-03",
+          "note": null
+        }
+      },
+      "approved": "2026-11-03 — owner, board 8143b566",
+      "retired": null
+    }
+  ]
 }
