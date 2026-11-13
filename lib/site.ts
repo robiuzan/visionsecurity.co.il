@@ -57,7 +57,29 @@ export function whatsappUrl(text: string = WHATSAPP_DEFAULT_TEXT): string {
 
 export const TEL_HREF = `tel:${SITE.phoneDigits}`;
 
-/** Authorized equipment brands (BUILD prompt Part 3.2 + brief A3). */
+/**
+ * The confirmed trust facts — the ONLY trust claims a component may show (docs/business-facts.md:
+ * founded §A, warranty §D/§J, the owner's supervision §G). Nothing here is a licence, an insurance,
+ * a standard or a certification: none of those is confirmed, and a badge for one is fabrication.
+ *
+ * `namesOwner` marks the line that names the owner. CLAUDE.md §15 D19 keeps it more than one
+ * screen away from any person in a page image, so a surface beside a figure filters it out.
+ */
+export const TRUST_FACTS = [
+  {
+    key: "experience",
+    text: `מאז ${SITE.founded} · מעל 10 שנות ניסיון`,
+    namesOwner: false,
+  },
+  { key: "warranty", text: "אחריות שנה על ההתקנה ועל הציוד", namesOwner: false },
+  { key: "low-voltage", text: "התמחות במערכות מתח נמוך", namesOwner: false },
+  { key: "supervision", text: "ליווי אישי בפיקוח בעל החברה", namesOwner: true },
+] as const;
+
+/** Coverage as confirmed — «שירות ארצי בתיאום» is unconfirmed (business-facts §F), so it is left out. */
+export const CORE_AREAS_LINE = "מרכז הארץ, גוש דן והשרון";
+
+/** Equipment brands we install — never implies authorization or dealership (business-facts §D). */
 export const BRANDS = ["Hikvision", "Dahua", "Provision-ISR", "Risco", "Ajax", "Pima", "Commax"];
 
 /** Primary navigation (services dropdown is composed from data/services.ts). */

@@ -10,24 +10,25 @@ close a gap** — absent always beats fabricated.
 
 Status key: ✅ confirmed · 🔶 unconfirmed, do not state · ❌ contradicted or non-compliant.
 
-Last audited: **2026-08-16**.
+Last audited: **2026-08-16**; §E1 added **2026-11-13** (the GEO framework pass).
 
 ---
 
 ## A. Identity & contact — solid
 
-| Fact          | Value                              | Status | Source                                                                     |
-| ------------- | ---------------------------------- | ------ | -------------------------------------------------------------------------- |
-| Brand (he)    | וויז'ן סקיוריטי                    | ✅     | `site.config.json` `brandName`                                             |
-| Brand (en)    | Vision Security                    | ✅     | `brandNameEn`                                                              |
-| Domain        | https://visionsecurity.co.il       | ✅     | `url`                                                                      |
-| Founded       | **2014**                           | ✅     | `foundedYear` — free to state, and derived experience ("מאז 2014") is fine |
-| Phone         | 055-6601006 / +972556601006        | ✅     | `contact.phoneDisplay` / `phoneE164`                                       |
-| WhatsApp      | same number                        | ✅     | `contact.whatsappE164`                                                     |
-| Email         | info@visionsecurity.co.il          | ✅     | `contact.email`                                                            |
-| Hours         | א׳–ה׳ 08:00–18:00 · ו׳ 08:00–13:00 | ✅     | `schema.openingHours`                                                      |
-| Business type | SecuritySystemInstaller            | ✅     | `schema.type`                                                              |
-| Price range   | ₪₪                                 | ✅     | `schema.priceRange`                                                        |
+| Fact           | Value                                                                           | Status | Source                                                                                               |
+| -------------- | ------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------- |
+| Brand (he)     | וויז'ן סקיוריטי                                                                 | ✅     | `site.config.json` `brandName`                                                                       |
+| Brand (en)     | Vision Security                                                                 | ✅     | `brandNameEn`                                                                                        |
+| Domain         | https://visionsecurity.co.il                                                    | ✅     | `url`                                                                                                |
+| Founded        | **2014**                                                                        | ✅     | `foundedYear` — free to state, and derived experience ("מאז 2014") is fine                           |
+| Phone          | 055-6601006 / +972556601006                                                     | ✅     | `contact.phoneDisplay` / `phoneE164`                                                                 |
+| WhatsApp       | same number                                                                     | ✅     | `contact.whatsappE164`                                                                               |
+| Email          | info@visionsecurity.co.il                                                       | ✅     | `contact.email`                                                                                      |
+| Hours          | א׳–ה׳ 08:00–18:00 · ו׳ 08:00–13:00                                              | ✅     | `schema.openingHours`                                                                                |
+| Business type  | SecuritySystemInstaller                                                         | ✅     | `schema.type`                                                                                        |
+| Price range    | ₪₪                                                                              | ✅     | `schema.priceRange`                                                                                  |
+| Specialisation | low-voltage systems — cameras, alarms, intercom, access control, infrastructure | ✅     | the service catalogue (`data/services.ts`, CLAUDE.md §1); «התמחות במערכות מתח נמוך» in `TRUST_FACTS` |
 
 ### A1. Street address — **missing entirely**
 
@@ -138,8 +139,31 @@ are exactly what a cautious buyer checks. Every one is currently absent.
 | Service or maintenance contracts       | 🔶 unconfirmed |
 
 `/pricing/` exists and explains **cost drivers**, not prices — deliberately, and it carries a
-`TODO(confirm)` at `app/pricing/page.tsx:21`. Neither it nor `/faq/` may imply a price the business
+`TODO(confirm)` at `app/pricing/page.tsx:23`. Neither it nor `/faq/` may imply a price the business
 has not set. The moment a real range is confirmed here, that page can carry it.
+
+### E1. Asked for by the GEO framework pass (2026-11-13) — still unconfirmed
+
+The framework wanted each service page's answer block to carry a price range and a job duration, and
+a top-of-page badge row with certification, a standard, a multi-year written warranty and insurance.
+None of these is confirmed, so none shipped: the service pages carry a **cost model** (what the price
+is built from) and the confirmed **1-year warranty** instead (§D). Each row below unblocks one piece.
+
+| Fact the owner can confirm                                       | Status | Unblocks                                                                                            |
+| ---------------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------- |
+| A price range per service (e.g. a 4-camera home kit)             | 🔶     | a «טווחים» block on `/pricing/` and a range in each service's «בקצרה» box                           |
+| A typical job duration per service                               | 🔶     | the duration line the framework wanted in each answer block                                         |
+| After-hours or emergency call-outs                               | 🔶     | any «חירום» CTA — today the hours in §A are the only availability stated                            |
+| A written warranty document (scope, exclusions)                  | 🔶     | «אחריות בכתב» — today only the term (1 year, work + equipment) is stated                            |
+| Licence / insurance / installer training                         | 🔶     | the badge row (§D) — `TRUST_FACTS` in `lib/site.ts` holds confirmed facts only                      |
+| Free site survey                                                 | 🔶     | «סיור ללא עלות» — today copy says only that a quote follows an on-site survey                       |
+| «התקנה ביתית סטנדרטית מסתיימת לרוב ביום עבודה אחד»               | 🔶     | already live in `data/faqs.ts` (on `/` and `/faq/`, `TODO(confirm)`): confirm or soften             |
+| No charge beyond the quote («מה שלא כתוב בהצעה לא מופיע בחשבון») | 🔶     | already live on `/pricing/` (FAQ and the quote section); kept out of the new guides until confirmed |
+
+**Context only — never copy into this site.** The three benchmark competitors read on 2026-11-13
+(2cctv.co.il, alsec.co.il, ibi-security.com) publish 4-camera home packages from roughly ₪2,490 to
+₪4,650, and two advertise 24-month warranties. Those are _their_ claims, some self-contradictory; they
+are listed here so the owner can decide whether to publish their own, not as a source for ours.
 
 ---
 

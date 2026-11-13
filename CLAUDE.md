@@ -127,7 +127,7 @@ components/
   layout/     Navbar Footer StickyContact
   forms/      LeadForm
   live/       Live.tsx — the fleet live-kit's bar, card and updates strip (§14)
-data/         services.ts (6) cities.ts (10) solutions.ts (6) guides.ts (4) faqs.ts process.ts testimonials.ts
+data/         services.ts (6) cities.ts (10) solutions.ts (6) guides.ts (10) faqs.ts process.ts testimonials.ts
 lib/
   site.ts             # ⭐ NAP, SITE, TEL_HREF, whatsappUrl(), NAV_LINKS, BRANDS, BRAND
   brand.ts            # the logo (static import) + its alt — Navbar and Footer; not a §15 image
@@ -251,11 +251,12 @@ npm run preflight && npm run lint && npm run typecheck && npm run format:check &
 on `out/` (route count, unique titles, one H1, canonical presence, JSON-LD, sitemap parity, orphans,
 chunk weight).
 
-Current baseline: **43 emitted `index.html`** (41 content + the noindex `/contact/thank-you/` +
-404), **40 `<url>` in sitemap.xml** (the flagship service page canonicalises to `/construction/`
-and is therefore excluded; the thank-you page is noindex and excluded). Content routes: 28
-original + `/pricing` + `/solutions` hub + 6 solutions + `/guides` hub + 4 guides; `/gallery/` replaced
-`/projects/` one for one (§15). 37 routes carry images.
+Current baseline (2026-11-13): **49 emitted `index.html`** (47 content + the noindex
+`/contact/thank-you/` + 404), **46 `<url>` in sitemap.xml** (the flagship service page canonicalises
+to `/construction/` and is therefore excluded; the thank-you page is noindex and excluded). Content
+routes: 28 original + `/pricing` + `/solutions` hub + 6 solutions + `/guides` hub + 10 guides;
+`/gallery/` replaced `/projects/` one for one (§15). 43 routes carry images. 34 answer blocks pass
+`scripts/answer-block-check.mjs`.
 
 ---
 
@@ -454,7 +455,17 @@ as the one owner-approved exception. Persons appear on `/services/cctv/`, `/serv
 
 **Installed 2026-11-03:** 71 of 72 slots (`services-intercom-main` left out); 108 placements; ≈ 5 MB.
 
-**Where things live.** The plan: `content/images/plan.json` (72 renders, 38 reuses), generated from
+**2026-11-13 — six new guides, no new render.** Each new guide carries two already-approved,
+people-free frames as `reuse` rows (a lead with a thumbnail, and a mid), plus its card thumbnail on
+`/guides/`: 18 placements on 12 approved entries (the user's choice in chat; no pixel, alt, caption or
+approval changed). 126 placements on 43 routes. The rows were added to `slots.json` and to
+`plan.json` directly — **not** by re-running `plan-generator.mjs`, which would also refresh every
+slot's quoted `context` from the changed `data/*.ts`. The toolkit's `stage` now adds a plan's new
+placements to an approved entry whose pixels are unchanged (never removes one, never sends it back to
+the board): `stage --only <the source ids> --dry-run`, then without `--dry-run`. The guides index
+matches each card's thumbnail by the guide's lead image id, so a reused lead works.
+
+**Where things live.** The plan: `content/images/plan.json` (72 renders, 56 reuses), generated from
 `Media Studio/sites/visionsecurity/slots.json` by its `plan-generator.mjs`. The manifest:
 `content/images/manifest.json`, written only by the toolkit's `stage` and `install`. The notes:
 `content/images/notice.json`, the same texts as `site.json disclosure.texts` (`doctor` compares).

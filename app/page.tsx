@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import { faqs } from "@/data/faqs";
 import { Hero } from "@/components/sections/Hero";
 import { TrustBar } from "@/components/sections/TrustBar";
@@ -18,9 +19,11 @@ import { imageFor, leadSlotOf } from "@/lib/images";
 import { teamBand } from "@/data/team-band";
 
 export const metadata: Metadata = buildMetadata({
-  title: "אבטחה שמתוכננת נכון — מהיסודות",
+  // keyword-map.md §7: `/` owns «התקנת מצלמות אבטחה». The layout's title template applies to child
+  // segments only, never to the root page, so the brand is written here once (keyword-map.md §3).
+  title: `התקנת מצלמות אבטחה ומערכות אזעקה במרכז | ${SITE.name}`,
   description:
-    "וויז'ן סקיוריטי — מצלמות אבטחה, אזעקה, אינטרקום ובקרת כניסה עם ליווי אישי מהתכנון ועד ההתקנה. מומחים במתח נמוך, מחיר הוגן ושקט נפשי מלא. חייגו 055-6601006.",
+    "התקנת מצלמות אבטחה, אזעקה, אינטרקום ובקרת כניסה במרכז, בגוש דן ובשרון — וויז'ן סקיוריטי, מאז 2014, עם שנת אחריות על ההתקנה ועל הציוד. חייגו 055-6601006.",
   path: "/",
 });
 

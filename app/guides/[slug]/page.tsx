@@ -15,6 +15,7 @@ import { PageHeader } from "@/components/sections/PageHeader";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
 import { Figure } from "@/components/images/Figure";
 import { imageFor, leadSlotOf } from "@/lib/images";
+import { renderInlineLinks } from "@/lib/inline-links";
 
 interface GuidePageProps {
   params: { slug: string };
@@ -85,6 +86,15 @@ export default function GuidePage({ params }: GuidePageProps) {
             <section key={section.heading} className="mt-12">
               <h2 className="font-heading text-2xl font-bold text-primary">{section.heading}</h2>
 
+              {section.intro?.map((paragraph, i) => (
+                <p
+                  key={`${section.heading}-i-${i}`}
+                  className="mt-4 leading-relaxed text-slate-700"
+                >
+                  {renderInlineLinks(paragraph)}
+                </p>
+              ))}
+
               {section.table && (
                 <div className="mt-5 overflow-x-auto rounded-card ring-1 ring-slate-200">
                   <table className="w-full min-w-[540px] border-collapse text-sm">
@@ -125,21 +135,27 @@ export default function GuidePage({ params }: GuidePageProps) {
 
               {section.bullets && (
                 <ul className="mt-5 flex flex-col gap-3">
-                  {section.bullets.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-slate-700">
+                  {section.bullets.map((item, i) => (
+                    <li
+                      key={`${section.heading}-b-${i}`}
+                      className="flex items-start gap-3 text-slate-700"
+                    >
                       <CheckCircle2
                         className="mt-1 h-5 w-5 shrink-0 text-secondary"
                         aria-hidden="true"
                       />
-                      <span>{item}</span>
+                      <span>{renderInlineLinks(item)}</span>
                     </li>
                   ))}
                 </ul>
               )}
 
-              {section.paragraphs?.map((paragraph) => (
-                <p key={paragraph.slice(0, 40)} className="mt-4 leading-relaxed text-slate-700">
-                  {paragraph}
+              {section.paragraphs?.map((paragraph, i) => (
+                <p
+                  key={`${section.heading}-p-${i}`}
+                  className="mt-4 leading-relaxed text-slate-700"
+                >
+                  {renderInlineLinks(paragraph)}
                 </p>
               ))}
               {section.figure === "mid" && mid && (

@@ -36,45 +36,8 @@ const breadcrumbs = [
   { name: "מחירים", path: "/pricing" },
 ];
 
-/** What moves the price in each service — generic, verifiable drivers only. */
-const drivers: Record<string, string[]> = {
-  cctv: [
-    "מספר המצלמות — לפי נקודות מעבר, לא לפי שטח",
-    "סוג הציוד: IP או HD, ראיית לילה ועמידות לחוץ",
-    "חיווט: תשתית קיימת מול מסלולים חדשים בקירות סגורים",
-    "נפח האחסון ומשך השמירה הרצוי",
-  ],
-  "alarm-systems": [
-    "מספר הגלאים וסוגם — תנועה, מגנטים, שבירת זכוכית, חוץ",
-    "חוטי או אלחוטי, לפי המבנה ושלב הבנייה",
-    "חלוקה לאזורים ודריכה חלקית",
-    "חיבור למוקד — שירות נפרד, מתומחר בנפרד",
-  ],
-  intercom: [
-    "בית פרטי או בניין — ומספר הדירות",
-    "אודיו, וידאו או מערכת IP עם מענה מהנייד",
-    "האם אפשר לנצל את החיווט הקיים בבניין",
-    "חיבור למנעול חשמלי ולשער",
-  ],
-  "access-control": [
-    "מספר הדלתות הנשלטות",
-    "אמצעי הזיהוי: צמיד, כרטיס, קוד או אפליקציה",
-    "סוג המנעול ומצב הדלת הקיימת",
-    "מספר המשתמשים ודרישות התיעוד",
-  ],
-  infrastructure: [
-    "מספר הנקודות ואורך המסלולים",
-    "בנייה חדשה (צנרת פתוחה) מול נכס קיים",
-    "ארון תקשורת — גודל וציוד",
-    "תיאום מול חשמלאי וקבלן",
-  ],
-  "construction-guidance": [
-    "היקף הפרויקט — בית אחד, בניין או כמה בניינים",
-    "מספר הנקודות במפרט האחיד",
-    "שלב הכניסה: תוכניות, שלד או גמר",
-    "היקף הציוד שמותקן לקראת המסירה",
-  ],
-};
+// What moves the price in each service lives in data/services.ts (`costDrivers`) — the same list
+// the service page shows under «כמה זה עולה», so the two can never disagree.
 
 const notIncluded = [
   "עבודות בנייה, גבס וצבע — תיקוני גמר אחרי חריצה בנכס קיים",
@@ -162,7 +125,7 @@ export default function PricingPage() {
             מה מזיז את המחיר בכל שירות
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-center text-slate-600">
-            אותם ארבעה גורמים, בתרגום לכל שירות. זה מה שנשאל אתכם באפיון.
+            אותם גורמים, בתרגום לכל שירות. זה מה שנשאל אתכם באפיון.
           </p>
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
@@ -177,7 +140,7 @@ export default function PricingPage() {
                   <h3 className="font-heading text-lg font-bold text-primary">{service.title}</h3>
                 </div>
                 <ul className="mt-4 flex flex-1 flex-col gap-2">
-                  {(drivers[service.slug] ?? []).map((driver) => (
+                  {service.costDrivers.map((driver) => (
                     <li key={driver} className="flex items-start gap-2 text-sm text-slate-700">
                       <CheckCircle2
                         className="mt-0.5 h-4 w-4 shrink-0 text-secondary"
@@ -208,6 +171,16 @@ export default function PricingPage() {
             אחרי האפיון תקבלו הצעה שמפרטת כל נקודה בנפרד — סוג הציוד, מיקום ומה היא מכסה — עם המקליט
             ונפח האחסון, העבודה והחיווט כסעיף נפרד, ורשימה מפורשת של מה לא כלול. כך אפשר להשוות,
             לשאול ולהחליט איפה להשקיע. מה שלא כתוב בהצעה לא מופיע בחשבון.
+          </p>
+          <p className="mt-4 leading-relaxed text-slate-600">
+            משווים בין כמה הצעות?{" "}
+            <Link
+              href="/guides/choosing-a-security-camera-installer/"
+              className="font-semibold text-secondary hover:underline"
+            >
+              מה לבדוק לפני שבוחרים מתקין מצלמות אבטחה
+            </Link>
+            .
           </p>
           {layers && <Figure image={layers} priority={lead === "layers"} className="mt-8" />}
 

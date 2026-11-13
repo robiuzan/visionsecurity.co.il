@@ -362,6 +362,16 @@
           "route": "/gallery/",
           "slot": "generated",
           "order": 15
+        },
+        {
+          "route": "/guides/choosing-a-home-alarm-system/",
+          "slot": "lead",
+          "order": 1
+        },
+        {
+          "route": "/guides/",
+          "slot": "thumb",
+          "order": 8
         }
       ],
       "status": "approved",
@@ -574,6 +584,16 @@
           "route": "/gallery/",
           "slot": "generated",
           "order": 13
+        },
+        {
+          "route": "/guides/how-a-security-camera-system-works/",
+          "slot": "lead",
+          "order": 1
+        },
+        {
+          "route": "/guides/",
+          "slot": "thumb",
+          "order": 6
         }
       ],
       "status": "approved",
@@ -723,6 +743,11 @@
         },
         {
           "route": "/guides/what-affects-security-camera-cost/",
+          "slot": "mid",
+          "order": 2
+        },
+        {
+          "route": "/guides/choosing-a-security-camera-installer/",
           "slot": "mid",
           "order": 2
         }
@@ -1026,6 +1051,11 @@
           "route": "/services/alarm-systems/",
           "slot": "detail",
           "order": 2
+        },
+        {
+          "route": "/guides/choosing-a-home-alarm-system/",
+          "slot": "mid",
+          "order": 2
         }
       ],
       "status": "approved",
@@ -1100,6 +1130,16 @@
           "route": "/guides/wired-vs-wireless-security-cameras/",
           "slot": "mid",
           "order": 2
+        },
+        {
+          "route": "/guides/choosing-a-security-camera-installer/",
+          "slot": "lead",
+          "order": 1
+        },
+        {
+          "route": "/guides/",
+          "slot": "thumb",
+          "order": 7
         }
       ],
       "status": "approved",
@@ -1810,6 +1850,16 @@
           "route": "/services/construction-guidance/",
           "slot": "work",
           "order": 3
+        },
+        {
+          "route": "/guides/what-is-low-voltage-infrastructure/",
+          "slot": "lead",
+          "order": 1
+        },
+        {
+          "route": "/guides/",
+          "slot": "thumb",
+          "order": 10
         }
       ],
       "status": "approved",
@@ -2007,6 +2057,11 @@
           "route": "/services/cctv/",
           "slot": "detail",
           "order": 2
+        },
+        {
+          "route": "/guides/how-a-security-camera-system-works/",
+          "slot": "mid",
+          "order": 2
         }
       ],
       "status": "approved",
@@ -2167,6 +2222,16 @@
           "route": "/gallery/",
           "slot": "generated",
           "order": 8
+        },
+        {
+          "route": "/guides/replacing-an-old-intercom/",
+          "slot": "lead",
+          "order": 1
+        },
+        {
+          "route": "/guides/",
+          "slot": "thumb",
+          "order": 9
         }
       ],
       "status": "approved",
@@ -2509,6 +2574,11 @@
           "route": "/services/",
           "slot": "pair-1",
           "order": 1
+        },
+        {
+          "route": "/guides/replacing-an-old-intercom/",
+          "slot": "mid",
+          "order": 2
         }
       ],
       "status": "approved",
@@ -3198,6 +3268,11 @@
           "route": "/gallery/",
           "slot": "generated",
           "order": 3
+        },
+        {
+          "route": "/guides/how-many-security-cameras-for-a-home/",
+          "slot": "mid",
+          "order": 2
         }
       ],
       "status": "approved",
@@ -4211,6 +4286,16 @@
           "route": "/gallery/",
           "slot": "generated",
           "order": 1
+        },
+        {
+          "route": "/guides/how-many-security-cameras-for-a-home/",
+          "slot": "lead",
+          "order": 1
+        },
+        {
+          "route": "/guides/",
+          "slot": "thumb",
+          "order": 5
         }
       ],
       "status": "approved",
@@ -4953,6 +5038,11 @@
           "route": "/services/infrastructure/",
           "slot": "main",
           "order": 1
+        },
+        {
+          "route": "/guides/what-is-low-voltage-infrastructure/",
+          "slot": "mid",
+          "order": 2
         }
       ],
       "status": "approved",

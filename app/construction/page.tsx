@@ -18,7 +18,13 @@ import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { TrustStrip } from "@/components/ui/TrustStrip";
 import { PageHeader } from "@/components/sections/PageHeader";
+import {
+  AtAGlance,
+  CostAndChecklist,
+  RelatedReading,
+} from "@/components/sections/ServiceBuyerBlocks";
 import { Figure } from "@/components/images/Figure";
 import { imageFor, leadSlotOf } from "@/lib/images";
 import { FaqAccordion } from "@/components/sections/FaqAccordion";
@@ -26,7 +32,9 @@ import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
 
 export const metadata: Metadata = buildMetadata({
   title: "ליווי פרויקטים ואבטחה בבנייה",
+  // The flagship's description lives with its data (data/services.ts `metaDescription`).
   description:
+    getServiceBySlug("construction-guidance")?.metaDescription ??
     "מנהל פרויקטים אישי שמלווה יזמים, קבלנים ובונים פרטיים מהתכנון והשלד ועד המסירה. תכנון תשתית מתח נמוך בזמן הנכון — בלי שבירות קירות ובלי פתרונות 'טלאי' יקרים.",
   path: "/construction",
 });
@@ -93,6 +101,8 @@ export default function ConstructionPage() {
             לתיאום שיחת תכנון
           </ButtonLink>
         </div>
+        {/* People-free page (§15 D19), so the owner line may stay */}
+        <TrustStrip className="mt-6" />
       </PageHeader>
 
       {/* Answer block (content-standards.md §5) + scope — this page is the canonical owner
@@ -101,6 +111,7 @@ export default function ConstructionPage() {
         <Container className="max-w-3xl">
           <h2 className="font-heading text-2xl font-bold text-primary">{service.answerQuestion}</h2>
           <p className="mt-4 text-lg leading-relaxed text-slate-700">{service.answer}</p>
+          <AtAGlance service={service} className="mt-6 bg-slate-50" />
           <h2 className="mt-12 font-heading text-2xl font-bold text-primary">איך זה עובד בפועל</h2>
           <p className="mt-4 leading-relaxed text-slate-700">{service.scope}</p>
           <h2 className="mt-12 font-heading text-2xl font-bold text-primary">מתי זה נכון לכם</h2>
@@ -224,6 +235,14 @@ export default function ConstructionPage() {
           {work && (
             <Figure image={work} priority={lead === "work"} className="mx-auto mt-10 max-w-3xl" />
           )}
+        </Container>
+      </section>
+
+      {/* Cost model (no price until business-facts §E1), the buyer's checklist, related reading */}
+      <section className="bg-white py-16 sm:py-20">
+        <Container className="max-w-3xl">
+          <CostAndChecklist service={service} />
+          <RelatedReading service={service} className="mt-12 border-t border-slate-200 pt-8" />
         </Container>
       </section>
 

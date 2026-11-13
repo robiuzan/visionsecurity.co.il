@@ -96,17 +96,26 @@ The same test applies to service pages with the service name swapped.
 
 **Service page**
 
-1. H1 = the service name.
-2. Answer block (§5) — what this service is, in 40–60 words.
-3. What it involves concretely: equipment class, what a typical install covers, what is and isn't
-   included, realistic duration.
-4. **Per-service** "when you need this" — written for that service's actual buyer.
-5. Process — may reuse `data/process.ts` but must add at least one service-specific step or caveat.
-6. **Per-service FAQ**, 3–5 questions, feeding `FAQPage`.
-7. Related services chosen by **relevance**, not array order — the current `slice(0, 3)` starves
-   `access-control` and `infrastructure`.
-8. Links to 2–3 city pages.
-9. CTA: call, WhatsApp, form.
+1. H1 = the service name, with the confirmed trust strip under the CTA row (`TRUST_FACTS` in
+   `lib/site.ts`, owner line filtered out — CLAUDE.md §15 D19). No heading in the strip.
+2. Answer block (§5) — what this service is, in 40–60 words, naming the brand, the service and the
+   area (מרכז הארץ, גוש דן והשרון).
+3. A «בקצרה» box straight under it (`service.atAGlance`): what is included, what the price is built
+   from, the warranty, the area. This carries the scope + cost model + warranty triple without
+   stretching the answer block.
+4. What it involves concretely: equipment class, what a typical install covers, what is and isn't
+   included. A realistic duration only once [business-facts.md](business-facts.md) §E1 confirms one.
+5. **Per-service** "when you need this" — written for that service's actual buyer.
+6. Process — may reuse `data/process.ts` but must add at least one service-specific step or caveat.
+7. «כמה זה עולה — ממה נגזר המחיר» (`service.costDrivers`) — drivers, never a number until §E1 —
+   linking `/pricing/` and the cost guide.
+8. «מה לבדוק לפני שבוחרים מתקין» (`service.buyerChecklist`) — buyer advice the business itself
+   meets; never a licence, insurance or standard point.
+9. **Per-service FAQ**, 3–5 questions, feeding `FAQPage`.
+10. Related services chosen by **relevance** (`RELATED_SERVICES` in `data/services.ts`), 2–3
+    guides (`relatedGuides`) and 2–3 property types (`relatedSolutions`).
+11. Links to the city pages.
+12. CTA: call, WhatsApp, form.
 
 **City page**
 
@@ -118,7 +127,9 @@ The same test applies to service pages with the service name swapped.
 6. City-specific FAQ, 2–3 questions.
 7. CTA.
 
-**Article / guide** (route does not exist yet — see `/new-article`)
+**Article / guide** (`/guides/[slug]/` — see `/new-article`). Paragraphs and bullets may carry
+in-copy links as `[visible words](/internal/path/)`, rendered by `lib/inline-links.tsx`; internal
+paths with a trailing slash only.
 
 1. H1 = the question, verbatim.
 2. Answer block in the first 60 words — the whole answer, before any preamble.

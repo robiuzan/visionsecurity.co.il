@@ -5,13 +5,19 @@ import { ArrowLeft, CheckCircle2, MapPin, Phone, Users } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { getRelatedServices, getServiceBySlug, services } from "@/data/services";
 import { cities } from "@/data/cities";
-import { SITE, TEL_HREF } from "@/lib/site";
+import { CORE_AREAS_LINE, SITE, TEL_HREF } from "@/lib/site";
 import { breadcrumbJsonLd, faqPageJsonLd, serviceJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { TrustStrip } from "@/components/ui/TrustStrip";
 import { PageHeader } from "@/components/sections/PageHeader";
+import {
+  AtAGlance,
+  CostAndChecklist,
+  RelatedReading,
+} from "@/components/sections/ServiceBuyerBlocks";
 import { Figure } from "@/components/images/Figure";
 import { imageFor, leadSlotOf } from "@/lib/images";
 import { FigurePair } from "@/components/images/FigurePair";
@@ -33,7 +39,7 @@ export function generateMetadata({ params }: ServiceDetailProps): Metadata {
   }
   return buildMetadata({
     title: service.title,
-    description: `${service.tagline} ${service.description}`.slice(0, 160),
+    description: service.metaDescription,
     // The flagship term has ONE canonical owner: /construction/ (the B2B landing
     // page, linked from the nav). This page stays browsable inside the services
     // silo but tells search engines the construction page is the primary —
@@ -86,6 +92,8 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
             לקבלת הצעת מחיר
           </ButtonLink>
         </div>
+        {/* No owner line here: three of these headers show a person beside the H1 (§15 D19) */}
+        <TrustStrip excludeOwner className="mt-6" />
       </PageHeader>
 
       <section className="bg-slate-50 py-16 sm:py-20">
@@ -98,6 +106,10 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
                 {service.answerQuestion}
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-slate-700">{service.answer}</p>
+
+              {/* «בקצרה» — scope, price basis, warranty, area — beside the answer block rather
+                  than inside it, so the block keeps its 40–60 words (content-standards.md §5) */}
+              <AtAGlance service={service} className="mt-6" />
 
               <span className="mt-10 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-accent">
                 <ServiceIcon name={service.icon} className="h-8 w-8" />
@@ -173,6 +185,9 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
                   </ol>
                 </>
               )}
+
+              {/* Cost model, never a price (business-facts §E1), and the buyer's checklist */}
+              <CostAndChecklist service={service} className="mt-12" />
             </div>
 
             {/* Aside */}
@@ -228,11 +243,15 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
             </ul>
           </div>
 
+          {/* Topical bridge back up-funnel: the guides and property types this service serves */}
+          <RelatedReading service={service} className="mt-10 border-t border-slate-200 pt-8" />
+
           {/* Cities we serve — chrome edge into the service-area cluster */}
           <div className="mt-10 border-t border-slate-200 pt-8">
             <h2 className="font-heading text-xl font-bold text-primary">איפה אנחנו מתקינים</h2>
             <p className="mt-2 text-sm text-slate-600">
-              {SITE.coverageLine} — ובין השאר בערים הבאות:
+              {/* the confirmed areas only, as in the «בקצרה» box — «שירות ארצי בתיאום» is 🔶 (§F) */}
+              {CORE_AREAS_LINE} — ובין השאר בערים הבאות:
             </p>
             <ul className="mt-4 flex flex-wrap gap-3">
               {cities.map((city) => (

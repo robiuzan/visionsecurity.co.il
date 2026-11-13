@@ -45,6 +45,19 @@ Policy: CLAUDE.md §15. Config: `Media Studio/sites/visionsecurity/` (`site.json
    gitignored `refs/visionsecurity/labels.txt`) over both repos' tracked files and `out/`, merge into `main`,
    gate on `main`. Deploy only on the owner's word: `deploy-site.ps1 -DryRun`, then `-Confirm`.
 
+## A new page on an approved plan — reuse only, no render
+
+A new route (a guide, a solution) can carry already-approved frames instead of new renders (done
+2026-11-13 for six guides). Pick people-free entries that are not a D11 pair member and not from a city
+page; a guide's `lead` source must have a thumbnail (`thumb: true` or be a lead), and its `/guides/`
+card needs a `thumb` reuse row of the same source. Add the `reuse` rows to `slots.json` **and** to the
+site's `content/images/plan.json` (never re-run `plan-generator.mjs` for this: it re-quotes every
+slot's `context` from the current `data/*.ts`). The new route must already be in the site's data
+(`plan lint` reads the lists). Then `plan lint` (0 violations, no route under 2), `stage --only <source
+ids> --dry-run` (each line: `kept: already approved with these pixels; placements +N from the plan`),
+`stage --only <source ids>`, and `npm run gate`. The alt and caption of a reused frame are its own —
+check they read true on the new page before choosing it.
+
 ## Money
 
 Cap US$60 (`runner.costCapUsd`). `--cap` compares with the **whole ledger**, not the run. `status` prints the total.

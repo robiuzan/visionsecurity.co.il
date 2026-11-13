@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, MapPin, Phone } from "lucide-react";
+import { ArrowLeft, BookOpen, CheckCircle2, MapPin, Phone } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { getSolutionBySlug, solutions } from "@/data/solutions";
 import { getServiceBySlug } from "@/data/services";
 import { getCityBySlug } from "@/data/cities";
+import { getGuideBySlug } from "@/data/guides";
 import { SITE, TEL_HREF } from "@/lib/site";
 import { breadcrumbJsonLd, faqPageJsonLd, solutionJsonLd } from "@/lib/structured-data";
-import type { City, Service } from "@/lib/types";
+import type { City, Guide, Service } from "@/lib/types";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -58,6 +59,9 @@ export default function SolutionPage({ params }: SolutionPageProps) {
   const relatedServices = solution.services
     .map((slug) => getServiceBySlug(slug))
     .filter((s): s is Service => s !== undefined);
+  const relatedGuides = solution.guides
+    .map((slug) => getGuideBySlug(slug))
+    .filter((guide): guide is Guide => guide !== undefined);
   const relatedCities = solution.cities
     .map((slug) => getCityBySlug(slug))
     .filter((c): c is City => c !== undefined);
@@ -176,8 +180,28 @@ export default function SolutionPage({ params }: SolutionPageProps) {
             </aside>
           </div>
 
-          {relatedCities.length > 0 && (
+          {/* Up-funnel bridge: the guides this buyer reads before deciding */}
+          {relatedGuides.length > 0 && (
             <div className="mt-16 border-t border-slate-200 pt-8">
+              <h2 className="font-heading text-xl font-bold text-primary">מדריכים שיעזרו להחליט</h2>
+              <ul className="mt-4 flex flex-col gap-3">
+                {relatedGuides.map((guide) => (
+                  <li key={guide.slug}>
+                    <Link
+                      href={`/guides/${guide.slug}/`}
+                      className="inline-flex min-h-11 items-center gap-2 font-medium text-secondary hover:underline"
+                    >
+                      <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      {guide.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {relatedCities.length > 0 && (
+            <div className="mt-10 border-t border-slate-200 pt-8">
               <h2 className="font-heading text-xl font-bold text-primary">
                 {solution.name} — ערים שבהן זה נפוץ במיוחד
               </h2>

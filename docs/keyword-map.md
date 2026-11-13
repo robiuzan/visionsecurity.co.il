@@ -39,13 +39,20 @@ consumer term is worth pursuing locally (city × service), not nationally.
 
 **Tier 2 — service × city** (the local layer; see §6 for the expansion rule)
 
-**Tier 3 — informational** (live since 2026-08-24 on `/guides/` — four of the five below have a guide)
+**Tier 3 — informational** (live on `/guides/` since 2026-08-24; ten guides since 2026-11-13)
 
 - כמה עולה מערכת מצלמות אבטחה לבית
 - מצלמות אבטחה חוטי או אלחוטי — מה עדיף
 - מתי לשלב תשתית אבטחה בבנייה חדשה
 - איך בוחרים מערכת אזעקה לבית פרטי
 - בקרת כניסה לבניין מגורים — מה ועד הבית צריך לדעת
+- כמה מצלמות אבטחה צריך לבית ואיפה למקם אותן
+- החלפת אינטרקום ישן
+- מה זה תשתית מתח נמוך
+- מה לבדוק לפני שבוחרים מתקין מצלמות אבטחה
+- איך עובדת מערכת מצלמות — הקלטה, אינטרנט, חשמל וסייבר (the questions the 2026-11-13 competitor
+  read found answered elsewhere and nowhere here: recording when the internet drops, power cuts,
+  NVR/DVR/PoE, camera cyber-security)
 
 These are exactly the questions `data/faqs.ts` already answers in two sentences. A guide per question
 is the cheapest topical-authority and AEO win available — and the only page type that can plausibly
@@ -56,6 +63,9 @@ earn links.
 ## 3. Title formulas
 
 **The layout already appends `| וויז'ן סקיוריטי`.** A page title must never include the brand.
+The one exception is `/`: Next applies a layout's `title.template` to child segments only, never to
+the root page, so the homepage writes `… | ${SITE.name}` itself (since 2026-11-13; before that its
+title carried no brand at all).
 Budget: ~60 chars total, minus ~18 for the suffix, leaves **~40 characters**.
 
 | Route                    | Formula                              | Example                         |
@@ -76,13 +86,13 @@ Budget: ~60 chars total, minus ~18 for the suffix, leaves **~40 characters**.
 
 The H1 may be warmer than the title, but must carry the same intent.
 
-| Route                    | H1                                   |
-| ------------------------ | ------------------------------------ |
-| `/`                      | `אבטחה שמתוכננת נכון — מהיסודות`     |
-| `/services/{slug}/`      | `{service.title}`                    |
-| `/service-areas/{city}/` | `מצלמות אבטחה ומערכות אזעקה ב{city}` |
-| `/construction/`         | `ליווי פרויקטים ואבטחה בבנייה`       |
-| `/guides/{slug}/`        | the question verbatim                |
+| Route                    | H1                                                                                                                                                                                           |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                      | `התקנת מצלמות אבטחה ומערכות אזעקה — אבטחה שמתוכננת נכון, מהיסודות.` (since 2026-11-13; title `התקנת מצלמות אבטחה ומערכות אזעקה במרכז`; the second half is quoted by the live evergreen line) |
+| `/services/{slug}/`      | `{service.title}`                                                                                                                                                                            |
+| `/service-areas/{city}/` | `מצלמות אבטחה ומערכות אזעקה ב{city}`                                                                                                                                                         |
+| `/construction/`         | `ליווי פרויקטים ואבטחה בבנייה`                                                                                                                                                               |
+| `/guides/{slug}/`        | the question verbatim                                                                                                                                                                        |
 
 Exactly one H1 per route.
 

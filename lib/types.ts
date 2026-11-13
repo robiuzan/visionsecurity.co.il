@@ -34,6 +34,34 @@ export interface Service {
   faqs: ServiceFaq[];
   /** Flagship differentiator (construction-phase project management). */
   flagship?: boolean;
+  /** Short label for the hero's service picker, e.g. "מצלמות אבטחה". */
+  shortTitle: string;
+  /**
+   * Meta description, 140–160 chars (keyword-map.md §5): the offer, the area, the differentiator,
+   * the phone. Confirmed facts only.
+   */
+  metaDescription: string;
+  /**
+   * The «בקצרה» box under the answer block: scope and price basis in one line each. Warranty and
+   * area come from lib/site.ts (TRUST_FACTS, CORE_AREAS_LINE), never typed per service.
+   */
+  atAGlance: {
+    /** What the job includes, one line. */
+    includes: string;
+    /** What the price is built from — never a number until business-facts §E confirms one. */
+    priceBasis: string;
+  };
+  /** What drives this service's cost — no prices, no ranges (business-facts §E). */
+  costDrivers: string[];
+  /**
+   * «מה לבדוק לפני שבוחרים מתקין» — honest buyer advice, each point one the business meets.
+   * Never a licence, insurance or standard point (none is confirmed, business-facts §D).
+   */
+  buyerChecklist: string[];
+  /** Guide slugs to link from this service page, relevance order (2–3). */
+  relatedGuides: string[];
+  /** Solution (property-type) slugs to link from this service page, relevance order (2–3). */
+  relatedSolutions: string[];
 }
 
 export interface City {
@@ -92,6 +120,8 @@ export interface Solution {
   services: string[];
   /** City slugs where this buyer type is most common (links, not claims). */
   cities: string[];
+  /** Guide slugs this buyer would read before deciding, relevance order (2–3). */
+  guides: string[];
   faqs: ServiceFaq[];
 }
 
@@ -99,6 +129,12 @@ export interface Solution {
 export interface GuideSection {
   /** Question-form <h2>. */
   heading: string;
+  /**
+   * Paragraphs that introduce the block — rendered straight under the heading, before the table and
+   * the bullets. `paragraphs` render after them. Render order: heading → intro → table → bullets →
+   * paragraphs → figure.
+   */
+  intro?: string[];
   paragraphs?: string[];
   bullets?: string[];
   /** A comparison a reader would screenshot. */

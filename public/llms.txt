@@ -33,6 +33,12 @@
 - [Wired vs wireless security cameras](https://visionsecurity.co.il/guides/wired-vs-wireless-security-cameras/)
 - [Security infrastructure in new construction](https://visionsecurity.co.il/guides/security-infrastructure-in-new-construction/)
 - [Access control for residential buildings](https://visionsecurity.co.il/guides/access-control-for-residential-buildings/)
+- [How many security cameras a home needs, and where to place them](https://visionsecurity.co.il/guides/how-many-security-cameras-for-a-home/)
+- [How a security camera system works: recording, internet, power and cyber-security](https://visionsecurity.co.il/guides/how-a-security-camera-system-works/)
+- [Choosing a home alarm system](https://visionsecurity.co.il/guides/choosing-a-home-alarm-system/)
+- [Replacing an old intercom](https://visionsecurity.co.il/guides/replacing-an-old-intercom/)
+- [What low-voltage infrastructure is, and why it decides system quality](https://visionsecurity.co.il/guides/what-is-low-voltage-infrastructure/)
+- [What to check before choosing a security camera installer](https://visionsecurity.co.il/guides/choosing-a-security-camera-installer/)
 
 ## Pricing
 

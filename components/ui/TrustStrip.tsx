@@ -1,0 +1,37 @@
+import { CheckCircle2 } from "lucide-react";
+import { TRUST_FACTS } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+/**
+ * The confirmed trust facts as a compact list, for a dark header band. No heading on purpose: the
+ * answer-block check (scripts/answer-block-check.mjs) reads the first question-form <h2>, and this
+ * strip sits above it.
+ *
+ * `excludeOwner` drops the line that names the owner — required beside a page image that shows a
+ * person (CLAUDE.md §15 D19).
+ */
+export function TrustStrip({
+  excludeOwner = false,
+  className,
+}: {
+  excludeOwner?: boolean;
+  className?: string;
+}) {
+  const facts = TRUST_FACTS.filter((fact) => !(excludeOwner && fact.namesOwner));
+  return (
+    <ul
+      aria-label="למה לבחור בנו"
+      className={cn(
+        "flex flex-col flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300 sm:flex-row",
+        className,
+      )}
+    >
+      {facts.map((fact) => (
+        <li key={fact.key} className="flex items-center gap-2">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+          {fact.text}
+        </li>
+      ))}
+    </ul>
+  );
+}

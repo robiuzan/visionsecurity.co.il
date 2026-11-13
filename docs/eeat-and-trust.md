@@ -214,20 +214,20 @@ Either point it at a real profile or remove the CTA.
 
 ### The trust surface on the page
 
-| Element                         | Status | Rung | Note                                              |
-| ------------------------------- | ------ | ---- | ------------------------------------------------- |
-| Real phone, prominent           | ✅     | 2    | strongest trust element currently shipping        |
-| WhatsApp                        | ✅     | 2    | low-commitment contact; Israeli-normal            |
-| Hours                           | ✅     | 2    | verified                                          |
-| Coverage area                   | ✅     | 2    | verified                                          |
-| Founded 2014                    | ✅     | 2    | verified                                          |
-| Brand row (`BRANDS`)            | ✅     | 1–2  | rung 2 **only if** authorisations are real        |
-| Privacy / terms / accessibility | ✅     | 2    | present; accessibility statement must stay true   |
-| Street address                  | ❌     | —    | absent; blocks `PostalAddress`                    |
-| Licence / insurance             | ❌     | —    | asserted in places, unsourced (business-facts §D) |
-| Warranty terms                  | ❌     | —    | asserted, never specified                         |
-| Named person                    | ❌     | —    | §6                                                |
-| Real reviews                    | ❌     | —    | §8                                                |
+| Element                         | Status | Rung | Note                                            |
+| ------------------------------- | ------ | ---- | ----------------------------------------------- |
+| Real phone, prominent           | ✅     | 2    | strongest trust element currently shipping      |
+| WhatsApp                        | ✅     | 2    | low-commitment contact; Israeli-normal          |
+| Hours                           | ✅     | 2    | verified                                        |
+| Coverage area                   | ✅     | 2    | verified                                        |
+| Founded 2014                    | ✅     | 2    | verified                                        |
+| Brand row (`BRANDS`)            | ✅     | 1–2  | rung 2 **only if** authorisations are real      |
+| Privacy / terms / accessibility | ✅     | 2    | present; accessibility statement must stay true |
+| Street address                  | ❌     | —    | absent; blocks `PostalAddress`                  |
+| Licence / insurance             | ❌     | —    | unsourced (business-facts §D); never a badge    |
+| Warranty terms                  | ✅     | 2    | 1 year, work + equipment (owner, 2026-11-02)    |
+| Named person                    | ❌     | —    | §6                                              |
+| Real reviews                    | ❌     | —    | §8                                              |
 
 ### Trust badges — the rule
 
@@ -236,11 +236,17 @@ real, current, and checkable.** `manifest.images.badges` is `[]` — leave it em
 it with decorative graphics. A fake certification badge is worse than a bare page: it converts a
 missing signal into an active lie.
 
+The trust strip and trust bar (2026-11-13) render only `TRUST_FACTS` in `lib/site.ts`: since 2014,
+the 1-year warranty, low-voltage specialisation, the owner's supervision. A generic GEO checklist asked
+for "certified experts, standards compliance, a multi-year written warranty, insurance": none is
+confirmed (business-facts §D, §E1), so none ships. Add a fact to `TRUST_FACTS` only after its row there
+turns ✅.
+
 ### Warranty and insurance
 
-Currently asserted in copy but never specified. Either publish the actual terms — duration, what is
-covered, what voids it, insurance carrier and coverage type — or remove the assertion. "אחריות מלאה"
-with no terms is rung 1 pretending to be rung 3.
+The warranty term is confirmed: **1 year, on the installation work and on the equipment** (owner,
+2026-11-02). Exclusions and a written document are not (§E1) — say "שנת אחריות", never «אחריות מלאה»
+or «אחריות בכתב». Insurance stays unstated until a carrier and coverage type are confirmed.
 
 ---
 

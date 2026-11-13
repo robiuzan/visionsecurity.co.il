@@ -203,6 +203,12 @@ constraints), and almost nobody writes for them properly.
 
 ### 3.3 `/guides/` — the informational and AEO engine
 
+> **Status 2026-11-13:** all eight below are live, plus two more — «איך עובדת מערכת מצלמות אבטחה —
+> הקלטה, אינטרנט וחשמל?» and «מה לבדוק לפני שבוחרים מתקין מצלמות אבטחה?» — chosen from a read of three
+> competitors (internet and power outages, NVR/DVR/PoE, cyber hygiene, choosing an installer). Guides
+> link into services in-copy (`lib/inline-links.tsx`); service and solution pages link back to 2–3
+> guides each. Still open: a named author (§2.4).
+
 No editorial surface exists at all. This is what earns links, answers upper-funnel queries, and gives
 AI assistants something worth citing. The seeds are already in `data/faqs.ts`. Start with eight:
 

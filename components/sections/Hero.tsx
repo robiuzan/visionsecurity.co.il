@@ -1,22 +1,30 @@
 import type { ReactNode } from "react";
-import { CheckCircle2, Phone, Quote } from "lucide-react";
-import { SITE, TEL_HREF } from "@/lib/site";
+import Link from "next/link";
+import { CheckCircle2, MessageCircle, Phone, Quote } from "lucide-react";
+import { CORE_AREAS_LINE, SITE, TEL_HREF, TRUST_FACTS, whatsappUrl } from "@/lib/site";
+import { services } from "@/data/services";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 
-const trustChips = [
-  "מעל 10 שנות ניסיון · מאז 2014",
-  "התמחות במערכות מתח נמוך",
-  "ליווי אישי בפיקוח בעל החברה",
-];
+/** The hero's chips — confirmed facts only (TRUST_FACTS). The full four sit in the TrustBar below. */
+const HERO_FACTS = TRUST_FACTS.filter((fact) =>
+  (["experience", "warranty", "supervision"] as const).some((key) => key === fact.key),
+);
+
+/** The flagship's canonical home is /construction/ (docs/keyword-map.md §7). */
+const serviceHref = (slug: string, flagship?: boolean) =>
+  flagship ? "/construction/" : `/services/${slug}/`;
 
 /**
  * `figure` (CLAUDE.md §15) splits the hero from `lg`: text and chips on the start side, the image on
- * the end side. On phones the image follows the CTA row and comes before the chips, so the call
- * buttons stay first. The figure is the page's priority image, so it never sits inside a Reveal.
- * Without it the hero is exactly as before.
+ * the end side. On phones the image follows the CTA row and the service picker and comes before the
+ * chips, so the call buttons stay first. The figure is the page's priority image, so it never sits
+ * inside a Reveal. Without it the hero is exactly as before.
+ *
+ * The H1 carries the homepage's primary term (keyword-map.md §4/§7); call is the one primary CTA,
+ * WhatsApp the second (ux-cro-security.md §1–§3). The picker is plain links — no script.
  */
 export function Hero({ figure }: { figure?: ReactNode } = {}) {
   const split = Boolean(figure);
@@ -55,7 +63,10 @@ export function Hero({ figure }: { figure?: ReactNode } = {}) {
                   split ? "lg:text-5xl" : "lg:text-6xl",
                 )}
               >
-                אבטחה שמתוכננת נכון — <span className="text-accent">מהיסודות.</span>
+                {/* «אבטחה שמתוכננת נכון» is quoted by the owner-approved evergreen line in
+                    content/live/_campaigns.mjs — keep it word for word */}
+                התקנת מצלמות אבטחה ומערכות אזעקה —{" "}
+                <span className="text-accent">אבטחה שמתוכננת נכון, מהיסודות.</span>
               </h1>
             </Reveal>
 
@@ -66,16 +77,16 @@ export function Hero({ figure }: { figure?: ReactNode } = {}) {
                   split && "lg:mx-0",
                 )}
               >
-                מליווי אישי בשלבי התכנון והבנייה ועד להתקנת מצלמות אבטחה, מערכות אזעקה ותקשורת
-                מהמתקדמות בעולם — אנחנו מעניקים לכם מעטפת הגנה חכמה, מקצועית ומשתלמת שמבטיחה לכם שקט
-                נפשי מלא.
+                {SITE.name} מתקינה מצלמות אבטחה, מערכות אזעקה, אינטרקום ובקרת כניסה לבתים, לעסקים
+                ולבנייני מגורים ב{CORE_AREAS_LINE} — ומלווה פרויקטים כבר משלב התכנון, כדי שהמערכת
+                תיבנה נכון מההתחלה ותעניק לכם שקט נפשי מלא.
               </p>
             </Reveal>
 
             <Reveal delay={0.15}>
               <div
                 className={cn(
-                  "mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row",
+                  "mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap",
                   split && "lg:justify-start",
                 )}
               >
@@ -90,14 +101,53 @@ export function Hero({ figure }: { figure?: ReactNode } = {}) {
                   חייגו עכשיו: <span dir="ltr">{SITE.phone}</span>
                 </ButtonLink>
                 <ButtonLink
-                  href="#lead-form"
+                  href={whatsappUrl()}
+                  data-cta="hero-whatsapp"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   variant="light"
                   size="lg"
                   className="w-full sm:w-auto"
                 >
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                  וואטסאפ
+                </ButtonLink>
+                <ButtonLink
+                  href="#lead-form"
+                  data-cta="hero-quote"
+                  variant="light"
+                  size="lg"
+                  className="w-full bg-transparent text-white ring-white/40 hover:bg-white/10 sm:w-auto"
+                >
                   לקבלת הצעת מחיר
                 </ButtonLink>
               </div>
+            </Reveal>
+
+            <Reveal delay={0.18}>
+              <nav aria-labelledby="hero-picker-label" className="mt-7">
+                <p id="hero-picker-label" className="text-sm font-semibold text-slate-200">
+                  מה אתם צריכים?
+                </p>
+                <ul
+                  className={cn(
+                    "mt-3 flex flex-wrap items-center justify-center gap-2",
+                    split && "lg:justify-start",
+                  )}
+                >
+                  {services.map((service) => (
+                    <li key={service.slug}>
+                      <Link
+                        href={serviceHref(service.slug, service.flagship)}
+                        data-cta={`hero-service-${service.slug}`}
+                        className="inline-flex min-h-11 items-center rounded-full bg-white/10 px-4 text-sm font-medium text-white ring-1 ring-white/20 transition hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+                      >
+                        {service.shortTitle}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             </Reveal>
           </div>
 
@@ -114,10 +164,10 @@ export function Hero({ figure }: { figure?: ReactNode } = {}) {
                 split ? "lg:justify-start" : "mt-10",
               )}
             >
-              {trustChips.map((chip) => (
-                <li key={chip} className="flex items-center gap-2">
+              {HERO_FACTS.map((fact) => (
+                <li key={fact.key} className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-accent" aria-hidden="true" />
-                  {chip}
+                  {fact.text}
                 </li>
               ))}
             </ul>

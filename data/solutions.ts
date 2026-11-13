@@ -34,6 +34,11 @@ export const solutions: Solution[] = [
       "שני דברים קובעים אם התוצאה תהיה טובה: מיקום וזוויות. מצלמה שמכסה את השער אבל מסונוורת מהשמש בשעות אחר הצהריים, או גלאי חוץ שמגיב לכל חתול — שניהם הופכים מערכת למטרד. לכן בוחרים ציוד לפי הנקודה, מכוונים בסיור, ובודקים בפועל בסיום. נושא נוסף: פרטיות השכנים. מתכננים את הצילום כך שיכסה את השטח שלכם בלבד.",
     services: ["cctv", "alarm-systems", "intercom", "infrastructure"],
     cities: ["herzliya", "raanana", "kfar-saba"],
+    guides: [
+      "how-many-security-cameras-for-a-home",
+      "choosing-a-home-alarm-system",
+      "wired-vs-wireless-security-cameras",
+    ],
     faqs: [
       {
         question: "מתחילים ממצלמות או מאזעקה?",
@@ -75,6 +80,11 @@ export const solutions: Solution[] = [
       "בעסק חשוב להחליט מראש מי רואה מה: הבעלים רואה הכול, מנהל המשמרת אולי רק את חלל המכירה. מיקום המקליט חשוב לא פחות — במקום נעול ולא נגיש. ומה שחוסך הכי הרבה כאב ראש: התקנה שמתואמת לשעות שבהן החנות סגורה או שקטה, כדי שלא לעצור את המכירות.",
     services: ["cctv", "alarm-systems", "access-control", "infrastructure"],
     cities: ["tel-aviv", "ramat-gan", "petah-tikva"],
+    guides: [
+      "how-a-security-camera-system-works",
+      "choosing-a-security-camera-installer",
+      "what-affects-security-camera-cost",
+    ],
     faqs: [
       {
         question: "כמה זמן שומרים את ההקלטות בחנות?",
@@ -116,6 +126,7 @@ export const solutions: Solution[] = [
       "שלוש שאלות כדאי לסגור באסיפה לפני ההתקנה: מי מנהל את ההרשאות והצפייה (הוועד, חברת הניהול או נציג), איך מתווספים ומוסרים דיירים, ומה מדיניות השימוש בהקלטות מהשטחים המשותפים. מערכת שמתוכננת עם תשובות לשלוש השאלות האלה מחזיקה שנים; בלי זה היא הופכת למקור מחלוקת. אנחנו מגישים הצעה שמתאימה להצבעה, ומתאמים את ההתקנה כך שלא תפריע לדיירים.",
     services: ["intercom", "access-control", "cctv", "infrastructure"],
     cities: ["rishon-lezion", "holon", "givatayim"],
+    guides: ["access-control-for-residential-buildings", "replacing-an-old-intercom"],
     faqs: [
       {
         question: "חייבים את הסכמת כל הדיירים?",
@@ -157,6 +168,7 @@ export const solutions: Solution[] = [
       "במשרד כדאי להחליט מראש על מדיניות: מי מקבל כרטיס, מי מקבל קוד זמני, איך מבטלים הרשאה של עובד שעזב ומי רואה את דוח הכניסות. בנוסף, במגדלי משרדים עובדים לפי נהלי חברת הניהול — שעות עבודה, גישה לפירים ולתקרות — וזה מתואם לפני שמתחילים. ההתקנה עצמה מתוכננת כך שהמשרד ממשיך לעבוד.",
     services: ["access-control", "cctv", "intercom", "infrastructure"],
     cities: ["ramat-gan", "tel-aviv", "herzliya"],
+    guides: ["what-is-low-voltage-infrastructure", "how-a-security-camera-system-works"],
     faqs: [
       {
         question: "אפשר לתת לאורח גישה חד־פעמית?",
@@ -198,6 +210,7 @@ export const solutions: Solution[] = [
       "הדבר היחיד שבאמת קריטי הוא התזמון: להגיע לפני שהקירות נסגרים. אחרי זה הכול אפשרי אבל יקר ומכוער. לכן כדאי לערב אותנו בשלב התוכניות, גם אם ההתקנה עצמה רחוקה. דבר שני: מפרט אחיד. כשכל דירה בפרויקט יוצאת עם אותן נקודות, התפעול אחרי האכלוס פשוט — לדיירים, לחברת הניהול וליזם.",
     services: ["construction-guidance", "infrastructure", "cctv", "access-control"],
     cities: ["tel-aviv", "ramat-gan", "petah-tikva"],
+    guides: ["security-infrastructure-in-new-construction", "what-is-low-voltage-infrastructure"],
     faqs: [
       {
         question: "מתי בדיוק לערב אתכם בפרויקט?",
@@ -239,6 +252,7 @@ export const solutions: Solution[] = [
       "בחירת הציוד לפי הסביבה היא חצי מהעבודה: מצלמה שמתאימה ללובי לא תחזיק מעמד בחצר של מוסך. דבר שני הוא הכיסוי — במקום הרבה מצלמות, מעט נקודות נכונות: שער, רציף, מעברים. ודבר שלישי: מי רואה ומי מנהל. במפעל עם מנהלי משמרות מגדירים הרשאות צפייה וכניסה לפי תפקיד.",
     services: ["cctv", "alarm-systems", "access-control", "infrastructure"],
     cities: ["holon", "petah-tikva", "rishon-lezion"],
+    guides: ["how-a-security-camera-system-works", "choosing-a-security-camera-installer"],
     faqs: [
       {
         question: "המצלמות יחזיקו מעמד באבק ובחום?",

@@ -2930,6 +2930,150 @@
       "of": "services-infrastructure-work",
       "priority": false,
       "caption": true
+    },
+    {
+      "route": "/guides/how-many-security-cameras-for-a-home/",
+      "slot": "lead",
+      "order": 1,
+      "of": "home-main",
+      "priority": true,
+      "caption": true
+    },
+    {
+      "route": "/guides/how-many-security-cameras-for-a-home/",
+      "slot": "mid",
+      "order": 2,
+      "of": "gallery-generated-1",
+      "priority": false,
+      "caption": true
+    },
+    {
+      "route": "/guides/",
+      "slot": "thumb",
+      "order": 5,
+      "of": "home-main",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/guides/how-a-security-camera-system-works/",
+      "slot": "lead",
+      "order": 1,
+      "of": "gallery-generated-8",
+      "priority": true,
+      "caption": true
+    },
+    {
+      "route": "/guides/how-a-security-camera-system-works/",
+      "slot": "mid",
+      "order": 2,
+      "of": "services-cctv-detail",
+      "priority": false,
+      "caption": true
+    },
+    {
+      "route": "/guides/",
+      "slot": "thumb",
+      "order": 6,
+      "of": "gallery-generated-8",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/guides/choosing-a-security-camera-installer/",
+      "slot": "lead",
+      "order": 1,
+      "of": "services-cctv-work",
+      "priority": true,
+      "caption": true
+    },
+    {
+      "route": "/guides/choosing-a-security-camera-installer/",
+      "slot": "mid",
+      "order": 2,
+      "of": "pricing-layers",
+      "priority": false,
+      "caption": true
+    },
+    {
+      "route": "/guides/",
+      "slot": "thumb",
+      "order": 7,
+      "of": "services-cctv-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/guides/choosing-a-home-alarm-system/",
+      "slot": "lead",
+      "order": 1,
+      "of": "gallery-generated-7",
+      "priority": true,
+      "caption": true
+    },
+    {
+      "route": "/guides/choosing-a-home-alarm-system/",
+      "slot": "mid",
+      "order": 2,
+      "of": "services-alarm-systems-detail",
+      "priority": false,
+      "caption": true
+    },
+    {
+      "route": "/guides/",
+      "slot": "thumb",
+      "order": 8,
+      "of": "gallery-generated-7",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/guides/replacing-an-old-intercom/",
+      "slot": "lead",
+      "order": 1,
+      "of": "solutions-residential-building-main",
+      "priority": true,
+      "caption": true
+    },
+    {
+      "route": "/guides/replacing-an-old-intercom/",
+      "slot": "mid",
+      "order": 2,
+      "of": "services-pair-1",
+      "priority": false,
+      "caption": true
+    },
+    {
+      "route": "/guides/",
+      "slot": "thumb",
+      "order": 9,
+      "of": "solutions-residential-building-main",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/guides/what-is-low-voltage-infrastructure/",
+      "slot": "lead",
+      "order": 1,
+      "of": "construction-work",
+      "priority": true,
+      "caption": true
+    },
+    {
+      "route": "/guides/what-is-low-voltage-infrastructure/",
+      "slot": "mid",
+      "order": 2,
+      "of": "services-infrastructure-main",
+      "priority": false,
+      "caption": true
+    },
+    {
+      "route": "/guides/",
+      "slot": "thumb",
+      "order": 10,
+      "of": "construction-work",
+      "priority": false,
+      "caption": false
     }
   ]
 }

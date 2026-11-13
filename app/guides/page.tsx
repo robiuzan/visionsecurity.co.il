@@ -10,7 +10,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
 import { Figure } from "@/components/images/Figure";
-import { thumbsFor } from "@/lib/images";
+import { imageFor, thumbsFor } from "@/lib/images";
 
 export const metadata: Metadata = buildMetadata({
   title: "מדריכים",
@@ -46,8 +46,10 @@ export default function GuidesPage() {
 
           <ul className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
             {guides.map((guide, index) => {
-              // the card's own title and text are the description of its thumbnail (D18)
-              const thumb = thumbsFor("/guides/").find((t) => t.route === `/guides/${guide.slug}/`);
+              // the card's own title and text are the description of its thumbnail (D18). Matched by
+              // the guide's lead image, not by route: a reused lead keeps the route it was made for.
+              const leadId = imageFor(`/guides/${guide.slug}/`, "lead")?.id;
+              const thumb = thumbsFor("/guides/").find((t) => t.id === leadId);
               const firstThumb = thumbsFor("/guides/")[0]?.id;
               return (
                 <li key={guide.slug}>
