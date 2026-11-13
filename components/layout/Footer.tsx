@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone, Siren } from "lucide-react";
 import { SiteImage } from "@ishub/site-kit/components";
-import { BRANDS, SITE, TEL_HREF, whatsappUrl } from "@/lib/site";
+import { BRANDS, EMERGENCY_LINE, SITE, TEL_HREF, whatsappUrl } from "@/lib/site";
 import { logo, logoAlt } from "@/lib/brand";
 import { services } from "@/data/services";
 import imagesNote from "@/content/images/notice.json";
@@ -134,6 +134,10 @@ export function Footer() {
                   <br />
                   {SITE.hours.friday}
                 </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Siren className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                <span>{EMERGENCY_LINE}</span>
               </li>
             </ul>
             <h3 className="mt-6 text-xs font-semibold tracking-wide text-slate-400 uppercase">

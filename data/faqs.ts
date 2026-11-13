@@ -38,7 +38,7 @@ export const faqs: Faq[] = [
   },
   {
     question: "כמה זמן לוקחת התקנה?",
-    // TODO(confirm): a job duration the owner has not confirmed (docs/business-facts.md §E1).
+    // Confirmed by the owner in chat, 2026-11-13 (docs/business-facts.md §E1).
     answer:
       "התקנה ביתית סטנדרטית מסתיימת לרוב ביום עבודה אחד. בפרויקטים גדולים נתאם לוח זמנים מסודר מראש.",
   },

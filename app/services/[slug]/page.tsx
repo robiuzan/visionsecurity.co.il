@@ -5,7 +5,7 @@ import { ArrowLeft, CheckCircle2, MapPin, Phone, Users } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { getRelatedServices, getServiceBySlug, services } from "@/data/services";
 import { cities } from "@/data/cities";
-import { CORE_AREAS_LINE, SITE, TEL_HREF } from "@/lib/site";
+import { SITE, TEL_HREF } from "@/lib/site";
 import { breadcrumbJsonLd, faqPageJsonLd, serviceJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
@@ -250,8 +250,7 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
           <div className="mt-10 border-t border-slate-200 pt-8">
             <h2 className="font-heading text-xl font-bold text-primary">איפה אנחנו מתקינים</h2>
             <p className="mt-2 text-sm text-slate-600">
-              {/* the confirmed areas only, as in the «בקצרה» box — «שירות ארצי בתיאום» is 🔶 (§F) */}
-              {CORE_AREAS_LINE} — ובין השאר בערים הבאות:
+              {SITE.coverageLine} — ובין השאר בערים הבאות:
             </p>
             <ul className="mt-4 flex flex-wrap gap-3">
               {cities.map((city) => (

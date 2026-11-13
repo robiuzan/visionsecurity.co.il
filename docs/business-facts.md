@@ -116,7 +116,7 @@ out --include=index.html` returns nothing.
 | ---------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | "צוות טכנאים מוסמך למתח נמוך"      | `app/about/page.tsx` meta description | ✅ softened 2026-11-02 to «טכנאים ומתקינים למתח נמוך»; every «מוסמך» claim left the site (§J)                                                                |
 | Any licence (רישיון)               | —                                     | 🔶 none recorded                                                                                                                                             |
-| Insurance (ביטוח)                  | —                                     | 🔶 none recorded                                                                                                                                             |
+| Insurance (ביטוח)                  | `TRUST_FACTS` «מבוטחים»               | ✅ insured — owner in chat, 2026-11-13 (§K). No carrier or policy type given, so none is named                                                               |
 | Warranty term / scope / exclusions | `data/faqs.ts`, `data/process.ts`     | ✅ **1 year, on the installation work and on the equipment** (owner, 2026-11-02, in chat). Exclusions not stated                                             |
 | Standards compliance (ת״י)         | —                                     | ❌ owner: no standard to name (2026-11-02). Every «לפי תקן» claim was softened                                                                               |
 | Brand authorization / dealership   | `BRANDS` in `lib/site.ts`             | 🔶 the list is Hikvision, Dahua, Provision-ISR, Risco, Ajax, Pima, Commax. Copy may say _we install these_; it may **not** imply authorization without proof |
@@ -130,35 +130,35 @@ are exactly what a cautious buyer checks. Every one is currently absent.
 
 ## E. Commercial terms — nothing published
 
-| Fact                                   | Status         |
-| -------------------------------------- | -------------- |
-| Any price or price range (beyond `₪₪`) | 🔶 none        |
-| Free site survey?                      | 🔶 unconfirmed |
-| Payment terms / financing              | 🔶 unconfirmed |
-| Response / lead-time SLA               | 🔶 unconfirmed |
-| Service or maintenance contracts       | 🔶 unconfirmed |
+| Fact                                   | Status                                  |
+| -------------------------------------- | --------------------------------------- |
+| Any price or price range (beyond `₪₪`) | 🔶 none                                 |
+| Free site survey?                      | ✅ yes — owner in chat, 2026-11-13 (§K) |
+| Payment terms / financing              | 🔶 unconfirmed                          |
+| Response / lead-time SLA               | 🔶 unconfirmed                          |
+| Service or maintenance contracts       | 🔶 unconfirmed                          |
 
 `/pricing/` exists and explains **cost drivers**, not prices — deliberately, and it carries a
 `TODO(confirm)` at `app/pricing/page.tsx:23`. Neither it nor `/faq/` may imply a price the business
 has not set. The moment a real range is confirmed here, that page can carry it.
 
-### E1. Asked for by the GEO framework pass (2026-11-13) — still unconfirmed
+### E1. Asked for by the GEO framework pass (2026-11-13) — the owner answered the same day (§K)
 
 The framework wanted each service page's answer block to carry a price range and a job duration, and
 a top-of-page badge row with certification, a standard, a multi-year written warranty and insurance.
 None of these is confirmed, so none shipped: the service pages carry a **cost model** (what the price
 is built from) and the confirmed **1-year warranty** instead (§D). Each row below unblocks one piece.
 
-| Fact the owner can confirm                                       | Status | Unblocks                                                                                            |
-| ---------------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------- |
-| A price range per service (e.g. a 4-camera home kit)             | 🔶     | a «טווחים» block on `/pricing/` and a range in each service's «בקצרה» box                           |
-| A typical job duration per service                               | 🔶     | the duration line the framework wanted in each answer block                                         |
-| After-hours or emergency call-outs                               | 🔶     | any «חירום» CTA — today the hours in §A are the only availability stated                            |
-| A written warranty document (scope, exclusions)                  | 🔶     | «אחריות בכתב» — today only the term (1 year, work + equipment) is stated                            |
-| Licence / insurance / installer training                         | 🔶     | the badge row (§D) — `TRUST_FACTS` in `lib/site.ts` holds confirmed facts only                      |
-| Free site survey                                                 | 🔶     | «סיור ללא עלות» — today copy says only that a quote follows an on-site survey                       |
-| «התקנה ביתית סטנדרטית מסתיימת לרוב ביום עבודה אחד»               | 🔶     | already live in `data/faqs.ts` (on `/` and `/faq/`, `TODO(confirm)`): confirm or soften             |
-| No charge beyond the quote («מה שלא כתוב בהצעה לא מופיע בחשבון») | 🔶     | already live on `/pricing/` (FAQ and the quote section); kept out of the new guides until confirmed |
+| Fact the owner can confirm                                       | Status  | Unblocks                                                                                           |
+| ---------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------- |
+| A price range per service (e.g. a 4-camera home kit)             | 🔶      | owner 2026-11-13: no numbers yet — `/pricing/` keeps the cost drivers                              |
+| A typical job duration per service                               | ✅ home | home installs: one working day as a rule (the line below); no other service has a confirmed figure |
+| After-hours or emergency call-outs                               | ✅      | 24/7 emergency service — `EMERGENCY_LINE` in `lib/site.ts`: hero button, trust bar, footer         |
+| A written warranty document (scope, exclusions)                  | 🔶      | not asked yet — say «שנת אחריות», never «אחריות בכתב»                                              |
+| Licence / insurance / installer training                         | ✅ / 🔶 | insured ✅ («מבוטחים»); no licence to name (owner chose «insured only»); training 🔶               |
+| Free site survey                                                 | ✅      | «סיור ואפיון בנכס ללא עלות» — `TRUST_FACTS`, the service pages' quote line                         |
+| «התקנה ביתית סטנדרטית מסתיימת לרוב ביום עבודה אחד»               | ✅      | `data/faqs.ts` (on `/` and `/faq/`) and the «בקצרה» box of cctv, alarm-systems and intercom        |
+| No charge beyond the quote («מה שלא כתוב בהצעה לא מופיע בחשבון») | ✅      | `/pricing/` and the installer guide                                                                |
 
 **Context only — never copy into this site.** The three benchmark competitors read on 2026-11-13
 (2cctv.co.il, alsec.co.il, ibi-security.com) publish 4-camera home packages from roughly ₪2,490 to
@@ -174,11 +174,11 @@ are listed here so the owner can decide whether to publish their own, not as a s
 | `SITE.serviceAreas` → `areaServed` | מרכז הארץ · גוש דן · השרון · שירות ארצי בתיאום                                                  |
 | `data/cities.ts` (10 city pages)   | תל אביב · רמת גן · גבעתיים · הרצליה · רעננה · כפר סבא · פתח תקווה · ראשון לציון · חולון · נתניה |
 
-| Question                                            | Status                                  |
-| --------------------------------------------------- | --------------------------------------- |
-| Is "שירות ארצי בתיאום" a real capability?           | 🔶 unconfirmed — it is a coverage claim |
-| Do all ten cities get genuine same-quality service? | 🔶 unconfirmed                          |
-| Is there a callout fee outside the core area?       | 🔶 unconfirmed                          |
+| Question                                            | Status                                                  |
+| --------------------------------------------------- | ------------------------------------------------------- |
+| Is "שירות ארצי בתיאום" a real capability?           | ✅ yes, by arrangement — owner in chat, 2026-11-13 (§K) |
+| Do all ten cities get genuine same-quality service? | 🔶 unconfirmed                                          |
+| Is there a callout fee outside the core area?       | 🔶 unconfirmed                                          |
 
 **Also:** all ten city pages currently **fail the doorway test** (`content-standards.md` §2) — they
 differ only by an interpolated name. For each city we need at least three locally-true facts, or the
@@ -241,6 +241,29 @@ updates strip (CLAUDE.md §14); all five answered by the owner on **2026-10-12**
 **What the wartime answer covers.** Only that the business keeps working under Home Front Command
 restrictions. It confirms no wartime hours, response time or coverage — those stay as §A, §E and §F
 record them.
+
+---
+
+## K. The GEO pass — the owner's answers of 2026-11-13
+
+Asked in chat after the GEO framework pass (§E1). The owner answered «confirm all business facts», then
+three follow-ups that needed specifics before anything could be published.
+
+| Question                                         | Owner's answer                    | Status  | Where it lives                                                                 |
+| ------------------------------------------------ | --------------------------------- | ------- | ------------------------------------------------------------------------------ |
+| Price ranges per service?                        | No numbers yet                    | 🔶      | `/pricing/` cost drivers; no «טווחים» block                                    |
+| Licence and insurance?                           | Insured only — no licence to name | ✅ / 🔶 | `TRUST_FACTS` «מבוטחים»                                                        |
+| Calls outside the opening hours?                 | 24/7 emergency service            | ✅      | `EMERGENCY_LINE`: hero button (`data-cta="hero-emergency"`), trust bar, footer |
+| A free site survey?                              | Yes                               | ✅      | `TRUST_FACTS`, the quote line in `ServiceBuyerBlocks`                          |
+| «התקנה ביתית סטנדרטית … ביום עבודה אחד»          | Confirmed                         | ✅      | `data/faqs.ts`, «בקצרה» of cctv / alarm-systems / intercom                     |
+| «מה שלא כתוב בהצעה לא מופיע בחשבון»              | Confirmed                         | ✅      | `/pricing/`, the installer guide                                               |
+| «שירות ארצי בתיאום»                              | Confirmed, by arrangement         | ✅      | `SITE.coverageLine` — footer, «בקצרה», the service pages' city block, JSON-LD  |
+| Who lays the low-voltage conduit in a new build? | We do («me»)                      | ✅      | construction and infrastructure copy, the new-construction guide               |
+
+**What it does not cover.** No price, no licence, no insurance carrier or policy type, no response time
+for the 24/7 line, and no duration for anything but a standard home installation. Still open elsewhere:
+the street address (§A1), external profiles and real reviews (§B, §C), brand authorization (§D),
+payment terms and maintenance contracts (§E), the per-city facts (§F).
 
 ---
 

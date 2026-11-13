@@ -224,7 +224,9 @@ Either point it at a real profile or remove the CTA.
 | Brand row (`BRANDS`)            | ✅     | 1–2  | rung 2 **only if** authorisations are real      |
 | Privacy / terms / accessibility | ✅     | 2    | present; accessibility statement must stay true |
 | Street address                  | ❌     | —    | absent; blocks `PostalAddress`                  |
-| Licence / insurance             | ❌     | —    | unsourced (business-facts §D); never a badge    |
+| Insurance                       | ✅     | 2    | «מבוטחים» — owner, 2026-11-13; no carrier named |
+| Licence                         | ❌     | —    | none to name (owner, 2026-11-13); never a badge |
+| 24/7 emergency service          | ✅     | 2    | owner, 2026-11-13 (business-facts §K)           |
 | Warranty terms                  | ✅     | 2    | 1 year, work + equipment (owner, 2026-11-02)    |
 | Named person                    | ❌     | —    | §6                                              |
 | Real reviews                    | ❌     | —    | §8                                              |
@@ -237,16 +239,17 @@ it with decorative graphics. A fake certification badge is worse than a bare pag
 missing signal into an active lie.
 
 The trust strip and trust bar (2026-11-13) render only `TRUST_FACTS` in `lib/site.ts`: since 2014,
-the 1-year warranty, low-voltage specialisation, the owner's supervision. A generic GEO checklist asked
-for "certified experts, standards compliance, a multi-year written warranty, insurance": none is
-confirmed (business-facts §D, §E1), so none ships. Add a fact to `TRUST_FACTS` only after its row there
-turns ✅.
+the 1-year warranty, 24/7 emergency service, «מבוטחים», the free site survey, low-voltage
+specialisation and the owner's supervision (business-facts §K). A generic GEO checklist also asked for
+"certified experts, standards compliance, a multi-year written warranty": none is confirmed, so none
+ships. Add a fact to `TRUST_FACTS` only after its row in business-facts turns ✅.
 
 ### Warranty and insurance
 
 The warranty term is confirmed: **1 year, on the installation work and on the equipment** (owner,
 2026-11-02). Exclusions and a written document are not (§E1) — say "שנת אחריות", never «אחריות מלאה»
-or «אחריות בכתב». Insurance stays unstated until a carrier and coverage type are confirmed.
+or «אחריות בכתב». Insurance is confirmed as a fact («מבוטחים», owner, 2026-11-13), but no carrier or
+coverage type was given — say «מבוטחים» and nothing more.
 
 ---
 

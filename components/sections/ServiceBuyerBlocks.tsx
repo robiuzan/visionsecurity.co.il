@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BookOpen, Building2, CheckCircle2, ClipboardCheck } from "lucide-react";
 import { getGuideBySlug } from "@/data/guides";
 import { getSolutionBySlug } from "@/data/solutions";
-import { CORE_AREAS_LINE, TRUST_FACTS } from "@/lib/site";
+import { SITE, TRUST_FACTS } from "@/lib/site";
 import type { Guide, Service, Solution } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  * The service-page blocks a buyer (and an answer engine) looks for, shared by
  * app/services/[slug]/page.tsx and the flagship's canonical page, app/construction/page.tsx
  * (content-standards.md §3). Confirmed facts only: the warranty and area come from lib/site.ts,
- * never typed per service, and there is no price until business-facts §E1 confirms one.
+ * never typed per service, and there is no price until the owner gives one (business-facts §E1).
  */
 
 /** «בקצרה» — scope, price basis, warranty, area. Sits straight under the answer block, never above it. */
@@ -19,8 +19,11 @@ export function AtAGlance({ service, className }: { service: Service; className?
   const rows = [
     { term: "מה כלול", detail: service.atAGlance.includes },
     { term: "ממה נגזר המחיר", detail: service.atAGlance.priceBasis },
+    ...(service.atAGlance.duration
+      ? [{ term: "משך העבודה", detail: service.atAGlance.duration }]
+      : []),
     ...(warranty ? [{ term: "אחריות", detail: warranty }] : []),
-    { term: "אזור שירות", detail: CORE_AREAS_LINE },
+    { term: "אזור שירות", detail: SITE.coverageLine },
   ];
   return (
     <div className={cn("rounded-card bg-white p-5 ring-1 ring-slate-200", className)}>
@@ -52,8 +55,8 @@ export function CostAndChecklist({ service, className }: { service: Service; cla
         ))}
       </ul>
       <p className="mt-5 leading-relaxed text-slate-700">
-        ההצעה שלנו מגיעה אחרי אפיון בנכס או עיון בתוכניות, ומפרטת כל נקודה, את הציוד, את העבודה ומה
-        לא כלול. להסבר מלא ראו{" "}
+        ההצעה שלנו מגיעה אחרי סיור ואפיון בנכס ללא עלות, או עיון בתוכניות, ומפרטת כל נקודה, את
+        הציוד, את העבודה ומה לא כלול. להסבר מלא ראו{" "}
         <Link href="/pricing/" className="font-semibold text-secondary hover:underline">
           מה קובע את המחיר
         </Link>{" "}

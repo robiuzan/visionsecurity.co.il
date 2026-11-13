@@ -102,7 +102,10 @@ export default function ConstructionPage() {
           </ButtonLink>
         </div>
         {/* People-free page (§15 D19), so the owner line may stay */}
-        <TrustStrip className="mt-6" />
+        <TrustStrip
+          keys={["emergency", "warranty", "insured", "survey", "supervision"]}
+          className="mt-6"
+        />
       </PageHeader>
 
       {/* Answer block (content-standards.md §5) + scope — this page is the canonical owner

@@ -14,7 +14,8 @@
   management** service (ליווי פרויקטים ואבטחה בבנייה).
 - **Founded:** 2014. **Phone (click-to-call):** `055-6601006` · WhatsApp same number ·
   `info@visionsecurity.co.il`.
-- **Hours:** א׳–ה׳ 08:00–18:00, ו׳ 08:00–13:00.
+- **Hours:** א׳–ה׳ 08:00–18:00, ו׳ 08:00–13:00, plus a **24/7 emergency service** (owner,
+  2026-11-13; `EMERGENCY_LINE` in `lib/site.ts`). Insured and a free site survey: business-facts §K.
 - **Coverage:** מרכז הארץ, גוש דן, השרון, ושירות ארצי בתיאום. 6 service pages, 10 city pages.
 - **Audience:** homeowners, businesses, ועדי בתים, and — for the flagship — יזמים, קבלנים and
   מנהלי עבודה.

@@ -1,7 +1,14 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { CheckCircle2, MessageCircle, Phone, Quote } from "lucide-react";
-import { CORE_AREAS_LINE, SITE, TEL_HREF, TRUST_FACTS, whatsappUrl } from "@/lib/site";
+import { CheckCircle2, MessageCircle, Phone, Quote, Siren } from "lucide-react";
+import {
+  CORE_AREAS_LINE,
+  EMERGENCY_LINE,
+  SITE,
+  TEL_HREF,
+  TRUST_FACTS,
+  whatsappUrl,
+} from "@/lib/site";
 import { services } from "@/data/services";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
@@ -10,7 +17,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 /** The hero's chips — confirmed facts only (TRUST_FACTS). The full four sit in the TrustBar below. */
 const HERO_FACTS = TRUST_FACTS.filter((fact) =>
-  (["experience", "warranty", "supervision"] as const).some((key) => key === fact.key),
+  (["experience", "warranty", "survey", "supervision"] as const).some((key) => key === fact.key),
 );
 
 /** The flagship's canonical home is /construction/ (docs/keyword-map.md §7). */
@@ -121,6 +128,17 @@ export function Hero({ figure }: { figure?: ReactNode } = {}) {
                 >
                   לקבלת הצעת מחיר
                 </ButtonLink>
+              </div>
+              {/* 24/7 emergency service — confirmed by the owner, 2026-11-13 (business-facts §E1) */}
+              <div className={cn("mt-4 flex justify-center", split && "lg:justify-start")}>
+                <a
+                  href={TEL_HREF}
+                  data-cta="hero-emergency"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent-alt px-5 text-sm font-bold text-primary shadow-sm transition hover:brightness-95 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+                >
+                  <Siren className="h-4 w-4" aria-hidden="true" />
+                  {EMERGENCY_LINE} — <span dir="ltr">{SITE.phone}</span>
+                </a>
               </div>
             </Reveal>
 

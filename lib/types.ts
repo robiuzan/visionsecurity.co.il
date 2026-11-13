@@ -50,6 +50,8 @@ export interface Service {
     includes: string;
     /** What the price is built from — never a number until business-facts §E confirms one. */
     priceBasis: string;
+    /** How long the job usually takes — only where the owner confirmed one (business-facts §E1). */
+    duration?: string;
   };
   /** What drives this service's cost — no prices, no ranges (business-facts §E). */
   costDrivers: string[];

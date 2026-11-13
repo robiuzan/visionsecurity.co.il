@@ -1,6 +1,9 @@
 import { CheckCircle2 } from "lucide-react";
-import { TRUST_FACTS } from "@/lib/site";
+import { TRUST_FACTS, type TrustFactKey } from "@/lib/site";
 import { cn } from "@/lib/utils";
+
+/** The strip's default facts, most decisive first; a long list would push the page down on phones. */
+const DEFAULT_KEYS: readonly TrustFactKey[] = ["emergency", "warranty", "insured", "survey"];
 
 /**
  * The confirmed trust facts as a compact list, for a dark header band. No heading on purpose: the
@@ -11,13 +14,18 @@ import { cn } from "@/lib/utils";
  * person (CLAUDE.md §15 D19).
  */
 export function TrustStrip({
+  keys = DEFAULT_KEYS,
   excludeOwner = false,
   className,
 }: {
+  keys?: readonly TrustFactKey[];
   excludeOwner?: boolean;
   className?: string;
 }) {
-  const facts = TRUST_FACTS.filter((fact) => !(excludeOwner && fact.namesOwner));
+  const facts = keys
+    .map((key) => TRUST_FACTS.find((fact) => fact.key === key))
+    .filter((fact): fact is (typeof TRUST_FACTS)[number] => fact !== undefined)
+    .filter((fact) => !(excludeOwner && fact.namesOwner));
   return (
     <ul
       aria-label="למה לבחור בנו"

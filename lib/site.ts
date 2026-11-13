@@ -57,10 +57,15 @@ export function whatsappUrl(text: string = WHATSAPP_DEFAULT_TEXT): string {
 
 export const TEL_HREF = `tel:${SITE.phoneDigits}`;
 
+/** 24/7 emergency service — confirmed by the owner in chat, 2026-11-13 (business-facts §A, §E1). */
+export const EMERGENCY_LINE = "שירות חירום 24/7";
+
 /**
  * The confirmed trust facts — the ONLY trust claims a component may show (docs/business-facts.md:
- * founded §A, warranty §D/§J, the owner's supervision §G). Nothing here is a licence, an insurance,
- * a standard or a certification: none of those is confirmed, and a badge for one is fabrication.
+ * founded §A, warranty §D/§J, the owner's supervision §G; insurance, the free survey and 24/7
+ * emergency service confirmed by the owner in chat on 2026-11-13, §D/§E1). No licence, standard or
+ * certification is here: none is confirmed, and a badge for one is fabrication. "מבוטחים" names no
+ * carrier or policy type, because none was given.
  *
  * `namesOwner` marks the line that names the owner. CLAUDE.md §15 D19 keeps it more than one
  * screen away from any person in a page image, so a surface beside a figure filters it out.
@@ -72,11 +77,19 @@ export const TRUST_FACTS = [
     namesOwner: false,
   },
   { key: "warranty", text: "אחריות שנה על ההתקנה ועל הציוד", namesOwner: false },
+  { key: "emergency", text: EMERGENCY_LINE, namesOwner: false },
+  { key: "insured", text: "מבוטחים", namesOwner: false },
+  { key: "survey", text: "סיור ואפיון בנכס ללא עלות", namesOwner: false },
   { key: "low-voltage", text: "התמחות במערכות מתח נמוך", namesOwner: false },
   { key: "supervision", text: "ליווי אישי בפיקוח בעל החברה", namesOwner: true },
 ] as const;
 
-/** Coverage as confirmed — «שירות ארצי בתיאום» is unconfirmed (business-facts §F), so it is left out. */
+export type TrustFactKey = (typeof TRUST_FACTS)[number]["key"];
+
+/**
+ * The core areas, for copy that names where we work. Service beyond them is by arrangement
+ * («שירות ארצי בתיאום», confirmed 2026-11-13, §F) — the full line is `SITE.coverageLine`.
+ */
 export const CORE_AREAS_LINE = "מרכז הארץ, גוש דן והשרון";
 
 /** Equipment brands we install — never implies authorization or dealership (business-facts §D). */

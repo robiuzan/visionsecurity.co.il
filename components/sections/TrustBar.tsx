@@ -1,11 +1,23 @@
-import { Award, ShieldCheck, UserCheck, Wrench, type LucideIcon } from "lucide-react";
-import { BRANDS, TRUST_FACTS } from "@/lib/site";
+import {
+  Award,
+  ClipboardCheck,
+  ShieldCheck,
+  Siren,
+  Umbrella,
+  UserCheck,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
+import { BRANDS, TRUST_FACTS, type TrustFactKey } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 
 /** One icon per confirmed fact in TRUST_FACTS (lib/site.ts) — the text is never typed here. */
-const ICONS: Record<(typeof TRUST_FACTS)[number]["key"], LucideIcon> = {
+const ICONS: Record<TrustFactKey, LucideIcon> = {
   experience: Award,
   warranty: ShieldCheck,
+  emergency: Siren,
+  insured: Umbrella,
+  survey: ClipboardCheck,
   "low-voltage": Wrench,
   supervision: UserCheck,
 };
