@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
-import { SITE } from "@/lib/site";
+import { SITE, TEL_HREF } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 import { EmailOff } from "@/components/ui/EmailOff";
 import { Prose } from "@/components/ui/Prose";
@@ -31,8 +31,8 @@ export default function TermsPage() {
           <Prose>
             <h2>כללי</h2>
             <p>
-              השימוש באתר <strong>{SITE.url}</strong> (&quot;האתר&quot;) של {SITE.name} כפוף לתנאים
-              המפורטים להלן. הגלישה באתר מהווה הסכמה לתנאים אלה.
+              השימוש באתר <strong dir="ltr">{SITE.url}</strong> (&quot;האתר&quot;) של {SITE.name}{" "}
+              כפוף לתנאים המפורטים להלן. הגלישה באתר מהווה הסכמה לתנאים אלה.
             </p>
 
             <h2>תוכן האתר</h2>
@@ -42,9 +42,11 @@ export default function TermsPage() {
             </p>
 
             <h2>קניין רוחני</h2>
+            {/* BRANDS (lib/site.ts) are the manufacturers' marks, not ours (business-facts §D) */}
             <p>
-              כל הזכויות בתכנים, בעיצוב ובסימני המסחר באתר שמורות ל{SITE.name}. אין להעתיק, לשכפל או
-              לעשות שימוש מסחרי בתכנים ללא אישור בכתב.
+              כל הזכויות בתכנים ובעיצוב האתר שמורות ל{SITE.name}. שמות היצרנים והמותגים המוזכרים
+              באתר הם סימני מסחר של בעליהם. אין להעתיק, לשכפל או לעשות שימוש מסחרי בתכנים ללא אישור
+              בכתב.
             </p>
 
             <h2>הגבלת אחריות</h2>
@@ -55,10 +57,15 @@ export default function TermsPage() {
 
             <h2>יצירת קשר</h2>
             <p>
-              בכל שאלה ניתן לפנות אלינו בטלפון <a href={`tel:${SITE.phoneDigits}`}>{SITE.phone}</a>{" "}
+              בכל שאלה ניתן לפנות אלינו בטלפון{" "}
+              <a href={TEL_HREF} data-cta="legal-call" dir="ltr">
+                {SITE.phone}
+              </a>{" "}
               או במייל{" "}
               <EmailOff>
-                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                <a href={`mailto:${SITE.email}`} dir="ltr">
+                  {SITE.email}
+                </a>
               </EmailOff>
               .
             </p>

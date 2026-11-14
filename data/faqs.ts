@@ -1,4 +1,5 @@
 import type { Faq } from "@/lib/types";
+import { IN_CORE_AREAS, trustFactText } from "@/lib/site";
 
 /**
  * General FAQ (brief.md Part D5) — feeds the /faq page and FAQPage JSON-LD.
@@ -12,7 +13,7 @@ export const faqs: Faq[] = [
   {
     question: "אתם עובדים גם עם קבלנים ויזמים בזמן בנייה?",
     answer:
-      "כן, זו ההתמחות הייחודית שלנו. מנהל פרויקטים מטעמנו מתאם מול הקבלן ומנהל העבודה כדי לתכנן את התשתית בשלב הנכון — לפני שהקירות נסגרים.",
+      "כן, זו ההתמחות שלנו. מנהל פרויקטים מטעמנו מתאם מול הקבלן ומנהל העבודה כדי לתכנן את התשתית בשלב הנכון — לפני שהקירות נסגרים.",
   },
   // These two replaced service-specific questions that /services/cctv/ and
   // /services/alarm-systems/ answer better and in context — the same question marked
@@ -30,11 +31,15 @@ export const faqs: Faq[] = [
   },
   {
     question: "יש אחריות על ההתקנה?",
-    answer: "כן — שנה אחריות על עבודת ההתקנה ועל הציוד, יחד עם שירות ותמיכה שוטפים.",
+    // The confirmed term only, from TRUST_FACTS (business-facts §D, §J). No service or support
+    // rider: service and maintenance contracts are 🔶 (§E) until the owner defines them.
+    answer: `כן — ${trustFactText("warranty")}.`,
   },
   {
     question: "באילו אזורים אתם נותנים שירות?",
-    answer: "מרכז הארץ, גוש דן והשרון, ולפרויקטים גדולים גם בשירות ארצי בתיאום מראש.",
+    // Beyond the core areas: by arrangement, with no project-size condition (owner, 2026-11-13, §K).
+    // The same wording as the /service-areas/ answer block.
+    answer: `${IN_CORE_AREAS} — ובשאר הארץ בתיאום מראש.`,
   },
   {
     question: "כמה זמן לוקחת התקנה?",

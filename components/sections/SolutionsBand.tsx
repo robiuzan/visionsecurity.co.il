@@ -31,7 +31,7 @@ export function SolutionsBand() {
               <Reveal delay={index * 0.04}>
                 <Link
                   href={`/solutions/${solution.slug}/`}
-                  className="group flex h-full flex-col items-center rounded-card bg-slate-50 p-5 text-center ring-1 ring-slate-200 transition hover:bg-white hover:ring-secondary focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
+                  className="group flex h-full flex-col items-center rounded-card bg-slate-50 p-5 text-center ring-1 ring-slate-200 transition hover:bg-white hover:ring-secondary focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-hidden"
                 >
                   <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-accent">
                     <ServiceIcon name={solution.icon} className="h-6 w-6" />

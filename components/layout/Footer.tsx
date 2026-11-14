@@ -6,6 +6,7 @@ import { logo, logoAlt } from "@/lib/brand";
 import { services } from "@/data/services";
 import imagesNote from "@/content/images/notice.json";
 import { hasApprovedRenderings } from "@/lib/images";
+import { serviceHref } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { EmailOff } from "@/components/ui/EmailOff";
 
@@ -109,7 +110,7 @@ export function Footer() {
             <ul className="mt-4 flex flex-col gap-2 text-sm">
               {services.map((service) => (
                 <li key={service.slug}>
-                  <Link href={`/services/${service.slug}`} className="hover:text-accent">
+                  <Link href={serviceHref(service)} className="hover:text-accent">
                     {service.title}
                   </Link>
                 </li>
@@ -140,8 +141,9 @@ export function Footer() {
                 <span>{EMERGENCY_LINE}</span>
               </li>
             </ul>
+            {/* "We install" only — never "authorized", "dealer" or a superlative (business-facts §D) */}
             <h3 className="mt-6 text-xs font-semibold tracking-wide text-slate-400 uppercase">
-              מותגים מובילים שאנחנו מתקינים
+              מותגים שאנחנו מתקינים
             </h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {BRANDS.map((brand) => (

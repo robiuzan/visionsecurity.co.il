@@ -1,121 +1,150 @@
 ---
 name: internal-linking
-description: Fix and audit the link graph across Vision Security's 28 content routes — the /service-areas island that no chrome link reaches, the array-order "שירותים נוספים" block that starves access-control and infrastructure, missing service↔city cross-links, the /construction vs /services/construction-guidance split, descriptive Hebrew anchors, and a zero-orphan check against ./out. Triggers: "internal linking", "orphan pages", "עמודים יתומים", "קישורים פנימיים", "why isn't the city page indexed", "related services", "navigation", "breadcrumbs", "link equity".
+description: Keep Vision Security's link graph whole across its 47 content routes — the link-graph gate (scripts/link-graph-check.mjs in postbuild and CI: zero orphans, links only to canonical pages, every cluster page linked from 4+ pages' content and linking 2+ siblings), the all-siblings blocks for services, solutions and cities (relevance first, never trimmed to 2–4), serviceHref and the /construction/ canonical with its /services/construction-guidance/ twin as an expected orphan, service↔city and nearby-city links, in-copy [text](/path/) links in guides, descriptive Hebrew anchors, and the manual orphan check against ./out. Triggers: "internal linking", "orphan pages", "עמודים יתומים", "קישורים פנימיים", "why isn't the city page indexed", "related services", "navigation", "breadcrumbs", "link equity".
 ---
 
 # Internal linking
 
-Twenty-eight content routes, and eleven of them — `/service-areas/` plus all ten city pages — have
-**no inbound link from anywhere outside their own cluster**. A crawler that starts at the homepage and
-follows anchors never reaches them. Only `sitemap.xml` knows they exist.
+Forty-seven content routes, and **nothing is orphaned**. Since 2026-11-14 that is asserted, not
+assumed: `scripts/link-graph-check.mjs` reads the built export and fails the build when the graph
+breaks. The defect this skill was first written for — `/service-areas/` and all ten city pages
+reachable from nothing but `sitemap.xml` — was fixed on 2026-08-17; the gate exists so the next gap
+fails a build instead of waiting for an audit.
 
 ## Route inventory
 
-| Group     | Count | Source                                                  |
-| --------- | ----- | ------------------------------------------------------- |
-| Static    | 12    | `app/sitemap.ts:18-31` (`staticPaths`, hand-maintained) |
-| Services  | 6     | `data/services.ts` — English slugs, flagship first      |
-| Cities    | 10    | `data/cities.ts:9-18`                                   |
-| **Total** | 28    | + `app/not-found.tsx` → 29 emitted `index.html`         |
+| Group     | Count | Source                                                                                                  |
+| --------- | ----- | ------------------------------------------------------------------------------------------------------- |
+| Static    | 15    | 14 in `staticPaths` (`app/sitemap.ts`, hand-maintained); `/legal/terms/` is noindex and left out        |
+| Services  | 6     | `data/services.ts` — English slugs, flagship first; its `/services/` twin is not in the sitemap (below) |
+| Cities    | 10    | `data/cities.ts`                                                                                        |
+| Solutions | 6     | `data/solutions.ts`                                                                                     |
+| Guides    | 10    | `data/guides.ts`                                                                                        |
+| **Total** | 47    | + `/contact/thank-you/` (noindex) + the 404 → 49 emitted `index.html`; 45 `<url>` in `sitemap.xml`      |
 
-## Current state — verified by href census
+## The gate — `scripts/link-graph-check.mjs`
+
+Runs in `postbuild` (after the images gate), as `npm run links:check`, and as a named CI step. Over
+every `out/**/index.html` it fails on:
+
+1. **A link that does not resolve to a canonical page** — a relative href, a missing route, a path
+   without the trailing slash, a redirect source in `out/_redirects`, or a page whose canonical points
+   elsewhere or that has no canonical.
+2. **An orphan** — an indexable page (no robots `noindex`, self-canonical) that no other indexable page
+   links.
+3. **A thin cluster page.** Every page of the four clusters — services (with `/construction/`), cities,
+   solutions, guides — must be linked from the visible content of at least **4** other indexable pages
+   (`MIN_CONTENT_SOURCES`) and link at least **2** of its own siblings from its content
+   (`MIN_SIBLINGS`).
+4. **A cluster page the checks would skip** — one that is noindex or not self-canonical, unless it is
+   a twin whose canonical is a page of the same cluster (the flagship's), or a cluster with no
+   indexable page.
+
+"Content" means inside `<main>`, outside the breadcrumb trail and outside the live-kit updates strip.
+Header, footer and the live bar count for orphan-hood only: a link every page carries says nothing
+about topic.
+
+Today (2026-11-14): `Link graph: 49 pages, 45 indexable` — fewest content sources / fewest siblings
+linked: services 24 / 5, cities 19 / 9, solutions 10 / 5, guides 5 / 2.
+
+## The graph today
+
+- **Chrome.** `NAV_LINKS` (with `/service-areas` and `/pricing`) and the services dropdown; the
+  footer's quick links (with `/solutions`, `/service-areas`, `/guides`) and its services column —
+  `lib/site.ts`, `Navbar.tsx`, `Footer.tsx`.
+- **Every service link goes through `serviceHref(service)`** (`lib/utils.ts`, since 2026-11-14) —
+  `/construction/` for the flagship, never its twin: navbar (desktop + mobile), footer, `ServiceCard`,
+  the hero picker, the related-service chips, guides, solutions, `/pricing/`. The gallery's tiles send
+  the flagship to `/construction/` on their own.
+- **Service page and `/construction/`** → **all five sibling services** («שירותים נוספים») + «לכל
+  השירותים» → `/services/` (`RelatedServices`), and **all ten cities** («איפה אנחנו מתקינים»,
+  `ServiceCities`) — both in `components/sections/ServiceBuyerBlocks.tsx`.
+- **Service page** → its guides and property types (`relatedGuides`, `relatedSolutions`, rendered by
+  `RelatedReading`), and `/pricing/` from the cost sentence (`CostAndChecklist`); only
+  `/services/cctv/` also links the camera-cost guide.
+- **City page** → its 2–4 true neighbours («ערים נוספות באזור»), then **every other city** («שאר
+  הערים באזורי השירות») + «לכל אזורי השירות» (`nearby`, `getOtherCities` in `data/cities.ts`), and
+  the six services (`ServicesGrid`) — `app/service-areas/[city]/page.tsx`.
+- **Solution page** → its services, guides and cities, then **the five other solutions** («סוגי נכסים
+  נוספים») + «לכל סוגי הנכסים» — `app/solutions/[slug]/page.tsx`.
+- **Guide** → in-copy `[text](/path/)` links (58 in `data/guides.ts`, rendered by
+  `lib/inline-links.tsx`), «השירותים הרלוונטיים», «מדריכים נוספים» (`relatedGuides`) + «לכל
+  המדריכים» — `app/guides/[slug]/page.tsx`.
+- **Homepage** → the hub and all ten cities (the `ServiceAreas` band); under the FAQ, `/faq/`, three
+  guides (titles from `data/guides.ts`) and `/guides/` — `app/page.tsx`.
+
+**The sibling rule.** The small clusters — 6 services, 6 solutions, 10 cities — link **every**
+sibling, the most relevant first; guides link their curated `relatedGuides`. The gate enforces a floor
+of 2 siblings and 4 content sources, with no upper bound. **Do not trim these rows back to 2–4
+links**, the older target: in a cluster this small, every sibling cut is a page left with fewer ways
+in.
+
+Census of internal hrefs written in source (excluding `tel:`/`mailto:`/`wa.me`):
 
 ```bash
-# every internal href written in source (excluding tel:/mailto:/wa.me)
 grep -rhoE 'href=(\{`|")/[^"`}]*' app components --include=*.tsx | sed 's/href=[{"`]*//' | sort | uniq -c
 ```
 
-Today that returns exactly eight distinct patterns: `/`, `/construction`, `/services/${slug}` (×4
-call sites), `/service-areas/${city.slug}` (×1), and the three `/legal/*` paths. Everything else in
-the chrome routes through the `NAV_LINKS` / `quickLinks` arrays.
+Links built from `serviceHref()`, `NAV_LINKS` or the footer's `quickLinks` do not appear in it — read
+the table above, or `out/`, for those.
 
-| Gap                                | Evidence                                                                                                                                            |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`/service-areas/` is orphaned**  | Absent from `NAV_LINKS` (`lib/site.ts:64-71`) **and** from footer `quickLinks` (`Footer.tsx:8-16`) **and** from the homepage (`app/page.tsx:25-35`) |
-| **10 city pages are orphaned**     | Their only inbound link is `app/service-areas/page.tsx:50` — from the hub that is itself unreachable                                                |
-| Coverage line is plain text        | `Footer.tsx:105` renders `{SITE.coverageLine}` next to a `MapPin` with no anchor — the obvious link into the hub, unlinked                          |
-| Service → city: **zero**           | No service page names or links a city                                                                                                               |
-| City → city: **zero**              | `data/cities.ts` is `{ slug, name }` only — no adjacency field to drive a "nearby areas" module                                                     |
-| Related services are array order   | `app/services/[slug]/page.tsx:52` — `services.filter(...).slice(0, 3)`                                                                              |
-| Flagship is split across two URLs  | `/construction/` and `/services/construction-guidance/` both index, both ship in the sitemap, neither links to the other                            |
-| Contextual in-copy links: **zero** | Every internal link is a nav item, a card, or a chip                                                                                                |
+## 1. The service-areas cluster — ✅ reconnected 2026-08-17
 
-### The `slice(0, 3)` distribution
+`/service-areas` is in `NAV_LINKS` and the footer's quick links, the homepage band links the hub and
+all ten cities, and every service page links all ten. The footer's coverage line (`SITE.coverageLine`
+next to the `MapPin`) is still plain text — linking it to `/service-areas/` is optional now that the
+quick links carry the hub.
 
-`services` order is `construction-guidance, cctv, alarm-systems, intercom, access-control,
-infrastructure`. Taking the first three of "everything but me" on each of the six pages yields:
+If a new hub is added, give it the same treatment: navbar or footer, plus a band or row on `/`. A hub
+the gate can only reach through `sitemap.xml` fails it as an orphan.
 
-| Service                 | Inbound "שירותים נוספים" links |
-| ----------------------- | ------------------------------ |
-| `construction-guidance` | 5                              |
-| `cctv`                  | 5                              |
-| `alarm-systems`         | 5                              |
-| `intercom`              | 3                              |
-| `access-control`        | **0**                          |
-| `infrastructure`        | **0**                          |
+## 2. Relevance-ordered related services — ✅ 2026-08-17, all five siblings since 2026-11-14
 
-Two of the six service pages receive no sibling link at all. Their only inbound edges are the navbar
-dropdown, the footer column, and the services grid — i.e. exactly the same edges every page gets.
-
-## 1. Reconnect the service-areas cluster
-
-Three fixes, cheapest first. Do at least the first two.
-
-- **Footer.** Add `{ href: "/service-areas", label: "אזורי שירות" }` to `quickLinks`
-  (`Footer.tsx:8-16`), and wrap `SITE.coverageLine` at `Footer.tsx:105` in a `<Link href="/service-areas">`.
-  The footer is global, so this alone drops all 11 pages to depth 1 from every page on the site.
-- **Navbar.** Add the route to `NAV_LINKS` (`lib/site.ts:64-71`). The header currently holds six items
-  plus the phone pill at `lg`; a seventh fits. If it doesn't, give `/service-areas` the same
-  `hasDropdown` treatment `/services` gets — `Navbar.tsx:53-77` already renders a keyboard-reachable
-  panel (`group-focus-within:`) that can be fed `cities` instead of `services`.
-- **Homepage.** Nothing on `/` mentions geography. A short coverage strip between `HowItWorks` and
-  `Testimonials` linking the ten cities makes the hub depth 1 from the highest-authority page.
-
-## 2. Relevance-based related services
-
-Replace the `slice(0, 3)` at `app/services/[slug]/page.tsx:52` with an explicit adjacency map so
-`access-control` and `infrastructure` stop being invisible to their siblings:
+The old block took `services.filter(...).slice(0, 3)` in array order, so `access-control` and
+`infrastructure` received no sibling link at all. It was replaced by the relevance map in
+`data/services.ts`:
 
 ```ts
-// data/services.ts — beside the catalog, typed against the slug union
-const relatedServices: Record<string, readonly string[]> = {
+const RELATED_SERVICES: Record<string, string[]> = {
+  cctv: ["alarm-systems", "intercom", "access-control", "infrastructure", "construction-guidance"],
+  "alarm-systems": ["cctv", "access-control", "infrastructure"],
+  intercom: ["access-control", "cctv", "infrastructure"],
+  "access-control": ["intercom", "alarm-systems", "infrastructure"],
+  infrastructure: ["cctv", "alarm-systems", "access-control"],
   "construction-guidance": ["infrastructure", "cctv", "access-control"],
-  cctv: ["alarm-systems", "infrastructure", "construction-guidance"],
-  "alarm-systems": ["cctv", "access-control", "construction-guidance"],
-  intercom: ["access-control", "infrastructure", "cctv"],
-  "access-control": ["intercom", "alarm-systems", "construction-guidance"],
-  infrastructure: ["construction-guidance", "cctv", "intercom"],
 };
 ```
 
-Every slug then appears in exactly three lists — flat distribution, and the pairings are real
-(intercom↔access-control share the building-entrance job; infrastructure↔construction-guidance share
-the pre-concrete planning job).
+`getRelatedServices(slug)` returns the curated list first, then **appends every service the list
+leaves out**, so each service page and `/construction/` shows all five siblings, the closest first.
+The pairings are real (intercom↔access-control share the building-entrance job;
+infrastructure↔construction-guidance share the pre-concrete planning job). A new service joins every
+block automatically, at the end; give it a place in the lists where it is genuinely relevant.
 
-While you're in that block: `app/services/[slug]/page.tsx:148` uses a raw `<a href={...}>`, not
-`next/link`. It emits `/services/cctv` with **no trailing slash**, so with `trailingSlash: true`
-(`next.config.mjs:10`) every click costs a redirect hop and a full document load. Switch it to `<Link>`.
+The chips are `next/link` (`RelatedServices`), so every href carries the trailing slash. The raw
+``<a href={`/services/${slug}`}>`` that once cost a redirect hop per click was replaced on 2026-08-17.
 
-## 3. Service ↔ city cross-links
+## 3. Service ↔ city cross-links — ✅ 2026-08-17, every sibling city since 2026-11-14
 
-The largest missing edge class, and the one that makes the city pages worth having.
+- Every **service** page (and `/construction/`, since 2026-11-14) links all ten cities through
+  `ServiceCities`, after the coverage line.
+- Every **city** page links its 2–4 true neighbours first — `nearby` in `data/cities.ts`, chosen
+  geographically (רמת גן↔גבעתיים, רעננה↔כפר סבא, הרצליה↔רעננה, חולון↔ראשון לציון), never by array
+  index — then every other city via `getOtherCities()`, so each city links all nine siblings and
+  `/service-areas/netanya/` is reached from all nine.
+- The six services render on every city page through `ServicesGrid`.
 
-- On each **service** page, add 4–6 city links with anchors like `התקנת מצלמות אבטחה בהרצליה` →
-  `/service-areas/herzliya/`.
-- On each **city** page, the six global service cards already render via `ServicesGrid`
-  (`app/service-areas/[city]/page.tsx:74`). Add 2–3 **nearby cities** driven by a new
-  `nearby?: readonly CitySlug[]` field on `data/cities.ts`, chosen geographically — רמת גן↔גבעתיים,
-  רעננה↔כפר סבא, הרצליה↔רעננה, חולון↔ראשון לציון. Not by array index.
+## 4. Contextual in-copy links — ✅ in the guides since 2026-11-13
 
-## 4. Contextual in-copy links
+Guide paragraphs, intros and bullets carry `[visible words](/internal/path/)` markup, rendered by
+`renderInlineLinks()` in `lib/inline-links.tsx` (58 links in `data/guides.ts` today). Only a
+root-relative path with a trailing slash becomes a link; any other link markup fails the build, so a
+stray bracket can never ship or become an outbound link. Service pages link `/pricing/` from inside
+their cost sentence.
 
-Zero exist. The clearest opening is already written: `app/service-areas/[city]/page.tsx:63-65` names
-all four service categories in prose —
-
-> "…מתקינה מערכות מצלמות אבטחה, אזעקה ומיגון, אינטרקום ובקרת כניסה לבתים, לעסקים ולפרויקטי בנייה באזור."
-
-— and links none of them. Wrap each phrase in a `<Link>` to its service route. Same for
-`FlagshipSpotlight.tsx:26-30` and the `/construction` body copy.
+Still open: city, solution and flagship prose carries no in-sentence link — `city.intro`,
+`buildingStock` and the solution copy render as plain text, and `FlagshipSpotlight` links
+`/construction/` only from its button. Those pages rely on their link blocks.
 
 Anchor rules:
 
@@ -123,44 +152,41 @@ Anchor rules:
 - ✅ `<Link href="/service-areas/petah-tikva/">מצלמות אבטחה בפתח תקווה</Link>`
 - ❌ "לחצו כאן", "למידע נוסף", "לפרטים נוספים" as the _only_ anchor text, a bare URL.
 
-`ServiceCard.tsx:31` shows "לפרטים נוספים", but the whole card is the `<Link>` and the `<h3>` service
+`ServiceCard.tsx` shows "לפרטים נוספים", but the whole card is the `<Link>` and the `<h3>` service
 title sits inside it — the accessible name and the crawlable anchor text both include the title. That
 one is fine; don't "fix" it.
 
-## 5. The flagship's two URLs
+## 5. The flagship's two URLs — ✅ resolved
 
-`app/construction/page.tsx:47` calls `getServiceBySlug("construction-guidance")`, so `/construction/`
-and `/services/construction-guidance/` describe the same service from the same data. Both are in the
-sitemap (`app/sitemap.ts:19`, and the generated `serviceRoutes`). Both are indexable. They compete for
-the same query set and split the inbound equity.
+`app/construction/page.tsx` calls `getServiceBySlug("construction-guidance")`, so `/construction/` and
+`/services/construction-guidance/` describe the same service from the same data. Since 2026-08-17
+the twin canonicalises to `/construction/` (`buildMetadata` `path` in `app/services/[slug]/page.tsx`)
+and `app/sitemap.ts` leaves it out; it emits no `Service` or `FAQPage` node, only its breadcrumbs.
+Since 2026-11-14 **nothing links it**: every service link goes through `serviceHref()`, and the gate
+fails any link to a page whose canonical is elsewhere.
 
-Pick one deliberately and act on it:
-
-- **Keep both** — then `/services/construction-guidance/` must link up to `/construction/` as the
-  canonical deep-dive, and `/construction/` must link down to the service page's FAQ block. Set
-  `alternates.canonical` on the thinner of the two via `buildMetadata` in `lib/seo.ts`.
-- **Collapse** — drop `/construction/` from `staticPaths`, keep the route as a redirect… except
-  static export forbids `redirects()`. On Cloudflare Pages that means a `public/_redirects` entry, not
-  Next config. Verify it ships in `./out` before assuming it works.
-
-Do not leave it as-is. Two indexable URLs for the flagship service is the most expensive linking
-defect on the site after the orphaned cluster.
+The twin is still emitted. It is therefore an **expected orphan** in any manual orphan list, next to
+`/404/` and `/contact/thank-you/`; the gate does not flag it, because a non-canonical page is not
+indexable. Collapsing it into a 301 would need a `public/_redirects` entry (static export forbids
+`redirects()`) — an option, not done. Never point a new link at the twin.
 
 ## 6. Breadcrumbs — already correct, keep it that way
 
-`components/sections/Breadcrumbs.tsx:11-12` renders `<nav aria-label="פירורי לחם">` with an `<ol>`,
-and every page feeds the **same array** to both `PageHeader` and `breadcrumbJsonLd`
-(`lib/structured-data.ts:38`) — see `app/services/[slug]/page.tsx:46-50` + `:169` and
-`app/service-areas/[city]/page.tsx:41-45` + `:80`. Markup and graph cannot drift. Preserve that pattern
-in any new route.
+`components/sections/Breadcrumbs.tsx` renders `<nav aria-label="פירורי לחם">` with an `<ol>`, and
+every page builds **one** `breadcrumbs` array and feeds it to both `PageHeader` and `breadcrumbJsonLd`
+(`lib/structured-data.ts`, which adds the trailing slash to every item URL) — see
+`app/services/[slug]/page.tsx` and `app/service-areas/[city]/page.tsx`. Markup and graph cannot drift.
+Preserve that pattern in any new route.
 
-One exception to tidy: `app/services/page.tsx` writes the crumbs literal twice — once at `:22-25` for
-`PageHeader` and again at `:33-36` for the JSON-LD. Hoist it to a `const` like every other page does.
+Four exceptions to tidy: `app/services/page.tsx` and the three `app/legal/*/page.tsx` pages write the
+crumbs literal twice — once for `PageHeader` and again for the JSON-LD. Hoist each to a `const` like
+every other page does.
 
-## Zero-orphan check
+## Zero-orphan check by hand
 
-`trailingSlash: true` means every route is a directory with an `index.html`, so the check is a set
-difference over the built output. Build first — `./out` is gitignored and may not exist.
+The gate is the check of record. This set difference is the quick cross-check, and the one that also
+lists noindex and non-canonical pages. `trailingSlash: true` means every route is a directory with an
+`index.html`. Build first — `./out` is gitignored and may not exist.
 
 ```bash
 npm run build
@@ -177,33 +203,37 @@ find out -name index.html -print0 \
 comm -23 /tmp/routes.txt /tmp/linked.txt
 ```
 
-Anything printed has no inbound internal link. Run it **today** and it prints `/service-areas/` and all
-ten city paths. Target: empty (`/404/` aside).
+Today it prints exactly three paths, all expected: `/404/`, `/contact/thank-you/` (noindex) and
+`/services/construction-guidance/` (the flagship twin). Anything else has no inbound internal link.
 
 ## Checklist
 
-- [ ] `/service-areas/` appears in the footer **and** the navbar; the ten cities are ≤ 2 hops from `/`.
-- [ ] `SITE.coverageLine` in the footer is a link, not a label.
-- [ ] Related services come from an adjacency map — every slug appears in exactly three lists.
-- [ ] `app/services/[slug]/page.tsx` uses `<Link>`, not `<a>`, for the sibling chips.
-- [ ] Every service page links 4+ cities; every city page links 2+ nearby cities.
-- [ ] `/construction/` and `/services/construction-guidance/` have a declared relationship (cross-link + canonical, or one is gone).
+- [ ] `npm run links:check` passes (it also runs in `postbuild` and CI).
+- [ ] `/service-areas/` stays in the footer **and** the navbar; the ten cities stay one hop from `/`.
+- [ ] `SITE.coverageLine` in the footer is a link, not a label — optional since the quick links carry the hub.
+- [ ] Every service link uses `serviceHref()`; nothing links `/services/construction-guidance/`.
+- [ ] Related services follow `RELATED_SERVICES`, and every service page and `/construction/` lists all five siblings (`getRelatedServices`).
+- [ ] Sibling chips use `<Link>`, never a raw `<a>`.
+- [ ] Every service page links all ten cities; every city page links its 2–4 neighbours first, then every other city; every solution page links the five others.
+- [ ] The twin keeps canonicalising to `/construction/` and stays out of the sitemap.
 - [ ] At least two contextual in-copy links per content page, with descriptive Hebrew anchors.
 - [ ] New routes were added to `app/sitemap.ts` `staticPaths` in the same commit.
-- [ ] The orphan check returns nothing.
+- [ ] The manual orphan check prints only `/404/`, `/contact/thank-you/` and `/services/construction-guidance/`.
 - [ ] `npm run preflight` passes — the RTL guard bans `left-`/`right-`, which a hand-rolled dropdown or "nearby" panel will trip.
 
 ## Gotchas
 
 - **All internal hrefs need the trailing slash.** `next/link` adds it under `trailingSlash: true`; a
-  raw `<a href="/services/cctv">` does not, and eats a redirect.
-- **`app/sitemap.ts:18` `staticPaths` is hand-maintained.** Services and cities are generated from
-  `data/*`, but a new static route builds, renders, and is silently absent from the sitemap. Adding a
-  link is not the same as adding the route to the sitemap; do both.
-- **Static export forbids `redirects()` and `rewrites()`** (`next.config.mjs:9`). Anything that looks
-  like a redirect has to be a `public/_redirects` file served by the Cloudflare Pages edge.
-- **Adding links to a thin page does not fix the thin page.** The city pages are two paragraphs of
-  templated copy (`app/service-areas/[city]/page.tsx:62-70`) with the city name interpolated. Depth
-  first (`/new-city`), then the mesh — otherwise you are just routing crawl budget into duplicates.
-- The navbar's `isActive` check (`Navbar.tsx:29-30`) uses `pathname.startsWith(href)`, so a new
-  top-level route that shares a prefix with an existing one will light up two nav items at once.
+  raw `<a href="/services/cctv">` does not, and eats a redirect. The gate fails a slashless href.
+- **`staticPaths` in `app/sitemap.ts` is hand-maintained.** Services, cities, solutions and guides are
+  generated from `data/*`, but a new static route builds, renders, and is absent from the sitemap until
+  CI's sitemap-parity step catches it. Adding a link is not the same as adding the route to the sitemap;
+  do both.
+- **Static export forbids `redirects()` and `rewrites()`** (`output: "export"` in `next.config.mjs`).
+  Anything that looks like a redirect has to be a `public/_redirects` entry served by the Cloudflare
+  Pages edge — and the gate fails a link to a redirect source.
+- **Adding links to a thin page does not fix the thin page.** A new city must pass the doorway test
+  first (`/new-city`, `node scripts/doorway-check.mjs`) — otherwise you are just routing crawl budget
+  into duplicates.
+- The navbar's `isActive` check (`Navbar.tsx`) uses `pathname.startsWith(href)`, so a new top-level
+  route that shares a prefix with an existing one will light up two nav items at once.

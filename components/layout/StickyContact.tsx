@@ -53,7 +53,7 @@ export function StickyContact() {
         data-cta="desktop-whatsapp"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed end-6 bottom-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-accent text-primary shadow-lg ring-1 ring-primary/10 transition hover:brightness-95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none lg:flex"
+        className="fixed end-6 bottom-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-accent text-primary shadow-lg ring-1 ring-primary/10 transition hover:brightness-95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-hidden lg:flex"
         aria-label="שלחו לנו הודעה בוואטסאפ"
       >
         <MessageCircle className="h-7 w-7" aria-hidden="true" />

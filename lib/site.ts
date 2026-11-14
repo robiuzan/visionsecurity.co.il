@@ -9,6 +9,19 @@ import { whatsappHref as kitWhatsappHref, type SiteManifest } from "@ishub/site-
 /** Normalized per-site manifest (single source of truth for NAP/identity/schema). */
 export const manifest = siteManifest as unknown as SiteManifest;
 
+/**
+ * The three regions served directly (docs/business-facts.md §F); coreAreas, serviceAreas,
+ * coverageLine, CORE_AREAS_LINE and areaServed are built from it; IN_AREA / IN_CORE_AREAS are its
+ * typed ב-forms.
+ */
+const CORE_AREAS = ["מרכז הארץ", "גוש דן", "השרון"] as const;
+
+/**
+ * Service beyond the core areas — by arrangement (owner in chat, 2026-11-13, business-facts §K).
+ * A way of working, not a place: never put a ב in front of it, and never model it as an area.
+ */
+export const NATIONWIDE_LINE = "שירות ארצי בתיאום";
+
 export const SITE = {
   name: manifest.brandName ?? "",
   nameEn: manifest.brandNameEn ?? "",
@@ -28,9 +41,12 @@ export const SITE = {
   /** Web3Forms PUBLIC access key (per-site UUID). Delivery inbox = email. null until provisioned. */
   formAccessKey: (manifest.contact as { formAccessKey?: string | null }).formAccessKey ?? null,
 
-  // Coverage (BUILD prompt Part 2.1)
-  serviceAreas: ["מרכז הארץ", "גוש דן", "השרון", "שירות ארצי בתיאום"],
-  coverageLine: "מרכז הארץ, גוש דן, השרון ושירות ארצי בתיאום",
+  // Coverage (business-facts §F, §K). `coreAreas` are places; `serviceAreas` is the coverage as
+  // entries (the new-city checklist reads it; no component renders it); `coverageLine` is that list
+  // as one phrase.
+  coreAreas: CORE_AREAS,
+  serviceAreas: [...CORE_AREAS, NATIONWIDE_LINE],
+  coverageLine: `${CORE_AREAS.join(", ")} ו${NATIONWIDE_LINE}`,
 
   // Hours (BUILD prompt Part 2.1)
   hours: {
@@ -57,7 +73,7 @@ export function whatsappUrl(text: string = WHATSAPP_DEFAULT_TEXT): string {
 
 export const TEL_HREF = `tel:${SITE.phoneDigits}`;
 
-/** 24/7 emergency service — confirmed by the owner in chat, 2026-11-13 (business-facts §A, §E1). */
+/** 24/7 emergency service — confirmed by the owner in chat, 2026-11-13 (business-facts §E1, §K). */
 export const EMERGENCY_LINE = "שירות חירום 24/7";
 
 /**
@@ -86,11 +102,35 @@ export const TRUST_FACTS = [
 
 export type TrustFactKey = (typeof TRUST_FACTS)[number]["key"];
 
+/** The text of one confirmed trust fact, for a sentence that states it — never retype the fact. */
+export function trustFactText(key: TrustFactKey): string {
+  return TRUST_FACTS.find((fact) => fact.key === key)?.text ?? "";
+}
+
 /**
- * The core areas, for copy that names where we work. Service beyond them is by arrangement
- * («שירות ארצי בתיאום», confirmed 2026-11-13, §F) — the full line is `SITE.coverageLine`.
+ * The core areas as one phrase, for copy that names where we work. Service beyond them is by
+ * arrangement (NATIONWIDE_LINE, confirmed 2026-11-13, §K) — the full line is `SITE.coverageLine`.
+ * A bare list: never put ב in front of it (that prefixes the first area only) — use IN_CORE_AREAS.
  */
-export const CORE_AREAS_LINE = "מרכז הארץ, גוש דן והשרון";
+export const CORE_AREAS_LINE = `${CORE_AREAS[0]}, ${CORE_AREAS[1]} ו${CORE_AREAS[2]}`;
+
+/**
+ * Each core area in its ב-form, for copy that says where a service is given. Typed per region on
+ * purpose: ב + השרון drops the article («בשרון»), and a rule that strips a leading ה would break a
+ * name whose ה is a root letter («בהוד השרון», never «בוד השרון»). The Record type keeps it total:
+ * a new core area does not compile until its ב-form is written here.
+ */
+export const IN_AREA: Record<(typeof CORE_AREAS)[number], string> = {
+  "מרכז הארץ": "במרכז הארץ",
+  "גוש דן": "בגוש דן",
+  השרון: "בשרון",
+};
+
+/**
+ * The core areas as one ב-phrase («במרכז הארץ, בגוש דן ובשרון»), for answer copy that says where
+ * a service is given. Built from IN_AREA, so it follows CORE_AREAS — never type the phrase.
+ */
+export const IN_CORE_AREAS = `${IN_AREA[CORE_AREAS[0]]}, ${IN_AREA[CORE_AREAS[1]]} ו${IN_AREA[CORE_AREAS[2]]}`;
 
 /** Equipment brands we install — never implies authorization or dealership (business-facts §D). */
 export const BRANDS = ["Hikvision", "Dahua", "Provision-ISR", "Risco", "Ajax", "Pima", "Commax"];
@@ -107,7 +147,7 @@ export const NAV_LINKS = [
   { href: "/contact", label: "צור קשר" },
 ] as const;
 
-/** Design tokens (Brief Part F2). Keep in sync with tailwind.config.ts. */
+/** Design tokens (Brief Part F2). Keep in sync with the @theme tokens in app/globals.css. */
 export const BRAND = {
   colors: {
     primary: "#0A2540",

@@ -21,6 +21,27 @@
 /images/*
   Cache-Control: public, max-age=2592000
 
+# The production pages.dev alias serves this same build: a second public, indexable copy of the
+# whole site (measured 2026-11-14: 200, byte-identical pages, no X-Robots-Tag). Every wrangler
+# upload (CLAUDE.md §10) also gets its own host, <hash>.visionsecurity.pages.dev, which serves
+# that build too. Every page's canonical points at the apex, but a canonical is a hint, not a
+# directive. These are the two rules the Cloudflare Pages headers docs give for exactly this
+# case, one for *.pages.dev and one for *.*.pages.dev. Both match on the HOSTNAME, and a host
+# placeholder never spans a dot, so :version matches one label in front of
+# visionsecurity.pages.dev and nothing else: the apex and www never receive either rule.
+# Cloudflare sends noindex on preview deployments by default; whether it does on a production
+# deployment's own host is not measured, so the second rule does not rely on it. Verify on the
+# wire after the next deploy (wrangler prints the deployment's <hash> URL at the end):
+#   curl -sSI https://visionsecurity.pages.dev/        | grep -i x-robots-tag    -> noindex
+#   curl -sSI https://<hash>.visionsecurity.pages.dev/ | grep -i x-robots-tag    -> noindex
+#   curl -sSI https://visionsecurity.co.il/            | grep -i x-robots-tag    -> (nothing)
+# If the apex ever shows it, roll back from out.prev/ at once.
+https://visionsecurity.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.visionsecurity.pages.dev/*
+  X-Robots-Tag: noindex
+
 # ─────────────────────────────────────────────────────────────────────────────
 # CSP notes — read before changing the policy above.
 #
@@ -41,17 +62,19 @@
 #
 #      node -e "const fs=require('fs'),c=require('crypto');const m=fs.readFileSync('out/index.html','utf8').match(/<script id=\"gtm-init\"[^>]*>([\s\S]*?)<\/script>/);console.log('sha256-'+c.createHash('sha256').update(m[1],'utf8').digest('base64'))"
 #
-#    Confirmed 2026-08-30: one identical hash across all 43 pages.
+#    Confirmed 2026-08-30: one identical hash across all 43 pages (re-checked 2026-11-14:
+#    all 49).
 #
 # 2. script-src CANNOT be tightened further while GTM can inject arbitrary tags.
 #    A Custom HTML tag added in the container will violate any stricter policy. That is a
 #    real cost of using GTM and it is the owner's trade-off, not a bug to fix here.
 #
 # 3. style-src 'unsafe-inline' IS REQUIRED, and framer-motion was never the reason.
-#    The export carries ~362 elements with a style attribute from four independent
-#    sources: EmailOff (display:contents, 170x), Reveal (transition-delay), the GTM
-#    <noscript> iframe and the inline styles of the page images. Removing any one does not free it. See
-#    docs/ux-cro-security.md §9.
+#    The export carries 501 elements with a style attribute (49 pages, 2026-11-14; ~362 on
+#    2026-08-30) from four independent sources: EmailOff (display:contents, 196x), the
+#    live-kit wrappers in components/live/Live.tsx (display:contents, 99x), Reveal
+#    (transition-delay, 157x) and the GTM <noscript> iframe (49x). The page images carry
+#    none. Removing any one does not free it. See docs/ux-cro-security.md §9.
 #
 # 4. NO upgrade-insecure-requests. Every asset is same-origin over HTTPS already, and the
 #    zone sets HSTS. It would add nothing here.

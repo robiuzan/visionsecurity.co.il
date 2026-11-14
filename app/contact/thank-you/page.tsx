@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, MessageCircle, Phone } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
-import { SITE, TEL_HREF, whatsappUrl } from "@/lib/site";
+import { EMERGENCY_LINE, SITE, TEL_HREF, whatsappUrl } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 
 /**
@@ -28,8 +28,16 @@ export default function ThankYouPage() {
             קיבלנו את הפרטים ונחזור אליכם בהקדם בשעות הפעילות ({SITE.hours.weekdays} ·{" "}
             {SITE.hours.friday}).
           </p>
+          {/* «ישירות» only within the hours named above; after them, the 24/7 emergency line
+              (business-facts §K) at the number shown, the same as the call button below — with no
+              response time. */}
           <p className="text-sm text-slate-500">
-            ממהרים? אפשר לדבר איתנו כבר עכשיו — בטלפון או בוואטסאפ:
+            ממהרים? בשעות האלה אפשר לדבר איתנו ישירות — בטלפון או בוואטסאפ. מחוץ להן:{" "}
+            {EMERGENCY_LINE} במספר{" "}
+            <span dir="ltr" className="whitespace-nowrap">
+              {SITE.phone}
+            </span>
+            .
           </p>
           <div className="mt-1 flex flex-col gap-3 sm:flex-row">
             <a
@@ -51,7 +59,10 @@ export default function ThankYouPage() {
               המשך בוואטסאפ
             </a>
           </div>
-          <Link href="/" className="mt-3 text-sm font-semibold text-secondary hover:underline">
+          <Link
+            href="/"
+            className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-secondary hover:underline"
+          >
             חזרה לדף הבית
           </Link>
         </div>

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, MapPin, Phone, Users } from "lucide-react";
+import { CheckCircle2, Phone, Users } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
-import { getRelatedServices, getServiceBySlug, services } from "@/data/services";
-import { cities } from "@/data/cities";
+import { getServiceBySlug, services } from "@/data/services";
 import { SITE, TEL_HREF } from "@/lib/site";
 import { breadcrumbJsonLd, faqPageJsonLd, serviceJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/ui/Container";
@@ -17,6 +15,8 @@ import {
   AtAGlance,
   CostAndChecklist,
   RelatedReading,
+  RelatedServices,
+  ServiceCities,
 } from "@/components/sections/ServiceBuyerBlocks";
 import { Figure } from "@/components/images/Figure";
 import { imageFor, leadSlotOf } from "@/lib/images";
@@ -59,8 +59,6 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
     { name: "שירותים", path: "/services" },
     { name: service.title, path: `/services/${service.slug}` },
   ];
-
-  const otherServices = getRelatedServices(service.slug);
 
   // Page images (CLAUDE.md §15). Intercom and infrastructure show detail + work as one pair.
   const route = `/services/${service.slug}/`;
@@ -107,8 +105,9 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-slate-700">{service.answer}</p>
 
-              {/* «בקצרה» — scope, price basis, warranty, area — beside the answer block rather
-                  than inside it, so the block keeps its 40–60 words (content-standards.md §5) */}
+              {/* «בקצרה» — scope, price basis, duration where confirmed, warranty, area — beside
+                  the answer block rather than inside it, so the block keeps its 40–60 words
+                  (content-standards.md §5) */}
               <AtAGlance service={service} className="mt-6" />
 
               <span className="mt-10 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-accent">
@@ -225,47 +224,14 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
             </aside>
           </div>
 
-          {/* Other services — relevance-curated, see RELATED_SERVICES in data/services.ts */}
-          <div className="mt-16 border-t border-slate-200 pt-8">
-            <h2 className="font-heading text-xl font-bold text-primary">שירותים נוספים</h2>
-            <ul className="mt-4 flex flex-wrap gap-3">
-              {otherServices.map((item) => (
-                <li key={item.slug}>
-                  <Link
-                    href={`/services/${item.slug}/`}
-                    className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:ring-secondary"
-                  >
-                    {item.title}
-                    <ArrowLeft className="h-4 w-4 text-secondary" aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Every sibling, relevance first (RELATED_SERVICES in data/services.ts), and the hub */}
+          <RelatedServices service={service} className="mt-16 border-t border-slate-200 pt-8" />
 
           {/* Topical bridge back up-funnel: the guides and property types this service serves */}
           <RelatedReading service={service} className="mt-10 border-t border-slate-200 pt-8" />
 
-          {/* Cities we serve — chrome edge into the service-area cluster */}
-          <div className="mt-10 border-t border-slate-200 pt-8">
-            <h2 className="font-heading text-xl font-bold text-primary">איפה אנחנו מתקינים</h2>
-            <p className="mt-2 text-sm text-slate-600">
-              {SITE.coverageLine} — ובין השאר בערים הבאות:
-            </p>
-            <ul className="mt-4 flex flex-wrap gap-3">
-              {cities.map((city) => (
-                <li key={city.slug}>
-                  <Link
-                    href={`/service-areas/${city.slug}/`}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:ring-secondary"
-                  >
-                    <MapPin className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
-                    {city.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Cities we serve — the edge into the service-area cluster */}
+          <ServiceCities className="mt-10 border-t border-slate-200 pt-8" />
         </Container>
       </section>
 

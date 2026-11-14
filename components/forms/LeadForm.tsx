@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, Loader2, MessageCircle, Phone, Send } from "lucide-react";
 import { services } from "@/data/services";
@@ -110,8 +111,16 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
     }
   }
 
+  // Placeholder slate-500 on white is 4.77:1 (slate-400 was 2.63:1, under WCAG 1.4.3's 4.5:1).
+  // The border is the only thing that shows where a white field sits on the white card, so it is
+  // held to WCAG 1.4.11 (3:1): slate-500 gives 4.77:1 (slate-300 was 1.48:1, slate-400 2.63:1).
+  // Focus has to differ from that border by more than its hue: the secondary border plus a SOLID
+  // 2px secondary ring (4.85:1 on white) is a 3px blue edge. A 30% ring was 1.52:1 and read as no
+  // change. An invalid field (`inputError`) is red-600, the error text's colour (4.77:1), and 2px
+  // thick (border + ring-1). While it is focused, the focus border and ring take over.
   const inputBase =
-    "w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-start text-sm text-primary placeholder:text-slate-400 focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/30";
+    "w-full rounded-lg border border-slate-500 bg-white px-4 py-3 text-start text-sm text-primary placeholder:text-slate-500 focus:border-secondary focus:outline-hidden focus:ring-2 focus:ring-secondary";
+  const inputError = "border-red-600 ring-1 ring-red-600";
 
   return (
     <form
@@ -141,7 +150,7 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
           required
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? "lead-name-error" : undefined}
-          className={cn(inputBase, errors.name && "border-red-400 focus:ring-red-300")}
+          className={cn(inputBase, errors.name && inputError)}
           placeholder="ישראל ישראלי"
         />
         {errors.name && (
@@ -165,7 +174,7 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
           required
           aria-invalid={Boolean(errors.phone)}
           aria-describedby={errors.phone ? "lead-phone-error" : undefined}
-          className={cn(inputBase, errors.phone && "border-red-400 focus:ring-red-300")}
+          className={cn(inputBase, errors.phone && inputError)}
           placeholder="050-1234567"
         />
         {errors.phone && (
@@ -225,7 +234,7 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
             <a
               href={TEL_HREF}
               data-cta="form-error-call"
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               חייגו <span dir="ltr">{SITE.phone}</span>
@@ -235,7 +244,7 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
               data-cta="form-error-whatsapp"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-bold text-primary"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-bold text-primary"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               וואטסאפ מהיר
@@ -247,7 +256,7 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-base font-bold text-primary transition hover:brightness-95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-70"
+        className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-base font-bold text-primary transition hover:brightness-95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:opacity-70"
       >
         {status === "submitting" ? (
           <>
@@ -262,8 +271,22 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
         )}
       </button>
 
-      <p className="text-center text-xs text-slate-500">
-        הפרטים שלכם נשמרים אצלנו בלבד ומשמשים ליצירת קשר בנוגע לפנייה.
+      {/* No «רק» and no «stays with us»: the lead goes through Web3Forms to the business inbox, and
+          the site's GA4 setting may pick up the phone, hashed, for measurement (both on the privacy
+          page). The line restates that page's «מטרת השימוש». Its link opens a new tab, because a
+          same-tab visit remounts this form empty. min-h-11 is the site's 44px tap-target floor; the
+          column gives the link its own centred row, so the sentence keeps its line spacing. */}
+      <p className="flex flex-col items-center text-center text-xs text-slate-500">
+        נשתמש בפרטים כדי לטפל בפנייה שלכם, ולא נעביר אותם לצורכי שיווק.{" "}
+        <Link
+          href="/legal/privacy/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-secondary"
+        >
+          מדיניות הפרטיות
+          <span className="sr-only"> (נפתח בלשונית חדשה)</span>
+        </Link>
       </p>
     </form>
   );

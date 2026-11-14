@@ -42,8 +42,9 @@ export interface Service {
    */
   metaDescription: string;
   /**
-   * The «בקצרה» box under the answer block: scope and price basis in one line each. Warranty and
-   * area come from lib/site.ts (TRUST_FACTS, CORE_AREAS_LINE), never typed per service.
+   * The «בקצרה» box under the answer block: scope and price basis in one line each, and the
+   * duration where the owner confirmed one. Warranty and area come from lib/site.ts (TRUST_FACTS,
+   * SITE.coverageLine), never typed per service.
    */
   atAGlance: {
     /** What the job includes, one line. */
@@ -57,7 +58,8 @@ export interface Service {
   costDrivers: string[];
   /**
    * «מה לבדוק לפני שבוחרים מתקין» — honest buyer advice, each point one the business meets.
-   * Never a licence, insurance or standard point (none is confirmed, business-facts §D).
+   * Never a licence, insurance or standard point (content-standards §3, service page item 8): no
+   * licence or standard can be named, and «מבוטחים» names no carrier (business-facts §D, §K).
    */
   buyerChecklist: string[];
   /** Guide slugs to link from this service page, relevance order (2–3). */
@@ -69,7 +71,10 @@ export interface Service {
 export interface City {
   slug: string;
   name: string;
-  /** Coverage region the city belongs to — must match a SITE.serviceAreas entry. */
+  /**
+   * Coverage region the city belongs to — one of SITE.coreAreas; its ב-form is IN_AREA
+   * (lib/site.ts).
+   */
   region: "גוש דן" | "השרון" | "מרכז הארץ";
   /**
    * The answer block (content-standards.md §5): 40–60 words directly answering

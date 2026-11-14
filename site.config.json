@@ -1,5 +1,5 @@
 {
-  "_comment": "Normalized per-site manifest. SYNCED FROM THE HUB: 'Israeli services sites'/roster/sites/visionsecurity.json. Edit there (the canonical roster) and sync here. Conforms to @ishub/site-kit SiteManifest.",
+  "_comment": "Normalized per-site manifest. SYNCED FROM THE HUB: 'Israeli services sites'/roster/sites/<domain>.json. Edit there (the canonical roster) and run ops/sync-manifest.ps1. Never edit this file directly. Conforms to @ishub/site-kit SiteManifest.",
   "domain": "visionsecurity.co.il",
   "url": "https://visionsecurity.co.il",
   "brandName": "וויז'ן סקיוריטי",
@@ -27,7 +27,7 @@
     "fontBody": "Heebo"
   },
   "schema": {
-    "type": "SecuritySystemInstaller",
+    "type": "HomeAndConstructionBusiness",
     "priceRange": "₪₪",
     "areaServed": "מרכז הארץ, גוש דן, השרון ושירות ארצי בתיאום",
     "openingHours": [
@@ -46,6 +46,7 @@
   },
   "analytics": {
     "gtmId": "GTM-KWGGH438",
+    "ga4MeasurementId": null,
     "googleSiteVerification": "PMpmAyHLAucuVxiQj1ozmTA8DJZLM7gWhUr3ShQyjqI"
   },
   "images": {

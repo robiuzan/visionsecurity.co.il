@@ -45,12 +45,12 @@ The entire strategic objective is to move claims up the ladder.
 
 ## 3. Current inventory — the honest read
 
-| Dimension             | Where it stands                                                                                                                                                                                                                     |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Experience**        | Founded 2014 is real and verified. Beyond that: no case studies, no dated project photos, no named jobs. The claim "since 2014" is doing all the work alone.                                                                        |
-| **Expertise**         | Four Hebrew guides, genuinely substantive, authored by the organisation. No named human anywhere on the site. No stated qualifications.                                                                                             |
-| **Authoritativeness** | `schema.sameAs` is `[]`. No street address. No directory citations. No inbound links from anything Israeli and relevant.                                                                                                            |
-| **Trustworthiness**   | Legal pages present (privacy, terms, accessibility). Real phone, real email, real hours. **Five fabricated testimonials rendering live.** The "Google reviews" CTA points at a Google _search query_, not a profile — it dead-ends. |
+| Dimension             | Where it stands                                                                                                                                                                                                                                                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Experience**        | Founded 2014 — ✅ in business-facts §A, though the roster still lists the year for the owner's confirmation. Beyond that: no case studies, no dated project photos, no named jobs. The claim "since 2014" is doing all the work alone.                                                                                                                        |
+| **Expertise**         | Ten Hebrew guides (four since 2026-08-30, six more since 2026-11-13), genuinely substantive, authored by the organisation. No named human anywhere on the site. No stated qualifications.                                                                                                                                                                     |
+| **Authoritativeness** | `schema.sameAs` is `[]`. No street address. No directory citations. No inbound links from anything Israeli and relevant.                                                                                                                                                                                                                                      |
+| **Trustworthiness**   | Legal pages present (privacy, terms, accessibility). Real phone, real email, real hours, and the owner-confirmed 1-year warranty, «מבוטחים», 24/7 emergency line and free site survey (2026-11-02 and 2026-11-13). **Five fabricated testimonials rendering live.** The "Google reviews" CTA points at a Google _search query_, not a profile — it dead-ends. |
 
 The gap is not writing quality. **It is that almost nothing on the site can be checked.**
 
@@ -127,22 +127,26 @@ H1     — what was built, where, for whom  (no adjectives)
 - **Real photos only.** A stock photo in a case study is a fabricated business fact with a lens on it.
   An illustration (CLAUDE.md §15) is not a case study and never sits inside one.
 - **Never invent a case study**, not even as a plausible composite illustration.
-- Minimum three before a `/projects/` index earns its place as a silo rather than a page.
+- Minimum three before a `/projects/` index earns its place as a silo rather than a page (today
+  `/projects/` is a 301 to `/gallery/` — CLAUDE.md §15 D2).
 
 ---
 
 ## 6. Expertise — the named-person problem
 
-**The site has no humans on it.** For a trade where the customer is choosing who enters their home,
-that is a conversion problem before it is an SEO problem.
+**The site has no real humans on it.** The two figures in the page images are AI characters, never
+named and never presented as staff (CLAUDE.md §15). For a trade where the customer is choosing who
+enters their home, that is a conversion problem before it is an SEO problem.
 
 What a real bio unlocks (all currently blocked):
 
 - `Person` schema linked to the business node.
 - Author attribution on guides — a genuine AEO signal.
-- A photo on `/about/` — the highest-trust element on any local service site.
-- `/about/` clearing its 500-word floor. It currently sits at ~307 and is the **only** measured page
-  below its bar, blocked entirely on owner facts.
+- A real photo on `/about/` — the highest-trust element on any local service site. The two-figure
+  frame there today is an AI rendering under the site-wide note.
+- `/about/` clearing its 500-word floor. It is the **only** measured page below its bar (291/500 at
+  the 2026-08-30 count, content-standards.md §1), blocked on a named owner (business-facts §B); the
+  confirmed warranty and «מבוטחים» may be used there.
 
 ### Minimum viable bio — all rung 2 or better
 
@@ -179,8 +183,9 @@ Authority is what **other sources** say. Ranked by leverage per unit of effort:
 2. **NAP-consistent directory citations** — Israeli business directories, trade associations.
    **Byte-identical** name, phone, and coverage wording. An inconsistent citation is worse than none.
 3. **Social profiles** → the first real `sameAs` entries.
-4. **Supplier and brand pages.** `BRANDS` lists seven authorised manufacturers (Hikvision, Dahua,
-   Provision-ISR, Risco, Ajax, Pima, Commax). If any authorisation is real and documented, an
+4. **Supplier and brand pages.** `BRANDS` lists the seven manufacturers whose equipment we install
+   (Hikvision, Dahua, Provision-ISR, Risco, Ajax, Pima, Commax); no authorisation is documented
+   (business-facts §D). If any authorisation is real and documented, an
    installer-listing on the supplier's site is a genuinely authoritative link. **Verify each
    authorisation before asserting it** — an unearned "authorised dealer" claim is a rung-0 act.
 5. **Local relevance links** — ועדי בתים associations, contractor networks, municipal supplier lists.
@@ -214,22 +219,22 @@ Either point it at a real profile or remove the CTA.
 
 ### The trust surface on the page
 
-| Element                         | Status | Rung | Note                                            |
-| ------------------------------- | ------ | ---- | ----------------------------------------------- |
-| Real phone, prominent           | ✅     | 2    | strongest trust element currently shipping      |
-| WhatsApp                        | ✅     | 2    | low-commitment contact; Israeli-normal          |
-| Hours                           | ✅     | 2    | verified                                        |
-| Coverage area                   | ✅     | 2    | verified                                        |
-| Founded 2014                    | ✅     | 2    | verified                                        |
-| Brand row (`BRANDS`)            | ✅     | 1–2  | rung 2 **only if** authorisations are real      |
-| Privacy / terms / accessibility | ✅     | 2    | present; accessibility statement must stay true |
-| Street address                  | ❌     | —    | absent; blocks `PostalAddress`                  |
-| Insurance                       | ✅     | 2    | «מבוטחים» — owner, 2026-11-13; no carrier named |
-| Licence                         | ❌     | —    | none to name (owner, 2026-11-13); never a badge |
-| 24/7 emergency service          | ✅     | 2    | owner, 2026-11-13 (business-facts §K)           |
-| Warranty terms                  | ✅     | 2    | 1 year, work + equipment (owner, 2026-11-02)    |
-| Named person                    | ❌     | —    | §6                                              |
-| Real reviews                    | ❌     | —    | §8                                              |
+| Element                         | Status | Rung | Note                                                                   |
+| ------------------------------- | ------ | ---- | ---------------------------------------------------------------------- |
+| Real phone, prominent           | ✅     | 2    | strongest trust element currently shipping                             |
+| WhatsApp                        | ✅     | 2    | low-commitment contact; Israeli-normal                                 |
+| Hours                           | ✅     | 2    | verified                                                               |
+| Coverage area                   | ✅     | 2    | verified                                                               |
+| Founded 2014                    | ✅     | 2    | business-facts §A; the roster still asks the owner to confirm the year |
+| Brand row (`BRANDS`)            | ✅     | 1–2  | rung 2 **only if** authorisations are real                             |
+| Privacy / terms / accessibility | ✅     | 2    | present; accessibility statement must stay true                        |
+| Street address                  | ❌     | —    | absent; blocks `PostalAddress`                                         |
+| Insurance                       | ✅     | 2    | «מבוטחים» — owner, 2026-11-13; no carrier named                        |
+| Licence                         | ❌     | —    | none to name (owner, 2026-11-13); never a badge                        |
+| 24/7 emergency service          | ✅     | 2    | owner, 2026-11-13 (business-facts §K)                                  |
+| Warranty terms                  | ✅     | 2    | 1 year, work + equipment (owner, 2026-11-02)                           |
+| Named person                    | ❌     | —    | §6                                                                     |
+| Real reviews                    | ❌     | —    | §8                                                                     |
 
 ### Trust badges — the rule
 

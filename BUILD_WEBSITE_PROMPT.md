@@ -1,3 +1,7 @@
+> **Historical — the original 2026 build prompt.** It predates every later rule (it still asks for
+> `framer-motion`, removed 2026-08-30, and targets WCAG 2.0). Follow [CLAUDE.md](./CLAUDE.md), not this
+> file.
+
 # PHASE 3: FULL PRODUCTION BUILD & CONVERSION IMPLEMENTATION
 
 # PROJECT: VISION SECURITY (וויז'ן סקיוריטי) — visionsecurity.co.il

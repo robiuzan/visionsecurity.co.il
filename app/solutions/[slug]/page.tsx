@@ -10,10 +10,12 @@ import { getGuideBySlug } from "@/data/guides";
 import { SITE, TEL_HREF } from "@/lib/site";
 import { breadcrumbJsonLd, faqPageJsonLd, solutionJsonLd } from "@/lib/structured-data";
 import type { City, Guide, Service } from "@/lib/types";
+import { serviceHref } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
+import { TrustStrip } from "@/components/ui/TrustStrip";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Figure } from "@/components/images/Figure";
 import { imageFor, leadSlotOf } from "@/lib/images";
@@ -52,10 +54,6 @@ export default function SolutionPage({ params }: SolutionPageProps) {
     { name: solution.name, path: `/solutions/${solution.slug}` },
   ];
 
-  // The flagship service's canonical home is /construction/, not its /services/ URL.
-  const serviceHref = (service: Service) =>
-    service.flagship ? "/construction/" : `/services/${service.slug}/`;
-
   const relatedServices = solution.services
     .map((slug) => getServiceBySlug(slug))
     .filter((s): s is Service => s !== undefined);
@@ -65,6 +63,8 @@ export default function SolutionPage({ params }: SolutionPageProps) {
   const relatedCities = solution.cities
     .map((slug) => getCityBySlug(slug))
     .filter((c): c is City => c !== undefined);
+  // Every variant links all its siblings, so no solution page depends on the hub alone
+  const otherSolutions = solutions.filter((other) => other.slug !== solution.slug);
 
   // Page images (CLAUDE.md §15)
   const route = `/solutions/${solution.slug}/`;
@@ -94,6 +94,8 @@ export default function SolutionPage({ params }: SolutionPageProps) {
             לתיאום אפיון בנכס
           </ButtonLink>
         </div>
+        {/* No owner line here: /solutions/private-home/ shows a person further down (§15 D19) */}
+        <TrustStrip excludeOwner className="mt-6" />
       </PageHeader>
 
       <section className="bg-white py-16 sm:py-20">
@@ -210,17 +212,39 @@ export default function SolutionPage({ params }: SolutionPageProps) {
                   <li key={city.slug}>
                     <Link
                       href={`/service-areas/${city.slug}/`}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 px-4 py-2 text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:ring-secondary"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-slate-50 px-4 py-2 text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:ring-secondary"
                     >
                       <MapPin className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
                       מצלמות אבטחה ב{city.name}
                     </Link>
                   </li>
                 ))}
+              </ul>
+            </div>
+          )}
+
+          {otherSolutions.length > 0 && (
+            <div className="mt-10 border-t border-slate-200 pt-8">
+              <h2 className="font-heading text-xl font-bold text-primary">סוגי נכסים נוספים</h2>
+              <ul className="mt-4 flex flex-wrap gap-3">
+                {otherSolutions.map((other) => (
+                  <li key={other.slug}>
+                    <Link
+                      href={`/solutions/${other.slug}/`}
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-slate-50 px-4 py-2 text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:ring-secondary"
+                    >
+                      <ServiceIcon
+                        name={other.icon}
+                        className="h-3.5 w-3.5 shrink-0 text-secondary"
+                      />
+                      {other.title}
+                    </Link>
+                  </li>
+                ))}
                 <li>
                   <Link
                     href="/solutions/"
-                    className="inline-flex items-center rounded-full bg-slate-50 px-4 py-2 text-sm font-semibold text-secondary ring-1 ring-slate-200 transition hover:ring-secondary"
+                    className="inline-flex min-h-11 items-center rounded-full bg-slate-50 px-4 py-2 text-sm font-semibold text-secondary ring-1 ring-slate-200 transition hover:ring-secondary"
                   >
                     לכל סוגי הנכסים
                   </Link>

@@ -35,17 +35,31 @@ No language mixing mid-sentence; Latin brand names get their own clause.
 
 ## The answer block
 
-Every service and city page opens with one: under a question-form heading, **40–60 words**, complete
-answer in the first sentence, self-contained, carrying the concrete number where one exists.
+Every service, city, solution and guide page, `/construction/` and `/pricing/` open with one: under
+a question-form heading, **40–60 words**, complete answer in the first sentence, self-contained,
+carrying the concrete number where one exists. CI checks all 34 with
+`scripts/answer-block-check.mjs`.
 
 ## Claims — hard rule
 
-**Free to state:** phone, email, hours, **founded 2014**, the six services, the ten cities, the
-coverage line, equipment brands as *brands we install*.
+**Free to state:** phone, email, hours, **founded 2014** (`SITE.founded` where the site already
+states it — no new placement until the owner confirms the year, which the roster still flags,
+business-facts §A), the six services, the ten cities, the coverage line (the core areas, and the
+rest of the country by arrangement), equipment brands as
+*brands we install*, and the owner-confirmed facts in `TRUST_FACTS` (`lib/site.ts`): the 1-year
+warranty on the work and the equipment, «מבוטחים», the 24/7 emergency service, the free site survey,
+the low-voltage specialisation and the owner's personal supervision (business-facts §D, §E1, §G,
+§K). Take them from `lib/site.ts` (`trustFactText()`, `EMERGENCY_LINE`, `IN_CORE_AREAS`) instead of
+retyping them. A live line in `content/live/` is different: the stems in `live.config.mjs` block
+most of these there, and any new wording needs the owner's approval (CLAUDE.md §14).
 
 **Gated — mark `// TODO(confirm)` and add a row to `docs/business-facts.md`:** any price, warranty
-term, rating, review, customer name, licence, insurance, certification, "טכנאים מוסמכים", brand
-authorization, named person, project count, or superlative.
+exclusions or a written warranty document, rating, review, customer name, licence, an insurance
+carrier or policy, certification, brand authorization, named person (the owner too), project count,
+a response or lead time, a job duration other than a standard home install's one working day,
+payment terms, maintenance or after-sales support, or superlative. Never «מוסמכים», and no
+«לפי תקן» claim: the owner softened both on 2026-11-02 — no certification is on record and no
+standard can be named (business-facts §D).
 
 **Never permitted:** an invented customer name or quote; a rating without a public source.
 
@@ -56,6 +70,7 @@ authorization, named person, project count, or superlative.
 ## Depth
 
 Meet the floors in `docs/content-standards.md` §1 and pass the **doorway test**: swap the city or
-service name — if the page still reads correctly, it is not publishable. All ten city pages currently
-fail. If nothing true and specific can be said about a city, record that in `docs/business-facts.md`
-rather than padding.
+service name — if the page still reads correctly, it is not publishable. All ten city pages pass the
+mechanical check since 2026-08-30 (`node scripts/doorway-check.mjs` on a fresh build); the
+business-side local facts in `docs/business-facts.md` §F are still 🔶. If nothing true and specific
+can be said about a city, record that in `docs/business-facts.md` rather than padding.

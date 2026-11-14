@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { ogImageMeta } from "@ishub/site-kit";
 import { fontVariables } from "@/lib/fonts";
-import { SITE, manifest } from "@/lib/site";
+import { NATIONWIDE_LINE, SITE, manifest, trustFactText } from "@/lib/site";
 import { localBusinessJsonLd } from "@/lib/structured-data";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -18,8 +18,11 @@ export const metadata: Metadata = {
     default: `${SITE.name} | התקנת מצלמות אבטחה, אזעקה וליווי פרויקטים בבנייה`,
     template: `%s | ${SITE.name}`,
   },
-  description:
-    "וויז'ן סקיוריטי — התקנת מצלמות אבטחה, מערכות אזעקה, אינטרקום ובקרת כניסה, עם ליווי אישי מהתכנון ועד ההתקנה. מומחים במתח נמוך, מחיר הוגן ושירות ארצי. חייגו 055-6601006.",
+  // The default for any page without its own (today only the noindex 404): 147 characters, inside
+  // keyword-map.md §5's 140–160, so recheck the length if a part changes. Every fact comes from
+  // lib/site.ts: the specialisation (business-facts §A), nationwide only by arrangement (§K) and
+  // the phone.
+  description: `${SITE.name} — התקנת מצלמות אבטחה, מערכות אזעקה, אינטרקום ובקרת כניסה. ${trustFactText("low-voltage")}, מחיר הוגן ו${NATIONWIDE_LINE}. חייגו ${SITE.phone}.`,
   alternates: { canonical: "/" },
   formatDetection: { telephone: true },
   verification: {

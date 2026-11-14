@@ -10,25 +10,27 @@ close a gap** — absent always beats fabricated.
 
 Status key: ✅ confirmed · 🔶 unconfirmed, do not state · ❌ contradicted or non-compliant.
 
-Last audited: **2026-08-16**; §E1 added **2026-11-13** (the GEO framework pass).
+Last audited: **2026-11-14**, against a fresh build of the current tree (first audit 2026-08-16);
+§E1 and §K added **2026-11-13** (the GEO framework pass, and the owner's answers the same day).
 
 ---
 
 ## A. Identity & contact — solid
 
-| Fact           | Value                                                                           | Status | Source                                                                                               |
-| -------------- | ------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------- |
-| Brand (he)     | וויז'ן סקיוריטי                                                                 | ✅     | `site.config.json` `brandName`                                                                       |
-| Brand (en)     | Vision Security                                                                 | ✅     | `brandNameEn`                                                                                        |
-| Domain         | https://visionsecurity.co.il                                                    | ✅     | `url`                                                                                                |
-| Founded        | **2014**                                                                        | ✅     | `foundedYear` — free to state, and derived experience ("מאז 2014") is fine                           |
-| Phone          | 055-6601006 / +972556601006                                                     | ✅     | `contact.phoneDisplay` / `phoneE164`                                                                 |
-| WhatsApp       | same number                                                                     | ✅     | `contact.whatsappE164`                                                                               |
-| Email          | info@visionsecurity.co.il                                                       | ✅     | `contact.email`                                                                                      |
-| Hours          | א׳–ה׳ 08:00–18:00 · ו׳ 08:00–13:00                                              | ✅     | `schema.openingHours`                                                                                |
-| Business type  | SecuritySystemInstaller                                                         | ✅     | `schema.type`                                                                                        |
-| Price range    | ₪₪                                                                              | ✅     | `schema.priceRange`                                                                                  |
-| Specialisation | low-voltage systems — cameras, alarms, intercom, access control, infrastructure | ✅     | the service catalogue (`data/services.ts`, CLAUDE.md §1); «התמחות במערכות מתח נמוך» in `TRUST_FACTS` |
+| Fact              | Value                                                                           | Status | Source                                                                                                                                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Brand (he)        | וויז'ן סקיוריטי                                                                 | ✅     | `site.config.json` `brandName`                                                                                                                                                                         |
+| Brand (en)        | Vision Security                                                                 | ✅     | `brandNameEn`                                                                                                                                                                                          |
+| Domain            | https://visionsecurity.co.il                                                    | ✅     | `url`                                                                                                                                                                                                  |
+| Founded           | **2014**                                                                        | ✅     | `foundedYear` — free to state ("מאז 2014" too); the roster still lists it in `_needsConfirmation` ([manifest-assumptions.md](manifest-assumptions.md)) — owner to confirm; no new placement until then |
+| Phone             | 055-6601006 / +972556601006                                                     | ✅     | `contact.phoneDisplay` / `phoneE164`                                                                                                                                                                   |
+| WhatsApp          | same number                                                                     | ✅     | `contact.whatsappE164`                                                                                                                                                                                 |
+| Email             | info@visionsecurity.co.il                                                       | ✅     | `contact.email`                                                                                                                                                                                        |
+| Hours             | א׳–ה׳ 08:00–18:00 · ו׳ 08:00–13:00                                              | ✅     | `schema.openingHours`                                                                                                                                                                                  |
+| Emergency service | שירות חירום 24/7                                                                | ✅     | owner in chat, 2026-11-13 (§K) — `EMERGENCY_LINE` in `lib/site.ts`; no response time                                                                                                                   |
+| Business type     | HomeAndConstructionBusiness                                                     | ✅     | `schema.type` — set in the roster on 2026-11-14 (it was `SecuritySystemInstaller`, which is not a schema.org type)                                                                                     |
+| Price range       | ₪₪                                                                              | ✅     | `schema.priceRange`                                                                                                                                                                                    |
+| Specialisation    | low-voltage systems — cameras, alarms, intercom, access control, infrastructure | ✅     | the service catalogue (`data/services.ts`, CLAUDE.md §1); «התמחות במערכות מתח נמוך» in `TRUST_FACTS`                                                                                                   |
 
 ### A1. Street address — **missing entirely**
 
@@ -40,7 +42,10 @@ Last audited: **2026-08-16**; §E1 added **2026-11-13** (the GEO framework pass)
 
 **Impact.** The LocalBusiness JSON-LD carries **no `PostalAddress`**. This is the single biggest cap
 on local-SEO strength and on visitor trust — a security company that will be inside your home or on
-your building site, with no verifiable place of business.
+your building site, with no verifiable place of business. Since the node became a valid
+`LocalBusiness` subtype (`HomeAndConstructionBusiness`, 2026-11-14), Google's Rich Results Test
+reports the missing `address`. That is expected until this section is answered — never fill it in
+with a guess.
 
 A service-area business can legitimately hide its address on Google עסק שלי while defining service
 areas — but the profile must exist and match the site. Either supply an address, or make an explicit
@@ -84,7 +89,7 @@ They render as visible copy on `/` and `/reviews/`.
 
 **Two facts to keep straight:**
 
-1. They are **not** in the JSON-LD graph, and none of the four builders in `lib/structured-data.ts`
+1. They are **not** in the JSON-LD graph, and none of the seven builders in `lib/structured-data.ts`
    can emit `Review` or `AggregateRating`. Verified: `grep -rl 'aggregateRating\|"@type": *"Review"'
 out --include=index.html` returns nothing.
 2. **That is the line.** Visible invented testimonials are a trust and consumer-protection problem.
@@ -103,62 +108,74 @@ out --include=index.html` returns nothing.
 > **2026-10-12 — still live, and fenced off from the live surfaces.** The five testimonials still
 > render on `/` and `/reviews/`: the live-kit change (CLAUDE.md §14) did not touch them, and the
 > resolution above is still the owner's to choose. `live.config.mjs` `forbiddenSources` now lists
-> this file — with the section and stars that present it, `/reviews/`, `/projects/` (§G), the trust
-> bar (§D) and the about page (§B) — so no announcement-bar line or seasonal card may cite them: the
+> this file — with the section and stars that present it, `/reviews/`, `/projects/` (§G; since
+> 2026-11-02 `/gallery/` and `content/images/` in its place), the trust bar (§D) and the about
+> page (§B) — so no announcement-bar line or seasonal card may cite them: the
 > register gate fails one that does, linked or not (mutation-tested 2026-10-12). It does not read
 > an updates-strip item's source, which names a commit or a deploy — check that one by eye.
 
 ---
 
-## D. Credentials & warranty — asserted, unsourced
+## D. Credentials & warranty — warranty and insurance confirmed; licence, standard and brand authorization not
 
-| Claim                              | Where                                 | Status                                                                                                                                                       |
-| ---------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| "צוות טכנאים מוסמך למתח נמוך"      | `app/about/page.tsx` meta description | ✅ softened 2026-11-02 to «טכנאים ומתקינים למתח נמוך»; every «מוסמך» claim left the site (§J)                                                                |
-| Any licence (רישיון)               | —                                     | 🔶 none recorded                                                                                                                                             |
-| Insurance (ביטוח)                  | `TRUST_FACTS` «מבוטחים»               | ✅ insured — owner in chat, 2026-11-13 (§K). No carrier or policy type given, so none is named                                                               |
-| Warranty term / scope / exclusions | `data/faqs.ts`, `data/process.ts`     | ✅ **1 year, on the installation work and on the equipment** (owner, 2026-11-02, in chat). Exclusions not stated                                             |
-| Standards compliance (ת״י)         | —                                     | ❌ owner: no standard to name (2026-11-02). Every «לפי תקן» claim was softened                                                                               |
-| Brand authorization / dealership   | `BRANDS` in `lib/site.ts`             | 🔶 the list is Hikvision, Dahua, Provision-ISR, Risco, Ajax, Pima, Commax. Copy may say _we install these_; it may **not** imply authorization without proof |
+| Claim                              | Where                                                                                                        | Status                                                                                                                                                       |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| "צוות טכנאים מוסמך למתח נמוך"      | `app/about/page.tsx` meta description                                                                        | ✅ softened 2026-11-02 to «טכנאים ומתקינים למתח נמוך»; every «מוסמך» claim left the site (§J)                                                                |
+| Any licence (רישיון)               | —                                                                                                            | 🔶 owner: no licence to name (2026-11-13, §K) — never state or imply one                                                                                     |
+| Insurance (ביטוח)                  | `TRUST_FACTS` «מבוטחים»                                                                                      | ✅ insured — owner in chat, 2026-11-13 (§K). No carrier or policy type given, so none is named                                                               |
+| Warranty term / scope / exclusions | `TRUST_FACTS` (`trustFactText("warranty")`): `data/faqs.ts`, `data/process.ts`, «בקצרה», trust bar and strip | ✅ **1 year, on the installation work and on the equipment** (owner, 2026-11-02, in chat). Exclusions not stated                                             |
+| Standards compliance (ת״י)         | —                                                                                                            | ❌ owner: no standard to name (2026-11-02). Every «לפי תקן» claim was softened                                                                               |
+| Brand authorization / dealership   | `BRANDS` in `lib/site.ts`                                                                                    | 🔶 the list is Hikvision, Dahua, Provision-ISR, Risco, Ajax, Pima, Commax. Copy may say _we install these_; it may **not** imply authorization without proof |
 
 For a security installer, licensing and insurance are among the strongest trust signals available and
-are exactly what a cautious buyer checks. Every one is currently absent.
+are exactly what a cautious buyer checks. Insurance is now stated («מבוטחים» — owner, 2026-11-13, §K;
+no carrier or policy named), and so is the 1-year warranty on the installation and the equipment
+(2026-11-02, §J). No licence (owner, 2026-11-13) and no standard (2026-11-02) can be named, no
+certification is claimed («מוסמך» softened 2026-11-02), and no written warranty document is on
+record (§E1: not asked yet, 🔶 — never «אחריות בכתב»).
 
-**Blocks:** any "מוסמך"/"מורשה" phrasing · warranty copy · trust-bar badges.
+**Blocks:** any «מוסמך»/«מורשה»/«רישיון» phrasing · any licence, certification or standard badge ·
+«אחריות בכתב» or warranty exclusions (§E1) · a trust-bar or strip badge for anything outside
+`TRUST_FACTS`.
 
 ---
 
-## E. Commercial terms — nothing published
+## E. Commercial terms — the free survey and "no charge beyond the quote" confirmed; no price, payment terms or SLA
 
-| Fact                                   | Status                                  |
-| -------------------------------------- | --------------------------------------- |
-| Any price or price range (beyond `₪₪`) | 🔶 none                                 |
-| Free site survey?                      | ✅ yes — owner in chat, 2026-11-13 (§K) |
-| Payment terms / financing              | 🔶 unconfirmed                          |
-| Response / lead-time SLA               | 🔶 unconfirmed                          |
-| Service or maintenance contracts       | 🔶 unconfirmed                          |
+| Fact                                      | Status                                         |
+| ----------------------------------------- | ---------------------------------------------- |
+| Any price or price range (beyond `₪₪`)    | 🔶 none                                        |
+| Free site survey?                         | ✅ yes — owner in chat, 2026-11-13 (§K)        |
+| Payment terms / financing                 | 🔶 unconfirmed                                 |
+| Response / lead-time SLA                  | 🔶 unconfirmed                                 |
+| Service or maintenance contracts          | 🔶 unconfirmed                                 |
+| What support follows the 1-year warranty? | 🔶 owner — the site promises only the warranty |
 
 `/pricing/` exists and explains **cost drivers**, not prices — deliberately, and it carries a
-`TODO(confirm)` at `app/pricing/page.tsx:23`. Neither it nor `/faq/` may imply a price the business
-has not set. The moment a real range is confirmed here, that page can carry it.
+`TODO(confirm)` in its header comment (`app/pricing/page.tsx`). Neither it nor `/faq/` may imply a
+price the business has not set. The moment a real range is confirmed here, that page can carry it.
 
 ### E1. Asked for by the GEO framework pass (2026-11-13) — the owner answered the same day (§K)
 
 The framework wanted each service page's answer block to carry a price range and a job duration, and
 a top-of-page badge row with certification, a standard, a multi-year written warranty and insurance.
-None of these is confirmed, so none shipped: the service pages carry a **cost model** (what the price
-is built from) and the confirmed **1-year warranty** instead (§D). Each row below unblocks one piece.
+None was confirmed when the pass ran, so none shipped then: the service pages carry a **cost model**
+(what the price is built from) and the confirmed **1-year warranty** instead (§D). The owner answered
+that evening (§K): insurance («מבוטחים») and the home-install duration are now stated, and the badge
+row (`TrustStrip`) shows confirmed facts only. Still unconfirmed and unshipped: a price range, a
+written warranty document, a licence, a certification, a standard. Each row below unblocks one
+piece.
 
-| Fact the owner can confirm                                       | Status  | Unblocks                                                                                           |
-| ---------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------- |
-| A price range per service (e.g. a 4-camera home kit)             | 🔶      | owner 2026-11-13: no numbers yet — `/pricing/` keeps the cost drivers                              |
-| A typical job duration per service                               | ✅ home | home installs: one working day as a rule (the line below); no other service has a confirmed figure |
-| After-hours or emergency call-outs                               | ✅      | 24/7 emergency service — `EMERGENCY_LINE` in `lib/site.ts`: hero button, trust bar, footer         |
-| A written warranty document (scope, exclusions)                  | 🔶      | not asked yet — say «שנת אחריות», never «אחריות בכתב»                                              |
-| Licence / insurance / installer training                         | ✅ / 🔶 | insured ✅ («מבוטחים»); no licence to name (owner chose «insured only»); training 🔶               |
-| Free site survey                                                 | ✅      | «סיור ואפיון בנכס ללא עלות» — `TRUST_FACTS`, the service pages' quote line                         |
-| «התקנה ביתית סטנדרטית מסתיימת לרוב ביום עבודה אחד»               | ✅      | `data/faqs.ts` (on `/` and `/faq/`) and the «בקצרה» box of cctv, alarm-systems and intercom        |
-| No charge beyond the quote («מה שלא כתוב בהצעה לא מופיע בחשבון») | ✅      | `/pricing/` and the installer guide                                                                |
+| Fact the owner can confirm                                       | Status  | Unblocks                                                                                                                                                                                                                                                                                                                                                                        |
+| ---------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A price range per service (e.g. a 4-camera home kit)             | 🔶      | owner 2026-11-13: no numbers yet — `/pricing/` keeps the cost drivers                                                                                                                                                                                                                                                                                                           |
+| A typical job duration per service                               | ✅ home | home installs: one working day as a rule (the line below); no other service has a confirmed figure                                                                                                                                                                                                                                                                              |
+| After-hours or emergency call-outs                               | ✅      | 24/7 emergency service — `EMERGENCY_LINE` in `lib/site.ts`: hero button (`data-cta="hero-emergency-call"`), trust bar, TrustStrip (`/construction/`, the service, city and solution pages, `/pricing/`, `/service-areas/`), the contact block (`LeadCaptureSection`), `/contact/thank-you/`, footer, and the JSON-LD `contactPoint` and business description (no response time) |
+| A written warranty document (scope, exclusions)                  | 🔶      | not asked yet — say «שנת אחריות», never «אחריות בכתב»                                                                                                                                                                                                                                                                                                                           |
+| Licence / insurance / installer training                         | ✅ / 🔶 | insured ✅ («מבוטחים»); no licence to name (owner chose «insured only»); training 🔶                                                                                                                                                                                                                                                                                            |
+| Free site survey                                                 | ✅      | «סיור ואפיון בנכס ללא עלות» — `TRUST_FACTS`, the service pages' quote line, the JSON-LD business description                                                                                                                                                                                                                                                                    |
+| «התקנה ביתית סטנדרטית מסתיימת לרוב ביום עבודה אחד»               | ✅      | `data/faqs.ts` (on `/` and `/faq/`) and the «בקצרה» box of cctv, alarm-systems and intercom                                                                                                                                                                                                                                                                                     |
+| No charge beyond the quote («מה שלא כתוב בהצעה לא מופיע בחשבון») | ✅      | `/pricing/`, the installer guide and a `/reviews/` highlight card                                                                                                                                                                                                                                                                                                               |
 
 **Context only — never copy into this site.** The three benchmark competitors read on 2026-11-13
 (2cctv.co.il, alsec.co.il, ibi-security.com) publish 4-camera home packages from roughly ₪2,490 to
@@ -169,34 +186,37 @@ are listed here so the owner can decide whether to publish their own, not as a s
 
 ## F. Coverage — two lists that don't match
 
-| Source                             | Value                                                                                           |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `SITE.serviceAreas` → `areaServed` | מרכז הארץ · גוש דן · השרון · שירות ארצי בתיאום                                                  |
-| `data/cities.ts` (10 city pages)   | תל אביב · רמת גן · גבעתיים · הרצליה · רעננה · כפר סבא · פתח תקווה · ראשון לציון · חולון · נתניה |
+| Source                                          | Value                                                                                                 |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `SITE.coreAreas` + Country ישראל → `areaServed` | מרכז הארץ · גוש דן · השרון; «שירות ארצי בתיאום» stays in copy and in the JSON-LD business description |
+| `data/cities.ts` (10 city pages)                | תל אביב · רמת גן · גבעתיים · הרצליה · רעננה · כפר סבא · פתח תקווה · ראשון לציון · חולון · נתניה       |
 
-| Question                                            | Status                                                  |
-| --------------------------------------------------- | ------------------------------------------------------- |
-| Is "שירות ארצי בתיאום" a real capability?           | ✅ yes, by arrangement — owner in chat, 2026-11-13 (§K) |
-| Do all ten cities get genuine same-quality service? | 🔶 unconfirmed                                          |
-| Is there a callout fee outside the core area?       | 🔶 unconfirmed                                          |
+| Question                                            | Status                                                                                                                                                              |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Is "שירות ארצי בתיאום" a real capability?           | ✅ yes, by arrangement — owner in chat, 2026-11-13 (§K)                                                                                                             |
+| Any size condition on nationwide service?           | 🔶 owner to confirm — §K named none; since 2026-11-14 the copy states none (the «פרויקטים גדולים» limit, which no row recorded, left the FAQ and `/service-areas/`) |
+| Do all ten cities get genuine same-quality service? | 🔶 unconfirmed                                                                                                                                                      |
+| Is there a callout fee outside the core area?       | 🔶 unconfirmed                                                                                                                                                      |
 
-**Also:** all ten city pages currently **fail the doorway test** (`content-standards.md` §2) — they
-differ only by an interpolated name. For each city we need at least three locally-true facts, or the
-page should not exist. **If nothing true and specific can be said about a city, record that here
-rather than padding the page.**
+**Also:** the ten city pages were rebuilt on public city facts (neighbourhoods, building stock, a
+local working note — `data/cities.ts`, 2026-08-17) and pass the doorway test (`content-standards.md`
+§2) mechanically since 2026-08-30 (`scripts/doorway-check.mjs`). Each still needs at least three
+locally-true facts, or the page should not exist. What stays 🔶 below is the business side — a real
+local job, response reality in that city — which only the owner can give. **If nothing true and
+specific can be said about a city, record that here rather than padding the page.**
 
-| City        | Locally-true facts available? |
-| ----------- | ----------------------------- |
-| תל אביב     | 🔶                            |
-| רמת גן      | 🔶                            |
-| גבעתיים     | 🔶                            |
-| הרצליה      | 🔶                            |
-| רעננה       | 🔶                            |
-| כפר סבא     | 🔶                            |
-| פתח תקווה   | 🔶                            |
-| ראשון לציון | 🔶                            |
-| חולון       | 🔶                            |
-| נתניה       | 🔶                            |
+| City        | Owner-confirmed local facts (a job, response reality)? |
+| ----------- | ------------------------------------------------------ |
+| תל אביב     | 🔶                                                     |
+| רמת גן      | 🔶                                                     |
+| גבעתיים     | 🔶                                                     |
+| הרצליה      | 🔶                                                     |
+| רעננה       | 🔶                                                     |
+| כפר סבא     | 🔶                                                     |
+| פתח תקווה   | 🔶                                                     |
+| ראשון לציון | 🔶                                                     |
+| חולון       | 🔶                                                     |
+| נתניה       | 🔶                                                     |
 
 ---
 
@@ -216,12 +236,12 @@ The owner's personal supervision of the work is confirmed (2026-11-02), so «ב�
 
 ## H. Infrastructure — owner-only changes
 
-| Item                         | Status                                                                                                                      |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Cloudflare AI-crawler policy | ❌ the zone's managed `robots.txt` blocks ClaudeBot, GPTBot and Google-Extended. Owner decision — see `/aeo-answer-content` |
-| Email Address Obfuscation    | ✅ must stay **off** (it 404s `mailto:` links)                                                                              |
-| GTM container `GTM-KWGGH438` | ✅ fleet-shared; per-site GA4 routing lives in the container                                                                |
-| Google site verification     | ✅ token in `app/layout.tsx`                                                                                                |
+| Item                         | Status                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cloudflare AI-crawler policy | 🔶 the owner's zone setting, never confirmed. Audited 2026-08-16: the zone's managed `robots.txt` blocked ClaudeBot, GPTBot and Google-Extended. Observed on the wire 2026-11-14: the live file equals `out/robots.txt` (from `app/robots.ts`) for every user agent tried, GPTBot and ClaudeBot included — no managed block, nothing disallowed; firewall blocking of verified bots cannot be tested from outside. Re-check the wire before claiming either way (`/aeo-answer-content`)                                                                                     |
+| Email Address Obfuscation    | ✅ must stay **off** (it 404s `mailto:` links)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| GTM container `GTM-KWGGH438` | ✅ fleet-shared; per-site GA4 routing lives in the container. Checked 2026-11-14 (container v12): on visionsecurity.co.il it runs only GA4 (`G-N8HTL9H943`, by hostname lookup) — the config tag, `cta_click`, `contact_click`, the lead events and the live-surface events; no ads tag, no pixel, no custom HTML. The GA4 property has **user-provided data collection with automatic detection on** (email, phone, address; Google signals off): an owner decision. `/legal/privacy/` discloses it and depends on it — that paragraph goes if the setting is switched off |
+| Google site verification     | ✅ token in `app/layout.tsx`, and since 2026-11-14 also in the roster (`analytics.googleSiteVerification`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 
 ---
 
@@ -230,13 +250,13 @@ The owner's personal supervision of the work is confirmed (2026-11-02), so «ב�
 Asked on the fleet wording sign-off page for the announcement bar, the seasonal card and the
 updates strip (CLAUDE.md §14); all five answered by the owner on **2026-10-12**.
 
-| Question                                                                                  | Owner's answer                                                            | Status                                         | Where it lives                                                                                                                  |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Does Vision Security keep installing and servicing under Home Front Command restrictions? | Yes — keep the wartime line ״פועלים בכפוף להנחיות פיקוד העורף״            | ✅                                             | `reduced` in `content/live/_campaigns.mjs` — on every page, only while the fleet switch says `reduced`                          |
-| The bar's lines, the card and the updates, as drafted?                                    | Approved (fingerprint `3dd60aa1ed3e`)                                     | ✅                                             | `approved` in both registers                                                                                                    |
-| May the card open outside the hours in §A?                                                | Yes — at all hours (fleet-wide); never on Shabbat, chag or a memorial day | ✅                                             | [ux-cro-security.md](ux-cro-security.md) §6                                                                                     |
-| One GTM trigger for the card's events across the fleet, or one per site?                  | One shared trigger for the whole fleet                                    | ✅ decided — the container edit is still to do | [data-tracking-infrastructure.md](data-tracking-infrastructure.md) §3                                                           |
-| Anything real and recent for the homepage updates strip?                                  | Nothing — the strip ships as is                                           | ✅                                             | `content/live/_updates.mjs`: newest item 30/08/2026, so the strip hides itself from 14/10/2026 until a newer real item is added |
+| Question                                                                                  | Owner's answer                                                            | Status                                                                                                       | Where it lives                                                                                                                  |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| Does Vision Security keep installing and servicing under Home Front Command restrictions? | Yes — keep the wartime line ״פועלים בכפוף להנחיות פיקוד העורף״            | ✅                                                                                                           | `reduced` in `content/live/_campaigns.mjs` — on every page, only while the fleet switch says `reduced`                          |
+| The bar's lines, the card and the updates, as drafted?                                    | Approved (fingerprint `3dd60aa1ed3e`)                                     | ✅                                                                                                           | `approved` in both registers                                                                                                    |
+| May the card open outside the hours in §A?                                                | Yes — at all hours (fleet-wide); never on Shabbat, chag or a memorial day | ✅                                                                                                           | [ux-cro-security.md](ux-cro-security.md) §6                                                                                     |
+| One GTM trigger for the card's events across the fleet, or one per site?                  | One shared trigger for the whole fleet                                    | ✅ decided; trigger widened — checked on the wire 2026-11-01 (CLAUDE.md §14) and in the container 2026-11-14 | [data-tracking-infrastructure.md](data-tracking-infrastructure.md) §3                                                           |
+| Anything real and recent for the homepage updates strip?                                  | Nothing — the strip ships as is                                           | ✅                                                                                                           | `content/live/_updates.mjs`: newest item 30/08/2026, so the strip hides itself from 14/10/2026 until a newer real item is added |
 
 **What the wartime answer covers.** Only that the business keeps working under Home Front Command
 restrictions. It confirms no wartime hours, response time or coverage — those stay as §A, §E and §F
@@ -249,27 +269,30 @@ record them.
 Asked in chat after the GEO framework pass (§E1). The owner answered «confirm all business facts», then
 three follow-ups that needed specifics before anything could be published.
 
-| Question                                         | Owner's answer                    | Status  | Where it lives                                                                 |
-| ------------------------------------------------ | --------------------------------- | ------- | ------------------------------------------------------------------------------ |
-| Price ranges per service?                        | No numbers yet                    | 🔶      | `/pricing/` cost drivers; no «טווחים» block                                    |
-| Licence and insurance?                           | Insured only — no licence to name | ✅ / 🔶 | `TRUST_FACTS` «מבוטחים»                                                        |
-| Calls outside the opening hours?                 | 24/7 emergency service            | ✅      | `EMERGENCY_LINE`: hero button (`data-cta="hero-emergency"`), trust bar, footer |
-| A free site survey?                              | Yes                               | ✅      | `TRUST_FACTS`, the quote line in `ServiceBuyerBlocks`                          |
-| «התקנה ביתית סטנדרטית … ביום עבודה אחד»          | Confirmed                         | ✅      | `data/faqs.ts`, «בקצרה» of cctv / alarm-systems / intercom                     |
-| «מה שלא כתוב בהצעה לא מופיע בחשבון»              | Confirmed                         | ✅      | `/pricing/`, the installer guide                                               |
-| «שירות ארצי בתיאום»                              | Confirmed, by arrangement         | ✅      | `SITE.coverageLine` — footer, «בקצרה», the service pages' city block, JSON-LD  |
-| Who lays the low-voltage conduit in a new build? | We do («me»)                      | ✅      | construction and infrastructure copy, the new-construction guide               |
+| Question                                         | Owner's answer                    | Status  | Where it lives                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------------------------ | --------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Price ranges per service?                        | No numbers yet                    | 🔶      | `/pricing/` cost drivers; no «טווחים» block                                                                                                                                                                                                                                                                                           |
+| Licence and insurance?                           | Insured only — no licence to name | ✅ / 🔶 | `TRUST_FACTS` «מבוטחים»                                                                                                                                                                                                                                                                                                               |
+| Calls outside the opening hours?                 | 24/7 emergency service            | ✅      | `EMERGENCY_LINE`: hero button (`data-cta="hero-emergency-call"`), trust bar, TrustStrip (`/construction/`, the service, city and solution pages, `/pricing/`, `/service-areas/`), the contact block (`LeadCaptureSection`), `/contact/thank-you/`, footer, and the JSON-LD `contactPoint` and business description (no response time) |
+| A free site survey?                              | Yes                               | ✅      | `TRUST_FACTS`, the quote line in `ServiceBuyerBlocks`                                                                                                                                                                                                                                                                                 |
+| «התקנה ביתית סטנדרטית … ביום עבודה אחד»          | Confirmed                         | ✅      | `data/faqs.ts`, «בקצרה» of cctv / alarm-systems / intercom                                                                                                                                                                                                                                                                            |
+| «מה שלא כתוב בהצעה לא מופיע בחשבון»              | Confirmed                         | ✅      | `/pricing/`, the installer guide, a `/reviews/` highlight card                                                                                                                                                                                                                                                                        |
+| «שירות ארצי בתיאום»                              | Confirmed, by arrangement         | ✅      | `SITE.coverageLine` — footer, the contact block, «בקצרה», the city block on the service pages and `/services/`, the JSON-LD business description; `NATIONWIDE_LINE` in the homepage band and the default meta description; «ובשאר הארץ בתיאום מראש» in the FAQ and on `/service-areas/`                                               |
+| Who lays the low-voltage conduit in a new build? | We do («me»)                      | ✅      | construction and infrastructure copy, the new-construction guide                                                                                                                                                                                                                                                                      |
 
 **What it does not cover.** No price, no licence, no insurance carrier or policy type, no response time
 for the 24/7 line, and no duration for anything but a standard home installation. Still open elsewhere:
-the street address (§A1), external profiles and real reviews (§B, §C), brand authorization (§D),
-payment terms and maintenance contracts (§E), the per-city facts (§F).
+the founding-year confirmation the roster asks for (§A), the street address (§A1), external profiles
+and real reviews (§B, §C), brand authorization (§D), payment terms, maintenance contracts and what
+support follows the warranty (§E), a size condition on nationwide service and the per-city facts
+(§F).
 
 ---
 
 ## Verified during the 2026-08-16 audit — no action needed
 
-- `foundedYear: 2014` is real; "מאז 2014" is free to state.
+- `foundedYear: 2014` is real; "מאז 2014" is free to state. (2026-11-14: the roster still lists
+  `foundedYear` in `_needsConfirmation` — owner to confirm; see §A.)
 - No `Review` or `AggregateRating` reaches the JSON-LD graph.
 - No `NEXT_PUBLIC_*` secret is committed. The Web3Forms key and GTM id are public by design.
 - Every emitted page carries a self-referencing canonical and JSON-LD.
@@ -301,6 +324,10 @@ reuse, ≈ 5 MB. Six show one of the two synthetic figures (light-grey polo, the
 `/services/cctv/`, `/services/alarm-systems/`, `/services/access-control/`, `/pricing/`,
 `/solutions/private-home/` and `/about/` (both figures, above the note). `services-intercom-main` was left
 out after eight failed attempts; `/services/intercom/` keeps its two pair frames. Render spend about US$34.
+
+**Since 2026-11-13** the same renderings also serve the six new guides as reuses (the user's choice
+in chat; no new render, and no pixel, alt, caption or approval changed): 126 placements on 43 routes
+(CLAUDE.md §15).
 
 **What it does not cover.** The images are illustrations: they confirm no job, place, customer, count,
 device model or result. Real photographs are still wanted — a cabinet, a conduit run, a finished camera

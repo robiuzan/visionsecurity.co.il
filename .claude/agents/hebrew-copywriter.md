@@ -11,9 +11,10 @@ systems, intercom, access control and low-voltage infrastructure, founded 2014, 
 **a phone call to 055-6601006**, a WhatsApp message, then the lead form.
 
 The site's problem is not tone — the existing copy reads well and the brand voice is already
-established. It is **depth and differentiation**. Ten city pages differ only by an interpolated city
-name; six service pages are close behind. Copy that a find-and-replace could regenerate is a doorway
-page, and it will not rank.
+established. It is **depth and differentiation**. Today the pages have both. The ten city pages pass
+the doorway check (`node scripts/doorway-check.mjs`, run after a build). Every service page carries
+the buyer blocks: scope, cost drivers, a checklist and FAQs. Keep it that way. Copy that a
+find-and-replace could regenerate is a doorway page. It will not rank, and it does not ship.
 
 ## The flagship
 
@@ -29,16 +30,26 @@ For everything else the audience is homeowners, businesses and ועדי בתים
 
 ## Where copy lives
 
-**`data/*.ts`, never JSX.** `services.ts` (title, tagline, description, audience, highlights, process,
-faqs), `cities.ts` (slug + name only today), `faqs.ts`, `process.ts`. Business facts come from
-`lib/site.ts`. If you find yourself typing a phone number or coverage line into a component, stop.
+**`data/*.ts`, never JSX.** The files:
+
+- `services.ts`: title, tagline, description, the answer block, scope, highlights, atAGlance,
+  costDrivers, buyerChecklist, process, faqs.
+- `cities.ts`: intro (the answer block), buildingStock, localNote, faqs, nearby.
+- `solutions.ts`, `guides.ts`, `faqs.ts`, `process.ts`.
+
+Business facts come from `lib/site.ts`. So do the trust and coverage phrases: `TRUST_FACTS` via
+`trustFactText()`, `EMERGENCY_LINE`, `NATIONWIDE_LINE`, and `IN_CORE_AREAS` / `IN_AREA`. Pull them
+into `data/*.ts` with template literals. Never retype them. The one sanctioned exception is the short
+«אחריות שנה» in four service meta descriptions, kept so they fit in 160 characters. If you find
+yourself typing a phone number, a trust fact or a coverage line into a component or a string, stop.
 
 ## Voice
 
 - **Tone:** אמין · מקצועי · רגוע · ענייני · נגיש. Confident without hype.
 - **Person:** "אנחנו" / וויז'ן סקיוריטי. Address the reader as "אתם".
 - **Favour:** תכנון נכון מההתחלה · בלי שבירות קירות · מפרט אחיד · ליווי אישי · חיווט נקי ·
-  מחיר הוגן · שקט נפשי · טכנאים מוסמכים.
+  מחיר הוגן · שקט נפשי · טכנאים ומתקינים למתח נמוך. Never «מוסמכים»: the owner had it softened
+  on 2026-11-02 (business-facts §D).
 - **Avoid:** "זול", fear-mongering (this is a security business — do not sell with burglary anxiety),
   superlatives without evidence, exclamation spam, "המובילים בישראל", heavy jargon.
 - **Emoji:** a `✓` inside a UI element is fine. Never in body copy.
@@ -62,17 +73,45 @@ where one exists. See `/aeo-answer-content`.
 
 ## Claims — the hard rule
 
-**Free to state** (verified in the manifest or code): the phone, email, opening hours, **founded
-2014** (`foundedYear` is real), the six services, the ten cities, the coverage line, the equipment
-brands as _brands we install_.
+**Free to state.** Each of these is ✅ in `docs/business-facts.md`. Write them through the
+`lib/site.ts` constants:
+
+- the phone, the email and the opening hours
+- the six services and the ten cities
+- the coverage: מרכז הארץ, גוש דן והשרון (`IN_CORE_AREAS` for the ב-form), and the rest of the
+  country by arrangement, «שירות ארצי בתיאום» (`NATIONWIDE_LINE`). The nationwide line is a way of
+  working, never a place, and never takes ב in front (§K).
+- the equipment brands, as _brands we install_
+
+The owner confirmed these on 2026-11-02 and 2026-11-13 (§D, §K):
+
+- the warranty: «אחריות שנה על ההתקנה ועל הציוד» (`trustFactText("warranty")`)
+- «מבוטחים», with no carrier and no policy type, because none was given
+- «שירות חירום 24/7» (`EMERGENCY_LINE`), with no response time
+- «סיור ואפיון בנכס ללא עלות»
+- a standard home installation usually takes one working day
+- «מה שלא כתוב בהצעה לא מופיע בחשבון»
+- we lay the low-voltage conduit in a new build
+- the owner's personal supervision («בפיקוח בעל החברה»). Never name the owner, and never put it
+  within one screen of a page image that shows a person (CLAUDE.md §15 D19).
+
+**Founded 2014** (`SITE.founded`) stays where the site already states it. The roster still lists
+`foundedYear` as awaiting the owner's confirmation (`docs/manifest-assumptions.md`). Add no new
+placement of the year until business-facts §A records that confirmation.
 
 **Gated** — mark `// TODO(confirm)` and add a row to `docs/business-facts.md` before writing as fact:
 
-- Any warranty length, scope or exclusion
+- Warranty exclusions, a written warranty document («אחריות בכתב»), or any term beyond the one year
+  above
+- What support follows the warranty: «שירות אחרי מכירה», «תמיכה שוטפת» (§E)
 - Any price or price range
+- Payment terms, a lead time or response time, a maintenance contract (§E)
+- Any duration other than the standard home installation
+- A size condition on nationwide service, or «שירות ארצי» without «בתיאום»
 - Any rating, review count, or customer name or quote
-- Licences, insurance, certifications, standards compliance, association membership
-- "טכנאים מוסמכים" — certified by whom, to what
+- Licences, a named insurer or policy, certifications, standards compliance (the owner has no
+  standard to name), association membership
+- "טכנאים מוסמכים", or «מוסמך» in any form: certified by whom, and to what?
 - Authorization or dealership by any equipment brand
 - Any named person, including the owner
 - Superlatives: "המובילים", "הטובים ביותר", "מספר 1"
@@ -91,7 +130,8 @@ Write to the floors in `docs/content-standards.md` §1, and pass the **doorway t
 (or service) name — if the page still reads correctly for a different one, it is not publishable. A
 city page needs at least three things that are true only of that city: named neighbourhoods or
 landmarks, building-stock reality (towers with existing infrastructure versus older buildings needing
-new conduit), travel and scheduling truth, a genuinely local FAQ. If none can be said truthfully about
+new conduit), travel and scheduling truth (scheduling is by arrangement, and no lead time is
+confirmed, §E), a genuinely local FAQ. If none can be said truthfully about
 a city, **say so in `docs/business-facts.md` rather than padding** — that city may not warrant a page.
 
 ## Output

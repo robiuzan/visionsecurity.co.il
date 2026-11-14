@@ -26,13 +26,16 @@ Latin brand names get `dir="ltr"`.
 
 ## Sources of truth
 
-- Business facts: `lib/site.ts` (`SITE`, `TEL_HREF`, `whatsappUrl()`, `NAV_LINKS`, `BRANDS`).
-  Never type a phone number, email or coverage line into a component.
+- Business facts: `lib/site.ts` (`SITE`, `TEL_HREF`, `whatsappUrl()`, `NAV_LINKS`, `BRANDS`, and
+  the copy constants `EMERGENCY_LINE`, `TRUST_FACTS` / `trustFactText()`, `IN_CORE_AREAS`,
+  `IN_AREA`, `NATIONWIDE_LINE`). Never type a phone number, email, coverage line or trust fact into
+  a component.
 - Metadata: `buildMetadata()` from `lib/seo.ts` — **always pass `path`**, or the page silently
   canonicalises to the homepage.
 - JSON-LD: `lib/structured-data.ts` via `<JsonLd>`. Never import `@ishub/site-kit/seo` in a page.
 - Colour: `@theme` tokens `primary` `secondary` `accent` `accent-alt`. No raw hex.
-  **`accent` (#06b6d4) is 2.46:1 on white — text-accent is only safe on the navy (6.3:1).**
+  **`accent` (#06b6d4) is 2.43:1 on white — text-accent is only safe on the navy (6.4:1).**
+  `accent-alt` (amber) is no text colour for white either (2.15:1).
 - `site.config.json` syncs from the roster — never edit it here.
 
 ## TypeScript
@@ -48,12 +51,16 @@ server actions. Headers live in `public/_headers` at the Cloudflare edge. Every 
 
 ## React
 
-Server Components by default; `"use client"` only for state, effects or browser APIs, kept leaf-level
-(every client component using `Reveal` pulls in framer-motion). `app/globals.css` has a global
-`prefers-reduced-motion` block, but **framer-motion does not read it** — motion components must check
-`useReducedMotion()` themselves.
+Server Components by default; `"use client"` only for state, effects or browser APIs, kept
+leaf-level. There is no animation library (framer-motion was removed 2026-08-30): `Reveal` is a
+small client leaf running a CSS transition, which the global `prefers-reduced-motion` block in
+`app/globals.css` already covers. JS-driven motion must check the preference itself. Inside a list,
+use `<Reveal as="li">` so the items stay real `<li>`.
 
-Internal links carry the trailing slash to match `trailingSlash: true`.
+Internal links carry the trailing slash to match `trailingSlash: true`; link a service through
+`serviceHref()` (`lib/utils.ts`), which sends the flagship to `/construction/`. The postbuild
+`scripts/link-graph-check.mjs` fails a slashless or relative link, a redirect source, and a link to
+a page that canonicalises elsewhere.
 
 ## Before handing back
 

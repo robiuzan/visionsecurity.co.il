@@ -62,7 +62,9 @@ mirrored, because the majority right-handed grip is unchanged but the reading di
 
 ## 3. The sticky conversion bar
 
-`components/layout/StickyContact.tsx` — two actions, full width, `grid-cols-2`, `lg:hidden`.
+`components/layout/StickyContact.tsx` — below `lg`, two actions, full width, `grid-cols-2`,
+`lg:hidden`. On `lg` and up the same component renders a floating WhatsApp button instead (since
+2026-08-30, below).
 
 ### What it gets right
 
@@ -74,16 +76,22 @@ mirrored, because the majority right-handed grip is unchanged but the reading di
   pairing is load-bearing: change the bar's height and you must change that padding, or the last
   element on every page gets obscured.
 
-### The open hole
+### The desktop hole — closed 2026-08-30
 
-**`lg:hidden` means desktop has no persistent WhatsApp affordance at all.** Desktop users who prefer
-messaging must scroll to the footer or find an inline CTA. Options, in order of preference:
+Until 2026-08-30, **`lg:hidden` left desktop with no persistent WhatsApp affordance at all**:
+desktop users who prefer messaging had to scroll to the footer or find an inline CTA. Three options
+were weighed, in this order of preference:
 
 1. A compact desktop variant — a small fixed WhatsApp button in the bottom-start corner. Low risk,
    closes the hole.
 2. A persistent header CTA on desktop that includes WhatsApp alongside the phone number.
 3. Accept the gap deliberately and record the decision. (Defensible: desktop users convert by phone
    at a higher rate. But it should be a decision, not an oversight.)
+
+**Option 1 shipped, in the bottom-end corner** rather than the start one: a 56px floating button,
+`end-6 bottom-6` (bottom-left under RTL, clear of the reading entry point on the right), shown from
+`lg` up, `data-cta="desktop-whatsapp"` — on all 49 pages (2026-11-14). The navbar's phone CTA stays
+the primary desktop action.
 
 ### Rules for any change
 
@@ -127,18 +135,31 @@ details dominate.
 **Keep the field count at four.** Name and phone required, service and message optional. Each added
 required field measurably costs mobile conversions, and this business closes on a callback anyway.
 
+> **Status 2026-11-14 — the 16px rule is not met.** `LeadForm`'s fields are `text-sm` (14px), and
+> `app/globals.css` sets no input size, so iOS Safari zooms in on focus. The other rows hold: the
+> phone field is `type="tel" inputMode="tel" autoComplete="tel" dir="ltr"`, every field has a real
+> `<label>`, errors sit under their field, validation runs on submit, and the fields are about 46px
+> tall. An open follow-up, not fixed.
+
 ---
 
 ## 6. Mobile navigation
 
 - Hamburger opens a full-screen or near-full-screen panel — not a cramped dropdown.
-- Close control in the **top-start** corner (top-left under RTL), where the reach is easiest for the
+- Close control in the **top-end** corner (top-left under RTL), where the reach is easiest for the
   free hand.
 - `Escape` closes it; focus returns to the trigger; focus is trapped while open; background scroll is
   locked.
 - Every silo hub appears in the mobile menu. **The mobile menu is not a reduced version of the desktop
   nav** — a route missing there is an orphan for the majority of traffic.
 - Call and WhatsApp appear **inside** the menu as well, not only in the sticky bar.
+
+> **Status 2026-11-14** (read from `components/layout/Navbar.tsx`). The menu opens as a panel under
+> the sticky header. Its toggle carries `aria-expanded` + `aria-controls` and sits top-left under
+> RTL, and the menu closes on a route change. **Not yet met:** `Escape` to close, the focus trap and
+> the return of focus, the background scroll lock, and WhatsApp inside the menu (it carries call
+> only). Two hubs are also missing: `NAV_LINKS` lists neither `/solutions/` nor `/guides/`, though
+> the footer links both. Open follow-ups, not fixed.
 
 ---
 

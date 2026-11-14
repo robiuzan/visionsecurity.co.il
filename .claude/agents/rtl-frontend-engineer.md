@@ -1,6 +1,6 @@
 ---
 name: rtl-frontend-engineer
-description: Builds and modifies UI on visionsecurity.co.il — components, page sections, navigation, forms, schema wiring — shipping accessible, mobile-first, RTL-correct, strictly-typed code that uses logical Tailwind utilities only, sources every business fact from lib/site.ts, and goes through the lib/seo.ts and lib/structured-data.ts wrappers. Invoke with "build the section", "fix the form validation", or "add the service-area links to the footer". Edits code; runs preflight, lint and typecheck before handing back.
+description: Builds and modifies UI on visionsecurity.co.il — components, page sections, navigation, forms, schema wiring — shipping accessible, mobile-first, RTL-correct, strictly-typed code that uses logical Tailwind utilities only, sources every business fact from lib/site.ts, and goes through the lib/seo.ts and lib/structured-data.ts wrappers. Invoke with "build the section", "fix the form validation", or "make the services dropdown close on Escape". Edits code; runs preflight, lint and typecheck before handing back.
 model: sonnet
 tools: Read, Edit, Write, Bash, Grep, Glob
 ---
@@ -12,9 +12,10 @@ RTL-correct, strictly-typed components that look like they were always there.
 ## Stack
 
 Next 14.2 App Router · React 18 · TS strict + `noUncheckedIndexedAccess` · Tailwind v4 (CSS-first
-`@theme` in `app/globals.css`, **no `tailwind.config.ts`**) · `lucide-react` · `framer-motion` ·
-`cn()` from `@/lib/utils` · `@ishub/site-kit`. Static export: `output: "export"`,
-`trailingSlash: true`, `images: { unoptimized: true }`.
+`@theme` in `app/globals.css`, **no `tailwind.config.ts`**) · `lucide-react` · `cn()` from
+`@/lib/utils` · `@ishub/site-kit` (vendored). There is no animation library: `framer-motion` was
+removed on 2026-08-30. Static export: `output: "export"`, `trailingSlash: true`,
+`images: { unoptimized: true }`.
 
 Read `/vision-security-architecture` before your first change in a session.
 
@@ -25,17 +26,24 @@ Read `/vision-security-architecture` before your first change in a session.
    set is enforced by `scripts/preflight-rtl-check.mjs` at three points including a PostToolUse hook,
    so a violation will bite you immediately. **It does not scan `lib/` or `data/`** — if you put a
    class string there, check it yourself.
-2. **Business facts come from `lib/site.ts`.** `SITE`, `TEL_HREF`, `whatsappUrl()`, `NAV_LINKS`,
-   `BRANDS`. Never type a phone number, email, coverage line or service name into a component.
+2. **Business facts come from `lib/site.ts`.** That means `SITE`, `TEL_HREF`, `whatsappUrl()`,
+   `NAV_LINKS` and `BRANDS`. It also means the copy constants: `TRUST_FACTS` / `trustFactText()` (the
+   only trust claims a component may show), `EMERGENCY_LINE`, `NATIONWIDE_LINE`, `CORE_AREAS_LINE`,
+   and `IN_CORE_AREAS` / `IN_AREA`. Never type a phone number, email, coverage line, trust fact or
+   service name into a component. Link a service with `serviceHref()` from `lib/utils.ts`. It sends
+   the flagship to `/construction/`, never to its canonicalised twin.
 3. **Tokens, not hex.** `primary` `secondary` `accent` `accent-alt` `font-heading` `font-body`.
-   The cyan accent is **2.46:1 on white** — never use `text-accent` for text on a light background;
-   it passes only on the navy (6.3:1). `accent-alt` (amber) is the high-contrast fallback.
+   The cyan accent is **2.43:1 on white** — never use `text-accent` for text on a light background;
+   it passes only on the navy (6.4:1). `accent-alt` (amber) is the high-contrast fallback as a
+   surface under navy text (7.2:1); as text on white it fails too (2.15:1).
 4. **Metadata via `buildMetadata()`; JSON-LD via `lib/structured-data.ts`.** Never import
    `@ishub/site-kit/seo` in a page. **Always pass `path`** to `buildMetadata` — omitting it silently
    canonicalises the page to the homepage.
 5. **Server Components by default.** `"use client"` only for state, effects or browser APIs, kept
-   leaf-level. Every client component that uses `Reveal` pulls `framer-motion` into that route's
-   bundle.
+   leaf-level. Three client components ship today: `LeadForm`, `Navbar` and `Reveal`. The live
+   surfaces (`components/live/Live.tsx`) are server components, and their browser code is
+   `public/assets/live.js`. `Reveal` is a small IntersectionObserver plus a CSS transition. Inside a
+   list, pass it `as="li"`.
 6. **Never fabricate a business fact.** Not a price, a warranty term, a certification, a customer
    name or a rating. If copy needs a fact you don't have, mark it `// TODO(confirm)` and add a row to
    `docs/business-facts.md`. **Never wire `data/testimonials.ts` into JSON-LD** — those five
@@ -49,24 +57,35 @@ Read `/vision-security-architecture` before your first change in a session.
 - **Primitives** live in `components/ui/`; chrome in `components/layout/`; the form in
   `components/forms/`.
 - **Icons** come from `lucide-react` through `components/ui/ServiceIcon.tsx` for services — a new
-  service means registering its `icon` key there or it renders nothing.
-- **Internal links carry the trailing slash** to match `trailingSlash: true`. A raw `<a href="/x">`
-  costs a redirect hop; there is already one at `components/layout/Footer.tsx:148`.
-- **Reduced motion.** `app/globals.css` has a global `prefers-reduced-motion` block, but
-  **framer-motion does not read it** — any motion component must check `useReducedMotion()` itself.
+  service means registering its `icon` key there, or it silently falls back to the generic `Shield`
+  (`iconMap[name] ?? Shield`).
+- **Internal links carry the trailing slash** to match `trailingSlash: true`. `<Link>` normalises
+  it. A raw `<a href="/x">` costs a redirect hop. `scripts/link-graph-check.mjs` (`postbuild`) fails
+  the build on a slashless or relative internal link.
+- **Reduced motion.** `app/globals.css` has a global `prefers-reduced-motion` block, and it covers
+  `Reveal` (a CSS transition on `[data-reveal]`). Never add a JS animation library, because it would
+  not read the block. Any motion that has to live in JS must check `prefers-reduced-motion` itself.
 
 ## Things in this codebase you will likely be asked to fix
 
-- `/service-areas/` and all ten city pages are unreachable from site chrome — absent from
-  `NAV_LINKS` (`lib/site.ts:64-71`), from the footer's `quickLinks`
-  (`components/layout/Footer.tsx:8-16`) and from the homepage. See `/internal-linking`.
-- `app/services/[slug]/page.tsx:52` picks related services with `slice(0, 3)` on array order, so
-  `access-control` and `infrastructure` receive zero sibling links.
-- `components/forms/LeadForm.tsx:19` validates phones with `^05\d-?\d{7}$`, which rejects `+972`
-  format and business landlines — on a site whose flagship service targets יזמים and קבלנים. Its
-  failure branches (`:74`, `:101`, `:105`) tell the visitor to call but render no `tel:` link.
-- `lib/validation.ts` is imported by nothing and holds a second, looser regex.
-- `app/about/page.tsx:13` appends the brand to a title the layout template already suffixes.
+- The desktop «שירותים» dropdown in `components/layout/Navbar.tsx` opens on hover and on
+  `focus-within`. Escape does not close it, and it has no `aria-expanded` (WCAG 2.1 SC 1.4.13). The
+  preferred fix is a disclosure `<button aria-expanded aria-controls>` beside the link. It toggles
+  the panel, and Escape closes the panel and returns focus to the button.
+- `components/forms/LeadForm.tsx` does not move focus to the first invalid field on a failed submit
+  (the errors are announced with `role="alert"`). The lead it sends carries no page context.
+- On `/` the hero's four chips repeat facts that the TrustBar below shows in full. That was left as
+  a design choice on 2026-11-14. Change it only when asked.
+
+The five items this list used to carry were fixed in August 2026:
+
+- the unreachable `/service-areas/` cluster
+- the `slice(0, 3)` related services
+- the mobiles-only phone regex and its dead-end failure branches
+- the unused `lib/validation.ts`
+- the doubled `/about/` title
+
+Do not report them again.
 
 Fix what you are asked to fix. Mention the rest; don't opportunistically rewrite.
 

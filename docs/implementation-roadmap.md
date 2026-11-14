@@ -7,6 +7,11 @@ starting from what is actually in production.
 
 **Verified against the live site on 2026-08-30.**
 
+> **Status 2026-11-14.** Sprints 0–3 shipped on 2026-08-30 and stay shipped. Their exit-gate
+> counts (43 routes, 40 sitemap URLs) are that day's. The export is now 49 `index.html` (47 content
+> routes, the noindex thank-you page and the 404) and 45 sitemap URLs. Sprint 4 is still
+> owner-gated; its status is under its table.
+
 ---
 
 ## Sprint 0 — Ship what is already built · ✅ **DONE 2026-08-30**
@@ -172,14 +177,14 @@ route carries a valid answer block; `llms.txt` matches the export.
 
 ### What actually happened
 
-| #     | Outcome                                                                                                                                                                                                                                                                                                             |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 3.1   | ✅ Fixed — **but the backlog's diagnosis was wrong.** It is a native `<input type="range">` and always was keyboard operable. The real defect was `appearance-none` stripping the focus ring with no replacement (**2.4.7**, not 2.1.1), a hint reading "drag to compare", and a bare `aria-label` announcing "50". |
-| 3.2   | ✅ Floating 56px WhatsApp button on `lg`+, `end-6 bottom-6` (bottom-left under RTL). Present on **43/43** pages. Navbar's phone CTA stays the primary desktop action.                                                                                                                                               |
-| 3.3   | ✅ CSP shipped **Report-Only** with a real `sha256` for the inline GTM bootstrap, identical across all 43 pages. CI now asserts the hash still matches the shipped script — a stale hash silently kills analytics once enforced.                                                                                    |
-| 3.4   | ✅ framer-motion removed; `Reveal` is now `IntersectionObserver` + a CSS transition. **262 KB raw off the JS total.**                                                                                                                                                                                               |
-| 3.5   | 📋 Measured and reframed — see below. No change made; the remaining choice is a design call.                                                                                                                                                                                                                        |
-| §14.4 | ✅ `wrangler.jsonc` converted from a Workers config to a valid Pages config. Removes the deploy warning **and** makes a bare `wrangler deploy` refuse instead of pushing the site off Pages.                                                                                                                        |
+| #     | Outcome                                                                                                                                                                                                                                                                                                                                                                         |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 3.1   | ✅ Fixed — **but the backlog's diagnosis was wrong.** It is a native `<input type="range">` and always was keyboard operable. The real defect was `appearance-none` stripping the focus ring with no replacement (**2.4.7**, not 2.1.1), a hint reading "drag to compare", and a bare `aria-label` announcing "50". _(The slider itself left with `/projects/` on 2026-11-02.)_ |
+| 3.2   | ✅ Floating 56px WhatsApp button on `lg`+, `end-6 bottom-6` (bottom-left under RTL). Present on **43/43** pages. Navbar's phone CTA stays the primary desktop action.                                                                                                                                                                                                           |
+| 3.3   | ✅ CSP shipped **Report-Only** with a real `sha256` for the inline GTM bootstrap, identical across all 43 pages. CI now asserts the hash still matches the shipped script — a stale hash silently kills analytics once enforced.                                                                                                                                                |
+| 3.4   | ✅ framer-motion removed; `Reveal` is now `IntersectionObserver` + a CSS transition. **262 KB raw off the JS total.**                                                                                                                                                                                                                                                           |
+| 3.5   | 📋 Measured and reframed — see below. No change made; the remaining choice is a design call.                                                                                                                                                                                                                                                                                    |
+| §14.4 | ✅ `wrangler.jsonc` converted from a Workers config to a valid Pages config. Removes the deploy warning **and** makes a bare `wrangler deploy` refuse instead of pushing the site off Pages.                                                                                                                                                                                    |
 
 ### Three claims corrected by measuring
 
@@ -237,15 +242,22 @@ every §3 budget met from a clean build; CSP report-only shipped with a verified
 Every item is **owner-gated**. None can be unblocked by code, and they gate more downstream value than
 all three sprints above combined. **Start the conversation during Sprint 0, not after Sprint 3.**
 
-| Priority | Ask                                                   | Unblocks                                                                         |
-| -------- | ----------------------------------------------------- | -------------------------------------------------------------------------------- |
-| **1**    | **Google Business Profile — verified**                | map pack, the review surface, entity corroboration. Nothing else comes close.    |
-| **2**    | Street address — publish, or formally go address-free | `PostalAddress`, citations, GBP                                                  |
-| **3**    | Social profile URLs                                   | `sameAs: []` — the **top GEO blocker**                                           |
-| **4**    | Decision on the five invented testimonials            | a live policy risk and a stop-ship flag                                          |
-| **5**    | A named person + photo + bio                          | `/about/` (2.3), author attribution, the highest-trust element on any local site |
-| **6**    | Licence, insurance, warranty terms                    | claims currently asserted but unsourced                                          |
-| **7**    | Real project photos with consent                      | case studies, the before/after gallery                                           |
+| Priority | Ask                                                   | Unblocks                                                                                                                                                                                                                                               |
+| -------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **1**    | **Google Business Profile — verified**                | map pack, the review surface, entity corroboration. Nothing else comes close.                                                                                                                                                                          |
+| **2**    | Street address — publish, or formally go address-free | `PostalAddress`, citations, GBP                                                                                                                                                                                                                        |
+| **3**    | Social profile URLs                                   | `sameAs: []` — the **top GEO blocker**                                                                                                                                                                                                                 |
+| **4**    | Decision on the five invented testimonials            | a live policy risk and a stop-ship flag                                                                                                                                                                                                                |
+| **5**    | A named person + photo + bio                          | `/about/` (2.3), author attribution, the highest-trust element on any local site                                                                                                                                                                       |
+| **6**    | Licence, insurance, warranty terms                    | claims currently asserted but unsourced — **✅ answered 2026-11-02/13** (business-facts §D, §K): insured; no licence or standard to name, so none is claimed; a 1-year warranty on the work and the equipment. A written warranty document is still 🔶 |
+| **7**    | Real project photos with consent                      | case studies, the before/after gallery                                                                                                                                                                                                                 |
+
+> **Status 2026-11-14:** row 6 is answered (above). Rows 1–5 and 7 are still open. The Google
+> Business Profile is still unknown, there is no address decision, `sameAs` is `[]`, and the five
+> invented testimonials still render on `/` and `/reviews/` (never in JSON-LD). There is no named
+> person and no real project photo either. The 71 images installed on 2026-11-03 are AI renderings
+> under the site-wide note (CLAUDE.md §15), and the before/after slider left with `/projects/` on
+> 2026-11-02.
 
 Track every answer in [business-facts.md](business-facts.md). **Nothing is written as fact until it
 lands there.**

@@ -84,6 +84,8 @@ Cap US$60 (`runner.costCapUsd`). `--cap` compares with the **whole ledger**, not
 
 ## After deploy
 
-`/projects/` answers 301 to `/gallery/`; each of the 37 routes has ≥ 2 images with width, height, alt and a
-caption; the footer note and `og:image` on every page; a sample `/images/*.webp` answers 200 `image/webp` with
-the 30-day cache; PageSpeed on `/`, a service and a city; no `/images/` in JSON-LD or `og:image`.
+`/projects/` answers 301 to `/gallery/`; each of the 43 routes with images (126 placements, 2026-11-14) has
+≥ 2 images with width, height, alt and a caption (the card thumbnails on `/solutions/` and `/guides/`
+use the card's own text instead, CLAUDE.md §15 D18); the footer note and `og:image` on every page; a sample
+`/images/*.webp` answers 200 `image/webp` with the 30-day cache; PageSpeed on `/`, a service and a city; no
+`/images/` in JSON-LD or `og:image`.

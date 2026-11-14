@@ -33,8 +33,8 @@ They render as visible copy on `/` and `/reviews/`. Named people — "יוסי",
 
 Two things must stay true, and you should verify both every time:
 
-1. They are **not** in the JSON-LD graph. `lib/structured-data.ts` exposes four builders and none of
-   them emits `Review` or `AggregateRating`. Confirm with
+1. They are **not** in the JSON-LD graph. `lib/structured-data.ts` exposes seven builders and none
+   of them emits `Review` or `AggregateRating`. Confirm with
    `grep -rl 'aggregateRating\|"@type": *"Review"' out --include=index.html` — expect nothing.
 2. Nobody has "improved" them by wiring them into schema. **That is the line** between a content
    problem and a Google policy violation, and crossing it is a stop-ship.
@@ -49,15 +49,23 @@ consumer-protection exposure, not a content gap.
    `google.com/search?q=…` **query URL**, not a profile — so the "see our reviews on Google" CTA
    dead-ends. Nothing corroborates any claim on this site from outside it.
 2. **Identity and place.** There is **no street address anywhere in the manifest**. A
-   `SecuritySystemInstaller` with no address, no map and no ח.פ. is hard to verify and weak for local
-   trust. Check whether any page states an address as a literal.
+   `HomeAndConstructionBusiness` node with no address, no map and no ח.פ. is hard to verify and weak
+   for local trust. Check whether any page states an address as a literal.
 3. **A named human.** Check whether any owner, founder or technician is named. `app/about/page.tsx`
    references "בפיקוח אישי של בעל החברה" — an owner who is never named.
-4. **Credentials.** Grep for רישיון, תעודה, מוסמך, ביטוח, תקן, הסמכה. `app/about/page.tsx` claims
-   "צוות טכנאים מוסמך למתח נמוך". Certified by whom, to what? If nothing backs it, it is a gated claim.
-5. **The founding year.** `foundedYear: 2014` **is** in the manifest — so "מאז 2014" and derived
-   experience claims are _free to state_. Verify the JSON-LD actually carries `foundingDate`; a true
-   claim the structured data omits is a wasted signal, not a defect.
+4. **Credentials.** Grep for רישיון, תעודה, מוסמך, ביטוח, תקן, הסמכה. Every «מוסמך» claim about the
+   company left the site on 2026-11-02, and `/about/` now says «טכנאים ומתקינים למתח נמוך». Flag any
+   return. The «חשמלאי מוסמך» on `/services/infrastructure/` and `/pricing/` is a third party, not a
+   company claim. «מבוטחים» is ✅ (owner, 2026-11-13), so do not flag it. A named insurer or policy
+   type would be unsourced, because the owner gave none. No licence is recorded, and the owner has no
+   standard to name (business-facts §D), so any licence or «לפי תקן» claim is a finding. The only
+   trust claims a component may show are the `TRUST_FACTS` in `lib/site.ts`. A trust claim typed
+   anywhere else is a finding.
+5. **The founding year.** `foundedYear: 2014` **is** in the manifest, and the JSON-LD carries it as
+   `foundingDate`. `docs/business-facts.md` §A records it, but the roster still lists `foundedYear` as
+   awaiting the owner's confirmation (`docs/manifest-assumptions.md`). Until the owner confirms it,
+   treat "מאז 2014" and the experience claims derived from it as _unsupported_, not _contradicted_.
+   Flag any new placement of the year added in the meantime.
 6. **Equipment brands.** `BRANDS` in `lib/site.ts` lists Hikvision, Dahua, Provision-ISR, Risco, Ajax,
    Pima, Commax. Displaying a brand logo or name implies a dealer or partner relationship. Confirm the
    copy claims _installation of_ these brands, not _authorization by_ them.

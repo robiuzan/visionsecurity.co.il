@@ -36,8 +36,9 @@ Two AI characters, `tech-a` (older) and `tech-b` (younger), never named. One man
 only for the team frame. Wall or device on frame-left, he faces frame-left with his chest turned a quarter to
 the viewer; the near arm stays below the chest or above the shoulder; mid-shot, at least 55 % of frame height;
 bare-headed in finished places, a plain white hard hat on shell floors; step ladder on step two at most, never
-outdoors except under a covered porch. No person on city pages, `/construction/`, `/contact/`, or within one
-screen of the testimonials or a sentence naming the owner, a project manager or a contact person (D19).
+outdoors except under a covered porch. No person on `/` (the homepage names the owner), city pages,
+`/construction/`, `/contact/`, or within one screen of the testimonials or a sentence naming the owner, a
+project manager or a contact person (D19).
 
 ## Hard limits
 
@@ -54,7 +55,11 @@ says "hand", "man" or "he" when nobody is in the frame, never "badge" (say "prox
 
 ## Workflow
 
-Edit `slots.json`, then from the site repo after a build:
-`node "<Media Studio>/sites/visionsecurity/plan-generator.mjs"`, `npx prettier --write content/images/plan.json`,
-and `node page-images/cli.mjs plan lint --site visionsecurity` (0 violations). A changed entry resets that
-prompt's approval: it joins the next bundled digest.
+The plan is approved, so the site's `content/images/plan.json` is now the source of truth. Do not re-run
+`<Media Studio>/sites/visionsecurity/plan-generator.mjs` on it. A re-run overwrites `plan.json`, re-quotes
+every slot's `context` from the current `data/*.ts` (changed again on 2026-11-14), and changes the plan
+fingerprint, so every approved prompt would need re-approval. Add or change the row by hand in `slots.json`
+**and** in `plan.json`. That is how the six new guides' reuse rows went in on 2026-11-13 (CLAUDE.md §15,
+`/page-images-pipeline`). Then run `npx prettier --write content/images/plan.json` from the site repo, and
+`node page-images/cli.mjs plan lint --site visionsecurity` from Media Studio (0 violations). A changed entry
+resets that prompt's approval: it joins the next bundled digest.

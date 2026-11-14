@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { SITE, TEL_HREF, whatsappUrl } from "@/lib/site";
+import { Clock, Mail, MapPin, MessageCircle, Phone, Siren } from "lucide-react";
+import { EMERGENCY_LINE, SITE, TEL_HREF, whatsappUrl } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 import { EmailOff } from "@/components/ui/EmailOff";
 import { Reveal } from "@/components/ui/Reveal";
@@ -92,6 +92,13 @@ export function LeadCaptureSection({ aside }: { aside?: ReactNode } = {}) {
                     {SITE.hours.weekdays} · {SITE.hours.friday}
                   </span>
                 </span>
+              </li>
+              {/* Under the hours, as in the footer (business-facts §K) — no response time */}
+              <li className="flex items-center gap-3">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-accent">
+                  <Siren className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span className="font-medium">{EMERGENCY_LINE}</span>
               </li>
             </ul>
           </Reveal>

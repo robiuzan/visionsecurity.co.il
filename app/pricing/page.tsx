@@ -6,10 +6,12 @@ import { services } from "@/data/services";
 import { SITE, TEL_HREF } from "@/lib/site";
 import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/structured-data";
 import type { ServiceFaq } from "@/lib/types";
+import { serviceHref } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
+import { TrustStrip } from "@/components/ui/TrustStrip";
 import { Figure } from "@/components/images/Figure";
 import { imageFor, leadSlotOf } from "@/lib/images";
 import { PageHeader } from "@/components/sections/PageHeader";
@@ -26,8 +28,7 @@ import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
  */
 export const metadata: Metadata = buildMetadata({
   title: "כמה עולה מערכת אבטחה — מה קובע את המחיר",
-  description:
-    "כמה עולה מערכת מצלמות, אזעקה, אינטרקום או בקרת כניסה? מה באמת קובע את המחיר בכל שירות, איך נראית הצעה שקופה, ומה בדרך כלל לא כלול. חייגו 055-6601006.",
+  description: `כמה עולה מערכת מצלמות, אזעקה, אינטרקום או בקרת כניסה? מה באמת קובע את המחיר בכל שירות, איך נראית הצעה שקופה, ומה בדרך כלל לא כלול. חייגו ${SITE.phone}.`,
   path: "/pricing",
 });
 
@@ -91,8 +92,13 @@ export default function PricingPage() {
       >
         <ButtonLink href={TEL_HREF} data-cta="pricing-call" variant="accent" size="lg">
           <Phone className="h-5 w-5" aria-hidden="true" />
-          לקבלת הצעה אחרי אפיון: <span dir="ltr">{SITE.phone}</span>
+          לקבלת הצעה אחרי אפיון:{" "}
+          <span dir="ltr" className="whitespace-nowrap">
+            {SITE.phone}
+          </span>
         </ButtonLink>
+        {/* No owner line: this header shows a person beside the H1 (§15 D19) */}
+        <TrustStrip excludeOwner className="mt-6" />
       </PageHeader>
 
       {/* Answer block (content-standards.md §5) */}
@@ -151,10 +157,10 @@ export default function PricingPage() {
                   ))}
                 </ul>
                 <Link
-                  href={service.flagship ? "/construction/" : `/services/${service.slug}/`}
-                  className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:underline"
+                  href={serviceHref(service)}
+                  className="mt-5 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-secondary hover:underline"
                 >
-                  לעמוד השירות
+                  {`לעמוד ${service.title}`}
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -190,7 +196,7 @@ export default function PricingPage() {
           <ul className="mt-5 flex flex-col gap-3">
             {notIncluded.map((item) => (
               <li key={item} className="flex items-start gap-3 text-slate-700">
-                <XCircle className="mt-1 h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
+                <XCircle className="mt-1 h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
                 <span>{item}</span>
               </li>
             ))}

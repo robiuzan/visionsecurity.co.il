@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, MapPin } from "lucide-react";
 import { cities } from "@/data/cities";
-import { SITE } from "@/lib/site";
+import { IN_CORE_AREAS, NATIONWIDE_LINE } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -21,8 +21,11 @@ export function ServiceAreas() {
           >
             אזורי שירות
           </h2>
+          {/* The places in their typed ב-forms (IN_CORE_AREAS); NATIONWIDE_LINE is a way of working
+              and never takes a ב (lib/site.ts) */}
           <p className="mt-3 text-slate-600">
-            מתקינים ומלווים לקוחות ב{SITE.coverageLine} — בחרו את העיר שלכם.
+            מתקינים ומלווים לקוחות {IN_CORE_AREAS}, ומחוצה להם — {NATIONWIDE_LINE}. בחרו את העיר
+            שלכם.
           </p>
         </Reveal>
 
@@ -32,7 +35,7 @@ export function ServiceAreas() {
               <li key={city.slug}>
                 <Link
                   href={`/service-areas/${city.slug}/`}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:ring-secondary"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:ring-secondary"
                 >
                   <MapPin className="h-4 w-4 text-secondary" aria-hidden="true" />
                   {city.name}
@@ -43,7 +46,7 @@ export function ServiceAreas() {
           <div className="mt-8 text-center">
             <Link
               href="/service-areas/"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:underline"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-secondary hover:underline"
             >
               לכל אזורי השירות
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />

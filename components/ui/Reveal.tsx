@@ -5,10 +5,11 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 /**
  * Fade/slide-in on scroll into view.
  *
- * Was framer-motion until 2026-08-30. That library was **the largest chunk on the
- * site** — 168.8 KB raw / 53.6 KB gzip — reaching nearly every route through this one
- * component, to produce a fade and a 24px rise. It was also the site's only
- * framer-motion consumer, so replacing it here removed the dependency outright.
+ * Was framer-motion until 2026-08-30: about 262 KB raw spread across the route chunks,
+ * reaching nearly every route through this one component, to produce a fade and a 24px
+ * rise. (It was never the largest chunk — that 168.8 KB chunk is react-dom, still there;
+ * docs/performance-guidelines.md §6.) It was also the site's only framer-motion
+ * consumer, so replacing it here removed the dependency outright.
  *
  * Two properties this version gets for free that the old one did not:
  *
@@ -23,13 +24,23 @@ export function Reveal({
   children,
   delay = 0,
   className,
+  as = "div",
 }: {
   children: ReactNode;
   /** Stagger, in seconds. Matches the old framer-motion prop. */
   delay?: number;
   className?: string;
+  /**
+   * The element to render. Inside an <ol>/<ul> pass "li" and put the item's classes here: a
+   * <div> between the list and its items breaks the list semantics (WCAG 1.3.1 — axe `list`
+   * and `listitem` flagged / and /construction/ until 2026-11-14).
+   */
+  as?: "div" | "li";
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement | null>(null);
+  const setRef = (node: HTMLElement | null) => {
+    ref.current = node;
+  };
   // Start hidden ONLY once we know we can observe. Anything else renders visible, so a
   // JS failure degrades to plain content rather than a blank page.
   const [visible, setVisible] = useState(true);
@@ -55,15 +66,20 @@ export function Reveal({
     return () => observer.disconnect();
   }, []);
 
+  const reveal = visible ? "in" : "out";
+  // Rounded to ms: `index * 0.05` produced `transition-delay:0.15000000000000002s`
+  // in the shipped HTML.
+  const style = delay ? { transitionDelay: `${Math.round(delay * 1000)}ms` } : undefined;
+
+  if (as === "li") {
+    return (
+      <li ref={setRef} data-reveal={reveal} className={className} style={style}>
+        {children}
+      </li>
+    );
+  }
   return (
-    <div
-      ref={ref}
-      data-reveal={visible ? "in" : "out"}
-      className={className}
-      // Rounded to ms: `index * 0.05` produced `transition-delay:0.15000000000000002s`
-      // in the shipped HTML.
-      style={delay ? { transitionDelay: `${Math.round(delay * 1000)}ms` } : undefined}
-    >
+    <div ref={setRef} data-reveal={reveal} className={className} style={style}>
       {children}
     </div>
   );

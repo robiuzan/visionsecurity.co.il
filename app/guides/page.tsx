@@ -56,7 +56,7 @@ export default function GuidesPage() {
                   <Reveal delay={index * 0.05}>
                     <Link
                       href={`/guides/${guide.slug}/`}
-                      className="group flex h-full flex-col rounded-card bg-slate-50 p-6 ring-1 ring-slate-200 transition hover:bg-white hover:ring-secondary focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
+                      className="group flex h-full flex-col rounded-card bg-slate-50 p-6 ring-1 ring-slate-200 transition hover:bg-white hover:ring-secondary focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-hidden"
                     >
                       {thumb ? (
                         <Figure

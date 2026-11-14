@@ -23,6 +23,30 @@ defect below from a quality issue into a legal exposure and a false trust claim
 > **The rule that follows from that:** if a known conformance defect is open, either fix it or amend
 > the public statement. Never leave the statement claiming more than the site delivers.
 
+The public statement claims **WCAG 2.0** level AA and ת״י 5568 (2026-11-14). This file's target,
+WCAG 2.1 AA, is higher. So a 2.1-only gap does not make the statement false, but it is still a
+defect against the target.
+
+### Status — 2026-11-14
+
+**Automated pass clean.** axe-core 4.10, WCAG 2.0/2.1 A + AA rules, over all 49 emitted routes at
+375px and 1366px: **0 violations**. The same day's baseline run had found `color-contrast` on `/`,
+`list` / `listitem` on `/` and `/construction/`, and `scrollable-region-focusable` on the ten guides
+at 375px. Fixed that day:
+
+- The trust bar's label and brand names: slate-400 → slate-500 (2.63 → 4.77:1).
+- `LeadForm`: placeholders and field borders slate-500 (WCAG 1.4.3 and 1.4.11), plus visible focus
+  and error states (§3).
+- `Reveal` takes `as="li"`, so an animated list item stays a real `<li>`.
+- The guide tables' scroll box is a focusable, labelled region with a visible focus ring.
+- Every `outline-none` became `outline-hidden`, so focus stays visible in forced-colours mode.
+- Link chips and several links are at least 44px tall (`min-h-11`) — §5.
+- The `/pricing/` call button keeps the phone number on one line.
+
+**Still open — beyond axe's reach:** the desktop «שירותים» dropdown (§3) fails WCAG 2.1 SC 1.4.13.
+It is a follow-up, not fixed. Automated tools catch about a third of failures (§6), so the manual
+passes still apply.
+
 ## 2. Colour contrast — the measured table
 
 Computed from the `@theme` tokens in `app/globals.css`, 2026-08-26. WCAG AA thresholds: **4.5:1**
@@ -44,6 +68,11 @@ body text, **3:1** large text (≥18.66px bold / ≥24px) and non-text UI.
 | slate-500 #64748b    | white        | **4.76:1**  | ✅   | ✅    | ✅  |
 | slate-400 #94a3b8    | white        | **2.56:1**  | ❌   | ❌    | ❌  |
 | red-600 #dc2626      | white        | **4.83:1**  | ✅   | ✅    | ✅  |
+
+The slate and red rows above use Tailwind v3 hex values. This site runs Tailwind v4, which emits the
+palette in OKLCH. As rendered (the `out/` CSS, 2026-11-14), slate-400 is #90a1b9 at 2.63:1 on white,
+slate-500 is #62748e at 4.77:1, and red-600 is about 4.77:1. On `primary`, slate-400 is 5.91:1 and
+slate-500 only 3.26:1. Every verdict above stands.
 
 ### Composite backgrounds — audited 2026-08-30
 
@@ -76,26 +105,44 @@ is done, and the rule below held everywhere without exception.
 3. **`secondary` on white (4.85:1) passes but has almost no margin.** Fine for links and body text;
    do not darken the background behind it.
 4. **`secondary` on `primary` (3.20:1) fails for body text.** Large headings only.
-5. **slate-400 is placeholder-only.** `placeholder:text-slate-400` in `LeadForm` is acceptable because
-   placeholders are not the accessible name — every field has a real `<label>`. **Never use
-   slate-400 for content, hints, or error text.**
+5. **slate-400 is never a text colour on white or any light surface — placeholders included.** It
+   renders 2.63:1 on white, and WCAG 1.4.3 applies to placeholder text like any other text.
+   `LeadForm`'s placeholders and field borders are slate-500 (4.77:1) since 2026-11-14, and every
+   field still has a real `<label>`, so a placeholder is never the accessible name. **Never use
+   slate-400 for content, hints, placeholders or error text on a light background.** On navy
+   (`primary`) it passes at 5.91:1, which is why the footer and the contact block
+   (`LeadCaptureSection`) use it there; slate-500 on navy is only 3.26:1 and would fail.
 6. **Every new colour pairing gets computed, not eyeballed.** The one-liner is in §6.
 
 ## 3. Component obligations
 
-| Component           | Obligation                                                                    | Status                                                                                                                                 |
-| ------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Skip link           | first focusable, visible on focus, Hebrew label, targets `#main`              | ✅                                                                                                                                     |
-| `Navbar` dropdown   | keyboard operable, `Escape` closes, focus returns to trigger, `aria-expanded` | verify                                                                                                                                 |
-| `FaqAccordion`      | buttons not divs, `aria-expanded`, `aria-controls`                            | verify                                                                                                                                 |
-| `BeforeAfterSlider` | keyboard operable, **visible focus**, meaningful announced value              | ✅ 2026-08-30 — see the correction below                                                                                               |
-| `LeadForm`          | every field labelled; `aria-invalid` + `aria-describedby` + `role="alert"`    | ✅                                                                                                                                     |
-| `LeadForm` honeypot | `aria-hidden="true"` **and** `tabindex="-1"`                                  | ✅                                                                                                                                     |
-| `Reveal`            | animation must honour `prefers-reduced-motion`                                | ✅ CSS transition since 2026-08-30 — the global block in `globals.css` now genuinely covers it, plus an explicit `[data-reveal]` reset |
-| `StickyContact`     | ≥44px targets, `aria-label` on both actions, height reserved by `<main>`      | ✅                                                                                                                                     |
-| Icons               | decorative → `aria-hidden="true"`; meaningful → accessible name               | ✅                                                                                                                                     |
+| Component           | Obligation                                                                                          | Status                                                                                                                                                                                                                                                                                                    |
+| ------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Skip link           | first focusable, visible on focus, Hebrew label, targets `#main`                                    | ✅                                                                                                                                                                                                                                                                                                        |
+| `Navbar` dropdown   | keyboard operable, `Escape` closes, focus returns to trigger, `aria-expanded`                       | ❌ Escape does not dismiss; no aria-expanded (checked 2026-11-14). It opens on hover and on keyboard focus, so it can be reached. A follow-up, not fixed — see below                                                                                                                                      |
+| `FaqAccordion`      | native `<details>`/`<summary>`, or real buttons (never divs) with `aria-expanded` + `aria-controls` | ✅ native `<details>`/`<summary>` — keyboard operable, its open state exposed natively, no ARIA needed                                                                                                                                                                                                    |
+| `BeforeAfterSlider` | keyboard operable, **visible focus**, meaningful announced value                                    | ✅ 2026-08-30 — see the correction below. Removed with `/projects/` on 2026-11-02; this row and that section are kept as history                                                                                                                                                                          |
+| `LeadForm`          | every field labelled; `aria-invalid` + `aria-describedby` + `role="alert"`                          | ✅ — and since 2026-11-14: focus is a `secondary` border plus a solid 2px `secondary` ring (4.85:1); an invalid field gets a red-600 border plus `ring-1` (about 4.77:1); the «מדיניות הפרטיות» link is 44px tall and opens in a new tab, announced «נפתח בלשונית חדשה», so the form keeps what was typed |
+| `LeadForm` honeypot | `aria-hidden="true"` **and** `tabindex="-1"`                                                        | ✅                                                                                                                                                                                                                                                                                                        |
+| `Reveal`            | animation must honour `prefers-reduced-motion`                                                      | ✅ CSS transition since 2026-08-30 — the global block in `globals.css` now genuinely covers it, plus an explicit `[data-reveal]` reset. Since 2026-11-14 it renders as `<li>` inside a list (`as="li"`), so the list semantics survive                                                                    |
+| `StickyContact`     | ≥44px targets, `aria-label` on both actions, height reserved by `<main>`                            | ✅                                                                                                                                                                                                                                                                                                        |
+| Icons               | decorative → `aria-hidden="true"`; meaningful → accessible name                                     | ✅                                                                                                                                                                                                                                                                                                        |
+
+### The `Navbar` dropdown — open follow-up (2026-11-14)
+
+The panel opens through `group-hover` and `group-focus-within`, and the component handles no keys.
+So `Escape` leaves it open over the hero, after hover and after keyboard focus alike, and it closes
+only when the pointer or focus leaves. That fails WCAG 2.1 SC 1.4.13, which requires content shown
+on hover or focus to be dismissable. For the fix, prefer a disclosure
+`<button aria-expanded aria-controls>` beside the «שירותים» link that toggles the panel, with
+`Escape` closing it and returning focus to the button — the row above asks for both. If a
+dismissed-state flag is used instead, `Escape` must move focus back to the trigger when focus is
+inside the panel: a focused link that turns invisible loses focus.
 
 ### `BeforeAfterSlider` — the defect was real, the diagnosis was not
+
+> The slider was removed with `/projects/` on 2026-11-02, when `/gallery/` replaced that page
+> (CLAUDE.md §15). This section is kept for its lesson.
 
 Backlog §11.3 recorded this as _"a drag-only control is a 2.1.1 failure — must be keyboard operable."_
 **That was wrong.** The component was always a native `<input type="range">`, which is keyboard
@@ -154,7 +201,13 @@ query so no element can be left mid-transition.
   `flex-row-reverse` that changes visual sequence without changing DOM sequence desynchronises the
   two — a WCAG 1.3.2 failure that is invisible in a screenshot. This is the single most common RTL
   accessibility bug.
-- **Tap targets ≥44×44 CSS px** with ≥8px separation.
+- **Tap targets ≥44×44 CSS px** with ≥8px separation. Status 2026-11-14: the link chips (related
+  services, sibling solutions and cities, the service-area chips) are 44px tall (`min-h-11`), and so
+  are the homepage's guide and service-area links, the guides' «מדריכים נוספים» list, the
+  `/pricing/` service links, the thank-you page's home link, and the lead form's privacy link and
+  error-state buttons. Still under the floor, left for one site-wide tap-target pass: the
+  mobile-menu toggle (40×40), `ButtonLink` size `md` (40px tall), the solution-sidebar service links
+  (36px), the mobile-menu service links (36px, 4px apart) and the footer service links (about 21px).
 - Every input has a real `<label for>`. Placeholders are never labels.
 - `autoComplete`, `inputMode` and `type` set correctly — `type="tel" inputMode="tel"` on phone.
 - Errors are in Hebrew, specific, programmatically associated, and announced.
@@ -174,7 +227,8 @@ Automated tooling catches roughly a third of WCAG failures. The manual passes ar
 
 # 4. Zoom to 200% and 400%. No horizontal scroll, no clipped content, no overlap.
 
-# 5. prefers-reduced-motion: reduce — confirm framer-motion actually stops.
+# 5. prefers-reduced-motion: reduce — confirm the Reveal CSS transitions actually stop
+#    (the global block and the [data-reveal] reset in globals.css).
 
 # 6. Contrast for any new pairing:
 node -e "const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255),l=c=>c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4),L=x=>{const[r,g,b]=h(x).map(l);return .2126*r+.7152*g+.0722*b},f='#06b6d4',b='#0a2540',a=L(f),c=L(b);console.log(((Math.max(a,c)+.05)/(Math.min(a,c)+.05)).toFixed(2))"
@@ -190,15 +244,15 @@ node -e "const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255),l=c=>c<=.039
 the customer base is Israeli, the copy is Hebrew, and a half-built English site would be worse than
 none.
 
-| Concern         | Today                                                              |
-| --------------- | ------------------------------------------------------------------ |
-| `lang` / `dir`  | `<html lang="he" dir="rtl">` from `SITE.languageCode` / `SITE.dir` |
-| Locale          | `he-IL` from the manifest                                          |
-| OG locale       | `he_IL`                                                            |
-| Routing         | none — no locale segment                                           |
-| `hreflang`      | none — correct, since there is one locale                          |
-| Strings         | Hebrew literals inline in JSX and in `data/*.ts`                   |
-| English surface | `public/llms.txt` only, and deliberately so                        |
+| Concern         | Today                                                                                                                                                                                                                                       |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lang` / `dir`  | `<html lang="he" dir="rtl">` from `SITE.languageCode` / `SITE.dir`                                                                                                                                                                          |
+| Locale          | `he-IL` from the manifest                                                                                                                                                                                                                   |
+| OG locale       | `he_IL`                                                                                                                                                                                                                                     |
+| Routing         | none — no locale segment                                                                                                                                                                                                                    |
+| `hreflang`      | none — correct, since there is one locale                                                                                                                                                                                                   |
+| Strings         | Hebrew literals inline in JSX, in `data/*.ts`, and in the shared copy constants of `lib/site.ts` (`TRUST_FACTS`, `EMERGENCY_LINE`, the area lines)                                                                                          |
+| English surface | `public/llms.txt` only, and deliberately so. The English brand «Vision Security» is also the JSON-LD business `name` (the Hebrew brand is its `alternateName`) and the web-app manifest's name: names for entity matching, not English copy |
 
 **`public/llms.txt` being English is intentional and is not an i18n feature.** It is a machine-facing
 entity summary aimed at English-primary language models. Do not treat it as the start of an English

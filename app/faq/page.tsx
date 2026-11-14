@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import { faqs } from "@/data/faqs";
 import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/structured-data";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -10,8 +11,7 @@ import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
 
 export const metadata: Metadata = buildMetadata({
   title: "שאלות נפוצות",
-  description:
-    "תשובות לשאלות הנפוצות ביותר על התקנת מצלמות אבטחה, מערכות אזעקה, מחירים, אחריות וליווי בבנייה. לא מצאתם תשובה? חייגו 055-6601006.",
+  description: `תשובות לשאלות הנפוצות ביותר על התקנת מצלמות אבטחה, מערכות אזעקה, מחירים, אחריות וליווי בבנייה. לא מצאתם תשובה? חייגו ${SITE.phone}.`,
   path: "/faq",
 });
 

@@ -59,24 +59,36 @@ jobs:
         run: |
           set -euo pipefail
 
-          # 43 = 41 content + /contact/thank-you/ (noindex, deliberately NOT in the
-          # sitemap) + 404. 40 sitemap URLs = 41 content routes minus the flagship
-          # service page, which canonicalises to /construction/ — a sitemap lists
-          # canonical URLs only. Content routes: 28 original + /pricing + /solutions
-          # hub + 6 solutions + /guides hub + 4 guides (growth-plan Phase 3).
+          # 49 emitted index.html = 47 content routes + /contact/thank-you/ (noindex) + 404.
+          # 45 sitemap URLs = the 47 content routes minus the flagship twin
+          # /services/construction-guidance/ (it canonicalises to /construction/ — a sitemap
+          # lists canonical URLs only) and minus the noindex /legal/terms/. Content routes:
+          # 28 original + /pricing + /solutions hub + 6 solutions + /guides hub + 10 guides.
           routes=$(find out -name index.html | wc -l)
           urls=$(grep -c '<url>' out/sitemap.xml)
           echo "routes=$routes sitemap_urls=$urls"
-          test "$routes" -ge 43 || { echo "::error::expected >=43 emitted routes, got $routes"; exit 1; }
-          test "$urls" -ge 40 || { echo "::error::expected >=40 sitemap URLs, got $urls"; exit 1; }
+          test "$routes" -ge 49 || { echo "::error::expected >=49 emitted routes, got $routes"; exit 1; }
+          test "$urls" -ge 45 || { echo "::error::expected >=45 sitemap URLs, got $urls"; exit 1; }
 
-          # SITEMAP PARITY. The counts above are only floors — a 44th route with 40
+          # SITEMAP PARITY. The counts above are only floors — a 50th route with 45
           # sitemap URLs still passes them. app/sitemap.ts's staticPaths array is
           # hand-maintained, so a new static route builds fine and is silently absent
           # from the sitemap. This asserts set equality in BOTH directions.
-          exclude='^/404/$|^/contact/thank-you/$|^/services/construction-guidance/$'
+          #
+          # Kept out of the sitemap: every emitted page whose robots meta says noindex
+          # (derived from the export, so a new noindex page cannot desync this list —
+          # today /404/, /contact/thank-you/ and /legal/terms/), the 404 by name, and the
+          # flagship twin, which is indexable but canonicalises to /construction/.
+          # `|| true`: under pipefail a grep that rightly matches nothing would end the step.
+          exclude_file=$(mktemp)
+          trap 'rm -f "$exclude_file"' EXIT
+          { grep -rlE '<meta name="robots" content="[^"]*noindex' out --include=index.html || true; } \
+            | sed 's|^out||; s|index\.html$||' > "$exclude_file"
+          printf '%s\n' /404/ /services/construction-guidance/ >> "$exclude_file"
+          sort -u -o "$exclude_file" "$exclude_file"
+          echo "kept out of the sitemap: $(paste -sd' ' "$exclude_file")"
           sitemap_routes=$(find out -name index.html | sed 's|^out||; s|index\.html$||' \
-            | grep -Ev "$exclude" | sort -u)
+            | { grep -vxF -f "$exclude_file" || true; } | sort -u)
           sitemap_locs=$(grep -o '<loc>[^<]*</loc>' out/sitemap.xml \
             | sed 's|<loc>https://visionsecurity.co.il||; s|</loc>||' | sort -u)
           missing=$(comm -23 <(printf '%s\n' "$sitemap_routes") <(printf '%s\n' "$sitemap_locs"))
@@ -85,7 +97,7 @@ jobs:
             printf '::error::emitted but missing from sitemap.xml (add it to staticPaths): %s\n' $missing
           fi
           if [ -n "$extra" ]; then
-            printf '::error::in sitemap.xml but never emitted: %s\n' $extra
+            printf '::error::in sitemap.xml but not an indexable emitted route (never emitted, noindex, or the flagship twin): %s\n' $extra
           fi
           [ -z "$missing" ] && [ -z "$extra" ] || exit 1
           echo "sitemap parity OK ($(printf '%s\n' "$sitemap_routes" | wc -l) indexable routes)"
@@ -145,6 +157,13 @@ jobs:
       # ten city pages sat under the 40-word floor until 2026-08-30.
       - name: Answer-block check
         run: node scripts/answer-block-check.mjs
+
+      # postbuild already runs it; this is the named line that says what a red run means.
+      # seo-geo-aeo-strategy.md §2 promised "zero orphans, asserted in the build gate" from
+      # 2026-08-17, but nothing asserted it until 2026-11-14 — and the flagship's canonicalised
+      # twin was linked from every header and footer, and no /solutions/ page linked a sibling.
+      - name: Link-graph check
+        run: node scripts/link-graph-check.mjs
 
       # The CSP hash covers the inline GTM bootstrap, which contains the container id in
       # its body. Change the id and the hash goes stale — and a stale hash silently blocks

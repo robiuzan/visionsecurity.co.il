@@ -1,30 +1,79 @@
 import * as kit from "@ishub/site-kit/seo";
 import { ogImageMeta } from "@ishub/site-kit";
 
-import { manifest, SITE } from "@/lib/site";
+import { EMERGENCY_LINE, manifest, SITE, trustFactText } from "@/lib/site";
 import type { Faq, Guide, Service, Solution } from "@/lib/types";
 
 /**
  * JSON-LD builders. Emit via the <JsonLd> component.
  *
- * Thin wrappers over the shared @ishub/site-kit/seo builders so the whole fleet
- * produces one structured-data graph. This site is English-primary: the LocalBusiness
- * `name` is the English brand ("Vision Security") with the Hebrew name as `alternateName`,
- * and `areaServed` is emitted as an ARRAY of AdministrativeArea nodes.
+ * Thin wrappers over the shared @ishub/site-kit/seo builders so the whole fleet produces one
+ * structured-data graph. The site is Hebrew (`<html lang="he">`). On the business node `name` is
+ * the English brand ("Vision Security") and `alternateName` the Hebrew one (וויז'ן סקיוריטי), so
+ * both spellings match the same entity.
+ *
+ * - Business type: the kit takes `@type` on #business and on every `Service.provider` from the
+ *   manifest's `schema.type`, a schema.org LocalBusiness subtype (HomeAndConstructionBusiness).
+ *   Change it in the roster and sync, never here and never in site.config.json.
+ * - areaServed: one list for the business node and every Service node (areaServedJsonLd below):
+ *   the three core regions as AdministrativeArea nodes, plus Country ישראל for the nationwide
+ *   service by arrangement. «בתיאום» is in the business description.
+ * - contactPoint: the 24/7 emergency line (business-facts §K) on the main number. It has no
+ *   response time, because none is confirmed.
+ * - logo: the owner's on-light lockup (assets/brand/README.md) as a plain URL string. It is the
+ *   owner's artwork, not a §15 rendering: never under /images/, never an ImageObject.
  */
+
+/** Served from public/brand/; the kit makes it absolute. */
+const LOGO_PATH = "/brand/logo-on-light.png";
+
+/**
+ * areaServed for the business node and every Service node, so the two never disagree. The core
+ * regions are places. ישראל stands for «שירות ארצי בתיאום» (business-facts §F, §K): the country the
+ * service reaches by arrangement. Country is a schema.org subtype of AdministrativeArea. The
+ * nationwide line is never an area name: it ends with a way of working, not a place.
+ */
+function areaServedJsonLd(): Array<Record<string, string>> {
+  return [
+    ...SITE.coreAreas.map((name) => ({ "@type": "AdministrativeArea", name })),
+    { "@type": "Country", name: "ישראל" },
+  ];
+}
 
 export function localBusinessJsonLd(): Record<string, unknown> {
   const node = kit.localBusinessJsonLd(manifest, {
     name: SITE.nameEn,
     alternateName: SITE.name,
-    areaServed: [...SITE.serviceAreas],
+    logo: LOGO_PATH,
   });
-  // The kit sources `description` from manifest shortPitch/tagline, both null in
-  // this roster. A description is wording, not NAP, so it lives here. Every fact
-  // in it is verified: the service list, the audiences, and foundedYear 2014.
+  // Replaces the kit's fallback, one AdministrativeArea named with the whole coverage line.
+  node.areaServed = areaServedJsonLd();
+  // The kit sources `description` from manifest shortPitch/tagline, both null in this roster. A
+  // description is wording, not NAP, so it lives here, built from lib/site.ts. Every fact in it is
+  // ✅: the service list and audiences, founded (§A), coverage (§F, §K), the emergency line and
+  // the free survey (§K), the warranty (§D). The warranty goes before the survey: after the
+  // survey's «ללא עלות», «ואחריות שנה» reads as one more thing the customer goes without.
   node.description =
-    "וויז'ן סקיוריטי מתכננת ומתקינה מערכות אבטחה — מצלמות, אזעקה, אינטרקום, בקרת כניסה " +
-    "ותשתיות מתח נמוך — לבתים, לעסקים ולפרויקטים בבנייה, מאז 2014.";
+    `${SITE.name} מתכננת ומתקינה מערכות אבטחה — מצלמות, אזעקה, אינטרקום, בקרת כניסה ותשתיות ` +
+    `מתח נמוך — לבתים, לעסקים ולפרויקטים בבנייה, מאז ${SITE.founded}. ` +
+    `אזורי שירות: ${SITE.coverageLine}. ` +
+    `${EMERGENCY_LINE}, ${trustFactText("warranty")} ו${trustFactText("survey")}.`;
+  // The 24/7 emergency line (§K). openingHoursSpecification keeps the office hours (§A); this says
+  // the same number answers emergencies at any hour. 00:00–23:59 is Google's all-day convention.
+  // No areaServed and no response time here: neither is confirmed.
+  node.contactPoint = {
+    "@type": "ContactPoint",
+    name: EMERGENCY_LINE,
+    contactType: "emergency",
+    telephone: SITE.phoneE164,
+    hoursAvailable: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "00:00",
+      closes: "23:59",
+    },
+    availableLanguage: SITE.languageCode,
+  };
   // Entity image from the manifest's OG asset (same URL crawlers already see).
   const og = ogImageMeta(manifest.images);
   const ogUrl = og?.[0]?.url;
@@ -45,13 +94,9 @@ export function serviceJsonLd(
     slug: service.slug,
     url: opts?.url,
   });
-  // Match the business node: areaServed as an ARRAY of AdministrativeArea nodes.
-  // The kit's fallback emits ONE node named with the whole comma-joined coverage
-  // line, which is not the name of any administrative area (schema-graph.md §5).
-  node.areaServed = SITE.serviceAreas.map((name) => ({
-    "@type": "AdministrativeArea",
-    name,
-  }));
+  // The same areaServed as the business node. The kit's fallback emits ONE node named with the
+  // whole comma-joined coverage line, which is not the name of any area (schema-graph.md §5).
+  node.areaServed = areaServedJsonLd();
   return node;
 }
 
@@ -73,12 +118,8 @@ export function solutionJsonLd(solution: Solution): Record<string, unknown> {
     url: `${SITE.url}/solutions/${solution.slug}/`,
   });
   node.serviceType = solution.name;
-  // Same override as serviceJsonLd — the kit's fallback emits one AdministrativeArea
-  // named with the whole comma-joined coverage line, which is not an area name.
-  node.areaServed = SITE.serviceAreas.map((name) => ({
-    "@type": "AdministrativeArea",
-    name,
-  }));
+  // Same override as serviceJsonLd: the business node's areaServed, not the kit's fallback.
+  node.areaServed = areaServedJsonLd();
   return node;
 }
 
@@ -132,7 +173,15 @@ export function faqPageJsonLd(
 export function breadcrumbJsonLd(
   items: Array<{ name: string; path: string }>,
 ): Record<string, unknown> {
-  return kit.breadcrumbJsonLd(manifest, items);
+  // trailingSlash: true — name the canonical URL, never the 308 hop. Callers pass "/services";
+  // the kit only prefixes the origin, so the slash is added here (never in the vendored kit).
+  return kit.breadcrumbJsonLd(
+    manifest,
+    items.map((item) => ({
+      ...item,
+      path: item.path.endsWith("/") ? item.path : `${item.path}/`,
+    })),
+  );
 }
 
 /**

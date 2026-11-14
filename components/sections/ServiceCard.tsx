@@ -2,14 +2,14 @@ import Link from "next/link";
 import { ArrowLeft, Star } from "lucide-react";
 import type { Service } from "@/lib/types";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
-import { cn } from "@/lib/utils";
+import { cn, serviceHref } from "@/lib/utils";
 
 export function ServiceCard({ service }: { service: Service }) {
   return (
     <Link
-      href={`/services/${service.slug}`}
+      href={serviceHref(service)}
       className={cn(
-        "group relative flex flex-col rounded-card bg-white p-6 shadow-sm ring-1 ring-slate-200 transition-all hover:-translate-y-1 hover:shadow-lg hover:ring-secondary/40 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none",
+        "group relative flex flex-col rounded-card bg-white p-6 shadow-sm ring-1 ring-slate-200 transition-all hover:-translate-y-1 hover:shadow-lg hover:ring-secondary/40 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-hidden",
         service.flagship && "ring-accent/50",
       )}
     >

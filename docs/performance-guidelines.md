@@ -2,14 +2,15 @@
 
 Hard numbers, not aspirations. Every budget below was **measured from `out/` on 2026-08-26**, at 43
 emitted routes. `perf-a11y-auditor` audits against this file; `/performance-web-vitals` carries the
-diagnostic playbook.
+diagnostic playbook. Re-measured on 2026-11-14 at 49 pages — see the note under §3.
 
 ---
 
 ## 1. This site's actual performance profile
 
-Since 2026-11-02 the site carries AI page images (CLAUDE.md §15): one `fetchpriority="high"` image per
-page, the rest lazy, WebP under per-class byte budgets enforced by `scripts/images/check-images-out.mjs`.
+Since 2026-11-03 the site carries AI page images (CLAUDE.md §15; the kit and its gate since
+2026-11-02): one `fetchpriority="high"` image per page, the rest lazy, WebP under per-class byte
+budgets enforced by `scripts/images/check-images-out.mjs`.
 On pages without a lead image above the fold the LCP is still text.
 
 Since 2026-11-03 the header carries the logo (`lib/brand.ts`): a 24 KB PNG under `/_next/static/media/`,
@@ -45,7 +46,8 @@ two real levers on HTML weight are **the RSC payload** (a function of how much s
 output the page produces) and **inline SVG duplication** (the same lucide icon serialised once per
 occurrence), not the copy.
 
-**The real costs, ranked (post-2026-08-30):** fonts → react-dom → inline SVG duplication. Fonts are now
+**The real costs, ranked (post-2026-08-30, before the page images of §8):** fonts → react-dom →
+inline SVG duplication. Fonts are now
 the only one of the three that is actually reducible. Everything else is noise.
 
 ---
@@ -54,16 +56,18 @@ the only one of the three that is actually reducible. Everything else is noise.
 
 Measured at p75, mobile, throttled — the same conditions CrUX uses.
 
-| Metric   | Target   | Fail     | This site's risk                                                                 |
-| -------- | -------- | -------- | -------------------------------------------------------------------------------- |
-| **LCP**  | ≤ 2.0 s  | > 2.5 s  | Text LCP gated on webfont load — `display: swap` means FOUT, not a blocked paint |
-| **INP**  | ≤ 150 ms | > 200 ms | Low: only 4 client components on the whole site                                  |
-| **CLS**  | ≤ 0.05   | > 0.1    | Font swap reflow; any unreserved dynamic block                                   |
-| **TTFB** | ≤ 200 ms | > 500 ms | Cloudflare edge, static HTML — should be trivially met                           |
-| **FCP**  | ≤ 1.5 s  | > 2.5 s  | —                                                                                |
+| Metric   | Target   | Fail     | This site's risk                                                                                                                              |
+| -------- | -------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **LCP**  | ≤ 2.0 s  | > 2.5 s  | Text LCP gated on webfont load — `display: swap` means FOUT, not a blocked paint; on a page with a lead image above the fold, that image (§8) |
+| **INP**  | ≤ 150 ms | > 200 ms | Low: only 3 client components on the whole site (4 until 2026-11-02)                                                                          |
+| **CLS**  | ≤ 0.05   | > 0.1    | Font swap reflow; any unreserved dynamic block                                                                                                |
+| **TTFB** | ≤ 200 ms | > 500 ms | Cloudflare edge, static HTML — should be trivially met                                                                                        |
+| **FCP**  | ≤ 1.5 s  | > 2.5 s  | —                                                                                                                                             |
 
-**LCP on this site is almost always a text node**, and its timing is dominated by when Hebrew glyphs
-become available. That is why §4 matters more than anything else in this file.
+**On a page without a lead image above the fold, LCP is a text node**, and its timing is dominated by
+when Hebrew glyphs become available. Where a lead image sits above the fold, it can be the LCP
+element instead (§8: `/services/cctv/`, measured 2026-11-03). Either way the fonts gate the text,
+which is why §4 matters more than anything else in this file.
 
 ---
 
@@ -107,6 +111,19 @@ adding, not after.
 > - JS +15.5 KB raw / 5.9 KB gzip (`/assets/live.js`, deferred, no framework): 771 KB / 244 KB.
 >   CSS +4.4 KB (51.6 KB). `out/` +0.95 MB (9.2 MB). Client components unchanged (the live
 >   components are server-only); blocking requests unchanged (the two live scripts are inline).
+
+> **2026-11-14 — re-measured from a fresh build of 49 pages, with the §11 commands.** Every
+> measured budget still holds, and **HTML per route is now the tightest**:
+>
+> - **HTML per route:** the homepage is still the worst page, at **291.4 KB raw (limit 300) and
+>   38.5 KB gzip (limit 40)**. That leaves 1.5 KB of gzip headroom, so measure before adding anything
+>   to the homepage. Next come `/construction/` (221 KB raw) and `/services/cctv/` (209 KB).
+> - JS 794.6 KB raw / 249.8 KB gzip. The largest chunk is still react-dom, 168.8 KB raw / 52.4 KB
+>   gzip. CSS 52.4 KB. Fonts unchanged: 11 `woff2`, 228 KB on disk (§4), none preloaded.
+> - Client components: **3** — `LeadForm`, `Navbar`, `Reveal`. The fourth, `BeforeAfterSlider`,
+>   left with `/projects/` on 2026-11-02.
+> - `out/` is 18 MB on disk (`du -sh out`), of which `out/images/` is about 5 MB (budgets 26 MB and
+>   16 MB).
 
 ---
 
@@ -187,8 +204,9 @@ weighed _after_ the preload question, which is free and larger.
   `pb-16 lg:pb-0` to reserve the sticky bar's height — that pattern is the model.
 - Fonts: keep fallback metrics close. `next/font` generates a size-adjusted fallback automatically;
   do not override it with a manual `font-family` fallback chain that defeats it.
-- Any future image gets explicit `width`/`height` or an aspect-ratio box. No exceptions, even with
-  `images.unoptimized`.
+- Every image gets explicit `width`/`height` or an aspect-ratio box. No exceptions, even with
+  `images.unoptimized`. Since 2026-11-02 the images gate fails any `<img>` on a built page without
+  numeric `width`/`height` (CLAUDE.md §15).
 - **Never insert content above existing content after hydration.** This is the rule that kills
   client-side personalization above the fold — see
   [mobile-ux-and-personalization.md](mobile-ux-and-personalization.md) §7.
@@ -200,7 +218,10 @@ weighed _after_ the preload question, which is free and larger.
 ### Server Components by default
 
 `"use client"` is added **only** for state, effects, or browser APIs, and only at the leaf. The
-current client-component register is four files — keep it under six:
+current client-component register is three files (four until `BeforeAfterSlider` left with
+`/projects/` on 2026-11-02) — keep it under six. The live-kit components
+(`components/live/Live.tsx`) are server-only; the browser side is the deferred
+`public/assets/live.js`. The three client files:
 
 | Component  | Why client                   | Cost                                    |
 | ---------- | ---------------------------- | --------------------------------------- |
@@ -224,6 +245,9 @@ current client-component register is four files — keep it under six:
    carries **362 elements with a `style` attribute** from four independent sources: `EmailOff`
    (`display:contents`, 170×), `Reveal`'s `transition-delay`, the GTM `<noscript>` iframe, and
    `BeforeAfterSlider`'s width/offset. The CSP concession was never framer-motion's to remove.
+   (Re-measured 2026-11-14: 501 elements from four sources. The slider is gone, the live-kit
+   wrappers in `components/live/Live.tsx` add `display:contents`, and the page images carry no
+   `style` attribute — [ux-cro-security.md](ux-cro-security.md) §9.)
 
 **What the change did buy, genuinely:** 262 KB raw off the JS total, one dependency gone, and
 `prefers-reduced-motion` that actually applies — the global CSS block could never reach framer-motion's
@@ -247,8 +271,9 @@ transition is covered with no cooperation.
 
 ## 7. Icons and inline SVG
 
-50.8 KB of the homepage's HTML — **21%** — is inline SVG, because each lucide icon serialises in full
-at every occurrence. Repeated icons (phone, WhatsApp, chevrons) are duplicated many times per page.
+On 2026-08-26, 50.8 KB of the homepage's HTML — **21%** — was inline SVG, because each lucide icon
+serialises in full at every occurrence. Repeated icons (phone, WhatsApp, chevrons) are duplicated
+many times per page.
 
 Not urgent (gzip compresses repeated markup extremely well), but the fix is cheap when a page is
 already being touched: define the repeated icons once in an SVG `<symbol>` sprite and reference them
@@ -264,13 +289,17 @@ above rose from 12 MB to 26 MB as a recorded decision. They are local `/images/`
 
 - `next.config.mjs` sets `images: { unoptimized: true }` — mandatory under `output: "export"`.
   `next/image` will not optimise anything. Sizing and format are **entirely manual**.
-- **A Cloudflare image pipeline is provisioned and completely unused.** `manifest.images.mediaHost`
-  is `imgquarry.com`, and the kit's `mediaUrl`, `srcsetFor` and `preloadPropsFor` are unreferenced;
-  `SiteImage` only ever gets local paths (page images, the logo). `app/layout.tsx` emits a
-  `preconnect` to a host **nothing requests**.
-- ⚠️ **Do not simply delete that `preconnect`.** `ops/deploy-site.ps1`'s output gate **requires** it;
-  removing it fails the deploy by design. Either start using the pipeline, or change the gate and the
-  layout together in one commit.
+- **The Cloudflare image pipeline on `imgquarry.com` (`manifest.images.mediaHost`) is used, but
+  not for page images.** It serves the share card: `og:image`, `twitter:image` and the JSON-LD
+  `image` are `imgquarry.com/cdn-cgi/image/…/visionsecurity/og.jpg`. And since the fleet live-kit
+  (2026-10-11, CLAUDE.md §14), `/assets/live.js` on every page reads
+  `imgquarry.com/status/fleet.json` after first paint. The kit's `mediaUrl`, `srcsetFor` and
+  `preloadPropsFor` stay unreferenced, and `SiteImage` only ever gets local paths (page images, the
+  logo). So the `preconnect` that `app/layout.tsx` emits to the host is used, by the status read;
+  crawlers and social platforms fetch the share card, not the page.
+- ⚠️ **Do not simply delete that `preconnect`.** `ops/deploy-site.ps1`'s output gate **requires** it
+  (a `mediaHost` with no preconnect fails the deploy by design), and the status read uses it.
+  Removing it means changing the gate and the layout together in one commit.
 
 **Page images go through the page-images toolkit** (CLAUDE.md §15): WebP at a fixed box, explicit
 dimensions, `loading="lazy"` below the fold, exactly one `fetchpriority="high"`. `SiteImage` emits no
@@ -294,11 +323,12 @@ CLS stayed at 0.000–0.006 on the live site. PageSpeed Insights could not be us
 
 `public/_headers` is the only route to response headers under `output: "export"`.
 
-| Path              | Policy                                | Why                                                          |
-| ----------------- | ------------------------------------- | ------------------------------------------------------------ |
-| `/_next/static/*` | `public, max-age=31536000, immutable` | content-hashed filenames — safe forever                      |
-| `/*.woff2`        | should match the above                | fonts change rarely; currently uncovered by an explicit rule |
-| HTML              | short TTL, revalidate                 | content changes on deploy                                    |
+| Path              | Policy                                | Why                                                                                                |
+| ----------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `/_next/static/*` | `public, max-age=31536000, immutable` | content-hashed filenames — safe forever                                                            |
+| fonts (`*.woff2`) | covered by the row above              | `next/font` emits all 11 under `/_next/static/media/`, content-hashed                              |
+| `/images/*`       | `public, max-age=2592000`             | an installed page image is never edited in place: a replacement is a new file name (CLAUDE.md §15) |
+| HTML              | short TTL, revalidate                 | content changes on deploy                                                                          |
 
 Cloudflare Pages serves from the edge with Brotli by default — **do not hand-compress assets**.
 
@@ -308,9 +338,13 @@ Cloudflare Pages serves from the edge with Brotli by default — **do not hand-c
 
 ## 10. Third-party budget
 
-**Exactly one third-party origin at load: `www.googletagmanager.com`.** Keep it that way.
+**Exactly one third-party origin at load: `www.googletagmanager.com`.** Keep it that way. One
+recorded exception since 2026-10-11: the live kit's status read from `imgquarry.com` after first
+paint (CLAUDE.md §14), which §3 counts as the second of the two budgeted origins.
 
-- GTM's inline bootstrap is the only inline script. It is async and non-blocking.
+- GTM's inline bootstrap is async and non-blocking. It is not the only inline script: the live kit
+  adds `#live-calm` and `#live-head` (both hashed in the CSP), and Next writes its own
+  `self.__next_f` payload scripts ([ux-cro-security.md](ux-cro-security.md) §9).
 - **Every tag added inside the container is a performance decision made outside this repo.** A chat
   widget, a heatmap tool, or a remarketing pixel added in GTM will not appear in any diff here and
   will not be caught by any budget in §3. Whoever administers the container owns that budget.
@@ -368,8 +402,9 @@ gzip -c "$(find out -name '*.js' -exec ls -S {} + | head -1)" | wc -c
 ls -S $(find out -name index.html) | head -1 | xargs ls -la
 gzip -c out/index.html | wc -c
 
-# Client components
-grep -rl '"use client"' app components lib | wc -l
+# Client components — the directive at the start of a line only: components/live/Live.tsx and
+# lib/live/head-script.mjs mention it in comments (expect 3 today)
+grep -rl '^"use client"' app components lib | wc -l
 ```
 
 **Field data beats lab data.** Chrome UX Report / Search Console Core Web Vitals is the source of

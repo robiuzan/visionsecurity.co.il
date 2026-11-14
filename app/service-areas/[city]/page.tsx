@@ -3,12 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MapPin, Phone } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
-import { cities, getCityBySlug, getNearbyCities } from "@/data/cities";
-import { SITE, TEL_HREF } from "@/lib/site";
+import { cities, getCityBySlug, getNearbyCities, getOtherCities } from "@/data/cities";
+import { SITE, TEL_HREF, trustFactText } from "@/lib/site";
 import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { TrustStrip } from "@/components/ui/TrustStrip";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Figure } from "@/components/images/Figure";
 import { imageFor, leadSlotOf } from "@/lib/images";
@@ -31,7 +32,7 @@ export function generateMetadata({ params }: CityPageProps): Metadata {
   }
   return buildMetadata({
     title: `מצלמות אבטחה ומערכות אזעקה ב${city.name}`,
-    description: `התקנת מצלמות אבטחה, אזעקה, אינטרקום ובקרת כניסה ב${city.name} — עם ליווי אישי, התמחות במתח נמוך ומחיר הוגן. וויז'ן סקיוריטי. חייגו 055-6601006.`,
+    description: `התקנת מצלמות אבטחה, אזעקה, אינטרקום ובקרת כניסה ב${city.name} — עם ליווי אישי, התמחות במתח נמוך ומחיר הוגן. ${SITE.name}. חייגו ${SITE.phone}.`,
     path: `/service-areas/${city.slug}`,
   });
 }
@@ -66,6 +67,8 @@ export default function CityPage({ params }: CityPageProps) {
           <Phone className="h-5 w-5" aria-hidden="true" />
           חייגו עכשיו: <span dir="ltr">{SITE.phone}</span>
         </ButtonLink>
+        {/* The confirmed facts, as on the service pages; no owner line (§15 D19) */}
+        <TrustStrip excludeOwner className="mt-6" />
       </PageHeader>
 
       {/* Answer block (content-standards.md §5) — the unit a snippet or an AI assistant lifts */}
@@ -87,7 +90,7 @@ export default function CityPage({ params }: CityPageProps) {
 
       <ServicesGrid
         title={`השירותים שלנו ב${city.name}`}
-        subtitle="פתרון אבטחה מלא, מצוות מומחים אחד."
+        subtitle={`פתרון אבטחה מלא מצוות אחד — ${trustFactText("low-voltage")}.`}
       />
 
       {city.faqs.length > 0 && (
@@ -98,7 +101,7 @@ export default function CityPage({ params }: CityPageProps) {
         />
       )}
 
-      {/* Nearby cities — keeps the cluster internally linked in both directions */}
+      {/* Nearby cities, then the rest of the cluster — every city page links all nine siblings */}
       <section className="bg-white py-12 sm:py-16" aria-labelledby="nearby-cities-title">
         <Container>
           <h2 id="nearby-cities-title" className="font-heading text-xl font-bold text-primary">
@@ -109,17 +112,34 @@ export default function CityPage({ params }: CityPageProps) {
               <li key={nearby.slug}>
                 <Link
                   href={`/service-areas/${nearby.slug}/`}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 px-4 py-2 text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:ring-secondary"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-slate-50 px-4 py-2 text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:ring-secondary"
                 >
                   <MapPin className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
                   מצלמות אבטחה ב{nearby.name}
                 </Link>
               </li>
             ))}
+          </ul>
+
+          <h3 className="mt-8 font-heading text-lg font-bold text-primary">
+            שאר הערים באזורי השירות
+          </h3>
+          <ul className="mt-4 flex flex-wrap gap-3">
+            {getOtherCities(city).map((other) => (
+              <li key={other.slug}>
+                <Link
+                  href={`/service-areas/${other.slug}/`}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-slate-50 px-4 py-2 text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:ring-secondary"
+                >
+                  <MapPin className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
+                  {other.name}
+                </Link>
+              </li>
+            ))}
             <li>
               <Link
                 href="/service-areas/"
-                className="inline-flex items-center rounded-full bg-slate-50 px-4 py-2 text-sm font-semibold text-secondary ring-1 ring-slate-200 transition hover:ring-secondary"
+                className="inline-flex min-h-11 items-center rounded-full bg-slate-50 px-4 py-2 text-sm font-semibold text-secondary ring-1 ring-slate-200 transition hover:ring-secondary"
               >
                 לכל אזורי השירות
               </Link>

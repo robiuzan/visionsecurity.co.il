@@ -24,6 +24,8 @@ import {
   AtAGlance,
   CostAndChecklist,
   RelatedReading,
+  RelatedServices,
+  ServiceCities,
 } from "@/components/sections/ServiceBuyerBlocks";
 import { Figure } from "@/components/images/Figure";
 import { imageFor, leadSlotOf } from "@/lib/images";
@@ -41,7 +43,7 @@ export const metadata: Metadata = buildMetadata({
 
 const audience = [
   { icon: Building2, title: "יזמים", text: "תשתית אבטחה מתוכננת שמעלה את ערך הפרויקט." },
-  { icon: HardHat, title: "קבלנים", text: "תיאום חלק בשטח בלי לעכב את לוח הזמנים." },
+  { icon: HardHat, title: "קבלנים", text: "מתאמים את העבודה לפי לוח הזמנים של הבנייה." },
   { icon: UserCog, title: "מנהלי עבודה", text: "מפרט ברור ואיש קשר אחד לאורך כל הדרך." },
   { icon: Wrench, title: "בונים פרטיים", text: "בית חכם ומוגן שנבנה נכון מההתחלה." },
 ];
@@ -204,13 +206,16 @@ export default function ConstructionPage() {
             </Reveal>
             <ol className="mt-10 flex flex-col gap-5">
               {service.process.map((step, index) => (
-                <Reveal key={step} delay={index * 0.04}>
-                  <li className="flex items-start gap-4 rounded-card bg-slate-50 p-5 ring-1 ring-slate-100">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-heading font-bold text-accent">
-                      {index + 1}
-                    </span>
-                    <span className="pt-1.5 font-medium text-slate-700">{step}</span>
-                  </li>
+                <Reveal
+                  as="li"
+                  key={step}
+                  delay={index * 0.04}
+                  className="flex items-start gap-4 rounded-card bg-slate-50 p-5 ring-1 ring-slate-100"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-heading font-bold text-accent">
+                    {index + 1}
+                  </span>
+                  <span className="pt-1.5 font-medium text-slate-700">{step}</span>
                 </Reveal>
               ))}
             </ol>
@@ -241,11 +246,15 @@ export default function ConstructionPage() {
         </Container>
       </section>
 
-      {/* Cost model (no price until business-facts §E1), the buyer's checklist, related reading */}
+      {/* Cost model (no price until business-facts §E1), the buyer's checklist, related reading,
+          then every sibling service and every city page — the flagship's canonical page owns
+          those edges, not its /services/ twin */}
       <section className="bg-white py-16 sm:py-20">
         <Container className="max-w-3xl">
           <CostAndChecklist service={service} />
           <RelatedReading service={service} className="mt-12 border-t border-slate-200 pt-8" />
+          <RelatedServices service={service} className="mt-10 border-t border-slate-200 pt-8" />
+          <ServiceCities className="mt-10 border-t border-slate-200 pt-8" />
         </Container>
       </section>
 

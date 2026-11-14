@@ -9,7 +9,7 @@ import { NAV_LINKS, SITE, TEL_HREF } from "@/lib/site";
 import { logo, logoAlt } from "@/lib/brand";
 import { services } from "@/data/services";
 import { Container } from "@/components/ui/Container";
-import { cn } from "@/lib/utils";
+import { cn, serviceHref } from "@/lib/utils";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -48,7 +48,7 @@ export function Navbar() {
             960 px, which is why the nav links run tighter (px-2, no gap) until xl. */}
         <Link
           href="/"
-          className="flex shrink-0 items-center rounded-lg focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+          className="flex shrink-0 items-center rounded-lg focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-hidden"
           aria-label={`${SITE.name} — לדף הבית`}
         >
           <SiteImage
@@ -69,7 +69,7 @@ export function Navbar() {
                 <Link
                   href={link.href}
                   className={cn(
-                    "flex items-center gap-1 rounded-lg px-2 py-2 text-sm font-medium transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none xl:px-3",
+                    "flex items-center gap-1 rounded-lg px-2 py-2 text-sm font-medium transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-hidden xl:px-3",
                     isActive(link.href) && "text-accent",
                   )}
                 >
@@ -81,8 +81,8 @@ export function Navbar() {
                   {services.map((service) => (
                     <Link
                       key={service.slug}
-                      href={`/services/${service.slug}`}
-                      className="block rounded-lg px-3 py-2 text-sm hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
+                      href={serviceHref(service)}
+                      className="block rounded-lg px-3 py-2 text-sm hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-hidden"
                     >
                       {service.title}
                     </Link>
@@ -94,7 +94,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "rounded-lg px-2 py-2 text-sm font-medium transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none xl:px-3",
+                  "rounded-lg px-2 py-2 text-sm font-medium transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-hidden xl:px-3",
                   isActive(link.href) && "text-accent",
                 )}
               >
@@ -108,7 +108,7 @@ export function Navbar() {
         <a
           href={TEL_HREF}
           data-cta="header-call"
-          className="hidden items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-primary transition hover:brightness-95 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none lg:inline-flex"
+          className="hidden items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-primary transition hover:brightness-95 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-hidden lg:inline-flex"
         >
           <Phone className="h-4 w-4" aria-hidden="true" />
           <span dir="ltr">{SITE.phone}</span>
@@ -118,7 +118,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
-          className="rounded-lg p-2 text-white focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none lg:hidden"
+          className="rounded-lg p-2 text-white focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-hidden lg:hidden"
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
           aria-label={mobileOpen ? "סגירת התפריט" : "פתיחת התפריט"}
@@ -149,7 +149,7 @@ export function Navbar() {
               {services.map((service) => (
                 <Link
                   key={service.slug}
-                  href={`/services/${service.slug}`}
+                  href={serviceHref(service)}
                   className="rounded-lg px-6 py-2 text-sm text-white/80 hover:bg-white/10"
                 >
                   {service.title}

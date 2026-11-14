@@ -10,13 +10,13 @@ Which query each route owns, and the title / H1 / description formulas that expr
 
 There are **two**, aimed at different buyers, and conflating them is the main strategic risk.
 
-|             | Consumer                              | Professional                                         |
-| ----------- | ------------------------------------- | ---------------------------------------------------- |
-| Head term   | `התקנת מצלמות אבטחה`                  | `ליווי פרויקטים ואבטחה בבנייה`                       |
-| Buyer       | homeowners, businesses, ועדי בתים     | יזמים, קבלנים, מנהלי עבודה                           |
-| Motivation  | peace of mind, deterrence, monitoring | schedule, spec, avoiding rework                      |
-| Competition | very high — a crowded national market | thin, and largely uncontested                        |
-| Owns        | `/`, `/services/cctv/`, city pages    | `/construction/`, `/services/construction-guidance/` |
+|             | Consumer                              | Professional                                                                           |
+| ----------- | ------------------------------------- | -------------------------------------------------------------------------------------- |
+| Head term   | `התקנת מצלמות אבטחה`                  | `ליווי פרויקטים ואבטחה בבנייה`                                                         |
+| Buyer       | homeowners, businesses, ועדי בתים     | יזמים, קבלנים, מנהלי עבודה                                                             |
+| Motivation  | peace of mind, deterrence, monitoring | schedule, spec, avoiding rework                                                        |
+| Competition | very high — a crowded national market | thin, and largely uncontested                                                          |
+| Owns        | `/`, `/services/cctv/`, city pages    | `/construction/` (its `/services/construction-guidance/` twin canonicalises to it, §7) |
 
 **The professional head term is where this site can actually win.** It is the one offering a
 competitor cannot replicate by buying the same cameras, and almost nobody optimises for it. The
@@ -39,7 +39,7 @@ consumer term is worth pursuing locally (city × service), not nationally.
 
 **Tier 2 — service × city** (the local layer; see §6 for the expansion rule)
 
-**Tier 3 — informational** (live on `/guides/` since 2026-08-24; ten guides since 2026-11-13)
+**Tier 3 — informational** (live on `/guides/` since 2026-08-30; ten guides since 2026-11-13)
 
 - כמה עולה מערכת מצלמות אבטחה לבית
 - מצלמות אבטחה חוטי או אלחוטי — מה עדיף
@@ -68,17 +68,17 @@ the root page, so the homepage writes `… | ${SITE.name}` itself (since 2026-11
 title carried no brand at all).
 Budget: ~60 chars total, minus ~18 for the suffix, leaves **~40 characters**.
 
-| Route                    | Formula                              | Example                         |
-| ------------------------ | ------------------------------------ | ------------------------------- |
-| `/`                      | layout default                       | —                               |
-| `/services/{slug}/`      | `{service.title}`                    | `התקנת מצלמות אבטחה`            |
-| `/service-areas/{city}/` | `מצלמות אבטחה ומערכות אזעקה ב{city}` | `…בתל אביב`                     |
-| `/services/`             | `שירותים`                            |                                 |
-| `/service-areas/`        | `אזורי שירות`                        |                                 |
-| `/construction/`         | `ליווי פרויקטים ואבטחה בבנייה`       |                                 |
-| `/about/`                | `אודות`                              | **not** `אודות וויז'ן סקיוריטי` |
-| `/faq/`                  | `שאלות נפוצות`                       |                                 |
-| `/guides/{slug}/`        | the question, trimmed                | `כמה עולה מערכת מצלמות לבית`    |
+| Route                    | Formula                                                    | Example                                              |
+| ------------------------ | ---------------------------------------------------------- | ---------------------------------------------------- |
+| `/`                      | its own title, brand included: `… \| ${SITE.name}` (above) | `התקנת מצלמות אבטחה ומערכות אזעקה במרכז`             |
+| `/services/{slug}/`      | `{service.title}`                                          | `התקנת מצלמות אבטחה`                                 |
+| `/service-areas/{city}/` | `מצלמות אבטחה ומערכות אזעקה ב{city}`                       | `…בתל אביב`                                          |
+| `/services/`             | `שירותים`                                                  | ships `השירותים שלנו` — not yet aligned (2026-11-14) |
+| `/service-areas/`        | `אזורי שירות`                                              |                                                      |
+| `/construction/`         | `ליווי פרויקטים ואבטחה בבנייה`                             |                                                      |
+| `/about/`                | `אודות`                                                    | **not** `אודות וויז'ן סקיוריטי`                      |
+| `/faq/`                  | `שאלות נפוצות`                                             |                                                      |
+| `/guides/{slug}/`        | the question, trimmed                                      | `כמה עולה מערכת מצלמות לבית`                         |
 
 ---
 
@@ -115,15 +115,17 @@ Never reuse a description across routes; duplicates are a quality signal.
 
 Six services × ten cities = 60 theoretical intersections against 16 published pages.
 
-**Do not build the matrix.** Sixty templated pages is a doorway farm, and the ten city pages that
-exist already fail the doorway test — all ten are byte-identical apart from the interpolated name
-(`content-standards.md` §2).
+**Do not build the matrix.** Sixty templated pages is a doorway farm. The ten city pages that exist
+failed the doorway test until the 2026-08-17 rebuild — all ten were byte-identical apart from the
+interpolated name — and pass the mechanical check since 2026-08-30 (`content-standards.md` §2).
 
 The expansion rule, in order:
 
 1. **Fix the link graph first — done 2026-08-17.** The cluster is linked from nav, footer, homepage
-   and every service page. A page nothing links to cannot rank regardless of its copy.
-2. **Deepen the ten that exist** until each passes the doorway test.
+   and every service page. A page nothing links to cannot rank regardless of its copy. Since
+   2026-11-14 `scripts/link-graph-check.mjs` fails the build if that regresses.
+2. **Deepen the ten that exist** until each passes the doorway test. Status 2026-11-14: all ten pass
+   the mechanical check; the per-city business facts in `business-facts.md` §F are still 🔶.
 3. **Only then** consider a service × city page, and only where all three hold: real local demand,
    something genuinely city-specific to say, and a service worth the page.
 
@@ -175,5 +177,7 @@ only — `/construction/` owns the `Service` + `FAQPage` nodes, with its Service
 at itself.
 
 Consequences for writers: **deep B2B copy goes on `/construction/`** — case studies, the spec
-process, coordination with the קבלן. The service page stays as the browsable entry inside the
-services silo; do not invest copy there, and do not undo the canonical without a deliberate decision.
+process, coordination with the קבלן. The service page is still emitted and canonicalised, but since
+2026-11-14 nothing on the site links to it: every flagship link — nav, footer, the services grid,
+related-service chips — goes through `serviceHref()` (`lib/utils.ts`) to `/construction/`. Do not
+invest copy there, and do not undo the canonical without a deliberate decision.

@@ -66,9 +66,10 @@
   /*
    * Scroll reveal — components/ui/Reveal.tsx toggles data-reveal via IntersectionObserver.
    *
-   * This replaced framer-motion on 2026-08-30 (53.6 KB gzip off every route). Because it
-   * is a real CSS transition rather than inline JS styles, the reduced-motion block below
-   * genuinely covers it — which the framer-motion version could never be.
+   * This replaced framer-motion on 2026-08-30 (about 262 KB raw off the JS total —
+   * docs/performance-guidelines.md §6). Because it is a real CSS transition rather than
+   * inline JS styles, the reduced-motion block below genuinely covers it — which the
+   * framer-motion version could never be.
    *
    * `[data-reveal]` with no matching attribute value stays visible, so server-rendered
    * HTML and any JS failure both show content rather than hiding it.

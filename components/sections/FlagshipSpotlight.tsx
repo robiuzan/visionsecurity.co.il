@@ -25,10 +25,11 @@ export function FlagshipSpotlight({ figure }: { figure?: ReactNode } = {}) {
             <h2 className="mt-5 font-heading text-3xl font-bold sm:text-4xl">
               ליווי פרויקטים ואבטחה בבנייה
             </h2>
+            {/* No ₪ figure: no price or saving is confirmed (business-facts §E) */}
             <p className="mt-4 text-lg leading-relaxed text-slate-300">
               אבטחה טובה מתחילה בתכנון נכון — לא אחרי שהבטון כבר יצוק. יזמים, קבלנים ובעלי בתים
-              שמתכננים את תשתית המתח הנמוך מראש חוסכים אלפי שקלים ומקבלים מערכת שנבנתה מדויק
-              מההתחלה, בלי פתרונות 'טלאי'.
+              שמתכננים את תשתית המתח הנמוך מראש נמנעים משבירת קירות ומעלויות כפולות בהמשך, ומקבלים
+              מערכת שנבנתה נכון מההתחלה, בלי פתרונות 'טלאי'.
             </p>
 
             <ul className="mt-8 flex flex-col gap-4">

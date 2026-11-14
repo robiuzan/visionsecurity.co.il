@@ -8,15 +8,22 @@ import { guides } from "@/data/guides";
 /**
  * Absolute URL with a trailing slash, matching `trailingSlash: true` in
  * next.config.mjs. Without this the sitemap lists `/services`, which the host
- * 307-redirects to `/services/` — crawlers pay for a hop on every entry.
+ * 308-redirects to `/services/` — crawlers pay for a hop on every entry.
  */
 function url(path: string): string {
   return `${SITE.url}${path}/`;
 }
 
+/**
+ * Canonical, indexable URLs only. lastmod is optional, and Google uses it only while it is
+ * consistently and verifiably accurate — so only guides carry lastModified (their real
+ * dateModified). Every other entry leaves it out rather than stamping the build time on a
+ * page that did not change.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
+  // Hand-maintained. Not listed: the noindex pages (/contact/thank-you/, /legal/terms/) and
+  // the 404. CI's sitemap-parity step derives those exclusions from the emitted noindex
+  // pages, so a new static route that is missing here fails CI.
   const staticPaths = [
     "",
     "/services",
@@ -32,12 +39,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pricing",
     "/legal/privacy",
     "/legal/accessibility",
-    "/legal/terms",
   ];
 
   const staticRoutes: MetadataRoute.Sitemap = staticPaths.map((path) => ({
     url: url(path),
-    lastModified: now,
   }));
 
   // The flagship service page canonicalises to /construction/ (already in
@@ -46,20 +51,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((service) => !service.flagship)
     .map((service) => ({
       url: url(`/services/${service.slug}`),
-      lastModified: now,
     }));
 
   const cityRoutes: MetadataRoute.Sitemap = cities.map((city) => ({
     url: url(`/service-areas/${city.slug}`),
-    lastModified: now,
   }));
 
   const solutionRoutes: MetadataRoute.Sitemap = solutions.map((solution) => ({
     url: url(`/solutions/${solution.slug}`),
-    lastModified: now,
   }));
 
-  // Guides carry a real dateModified — the one place lastModified is not "now".
+  // Only guides carry lastModified — their real dateModified.
   const guideRoutes: MetadataRoute.Sitemap = guides.map((guide) => ({
     url: url(`/guides/${guide.slug}`),
     lastModified: new Date(guide.dateModified),

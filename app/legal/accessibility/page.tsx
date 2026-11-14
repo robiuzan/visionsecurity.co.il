@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
-import { SITE } from "@/lib/site";
+import { SITE, TEL_HREF } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 import { EmailOff } from "@/components/ui/EmailOff";
 import { Prose } from "@/components/ui/Prose";
@@ -10,8 +10,8 @@ import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = buildMetadata({
   title: "הצהרת נגישות",
-  description:
-    "הצהרת הנגישות של וויז'ן סקיוריטי — האתר נבנה בהתאם לתקן הישראלי IS 5568 ולתקן WCAG 2.0 ברמה AA.",
+  // Restates the conformance claim under «תקן הנגישות» below — change the two together.
+  description: `הצהרת הנגישות של ${SITE.name} — רמת ההתאמה של האתר (AA לפי WCAG 2.0 ות״י 5568), אמצעי הנגישות שבו ודרכי הפנייה אלינו בבעיית נגישות: ${SITE.phone}.`,
   path: "/legal/accessibility",
 });
 
@@ -39,7 +39,7 @@ export default function AccessibilityPage() {
             <p>
               האתר נבנה בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), ועומד
               ברמת התאמה <strong>AA</strong> על פי הנחיות <strong>WCAG 2.0</strong> ובהתאם לתקן
-              הישראלי <strong>ת&quot;י 5568</strong>.
+              הישראלי <strong>ת״י 5568</strong>.
             </p>
 
             <h2>אמצעי הנגישות באתר</h2>
@@ -55,12 +55,17 @@ export default function AccessibilityPage() {
             <p>נתקלתם בבעיית נגישות או יש לכם הצעה לשיפור? נשמח שתפנו אלינו ונטפל בכך בהקדם:</p>
             <ul>
               <li>
-                טלפון: <a href={`tel:${SITE.phoneDigits}`}>{SITE.phone}</a>
+                טלפון:{" "}
+                <a href={TEL_HREF} data-cta="legal-call" dir="ltr">
+                  {SITE.phone}
+                </a>
               </li>
               <li>
-                דוא&quot;ל:{" "}
+                דוא״ל:{" "}
                 <EmailOff>
-                  <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                  <a href={`mailto:${SITE.email}`} dir="ltr">
+                    {SITE.email}
+                  </a>
                 </EmailOff>
               </li>
             </ul>

@@ -1,6 +1,6 @@
 ---
 name: schema-auditor
-description: Read-only validation of the JSON-LD graph in the built HTML against docs/schema-graph.md — the SecuritySystemInstaller node and its addressless LocalBusiness problem, Service per service page, BreadcrumbList coverage on nested routes, FAQPage matched to visible FAQs and not duplicated across overlapping URLs, and Review/AggregateRating only when genuinely sourced. Invoke with "schema audit", "validate the JSON-LD", or "check structured data". Reports only; never edits or fabricates.
+description: Read-only validation of the JSON-LD graph in the built HTML against docs/schema-graph.md — the HomeAndConstructionBusiness node and its addressless LocalBusiness problem, Service on the service, flagship and solution pages, CollectionPage on the hubs, Article on the guides, BreadcrumbList coverage on nested routes, FAQPage matched to visible FAQs and not duplicated across overlapping URLs, and Review/AggregateRating only when genuinely sourced. Invoke with "schema audit", "validate the JSON-LD", or "check structured data". Reports only; never edits or fabricates.
 model: sonnet
 tools: Read, Grep, Glob, Bash, WebFetch
 ---
@@ -13,43 +13,66 @@ a review, rating, price, date or licence.
 ## How schema is built here
 
 This repo does **not** call `@ishub/site-kit/seo` from pages. It wraps the kit in
-`lib/structured-data.ts`, which exposes exactly four builders:
+`lib/structured-data.ts`, which exposes seven builders:
 
-| Builder                   | Wraps                     | Notes                                  |
-| ------------------------- | ------------------------- | -------------------------------------- |
-| `localBusinessJsonLd()`   | `kit.localBusinessJsonLd` | emitted once, from `app/layout.tsx:93` |
-| `serviceJsonLd(service)`  | `kit.serviceJsonLd`       | per service page                       |
-| `faqPageJsonLd(faqs)`     | `kit.faqJsonLd`           | per page with visible FAQs             |
-| `breadcrumbJsonLd(items)` | `kit.breadcrumbJsonLd`    | nested routes                          |
+| Builder                        | Wraps                     | Notes                                                                     |
+| ------------------------------ | ------------------------- | ------------------------------------------------------------------------- |
+| `localBusinessJsonLd()`        | `kit.localBusinessJsonLd` | emitted once per page, from `app/layout.tsx`                              |
+| `serviceJsonLd(service, opts)` | `kit.serviceJsonLd`       | the five service pages; `/construction/` with a `url` override            |
+| `solutionJsonLd(solution)`     | `kit.serviceJsonLd`       | the six `/solutions/{slug}/` pages                                        |
+| `collectionPageJsonLd(input)`  | hand-written              | the four hubs: `/services/`, `/service-areas/`, `/solutions/`, `/guides/` |
+| `faqPageJsonLd(faqs)`          | `kit.faqJsonLd`           | per page with visible FAQs                                                |
+| `breadcrumbJsonLd(items)`      | `kit.breadcrumbJsonLd`    | nested routes; the wrapper adds the trailing slash to each item URL       |
+| `articleJsonLd(guide)`         | hand-written              | the ten `/guides/{slug}/` pages                                           |
 
-All of them are emitted through `<JsonLd data={…} />` (`components/ui/JsonLd.tsx`). **There is no
-Article/BlogPosting builder** — if `/guides/` ever ships, that node is hand-written and needs closer
+All of them are emitted through `<JsonLd data={…} />` (`components/ui/JsonLd.tsx`). The kit has no
+builder for `CollectionPage` or `Article`. Those two nodes are hand-written, so give them closer
 scrutiny.
 
-The business node is English-primary by deliberate design: `name` is `SITE.nameEn`
-("Vision Security"), `alternateName` is the Hebrew brand, and `areaServed` is emitted as an **array**
-of the four `SITE.serviceAreas` entries. Do not report that as an inconsistency.
+The business node pairs two brand spellings by deliberate design. `name` is the English brand,
+`SITE.nameEn` ("Vision Security"), and `alternateName` is the Hebrew one, for entity matching. The
+site itself is Hebrew. `areaServed` is emitted as an **array**: the three core regions
+(`SITE.coreAreas`) as `AdministrativeArea` nodes, plus `{"@type":"Country","name":"ישראל"}` for
+«שירות ארצי בתיאום». One helper gives the business node and every Service node the same list, and
+«בתיאום» lives in the description. Do not report either choice as an inconsistency.
 
 ## What to audit
 
-1. **The business node.** `schema.type` is `SecuritySystemInstaller` (a valid `LocalBusiness`
-   subtype). Verify it carries `telephone`, `email`, `openingHoursSpecification`, `priceRange`,
-   `areaServed`, `url` — and note what it _cannot_ carry: **there is no street address in the
-   manifest**, so there is no `PostalAddress`. Flag this as the structural limit on this node's
-   completeness rather than as a coding bug, and route it to `docs/business-facts.md`.
-2. **`foundingDate`.** `foundedYear: 2014` is real and present in the manifest. If the emitted node
-   omits `foundingDate`, that is a wasted true signal — report it.
+1. **The business node.** `schema.type` is `HomeAndConstructionBusiness`, a schema.org
+   `LocalBusiness` subtype. It comes from the roster. It was corrected on 2026-11-14, because
+   `SecuritySystemInstaller` is not a schema.org type. Verify that the node carries `telephone`,
+   `email`, `openingHoursSpecification`, `priceRange`, `areaServed`, `url`, `description` and
+   `image`. It must also carry these two:
+   - `logo`: a plain URL string, `https://visionsecurity.co.il/brand/logo-on-light.png`. Never under
+     `/images/`, never an `ImageObject`.
+   - `contactPoint`: the emergency line on `+972556601006`, all seven days 00:00–23:59,
+     `availableLanguage` `he`, and no response time.
+
+   Then note what the node _cannot_ carry: **there is no street address in the manifest**, so there
+   is no `PostalAddress`. Google's Rich Results Test reports the missing `address` for a
+   LocalBusiness, so expect that message. Flag it as the structural limit on this node's completeness
+   rather than as a coding bug, and route it to `docs/business-facts.md` §A1. Never fill it.
+
+2. **`foundingDate`.** It ships as "2014", from `foundedYear` in the manifest. `docs/business-facts.md`
+   §A records the year, but the roster still lists `foundedYear` as awaiting the owner's confirmation
+   (`docs/manifest-assumptions.md`). Note that state, and never propose the year for another node.
 3. **`sameAs`.** Currently `[]`. An entity with no `sameAs` is hard to reconcile with any external
    profile. Report it as a gap, never fill it with a guess.
-4. **Service nodes.** One per `/services/{slug}/`, six total, each with `name`, `description`,
-   `provider` pointing at the business node, and `areaServed`. Check the `@id` scheme is stable and
+4. **Service nodes.** These ship on 12 pages: the five service pages, `/construction/` (the
+   flagship) and the six `/solutions/` pages. The flagship twin `/services/construction-guidance/`
+   emits none. Each node carries `name`, `description`, a `provider` that points at the business
+   node, and the same `areaServed` as the business node. Check that the `@id` scheme is stable, and
    that `provider` actually resolves rather than duplicating the business inline.
-5. **BreadcrumbList.** Currently on **24** of 29 emitted pages. Establish which five lack it and
-   whether that is correct — `/` and `/404` legitimately have none. Anything else nested is a gap.
-6. **FAQPage.** Must match FAQs **visible on that page**. Two hazards here: `data/faqs.ts` feeds
-   `/faq/` while each service carries its own `faqs` array, and `/construction/` overlaps
-   `/services/construction-guidance/`. Check the same FAQ set is not emitted on two URLs — duplicated
-   `FAQPage` across near-duplicate pages is a quality signal problem.
+5. **BreadcrumbList.** It is on **46** of 49 emitted pages (2026-11-14). The three pages without it
+   are correct: `/`, `/404` and the noindex `/contact/thank-you/`. Since 2026-11-14 every item URL
+   ends in `/`, because the wrapper adds the slash. Any other nested page without the node is a gap.
+6. **FAQPage.** Must match FAQs **visible on that page**. Two hazards have been closed. First,
+   `data/faqs.ts` feeds `/faq/`. The homepage shows the same questions, but it has emitted no
+   `FAQPage` since 2026-08-30. Second, the flagship twin canonicalises to `/construction/` and emits
+   no `FAQPage`. Services, solutions and cities carry their own `faqs`. Check that the same FAQ set is
+   not emitted on two URLs: duplicated `FAQPage` across near-duplicate pages is a quality signal
+   problem. `scripts/faq-duplication-check.mjs` (a CI step) enforces this. On 2026-11-14 it scanned 24
+   nodes and found 0 accepted overlaps.
 7. **Review / AggregateRating — the hard gate.**
 
    ```bash
@@ -64,7 +87,7 @@ of the four `SITE.serviceAreas` entries. Do not report that as an inconsistency.
 
 ```bash
 grep -rL 'application/ld+json' out --include=index.html          # pages with no schema
-grep -rl 'BreadcrumbList' out --include=index.html | wc -l       # currently 24
+grep -rl 'BreadcrumbList' out --include=index.html | wc -l       # currently 46
 grep -rho '"@type": *"[A-Za-z]*"' out --include=index.html | sort | uniq -c | sort -rn
 ```
 
@@ -85,5 +108,5 @@ would carry it. Close with a coverage table: route type × node type × present/
 - Validate against the emitted HTML, not the builder source — a builder can be correct and its call
   site wrong.
 - A node that is _absent_ is usually a smaller problem than a node that is _wrong_. Rank accordingly.
-- Do not flag the English-primary `name` / Hebrew `alternateName` split, the array `areaServed`, or
-  the missing Article builder as defects. The first two are deliberate; the third is a known gap.
+- Do not flag the English `name` / Hebrew `alternateName` split, or the array `areaServed` (three
+  regions + Country ישראל), as defects. Both are deliberate.

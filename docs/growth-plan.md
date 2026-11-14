@@ -10,6 +10,12 @@ where they overlap.
 Baseline measured 2026-08-16 from a clean build: 28 content routes, 6 services, 10 cities,
 `out/` ≈ 5.2 MB. Written 2026-08-17.
 
+> **Status 2026-11-14.** Phases 1 and 2 shipped between 2026-08-17 and 2026-08-30; Phase 3's
+> pricing, solutions and guides surfaces shipped on 2026-08-30 (ten guides since 2026-11-13). The
+> site now has 47 content routes (49 emitted pages, 45 sitemap URLs) and `out/` ≈ 18 MB with the
+> page images. What is still open is mostly owner input (§10). The text below is the 2026-08-17
+> plan, left as written; each section carries a dated status line or mark.
+
 ---
 
 ## 0. The strategic read
@@ -34,6 +40,9 @@ city pages are absent from `NAV_LINKS`, from the footer's `quickLinks`, and from
 only inbound link is from a hub that is itself unreachable. No content or keyword work on those pages
 pays back until this is fixed — it is a prerequisite, not a task.
 
+> ✅ Fixed 2026-08-17 — the cluster is linked from the nav, the footer, the homepage and every
+> service page; since 2026-11-14 `scripts/link-graph-check.mjs` fails the build on any orphan.
+
 **3. The site has no external corroboration of any kind.** `sameAs` is empty, both social fields are
 empty strings, the "reviews on Google" CTA is a search-query URL that dead-ends, there is no street
 address, nobody is named, and the five testimonials are invented. For E-E-A-T and for AI citability
@@ -44,6 +53,14 @@ this is the binding constraint — and most of it is unblocked by owner decision
 ## 1. Phase 1 — Foundation (weeks 1–2)
 
 Nothing else compounds until these are done. All are engineering tasks with no owner dependency.
+
+> **Status: shipped 2026-08-17.** 1.1 — nav, footer, a homepage city band, a city block on every
+> service page, and `nearby` neighbours on every city page. 1.2 — `RELATED_SERVICES` replaced
+> `slice(0, 3)`; since 2026-11-14 every service page links all five siblings. 1.3 — `lib/validation.ts`
+> is the one validator and `LeadForm` imports it: mobiles, landlines, 07x and `+972` pass, and the
+> error state carries call and WhatsApp links. 1.4 — the twin canonicalises to `/construction/`;
+> since 2026-11-14 nothing links to it. 1.5 — `/contact/thank-you/` (noindex). 1.6 — every
+> `tel:`/`wa.me` anchor carries a `data-cta` (584 anchors, 64 labels, 2026-11-14).
 
 ### 1.1 Reconnect the service-area cluster
 
@@ -81,6 +98,8 @@ deeper content, and the service page canonicalises to it — or the reverse. Do 
 
 `/contact/תודה/` (or `/thank-you/`). Gives a conversion pageview, a place to set expectations
 ("נחזור אליכם תוך שעתיים בשעות הפעילות"), and a natural place to ask for a WhatsApp follow-up.
+(✅ Shipped 2026-08-17 as `/contact/thank-you/`, without that sentence: no reply time is confirmed
+— business-facts §E — so the page says «נחזור אליכם בהקדם בשעות הפעילות».)
 
 ### 1.6 Instrument the CTAs
 
@@ -94,6 +113,14 @@ every CTA fires an event; one canonical owner for the construction term.
 ---
 
 ## 2. Phase 2 — Depth and trust (weeks 3–6)
+
+> **Status: the engineering half shipped 2026-08-17 to 2026-08-30.** 2.1 — the city pages were
+> rebuilt on per-city substance (2026-08-17) and pass the mechanical doorway check
+> ([content-standards.md](content-standards.md) §2). 2.2 and 2.3 — the service pages were deepened
+> (2026-08-23), and every service, city, guide and solution page and `/pricing/` opens with an
+> answer block (34/34 on 2026-11-14). 2.5 — done (marks below). 2.4 is the owner's: the warranty and
+> insurance are answered (business-facts §D, §K); GBP, the address, a named owner, `sameAs` and real
+> reviews are still open, and the five invented testimonials still render (CLAUDE.md golden rule 2).
 
 ### 2.1 Rebuild the city page template
 
@@ -140,29 +167,33 @@ costs one paragraph per page.
 
 Most of this is owner input, not engineering. In descending impact:
 
-| What                                       | Why it matters here                                                                                                   |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| **Claim and complete Google עסק שלי**      | For a service-area business this is the single biggest local lever, and the gateway to real reviews                   |
-| **Decide the address question**            | No `PostalAddress` in schema today; a security firm with no verifiable premises is a trust problem                    |
-| **Name the owner**                         | `/about/` says "בפיקוח אישי של בעל החברה" — an owner who is never named. A face and a name outperform any copy change |
-| **Licence, insurance, certifications**     | Exactly what a cautious buyer checks before letting an installer into their home. Currently zero recorded             |
-| **Warranty terms**                         | Claimed nowhere, asked about constantly                                                                               |
-| **Replace the five invented testimonials** | Real quotes with permission, or remove. Never into JSON-LD                                                            |
-| **Populate `sameAs`**                      | Facebook, Instagram, the real GBP profile. Currently `[]`                                                             |
+| What                                       | Why it matters here                                                                                                                                                                                                              |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Claim and complete Google עסק שלי**      | For a service-area business this is the single biggest local lever, and the gateway to real reviews                                                                                                                              |
+| **Decide the address question**            | No `PostalAddress` in schema today; a security firm with no verifiable premises is a trust problem                                                                                                                               |
+| **Name the owner**                         | `/about/` says "בפיקוח אישי של בעל החברה" — an owner who is never named. A face and a name outperform any copy change                                                                                                            |
+| **Licence, insurance, certifications**     | Exactly what a cautious buyer checks before letting an installer into their home. Currently zero recorded. ✅ Answered 2026-11-13: insured («מבוטחים», no carrier named); no licence or standard to name (business-facts §D, §K) |
+| **Warranty terms**                         | Claimed nowhere, asked about constantly. ✅ Answered 2026-11-02: 1 year, on the installation work and the equipment; exclusions and a written document still 🔶 (§D, §E1)                                                        |
+| **Replace the five invented testimonials** | Real quotes with permission, or remove. Never into JSON-LD                                                                                                                                                                       |
+| **Populate `sameAs`**                      | Facebook, Instagram, the real GBP profile. Currently `[]`                                                                                                                                                                        |
 
 Then fix `SITE.social.googleReviews` — it is a `google.com/search?q=…` query URL, so the
 "see our reviews" CTA dead-ends.
 
 ### 2.5 Fix the schema gaps
 
-- `BreadcrumbList` on the three `/legal/*` pages (absent today).
+- `BreadcrumbList` on the three `/legal/*` pages (absent today). ✅ Fixed 2026-08-17.
 - `serviceJsonLd()` must pass the same four-node `areaServed` array the business node uses — it
-  currently emits one node whose name is the entire comma-joined coverage line.
-- Add `description` and `image` to the business node.
+  currently emits one node whose name is the entire comma-joined coverage line. ✅ Fixed 2026-08-17;
+  since 2026-11-14 one helper, `areaServedJsonLd()`, gives every node the three core regions plus
+  `Country` ישראל ([schema-graph.md](schema-graph.md) §3, §5).
+- Add `description` and `image` to the business node. ✅ Done 2026-08-17; since 2026-11-14 the
+  description also carries the coverage, the 24/7 line, the warranty and the free survey.
 
 **Phase 2 acceptance:** every page over its word floor; every service and city page opens with an
 answer block; a real GBP profile live and matching; `sameAs` populated; no invented testimonial
-shipping.
+shipping. _Status 2026-11-14: met for the answer blocks; not met for `/about/`'s floor, GBP,
+`sameAs` and the testimonials — all four wait on the owner._
 
 ---
 
@@ -171,9 +202,14 @@ shipping.
 This is where the site goes from 28 routes to a defensible content footprint. **Only start after
 Phase 2 proves the template.** Six new surfaces, ranked by expected return.
 
+> **Status 2026-11-14.** 3.1 `/pricing/` and 3.2 the six `/solutions/` pages shipped on 2026-08-30,
+> and 3.3 is live (its own status below). 3.4 brand pages, 3.5 service × city pages and 3.6 case
+> studies are not built; 3.6 waits on real projects with the client's consent.
+
 ### 3.1 A cost/pricing surface — the biggest single gap
 
-There is **no pricing page**, and `כמה עולה` queries are among the highest-volume, highest-intent
+There is **no pricing page** (✅ `/pricing/` since 2026-08-30 — cost drivers, no prices until
+business-facts §E), and `כמה עולה` queries are among the highest-volume, highest-intent
 searches in this category. `data/faqs.ts` already answers "כמה עולה להתקין מצלמות אבטחה?" in two
 sentences and then drops it.
 
@@ -222,7 +258,9 @@ AI assistants something worth citing. The seeds are already in `data/faqs.ts`. S
 8. החלפת אינטרקום ישן — מה צריך לדעת
 
 Requires building the route (`/new-article` skill covers it), plus an `Article` JSON-LD builder —
-`lib/structured-data.ts` has none. Needs a **named author** (§2.4).
+`lib/structured-data.ts` has none. Needs a **named author** (§2.4). ✅ The route and the builder
+shipped 2026-08-30: `articleJsonLd()` emits `Article` on all ten guides, with the business `@id` as
+author — the named author is still open (§2.4).
 
 ### 3.4 Brand pages
 
@@ -236,7 +274,9 @@ unless confirmed ([business-facts.md](business-facts.md) §D).
 ### 3.5 Service × city — selectively, and last
 
 60 theoretical intersections against 16 published pages. **Do not build the matrix** — that is how a
-doorway farm gets built, and the ten existing city pages already fail the test.
+doorway farm gets built, and the ten existing city pages already fail the test. (✅ They pass the
+mechanical check since 2026-08-30 — [content-standards.md](content-standards.md) §2; the per-city
+business facts in business-facts §F are still 🔶.)
 
 Build only where all three hold: real local demand, something genuinely city-specific to say, and a
 service worth the page. Best candidates:
@@ -251,7 +291,8 @@ service worth the page. Best candidates:
 
 Real projects with permission — property type, problem, what was specified, what changed. Feeds
 `/projects/` (which currently presents work with no provenance), gives the flagship proof, and is the
-only content type that simultaneously serves E-E-A-T, conversion and rankings.
+only content type that simultaneously serves E-E-A-T, conversion and rankings. (Since 2026-11-02
+`/projects/` is a 301 to `/gallery/`, whose illustrations claim no job — CLAUDE.md §15.)
 
 ---
 
@@ -289,12 +330,14 @@ All must be static-export compatible (client components, no API routes) and keyb
 
 ### 4.5 Real photography
 
-Since 2026-11-02 the site carries AI renderings on 37 routes (CLAUDE.md §15), local `/images/` WebP
-through the fleet page-images toolkit. Real installation photography would still improve conversion,
-E-E-A-T and engagement; each real photo enters as `owner-supplied`. The provisioned Cloudflare pipeline —
-`@ishub/site-kit`'s `mediaUrl` and `srcsetFor` are present and unused (`SiteImage` renders only local files), and there is
-already a `preconnect` to `imgquarry.com` that nothing currently requests. **Never** `next/image`
-optimization — `output: "export"` forbids it.
+Since 2026-11-03 the site carries AI renderings (CLAUDE.md §15) — on 43 routes with 126 placements
+since 2026-11-13 — as local `/images/` WebP through the fleet page-images toolkit. Real installation
+photography would still improve conversion, E-E-A-T and engagement; each real photo enters as
+`owner-supplied`. The provisioned Cloudflare pipeline: `@ishub/site-kit`'s `mediaUrl` and
+`srcsetFor` are present and unused (`SiteImage` renders only local files); the pipeline serves only
+the share card (`og:image` and the JSON-LD `image`), and the `preconnect` to `imgquarry.com` is used
+since 2026-10-12 by the live kit's status read. **Never** `next/image` optimization —
+`output: "export"` forbids it.
 
 ---
 
@@ -306,7 +349,7 @@ Target structure once Phase 3 lands:
 /                       homepage
 /services/              hub -> 6 services
   /services/{slug}/       -> sub-pages by audience where volume justifies
-/service-areas/         hub -> cities (LINKED FROM NAV — today it is not)
+/service-areas/         hub -> cities (LINKED FROM NAV — today it is not) ✅ in the nav 2026-08-17
   /service-areas/{city}/
 /construction/          the B2B funnel entry (canonical owner of the flagship term)
 /{audience}/            property-type pages (§3.2)
@@ -316,13 +359,21 @@ Target structure once Phase 3 lands:
 /about/ /reviews/ /faq/ /contact/ /legal/*
 ```
 
+> **Status 2026-11-14:** built as `/pricing/` (not `/מחירים/`), `/solutions/{slug}/` for the §3.2
+> property-type pages, and `/guides/`. `/projects/` is a 301 to `/gallery/` since 2026-11-02
+> (CLAUDE.md §15 D2).
+
 Navigation changes:
 
 - Services dropdown already exists and is keyboard-reachable via `group-focus-within` — extend it
-  rather than replacing it with a mega-menu.
-- Add **אזורי שירות** and **מדריכים** to the primary nav.
-- Footer gets a city column and a guides column.
-- Breadcrumbs on every nested route (three `/legal/*` pages currently lack them).
+  rather than replacing it with a mega-menu. (Open gap, 2026-11-14: it cannot be dismissed with
+  Escape and has no `aria-expanded` — WCAG 2.1 SC 1.4.13.)
+- Add **אזורי שירות** and **מדריכים** to the primary nav. (✅ אזורי שירות since 2026-08-17;
+  מדריכים is in the footer's quick links, not the primary nav.)
+- Footer gets a city column and a guides column. (Not built as columns: the footer's quick links
+  carry `/service-areas/` and `/guides/`.)
+- Breadcrumbs on every nested route (three `/legal/*` pages currently lack them). ✅ Added
+  2026-08-17.
 - Every page should reach any other in ≤3 clicks.
 
 **Two funnels, visibly separated.** A יזם landing on the homepage should find the construction path
@@ -335,12 +386,19 @@ professional buyer is the cheapest version of this.
 
 Current: `out/` ≈ 5.2 MB, 87.4 kB gzipped shared JS, per-route JS 219 B — already good.
 
-| Item                          | Detail                                                                                                                                                                                                                     |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Fonts — the dominant cost** | 228 KB across 11 woff2 files, two families (Rubik + Heebo) with Hebrew coverage. With no raster images, this drives LCP. Question whether both families earn their bytes; one family at two weights would roughly halve it |
-| **framer-motion**             | 173 KB raw, on nearly every route via `Reveal`, for a fade-and-rise. A CSS `@keyframes` + `IntersectionObserver` replacement drops the largest chunk. Measure first                                                        |
-| **Dangling preconnect**       | `imgquarry.com` is preconnected and never requested. Note the deploy script's output gate _requires_ it, so removing it fails the deploy by design — resolve deliberately                                                  |
-| **Clean builds**              | `rm -rf .next out` before any production build; a polluted `.next/` can emit dev chunks                                                                                                                                    |
+> **Status 2026-11-14.** framer-motion was removed on 2026-08-30 (`Reveal` is a CSS transition).
+> Page images ship since 2026-11-03 (`out/` ≈ 18 MB, `out/images/` ≈ 5 MB, within the CLAUDE.md §15
+> budgets). [performance-guidelines.md](performance-guidelines.md) §4 corrects the fonts row (228 KB
+> is the size on disk, not the wire cost), and its §8 holds the first measurement with images. The
+> `imgquarry.com` preconnect is no longer dangling: the live kit's status read uses it since
+> 2026-10-12.
+
+| Item                          | Detail                                                                                                                                                                                                                                                                                                                                       |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Fonts — the dominant cost** | 228 KB across 11 woff2 files, two families (Rubik + Heebo) with Hebrew coverage. With no raster images, this drives LCP. Question whether both families earn their bytes; one family at two weights would roughly halve it. Corrected in performance-guidelines.md §4: 228 KB is the size on disk, and the page images ship since 2026-11-03 |
+| **framer-motion**             | 173 KB raw, on nearly every route via `Reveal`, for a fade-and-rise. A CSS `@keyframes` + `IntersectionObserver` replacement drops the largest chunk. Measure first. ✅ Removed 2026-08-30                                                                                                                                                   |
+| **Dangling preconnect**       | `imgquarry.com` is preconnected and never requested. Note the deploy script's output gate _requires_ it, so removing it fails the deploy by design — resolve deliberately. ✅ Used since 2026-10-12 by the live kit's status read                                                                                                            |
+| **Clean builds**              | `rm -rf .next out` before any production build; a polluted `.next/` can emit dev chunks                                                                                                                                                                                                                                                      |
 
 Add images only through the page-images toolkit and its gate (CLAUDE.md §15).
 
@@ -348,13 +406,13 @@ Add images only through the page-images toolkit and its gate (CLAUDE.md §15).
 
 ## 7. Security
 
-| Item                   | Priority                                                                                                                                                                     |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **CSP**                | None today. Unusually tractable here — the only inline script is the GTM bootstrap and the site loads no images, so a hash-based policy can be tight. Start in `Report-Only` |
-| **Verify on the wire** | HSTS _is_ present but comes from the Cloudflare zone, not `public/_headers`. Never report a header missing without `curl -sSI`                                               |
-| **Form hardening**     | Honeypot exists; ensure it is `aria-hidden` + `tabindex="-1"` so screen-reader users aren't silently rejected. Rate limiting is a Web3Forms-side control                     |
-| **Dead code**          | `lib/validation.ts` diverges from the form's inline regex                                                                                                                    |
-| **Dependencies**       | `npm audit --omit=dev`, judged by whether the path is reachable in a static export                                                                                           |
+| Item                   | Priority                                                                                                                                                                                                                                                                                                                                             |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **CSP**                | None today. Unusually tractable here — the only inline script is the GTM bootstrap and the site loads no images, so a hash-based policy can be tight. Start in `Report-Only`. ✅ Report-Only since 2026-08-30, with three hashed inline scripts (the GTM bootstrap and two live-kit scripts); the images are local `/images/` files since 2026-11-03 |
+| **Verify on the wire** | HSTS _is_ present but comes from the Cloudflare zone, not `public/_headers`. Never report a header missing without `curl -sSI`                                                                                                                                                                                                                       |
+| **Form hardening**     | Honeypot exists; ensure it is `aria-hidden` + `tabindex="-1"` so screen-reader users aren't silently rejected. Rate limiting is a Web3Forms-side control. ✅ The honeypot is `aria-hidden` with `tabIndex={-1}`                                                                                                                                      |
+| **Dead code**          | `lib/validation.ts` diverges from the form's inline regex. ✅ Fixed 2026-08-17: it is the one validator, and `LeadForm` imports it                                                                                                                                                                                                                   |
+| **Dependencies**       | `npm audit --omit=dev`, judged by whether the path is reachable in a static export                                                                                                                                                                                                                                                                   |
 
 ---
 
@@ -366,8 +424,14 @@ inaccurate statement an exposure, so this is not optional polish.
 - **`accent` (#06b6d4) is 2.5:1 on white** — an AA failure for text — but 6.3:1 on the navy.
   `accent-alt` is 2.2:1 / 7.2:1. Both are surface colours, never body text on a light background.
 - **framer-motion ignores the global `prefers-reduced-motion` CSS block** — motion components must
-  call `useReducedMotion()` themselves.
-- `BeforeAfterSlider` must be keyboard-operable; drag-only is a 2.1.1 failure.
+  call `useReducedMotion()` themselves. (✅ Moot since 2026-08-30: framer-motion is gone, and
+  `Reveal` is a CSS transition the global block covers.)
+- `BeforeAfterSlider` must be keyboard-operable; drag-only is a 2.1.1 failure. (Removed 2026-11-02
+  with `/projects/`; the rule holds for any future slider — eeat-and-trust.md §9.)
+
+> **Status 2026-11-14:** axe-core (WCAG 2.1 A/AA) reports 0 violations on all 49 routes at 375 px and
+> 1366 px. One known gap remains: the desktop «שירותים» dropdown cannot be dismissed with Escape and
+> has no `aria-expanded` (SC 1.4.13).
 
 ---
 
@@ -398,10 +462,16 @@ These gate more of the plan than any engineering task. In rough order of impact:
 2. **Google עסק שלי** — does a profile exist? Claimed? This is the biggest local lever.
 3. **The five invented testimonials** — real quotes, or remove? Currently a live trust and policy risk.
 4. **Owner's name and a photo** — the cheapest large E-E-A-T gain available.
-5. **Licence, insurance, certifications** — what is genuinely held?
-6. **Warranty terms** — length, scope, exclusions.
-7. **Price ranges** — enough to build §3.1 honestly.
+5. **Licence, insurance, certifications** — what is genuinely held? — answered 2026-11-02 and
+   2026-11-13: insured («מבוטחים», no carrier named); no licence or standard to name; certification
+   🔶 (business-facts §D, §K).
+6. **Warranty terms** — length, scope, exclusions. — answered 2026-11-02: 1 year, on the
+   installation work and the equipment; exclusions and a written document still 🔶 (§D, §E1).
+7. **Price ranges** — enough to build §3.1 honestly. — asked 2026-11-13: no numbers yet, so
+   `/pricing/` explains cost drivers only (§E, §K). Still open.
 8. **AI crawler policy** — the Cloudflare zone currently blocks ClaudeBot, GPTBot and Google-Extended.
+   — checked on the wire 2026-11-14: the live `robots.txt` is the repo's own (`app/robots.ts`) with
+   no managed block in front of it. The zone setting stays the owner's.
 9. **Brand relationships** — installer, or authorized dealer? Determines what §3.4 may claim.
 10. **Real photography** — can we photograph installations, with permission?
 

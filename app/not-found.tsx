@@ -21,7 +21,7 @@ export default function NotFound() {
             <Home className="h-5 w-5" aria-hidden="true" />
             חזרה לדף הבית
           </ButtonLink>
-          <ButtonLink href={TEL_HREF} variant="accent" size="lg">
+          <ButtonLink href={TEL_HREF} data-cta="notfound-call" variant="accent" size="lg">
             <Phone className="h-5 w-5" aria-hidden="true" />
             <span dir="ltr">{SITE.phone}</span>
           </ButtonLink>

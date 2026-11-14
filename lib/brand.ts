@@ -9,8 +9,9 @@ import { SITE } from "@/lib/site";
  *     backgrounds the logo sits on today. Transparent margin trimmed, 656×144 = 3× the phone
  *     header box (218×48), 256-colour PNG, ≈ 24 KB. The footer (≤ 256 px wide, lazy) uses it too.
  *
- * The on-light lockup (navy name) is kept in originals/ for a future light background; nothing
- * renders it yet, so nothing ships it.
+ * The on-light lockup (navy name) is kept in originals/ for a future light background. No component
+ * renders it; since 2026-11-14 a web-size copy ships at public/brand/logo-on-light.png as the
+ * JSON-LD business `logo` (lib/structured-data.ts, assets/brand/README.md), not imported here.
  *
  * A static import, on purpose: Next copies the file to /_next/static/media/<name>.<hash>.png — a
  * content-hashed URL that public/_headers already marks immutable — and reads its true pixel size

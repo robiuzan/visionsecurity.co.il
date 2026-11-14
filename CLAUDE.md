@@ -52,7 +52,10 @@
 5. **Physical direction utilities are banned and mechanically enforced.** See §6. The guard runs in
    three places and will block your commit.
 6. **Business facts come from `lib/site.ts`, never hardcoded in components.** Import `SITE`,
-   `manifest`, `TEL_HREF`, `whatsappUrl()`, `NAV_LINKS`, `BRANDS`.
+   `manifest`, `TEL_HREF`, `whatsappUrl()`, `NAV_LINKS`, `BRANDS`, and the copy constants:
+   `TRUST_FACTS` + `trustFactText()` (the only trust claims a component may show),
+   `EMERGENCY_LINE`, `NATIONWIDE_LINE`, `CORE_AREAS_LINE`, `IN_CORE_AREAS`, `IN_AREA`. Every link
+   to a service goes through `serviceHref()` in `lib/utils.ts` (the flagship's is `/construction/`).
 7. **No page ships under the content bar in [docs/content-standards.md](docs/content-standards.md).**
    A city page a find-and-replace could regenerate is a doorway page.
 8. **Never edit generated or vendored output** — `node_modules/`, `.next/`, `out/`, `next-env.d.ts`.
@@ -67,7 +70,8 @@
 
 Next.js **14.2** App Router · React **18** · TypeScript strict (**`noUncheckedIndexedAccess` is on**) ·
 Tailwind **v4** (CSS-first `@theme` in `app/globals.css` — **there is no `tailwind.config.ts`**) ·
-`lucide-react` · `framer-motion` · `clsx` + `tailwind-merge` via `cn()` · `@ishub/site-kit`.
+`lucide-react` · `clsx` + `tailwind-merge` via `cn()` · `@ishub/site-kit`. No animation library:
+`framer-motion` was removed on 2026-08-30, and `Reveal` is a CSS transition.
 Flat layout (no `src/`), path alias `@/* -> ./*`. Fonts Rubik (headings) / Heebo (body) via
 `next/font` in `lib/fonts.ts`.
 
@@ -122,31 +126,45 @@ app/
   legal/privacy/ legal/accessibility/ legal/terms/
 components/
   ui/         Button Container Prose Reveal JsonLd EmailOff ServiceIcon StarRating Section
-  sections/   Hero TrustBar ServicesGrid ServiceCard FlagshipSpotlight HowItWorks
-              Testimonials FaqAccordion LeadCaptureSection PageHeader Breadcrumbs
+              TrustStrip (the TRUST_FACTS strip in a dark header band)
+  sections/   Hero TrustBar ServicesGrid ServiceCard FlagshipSpotlight HowItWorks ServiceAreas
+              SolutionsBand ServiceBuyerBlocks (the service-page buyer blocks) Testimonials
+              FaqAccordion LeadCaptureSection PageHeader Breadcrumbs
   images/     Figure FigurePair FieldStrip TeamTeaser — §15; the only way a content image renders
   layout/     Navbar Footer StickyContact
   forms/      LeadForm
   live/       Live.tsx — the fleet live-kit's bar, card and updates strip (§14)
 data/         services.ts (6) cities.ts (10) solutions.ts (6) guides.ts (10) faqs.ts process.ts testimonials.ts
+              gallery.ts (the /gallery/ rows) team-band.ts (the homepage band beside the team figure)
 lib/
-  site.ts             # ⭐ NAP, SITE, TEL_HREF, whatsappUrl(), NAV_LINKS, BRANDS, BRAND
+  site.ts             # ⭐ NAP, SITE, TEL_HREF, whatsappUrl(), NAV_LINKS, BRANDS, BRAND + the copy
+                      #   constants TRUST_FACTS, trustFactText(), EMERGENCY_LINE, NATIONWIDE_LINE,
+                      #   CORE_AREAS_LINE, IN_CORE_AREAS, IN_AREA (§5)
   brand.ts            # the logo (static import) + its alt — Navbar and Footer; not a §15 image
   seo.ts              # buildMetadata() — canonical + OG (+ the brand og:image on every page)
   structured-data.ts  # JSON-LD builders wrapping @ishub/site-kit/seo
   images.ts           # §15: the manifest accessor — imageFor, imagesFor, stripFor, thumbsFor, leadSlotOf
-  types.ts utils.ts validation.ts fonts.ts
+  inline-links.tsx    # [text](/path/) links inside data/*.ts prose; malformed link markup fails the build
+  utils.ts            # cn(), serviceHref() — the one URL of each service (the flagship's is /construction/)
+  types.ts validation.ts fonts.ts
 scripts/preflight-rtl-check.mjs      # the RTL guard
+scripts/link-graph-check.mjs         # the link-graph gate — last in postbuild, `npm run links:check` (§9)
+scripts/answer-block-check.mjs scripts/faq-duplication-check.mjs   # CI steps (answer blocks, one FAQ owner)
+scripts/doorway-check.mjs            # the doorway test for the city pages (§13) — run by hand after a build
+scripts/csp-live-hashes.mjs          # §14: writes and checks the live scripts' CSP hashes in public/_headers
 scripts/images/       # §15: check-images-out.mjs (the gate) · images-status.mjs · images-dev.mjs · lib/
 content/images/       # §15: manifest.json (toolkit-written) · notice.json (the note) · plan.json (the slots)
 public/images/        # §15: approved files only, written by the toolkit's install; _candidates/ gitignored
 assets/brand/         # the owner's logo files (originals/) + the derived header/footer logo; README says how
+public/brand/         # logo-on-light.png — the JSON-LD business logo (assets/brand/README.md); not a §15 image
 public/icons/         # web-app manifest icons (192, 512, maskable 512)
+public/llms.txt       # hand-maintained map for answer engines; CI fails a URL it lists that the export lacks
 content/live/         # §14: _campaigns.mjs + _updates.mjs (edit) · _calendar*.json (locked)
 live.config.mjs       # §14: calm / no-card pages, this site's ⛔ claim stems
 lib/live/ scripts/live/ public/assets/live.js   # §14: fleet live-kit copies — byte-locked
 site.config.json      # SiteManifest — SYNCED FROM THE ROSTER, do not edit here
 docs/                 # the acceptance bars every agent cites
+docs/manifest-assumptions.md   # GENERATED by the hub's manifest sync from the roster — never edit by hand
 ```
 
 Place by responsibility: reusable presentation primitive → `ui/`; page section → `sections/`;
@@ -164,17 +182,25 @@ site.config.json  (SiteManifest)                         ← never edit directly
         │
         ▼
 lib/site.ts        manifest · SITE · TEL_HREF · whatsappUrl() · NAV_LINKS · BRANDS · BRAND
+                   TRUST_FACTS · trustFactText() · EMERGENCY_LINE · NATIONWIDE_LINE
+                   CORE_AREAS_LINE · IN_CORE_AREAS · IN_AREA
         │
-        ├── data/services.ts · cities.ts · faqs.ts · process.ts · testimonials.ts
+        ├── data/services.ts · solutions.ts · guides.ts · cities.ts · faqs.ts · process.ts · testimonials.ts
         │
         ├── lib/seo.ts            buildMetadata()
-        ├── lib/structured-data.ts localBusinessJsonLd · serviceJsonLd · faqPageJsonLd · breadcrumbJsonLd
+        ├── lib/structured-data.ts localBusinessJsonLd · serviceJsonLd · solutionJsonLd · collectionPageJsonLd
+        │                          faqPageJsonLd · breadcrumbJsonLd · articleJsonLd
+        ├── lib/utils.ts          serviceHref() — every service link (the flagship's is /construction/)
         ▼
 app/**/page.tsx  →  components/**
 ```
 
 **Identity and NAP go up the chain to the roster; wording goes in `data/*.ts`; layout goes in
-components.** A phone number or service name typed into a component is a bug.
+components.** A phone number or service name typed into a component is a bug. So is a retyped trust
+fact or area phrase: `TRUST_FACTS` / `trustFactText()` hold the confirmed trust claims,
+`EMERGENCY_LINE` the 24/7 line, `IN_AREA` / `IN_CORE_AREAS` the areas' ב-forms («בשרון», never
+«בהשרון»). `CORE_AREAS_LINE` is a bare list and `NATIONWIDE_LINE` a way of working, not a place —
+never put a ב in front of either.
 
 Note this site wraps the shared kit rather than calling it directly: use `lib/seo.ts` and
 `lib/structured-data.ts`, **not** `@ishub/site-kit/seo`.
@@ -219,8 +245,8 @@ review those by eye. See the `hebrew-rtl` skill for the full rule set.
 - Tailwind utilities only, **mobile-first**. Use the `@theme` tokens (`primary`, `secondary`,
   `accent`, `accent-alt`, `font-heading`, `font-body`) — **never hardcode brand hex in components**.
 - Components PascalCase; utilities camelCase.
-- Honor `prefers-reduced-motion` — `app/globals.css` has a global block, but `framer-motion`
-  animations must respect it too.
+- Honor `prefers-reduced-motion` — `Reveal` is a CSS transition that the global block in
+  `app/globals.css` covers; any future JS animation must check it itself.
 
 ---
 
@@ -228,13 +254,18 @@ review those by eye. See the `hebrew-rtl` skill for the full rule set.
 
 - **One `<h1>` per page**, matched to search intent. Everything else `<h2>`/`<h3>`, no skipped levels.
 - **Titles:** `app/layout.tsx` sets `template: "%s | ${SITE.name}"`. A page's own `title` must
-  therefore **never append the brand again**. `app/about/page.tsx:13` currently does
-  (`"אודות וויז'ן סקיוריטי"` → `"אודות וויז'ן סקיוריטי | וויז'ן סקיוריטי"`). See the `seo-metadata` skill.
+  therefore **never append the brand again**. `app/about/page.tsx` once did
+  (`"אודות וויז'ן סקיוריטי"` → `"אודות וויז'ן סקיוריטי | וויז'ן סקיוריטי"`); fixed 2026-08-16 — it
+  sets `title: "אודות"` — and CI fails any doubled suffix. See the `seo-metadata` skill.
 - **Canonicals:** self-referencing, trailing slash, byte-identical to the `sitemap.xml` `<loc>`.
 - **`app/sitemap.ts` `staticPaths` is hand-maintained.** A new static route builds fine and is
-  silently absent from the sitemap. Service and city routes are derived and safe.
+  absent from the sitemap; the local gate does not notice, CI's sitemap-parity step (and the
+  `qa-build-gate` skill) does. Service, city, solution and guide routes are derived and safe.
 - **JSON-LD** via `lib/structured-data.ts`. Target graph: [docs/schema-graph.md](docs/schema-graph.md).
-  `Review`/`AggregateRating` ship **only** when sourced — see Golden Rule 2.
+  `Review`/`AggregateRating` ship **only** when sourced — see Golden Rule 2. The business node is a
+  `HomeAndConstructionBusiness` (roster `schema.type`, since 2026-11-14) with no address, so
+  Google's Rich Results Test reports `address` missing — expected until business-facts §A1 is
+  answered. Never invent one.
 - **Accessibility:** WCAG 2.1 AA + Israeli Standard **IS 5568**. Contrast ≥ 4.5:1, keyboard
   navigable, visible focus, semantic landmarks. `app/legal/accessibility/page.tsx` must stay truthful.
 - **Lead form:** honeypot (`bot_trap`), no PII in `dataLayer`, no secrets in `NEXT_PUBLIC_*`. The
@@ -248,16 +279,29 @@ review those by eye. See the `hebrew-rtl` skill for the full rule set.
 npm run preflight && npm run lint && npm run typecheck && npm run format:check && npm run build
 ```
 
-`npm run gate` runs all five; `postbuild` adds the page-images gate (§15). All five must pass before any commit or deploy. The `qa-build-gate` skill adds the output assertions
-on `out/` (route count, unique titles, one H1, canonical presence, JSON-LD, sitemap parity, orphans,
-chunk weight).
+`npm run gate` runs all five. `npm run build` wraps `next build` in gates: `prebuild` runs the
+live-kit checks and writes the CSP hashes (§14); `postbuild` runs check-live-out →
+`csp-live-hashes.mjs --check` → the page-images gate (§15) → `scripts/link-graph-check.mjs`. All
+five must pass before any commit or deploy.
 
-Current baseline (2026-11-13): **49 emitted `index.html`** (47 content + the noindex
-`/contact/thank-you/` + 404), **46 `<url>` in sitemap.xml** (the flagship service page canonicalises
-to `/construction/` and is therefore excluded; the thank-you page is noindex and excluded). Content
-routes: 28 original + `/pricing` + `/solutions` hub + 6 solutions + `/guides` hub + 10 guides;
-`/gallery/` replaced `/projects/` one for one (§15). 43 routes carry images. 34 answer blocks pass
-`scripts/answer-block-check.mjs`.
+The link-graph gate fails on an internal link that is relative, slashless, a redirect source, a
+missing route, or a page whose canonical is missing or points elsewhere; on an indexable page that
+no other indexable page links (an orphan); on a cluster page (the service pages with
+`/construction/`, the cities, the solutions, the guides) that fewer than 4 other indexable pages
+link from their content, that links fewer than 2 of its siblings, or that is noindex or not
+self-canonical — unless it is a twin canonicalised to a page of its own cluster (the flagship's
+`/services/construction-guidance/` → `/construction/`); and on an empty cluster. The `qa-build-gate` skill adds the output assertions on
+`out/` (route count, unique titles, one H1, canonical presence, JSON-LD, sitemap parity, orphans,
+chunk weight); CI re-runs the gate and asserts the export.
+
+Current baseline (2026-11-14): **49 emitted `index.html`** (47 content + the noindex
+`/contact/thank-you/` + 404), **45 `<url>` in sitemap.xml**: the 47 content routes minus the
+flagship twin `/services/construction-guidance/` (it canonicalises to `/construction/`) and minus
+the noindex `/legal/terms/`; the noindex thank-you page is not listed either. CI derives the noindex
+exclusions from the export's robots meta. `lastmod` only on the ten guides (their real
+`dateModified`). Content routes: 28 original + `/pricing` + `/solutions` hub + 6 solutions +
+`/guides` hub + 10 guides; `/gallery/` replaced `/projects/` one for one (§15). 43 routes carry
+images. 34 answer blocks pass `scripts/answer-block-check.mjs`.
 
 ---
 
@@ -283,8 +327,22 @@ Two live-environment facts that are easy to get wrong:
 - **Cloudflare Email Address Obfuscation must stay OFF** on this zone — it rewrites `mailto:` into a
   `/cdn-cgi/l/email-protection#…` URL that 404s. `components/ui/EmailOff.tsx` is belt-and-braces.
 
-`DEPLOYMENT.md` still contains a leftover Workers-era sanity check that greps the `workers/scripts`
-API — it contradicts the document's own Pages framing. Don't follow it.
+**The `pages.dev` hosts stay out of search.** They serve this same build, so `public/_headers` sends
+`X-Robots-Tag: noindex` on `https://visionsecurity.pages.dev/*` (the production alias) and
+`https://:version.visionsecurity.pages.dev/*` (the host each deploy gets). Both rules match on the
+hostname: the apex and `www` never receive them. After every deploy:
+
+```bash
+curl -sSI https://visionsecurity.pages.dev/ | grep -i x-robots-tag   # expect: noindex
+curl -sSI https://visionsecurity.co.il/ | grep -i x-robots-tag       # expect: nothing
+```
+
+If the apex ever shows it, roll back from `out.prev/` at once. The comment in `public/_headers` also
+gives the check for the per-deploy host that wrangler prints.
+
+`DEPLOYMENT.md` keeps a leftover Workers-era token note and sanity check (it greps the
+`workers/scripts` API), marked obsolete in place — they contradict the document's own Pages
+framing. Don't follow them.
 
 ---
 
@@ -300,6 +358,7 @@ API — it contradicts the document's own Pages framing. Don't follow it.
 | Format / check   | `npm run format` · `npm run format:check`  |
 | Full gate        | `npm run gate`                             |
 | Image gate       | `npm run images:check` (also in postbuild) |
+| Link-graph gate  | `npm run links:check` (also in postbuild)  |
 | Image coverage   | `npm run images:status`                    |
 | Draft images     | `npm run dev:images`                       |
 
@@ -342,7 +401,9 @@ a picture) and `page-images-pipeline` (the operator runbook).
 
 - Implement real UI, sections, or content only when asked. Don't opportunistically redesign.
 - Don't add an 11th city until all 10 pass the doorway test in
-  [docs/content-standards.md](docs/content-standards.md). All ten currently fail it.
+  [docs/content-standards.md](docs/content-standards.md). All ten pass it mechanically since
+  2026-08-30 (`node scripts/doorway-check.mjs` after a build; it is run by hand, not by the gate or
+  CI); the business-side local facts in business-facts §F stay 🔶.
 - Don't add dependencies without a reason that survives "can the platform already do this?"
 - Don't put PII in `dataLayer`.
 - Cloudflare zone settings (AI crawler policy, Scrape Shield, cache rules) are **the owner's to
@@ -367,17 +428,25 @@ newer real item is added (the owner added none on 2026-10-12: it ships as is).
 - **Edit here:** `content/live/_campaigns.mjs` (lines, windows, the card) and
   `content/live/_updates.mjs` — wording only from sentences the site already shows, each quoted in
   `source` with its file (the gate checks the quote is still there and is on the page the line
-  links to). Nothing 🔶 in [business-facts.md](docs/business-facts.md): no hours, availability,
-  emergency, speed, warranty, price, free survey, instalments, coverage, credentials, brands,
-  counts or reviews. Calm / no-card pages and this site's own ⛔ stems: `live.config.mjs` — written
-  against near-misses (final letters both ways, plurals, synonyms; mutation-tested 2026-10-12, see
-  its comment); after changing a stem, feed it reworded 🔶 claims and the site's own sentences,
-  and see it fail the first and pass the second. Never quote what the site cannot vouch for:
-  `forbiddenSources` in `live.config.mjs` lists `data/testimonials.ts` (invented copy, still live —
-  golden rule 2), the section and stars that present it, `/reviews/`, `/projects/`, the trust bar
-  and the about page, and the register gate fails any line that cites one, linked or not
-  (mutation-tested 2026-10-12). It is the only source guard an unlinked line (evergreen, wartime)
-  has. The gate does not read an updates-strip item's source against it — check that by eye.
+  links to). Nothing 🔶 in [business-facts.md](docs/business-facts.md), and nothing ✅ that the
+  owner has not approved for these surfaces. The ⛔ stems in `live.config.mjs`, together with
+  the fleet's rules in `lib/live/claims.mjs` (its `warranty` rule is what blocks «אחריות»), block
+  hours, availability, emergency, speed, warranty, price, a free survey, instalments, coverage,
+  credentials, brands, counts and reviews — including those now ✅ (the hours, §A; the warranty
+  since 2026-11-02, §D; 24/7 emergency, the free survey, «מבוטחים» and nationwide by arrangement
+  since 2026-11-13, §K). A line that states one needs a stem change (for a fleet rule such as
+  `warranty`, an `allowClaims` entry in `live.config.mjs`), its mutation re-test and the owner's
+  approval of the wording. Calm / no-card pages and this site's own ⛔ stems:
+  `live.config.mjs` — written against near-misses (final letters both ways, plurals, synonyms;
+  mutation-tested 2026-10-12, see its comment); after changing a stem, feed it reworded 🔶 claims
+  and the site's own sentences, and see it fail the first and pass the second. Never quote what the
+  site cannot vouch for: `forbiddenSources` in `live.config.mjs` lists `data/testimonials.ts`
+  (invented copy, still live — golden rule 2), the section and stars that present it, `/reviews/`,
+  `/gallery/` and the image manifest `content/images/` (they replaced `/projects/` there on
+  2026-11-02), the trust bar and the about page, and the register gate fails any line that cites
+  one, linked or not (mutation-tested 2026-10-12). It is the only source guard an unlinked line
+  (evergreen, wartime) has. The gate does not read an updates-strip item's source against it —
+  check that by eye.
 - **Approval:** both registers carry the owner's approval of 2026-10-12 (fleet wording sign-off
   page, fingerprint `3dd60aa1ed3e`). A register without `approved: "YYYY-MM-DD — who, how"` fails
   the build — CI included — and a wording change needs a new approval. Only the owner approves:
@@ -395,8 +464,9 @@ newer real item is added (the owner added none on 2026-10-12: it ships as is).
 - **Gates, inside `npm run build`:** `prebuild` = check-live-copy → check-live-register →
   check-live-schedule → `scripts/csp-live-hashes.mjs` (writes the two inline live scripts' hashes
   into `public/_headers` — commit it with the register change); `postbuild` = check-live-out (the
-  built pages carry exactly what the registers say) → `csp-live-hashes.mjs --check`.
-  `scripts/doorway-check.mjs` strips the live regions as chrome.
+  built pages carry exactly what the registers say) → `csp-live-hashes.mjs --check`, then the
+  page-images and link-graph gates (§9). `scripts/doorway-check.mjs` strips the live regions as
+  chrome.
 - **Breakpoint:** this site's phone layout runs to 1023px (`lg`), the kit's to 991px —
   `app/globals.css` keeps the phone rules between the two: the bar opens only for a live line (and
   stays shut on calm pages and the 404), and the card is the bottom sheet above the sticky call
@@ -417,7 +487,8 @@ newer real item is added (the owner added none on 2026-10-12: it ships as is).
   fleet; the updates strip ships as is, with no new item.
 - **Before the first deploy:** done — the wording approved (2026-10-12); the kit committed in
   3locksmiths and re-synced (the lock names `cf3a5460aa8b`, no `+dirty`). Since checked on the wire (2026-11-01): the status switch answers this site's three origins, the
-  shared GTM trigger matches this hostname, and `NTFY_TOPIC` is set. The steps, for the record: add this site's three origins to the status switch's CORS list
+  shared GTM trigger matches this hostname (re-checked in the container on 2026-11-14), and
+  `NTFY_TOPIC` is set. The steps, for the record: add this site's three origins to the status switch's CORS list
   BEFORE the deploy (without it every seasonal line and the card stay off — and not silently: on
   a phone each first page view paints the seasonal bar, then drops it when the read fails, a
   ~0.04 layout shift; measured 2026-10-11); widen the ONE shared GTM trigger
@@ -439,7 +510,7 @@ newer real item is added (the owner added none on 2026-10-12: it ships as is).
 | D1  | Two AI characters, `tech-a` (older) and `tech-b` (younger), never named, never called staff. The owner's file labels for them never enter this repo, a config or a page (D6).    |
 | D2  | `/gallery/` replaces `/projects/` (301 in `public/_redirects`); the nav label is גלריה.                                                                                          |
 | D3  | The «5.0» and «מאות פרויקטים מרוצים» stats are gone, «מוסמכים» is softened, no person near the testimonials.                                                                     |
-| D4  | 37 routes carry images. None on `/reviews/`, `/legal/*`, `/contact/thank-you/`, the 404. The footer note is on every page.                                                       |
+| D4  | 37 routes carry images (43 since the six guides of 2026-11-13, below). None on `/reviews/`, `/legal/*`, `/contact/thank-you/`, the 404. The footer note is on every page.        |
 | D5  | The note says «התמונות באתר …», never «חלק מהתמונות» (every image is a rendering; the gate fails it).                                                                            |
 | D7  | The text-free shield emblem on the left chest of every figure.                                                                                                                   |
 | D9  | The logo bottom-right on every image, tagline dropped, plates cut from `visionsecurity_logo2.png`.                                                                               |
@@ -482,7 +553,10 @@ beside the H1 goes through `PageHeader media` (after the CTA row on phones) and 
 owner's own artwork: no manifest entry, outside `/images/`, rendered by `SiteImage` directly, and the
 header copy is eager with its own `fetchpriority="high"`. The gate's one-priority rule counts content
 images only, so a page with a lead image carries two high-priority images by design. None of the
-notes is about the logo.
+notes is about the logo. The on-light lockup is also the JSON-LD business `logo` (since
+2026-11-14): `public/brand/logo-on-light.png`, derived as `assets/brand/README.md` records, named in
+the graph as a plain URL under `/brand/` — never under `/images/`, never an `ImageObject` (the
+images gate fails both).
 
 **Budgets.** large / half / tile / thumb 200 / 170 / 120 / 80 KB; a page 600 KB (`/construction/` 800 KB,
 `/gallery/` 2.5 MB); `out/images/` 16 MB; `out/` 26 MB.
@@ -498,10 +572,11 @@ ledger. The `page-images-pipeline` skill has every command.
 a «טיוטה» badge and writes `out/.images-draft`; `ops/deploy-site.ps1` refuses that export, including
 with `-DeployOnly` (proven 2026-11-02).
 
-**The gate.** `scripts/images/check-images-out.mjs` runs last in `postbuild`: every content route ≥
-`minPerContentPage` images, one priority per page, width/height/alt on every image, alt and captions
-pass the claim stems, no file shared between city pages, no rendering in JSON-LD or `og:image`, the
-three notes where they belong. `npm run images:status` prints coverage.
+**The gate.** `scripts/images/check-images-out.mjs` runs in `postbuild` after check-live-out and
+`csp-live-hashes.mjs --check`; `scripts/link-graph-check.mjs` runs after it (§9). It checks: every
+content route ≥ `minPerContentPage` images, one priority per page, width/height/alt on every image,
+alt and captions pass the claim stems, no file shared between city pages, no rendering in JSON-LD
+or `og:image`, the three notes where they belong. `npm run images:status` prints coverage.
 
 **Replace, retire, revoke.** A new picture is a new file name; the old entry gets `retired` and its
 file stays ≥ 60 days. A withdrawn character is replaced by a people-free twin at the same box.

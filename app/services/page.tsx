@@ -4,7 +4,7 @@ import { MapPin } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { services } from "@/data/services";
 import { cities } from "@/data/cities";
-import { CORE_AREAS_LINE } from "@/lib/site";
+import { SITE, trustFactText } from "@/lib/site";
 import { breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -25,7 +25,7 @@ export default function ServicesPage() {
     <>
       <PageHeader
         title="השירותים שלנו"
-        subtitle="מעטפת הגנה מלאה לבית, לעסק ולפרויקט — מתוכננת, מותקנת ומלווה על ידי צוות מומחי מתח נמוך אחד."
+        subtitle="מעטפת הגנה מלאה לבית, לעסק ולפרויקט — מתוכננת, מותקנת ומלווה על ידי צוות אחד שמתמחה במתח נמוך."
         breadcrumbs={[
           { name: "בית", path: "/" },
           { name: "שירותים", path: "/services" },
@@ -65,9 +65,10 @@ export default function ServicesPage() {
         </Container>
       </section>
 
+      {/* The confirmed warranty only (TRUST_FACTS, business-facts §D/§J) — no after-sales promise (§E 🔶) */}
       <ServicesGrid
         title="בחרו את השירות המתאים לכם"
-        subtitle="כל שירות כולל אפיון, תכנון, התקנה מקצועית ושירות אחרי מכירה."
+        subtitle={`כל שירות כולל אפיון, תכנון, התקנה מקצועית ו${trustFactText("warranty")}.`}
       />
 
       {/* The hub links down to every location as well as every service (seo-geo-aeo-strategy §2) */}
@@ -76,15 +77,16 @@ export default function ServicesPage() {
           <h2 id="hub-cities-title" className="font-heading text-xl font-bold text-primary">
             איפה אנחנו מתקינים
           </h2>
+          {/* The same line as the service pages' city block; never a ב in front of coverageLine */}
           <p className="mt-2 text-sm text-slate-600">
-            כל השירותים ב{CORE_AREAS_LINE} — ובין השאר בערים הבאות:
+            {SITE.coverageLine}. בין הערים שבהן אנחנו מתקינים:
           </p>
           <ul className="mt-4 flex flex-wrap gap-3">
             {cities.map((city) => (
               <li key={city.slug}>
                 <Link
                   href={`/service-areas/${city.slug}/`}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 px-4 py-2 text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:ring-secondary"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-slate-50 px-4 py-2 text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:ring-secondary"
                 >
                   <MapPin className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
                   {city.name}
@@ -94,7 +96,7 @@ export default function ServicesPage() {
             <li>
               <Link
                 href="/service-areas/"
-                className="inline-flex items-center rounded-full bg-slate-50 px-4 py-2 text-sm font-semibold text-secondary ring-1 ring-slate-200 transition hover:ring-secondary"
+                className="inline-flex min-h-11 items-center rounded-full bg-slate-50 px-4 py-2 text-sm font-semibold text-secondary ring-1 ring-slate-200 transition hover:ring-secondary"
               >
                 לכל אזורי השירות
               </Link>

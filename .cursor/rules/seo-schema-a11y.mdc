@@ -12,22 +12,33 @@ Full detail: `.claude/agents/{seo,schema,security}-auditor.md`,
 ## Metadata
 
 - `app/layout.tsx` sets `title.template = "%s | ${SITE.name}"`. **A page must never append the brand
-  itself** — `app/about/page.tsx:13` currently does, producing a doubled suffix.
+  itself** — that doubles the suffix, as `app/about/page.tsx` did until 2026-08-17.
 - Canonicals are self-referencing with a trailing slash, built by `buildMetadata()` from
   `SITE.url + path`. **Omitting `path` silently canonicalises the page to the homepage.**
 - Exactly one `<h1>` per route; no skipped heading levels.
 - **`app/sitemap.ts` `staticPaths` is hand-maintained.** A new top-level route builds, exports and
-  links fine while being absent from the sitemap. Edit the array in the same commit.
-- Slugs are English kebab-case on both silos — no percent-encoding concerns.
+  links fine while being absent from the sitemap; only CI's sitemap-parity step catches it. Edit the
+  array in the same commit.
+- Slugs are English kebab-case on all four silos (services, service-areas, solutions, guides) — no
+  percent-encoding concerns.
 
 ## Structured data
 
-Four builders in `lib/structured-data.ts`, emitted via `<JsonLd>`: `localBusinessJsonLd`,
-`serviceJsonLd`, `faqPageJsonLd`, `breadcrumbJsonLd`. There is **no Article builder**.
+Seven builders in `lib/structured-data.ts`, emitted via `<JsonLd>`: `localBusinessJsonLd`,
+`serviceJsonLd`, `solutionJsonLd`, `collectionPageJsonLd`, `faqPageJsonLd`, `breadcrumbJsonLd` (it
+adds the trailing slash to every item URL) and `articleJsonLd` (author and publisher = the business
+`@id`, never an invented person).
 
-The business node is `SecuritySystemInstaller`, English-primary `name` with Hebrew `alternateName`,
-and an **array** `areaServed` — all deliberate. It carries **no `PostalAddress`** because the manifest
-has no street address.
+The business node (`/#business`) is `HomeAndConstructionBusiness`, from the roster's `schema.type`
+(schema.org has no `SecuritySystemInstaller`). `name` is the English brand and `alternateName` the
+Hebrew one, by design for entity matching — the site itself is Hebrew. `areaServed` comes from one
+helper, `areaServedJsonLd()`, on the business node and every Service node: the three core regions
+(`SITE.coreAreas`) as `AdministrativeArea`, plus `Country` «ישראל» for «שירות ארצי בתיאום» — never
+the nationwide line as an area name. `logo` is a plain URL, `/brand/logo-on-light.png` — never under
+`/images/`, never an `ImageObject`. `contactPoint` is the 24/7 emergency line (`emergency`, all seven
+days 00:00–23:59, no response time). It carries **no `PostalAddress`** because the manifest has no
+street address: Google's Rich Results Test will report the missing `address`, which is expected
+until business-facts §A1 is answered — never invent one.
 
 **Hard gate:** `Review` and `AggregateRating` ship only when sourced.
 
@@ -42,10 +53,13 @@ grep -rl 'aggregateRating\|"@type": *"Review"' out --include=index.html   # must
 `app/legal/accessibility/page.tsx` is a public conformance declaration; keeping it **true** is part of
 every UI change.
 
-- Contrast ≥ 4.5:1. `accent` (#06b6d4) is **2.46:1 on white** and 6.3:1 on the navy — check usage
-  against its real background. `accent-alt` (amber) is the high-contrast fallback.
-- Keyboard operable with visible focus; the dropdown, accordion, slider and form are the interactive
-  surfaces. A drag-only control is an AA failure.
+- Contrast ≥ 4.5:1. `accent` (#06b6d4) is **2.43:1 on white** and 6.4:1 on the navy — check usage
+  against its real background. `accent-alt` (amber) is 7.2:1 against the navy but 2.15:1 on white —
+  never text on white.
+- Keyboard operable with visible focus; the dropdown, the accordion (native `<details>`) and the
+  form are the interactive surfaces. A drag-only control is an AA failure. Known gap: the desktop
+  «שירותים» dropdown opens on hover and focus but has no `aria-expanded` and does not close on Escape
+  (WCAG 2.1 SC 1.4.13) — a follow-up.
 - Tap targets ≥ 44×44 px. Landmarks and the Hebrew skip link stay intact.
 - `lang="he"` and `dir="rtl"` on every page; LTR islands for phone, email and Latin names.
 
@@ -56,9 +70,16 @@ adds its own**. HSTS is present and comes from the zone, not the file. **Always 
 response** before reporting a header missing:
 
 ```bash
-curl -sSI https://visionsecurity.co.il/ | sort
+curl -sSI https://visionsecurity.co.il/ | sort                       # never an X-Robots-Tag here
+curl -sSI https://visionsecurity.pages.dev/ | grep -i x-robots-tag  # must print noindex
 ```
 
-Four headers ship today; there is no CSP. The lead form POSTs to Web3Forms with a **public-by-design**
-key from the manifest — never move it to a `NEXT_PUBLIC_` secret, and never log PII to `dataLayer`.
-Cloudflare Email Address Obfuscation must stay **off** on this zone.
+On every path the file sets four security headers (`X-Content-Type-Options`, `Referrer-Policy`,
+`X-Frame-Options`, `Permissions-Policy`) and a **Report-Only** CSP (since 2026-08-30; three script
+hashes: the GTM bootstrap's, and the two live-kit scripts' that `scripts/csp-live-hashes.mjs`
+keeps). Host-scoped rules send `X-Robots-Tag: noindex` on `visionsecurity.pages.dev` and its
+per-deploy hosts; the apex and `www` never match them. The lead form POSTs to Web3Forms with a
+**public-by-design** key from the manifest — never move it to a `NEXT_PUBLIC_` secret, and never log
+PII to `dataLayer`. The owner's GA4 property has user-provided-data collection with automatic
+detection on, disclosed on `/legal/privacy/`: the owner's setting to change, never a reason to send
+PII. Cloudflare Email Address Obfuscation must stay **off** on this zone.

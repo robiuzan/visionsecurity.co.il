@@ -45,18 +45,24 @@ Five silos. Every content route belongs to one. Cross-silo links are deliberate,
 /services/  /solutions/  /service-areas/  /guides/     /construction/
  (WHAT)     (WHO/WHERE)    (WHERE)        (WHY/HOW)     (FLAGSHIP)
    │            │             │              │              │
- 6 pages     6 pages      10 pages       4+ pages      1 page + guides
+ 6 pages     6 pages      10 pages       10 pages      1 page + guides
 ```
 
 ### The linking contract
 
-Each rule below is testable, and `/internal-linking` enforces them.
+Each rule below is testable. Since 2026-11-14 `scripts/link-graph-check.mjs` asserts rules 3 and 6
+in every build (`postbuild`, and a named CI step); `/internal-linking` audits and fixes the rest.
 
 1. **Every hub links down to every one of its spokes.** No exceptions, no "top 3" — all of them.
 2. **Every spoke links back up to its hub** via breadcrumbs and at least one in-copy link.
-3. **Every spoke links sideways to 2–4 siblings** with descriptive Hebrew anchors. Sibling selection
+3. **Every spoke links sideways to its siblings** with descriptive Hebrew anchors. Sibling order
    must be **relevance-ordered, not array-ordered** — array order starves whatever sits last
-   (this bit `access-control` and `infrastructure`; backlog §9).
+   (this bit `access-control` and `infrastructure`; backlog §9). In the small clusters — the six
+   services (with `/construction/`), the six solutions and the ten cities — every spoke links
+   **all** its siblings, the most relevant first (since 2026-11-14). A guide links only the guides
+   that genuinely follow from it (rule 4) — two to four each today. The floor everywhere is **two
+   sibling links**, with no upper bound: below it, `scripts/link-graph-check.mjs` (`MIN_SIBLINGS`)
+   fails the build.
 4. **Cross-silo links are one-directional and intent-following:**
    - service → the cities where it is offered (down-funnel)
    - city → the services offered there (down-funnel)
@@ -67,12 +73,18 @@ Each rule below is testable, and `/internal-linking` enforces them.
 5. **Site chrome must reach every silo hub.** `/service-areas/` was an island reachable from no
    navigation for the site's first months — eleven routes with zero internal entry. Navbar and
    footer coverage is a hard gate, not a nicety.
-6. **Zero orphans in `out/`.** Asserted in the build gate, not assumed.
+6. **Zero orphans in `out/`.** Asserted in the build gate, not assumed — by
+   `scripts/link-graph-check.mjs` since 2026-11-14 (`postbuild`, `npm run links:check`, and a named
+   CI step). It fails the build on an orphaned indexable page; on a link to a missing route, a
+   redirect source, a slashless or relative href, or a page that is not self-canonical; and on a
+   service, city, solution or guide page with fewer than 4 content links from other pages
+   (`MIN_CONTENT_SOURCES`) or fewer than 2 sibling links. `/404/`, `/contact/thank-you/` (both
+   noindex) and the flagship's canonicalised `/services/` twin are linked from nowhere by design.
 
 ### Why silos and not a flat site
 
 Israeli local search for this category is dominated by aggregators and by installers with older,
-larger domains. A flat 40-page site competes on domain strength. A properly siloed site concentrates
+larger domains. A flat 47-page site competes on domain strength. A properly siloed site concentrates
 internal link equity into 5 hub pages and lets each hub push authority to its spokes. On a small
 domain, internal architecture is the only link lever fully under our control.
 
@@ -88,7 +100,8 @@ be merged, differentiated, or canonicalised away.
 
 This has already bitten once and the resolution is the precedent: `/services/construction-guidance/`
 and `/construction/` targeted the same cluster; the service page now canonicalises to
-`/construction/` and is excluded from the sitemap. Same disease, same treatment, every time.
+`/construction/` and is excluded from the sitemap, and since 2026-11-14 nothing on the site links to
+it (`serviceHref()` in `lib/utils.ts`). Same disease, same treatment, every time.
 
 ### The intent ladder
 
@@ -128,8 +141,10 @@ component is a bug, and a phone number that differs across the web is a ranking 
 **The blocker: there is no street address anywhere in the manifest.** `schema.sameAs` is `[]`.
 Consequences, stated plainly so nobody rediscovers them:
 
-- The `SecuritySystemInstaller` node **cannot** carry a `PostalAddress`. This is a data gap, not a
-  code defect — do not "fix" it by inventing one.
+- The business node (`HomeAndConstructionBusiness`, schema-graph.md §3) **cannot** carry a
+  `PostalAddress`. This is a data gap, not a code defect — do not "fix" it by inventing one. Since
+  the type became a valid LocalBusiness subtype (2026-11-14), Google's Rich Results Test reports the
+  missing `address`; that is expected until business-facts.md §A1 is answered.
 - Google Business Profile can operate as a **service-area business** without a public address, but
   it still requires a verified address privately. **GBP verification is the single highest-leverage
   unblocked local action available**, and it is owner work, not code work.
@@ -148,14 +163,19 @@ the city name interpolated seven times, producing exactly two word counts (434 f
 real substance; the number is kept here as the standing cautionary tale.
 
 **Expansion cap: do not add an 11th city until all 10 pass the doorway test.** Coverage breadth with
-no local substance is a liability, not an asset.
+no local substance is a liability, not an asset. Status 2026-11-14: all ten pass the mechanical
+check (`scripts/doorway-check.mjs`, run by hand); the per-city business facts in business-facts.md
+§F are still 🔶.
 
 ### Hebrew local grammar
 
-The ב prefix is not string concatenation — `"ב" + city` is wrong for names beginning with certain
-letters and for two-word names. Coverage lines interpolated from `SITE.serviceAreas` have produced
-ungrammatical output before. Every generated location string gets read aloud by a Hebrew speaker
-before it ships. See `/local-seo-il` for the rule set.
+The ב prefix is not blind string concatenation: a name that carries the definite article drops it
+(«השרון» → «בשרון»), a name whose ה is a root letter keeps it («בהרצליה», «בהוד השרון»), and a ב in
+front of a list prefixes only its first item. Interpolated coverage strings shipped «בהשרון», a ב on
+a whole list and a ב on the nationwide line until 2026-11-14. The core areas now carry typed ב-forms
+in `lib/site.ts` (`IN_AREA`, `IN_CORE_AREAS`); never put ב in front of
+`CORE_AREAS_LINE`, `SITE.coverageLine` or `NATIONWIDE_LINE`. Every generated location string gets
+read aloud by a Hebrew speaker before it ships. See `/local-seo-il` for the rule set.
 
 ---
 
@@ -200,23 +220,26 @@ Supporting structure that materially improves extraction:
   parse tables reliably and quote them intact.
 - **Ordered lists** for processes; **unordered** for criteria.
 - **`FAQPage` JSON-LD matched to visible FAQs.** Schema whose Q&A does not appear on the page is a
-  spam signal. And **never duplicate the same FAQ set across two URLs** — that is currently a live
-  risk across overlapping routes (schema-graph.md §4).
+  spam signal. And **never duplicate the same FAQ set across two URLs** — the overlaps between
+  routes were resolved on 2026-08-30, and `scripts/faq-duplication-check.mjs` fails CI on any new
+  one (0 accepted overlaps; schema-graph.md §4).
 
 ### 5.3 Attribution — will it name us?
 
 This is where the site is weakest, and it is not a content problem.
 
-| Signal                    | Status | Note                                                                      |
-| ------------------------- | ------ | ------------------------------------------------------------------------- |
-| `llms.txt`                | ✅     | `public/llms.txt` — English index of services, solutions, guides, pricing |
-| Entity `name`             | ✅     | English-primary `Vision Security`, Hebrew `alternateName` — deliberate    |
-| Entity `description`      | ✅     | hand-set in `lib/structured-data.ts`; every fact in it verified           |
-| Entity `image`            | ✅     | from the manifest OG asset                                                |
-| **`sameAs`**              | ❌     | **empty array — the single biggest GEO blocker**                          |
-| Named author              | ❌     | guides are authored by the organisation; no person exists to attribute to |
-| `dateModified`            | ✅     | on guides via `articleJsonLd`                                             |
-| Third-party corroboration | ❌     | no citations, no directory listings, no reviews an engine can cross-check |
+| Signal                    | Status | Note                                                                                                                                            |
+| ------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `llms.txt`                | ✅     | `public/llms.txt` — English index of services, solutions, guides, pricing                                                                       |
+| Entity `@type`            | ✅     | `HomeAndConstructionBusiness` since 2026-11-14 — before that, `SecuritySystemInstaller`, not a schema.org type                                  |
+| Entity `name`             | ✅     | the English brand `Vision Security` as `name`, the Hebrew brand as `alternateName` — deliberate, for entity matching; the site itself is Hebrew |
+| Entity `description`      | ✅     | built in `lib/structured-data.ts` from `lib/site.ts`: services, coverage, the 24/7 line, warranty and free survey — every fact ✅               |
+| Entity `image`            | ✅     | from the manifest OG asset                                                                                                                      |
+| Entity `logo`             | ✅     | the owner's on-light lockup, `/brand/logo-on-light.png` (since 2026-11-14)                                                                      |
+| **`sameAs`**              | ❌     | **empty array — the single biggest GEO blocker**                                                                                                |
+| Named author              | ❌     | guides are authored by the organisation; no person exists to attribute to                                                                       |
+| `dateModified`            | ✅     | on guides via `articleJsonLd`                                                                                                                   |
+| Third-party corroboration | ❌     | no citations, no directory listings, no reviews an engine can cross-check                                                                       |
 
 **Why `sameAs: []` is the top blocker.** An answer engine deciding whether to name a business is
 performing entity resolution: it wants the same entity asserted in more than one place. With an empty
@@ -274,8 +297,8 @@ Rankings and traffic are lagging and noisy at this size. Track these instead, mo
 | Calls + WhatsApp + form submits, by page      | the only number that pays for any of this        |
 
 **`app/sitemap.ts`'s `staticPaths` array is hand-maintained.** A new static route builds fine and is
-silently missing from the sitemap. Sitemap-vs-export parity is asserted in the build gate for exactly
-this reason.
+silently missing from the sitemap. Sitemap-vs-export parity is asserted in CI
+(`.github/workflows/ci.yml`, in both directions) for exactly this reason.
 
 ---
 

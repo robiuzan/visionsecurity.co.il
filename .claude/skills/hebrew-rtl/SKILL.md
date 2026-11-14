@@ -5,7 +5,7 @@ description: The RTL and Hebrew-localization rule set for this site — the logi
 
 # Hebrew & RTL
 
-`<html lang="he" dir="rtl">` is set in `app/layout.tsx:62` from `SITE.languageCode` / `SITE.dir`.
+`<html lang="he" dir="rtl">` is set in `app/layout.tsx:64-66` from `SITE.languageCode` / `SITE.dir`.
 Do not remove it, and do not add a competing `dir` anywhere else.
 
 ## The hard rule
@@ -75,7 +75,7 @@ insets. So:
 - **Do not** flip icon geometry by hand. A chevron that should point "forward" points _left_ in RTL —
   use a `rotate-180` under `[dir=rtl]` only when the glyph is directional (arrows), never for
   symmetric icons.
-- **Do** trust `start`/`end`: `focus:start-4` in `app/layout.tsx:83` puts the skip link at the
+- **Do** trust `start`/`end`: `focus:start-4` in `app/layout.tsx:93` puts the skip link at the
   top-_right_ in Hebrew, which is correct.
 
 ## LTR islands
@@ -95,13 +95,20 @@ model numbers. Write the plain string in `data/*.ts`; add the markup in the comp
 
 - **Israeli formats:** phone `055-6601006`, currency `₪` after the number, dates `dd/mm/yyyy`.
 - **Abbreviations take גרש `׳` and גרשיים `״`** — `רח׳`, `ח״פ`, `א׳–ה׳` — never straight ASCII
-  `'` or `"`. `lib/site.ts:37-38` already does this correctly in `SITE.hours`.
+  `'` or `"`. `lib/site.ts:52-55` already does this correctly in `SITE.hours`.
 - **Ranges use an en dash:** `08:00–18:00`, `3–5 ימים`.
 - **The ב prefix attaches to the city name**, with no space: `בתל אביב`, `ברמת גן`, `בהרצליה`,
   `ברעננה`, `בכפר סבא`, `בפתח תקווה`, `בראשון לציון`, `בחולון`, `בנתניה`, `בגבעתיים`.
-  `app/service-areas/[city]/page.tsx:29` interpolates `ב${city.name}` directly, which is correct for
-  all ten current cities. A city whose name begins with a definite article (הרצליה is _not_ one —
-  it is a proper noun) would need special handling; check before adding one.
+  `app/service-areas/[city]/page.tsx:34` (and the H1 at `:61`) interpolates `ב${city.name}` directly,
+  which is correct for all ten current cities. A city whose name begins with a definite article
+  (הרצליה is _not_ one — it is a proper noun) would need special handling; check before adding one.
+- **Regions take their ב-form from `lib/site.ts`, never from a hand-typed ב.** `IN_AREA` maps each
+  core region to its typed ב-form — ב + השרון drops the article, «בשרון», never «בהשרון» — and
+  `IN_CORE_AREAS` is the whole phrase, «במרכז הארץ, בגוש דן ובשרון». Never put a ב in front of
+  `CORE_AREAS_LINE` or `SITE.coverageLine` (it prefixes the first area only), nor in front of
+  `NATIONWIDE_LINE` («שירות ארצי בתיאום» is a way of working, not a place). Do not strip a leading ה
+  generically either — it breaks a name whose ה is a root letter («בהוד השרון»). `IN_AREA` is a
+  total `Record`, so a new core region does not compile until its ב-form is written.
 - **No language mixing mid-sentence.** An English brand or product name gets its own clause.
 - **Never use emoji in body copy.** A `✓` inside a UI element is fine.
 

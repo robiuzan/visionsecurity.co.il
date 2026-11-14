@@ -105,8 +105,8 @@ locale-keyed. Large, mechanical, low risk.
 
 - OG `locale`: `he_IL` / `en_US`. Add `alternateLocale` for the other.
 - `<title>` template: the layout sets `%s | ${SITE.name}` — an English page must not append an English
-  brand a second time. The doubled-brand bug already exists on `/about/`; do not replicate it per
-  locale.
+  brand a second time. `/about/` shipped exactly that doubled brand until 2026-08-17 (CI now fails a
+  doubled Hebrew suffix); do not replicate it per locale.
 - Descriptions are **written per locale**, never machine-translated. A translated meta description
   reads as untrustworthy in a trust-driven category.
 

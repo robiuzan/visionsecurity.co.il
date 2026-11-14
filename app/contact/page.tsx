@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
+import { IN_CORE_AREAS, SITE } from "@/lib/site";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/sections/PageHeader";
@@ -9,8 +10,8 @@ import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
 
 export const metadata: Metadata = buildMetadata({
   title: "צור קשר",
-  description:
-    "צרו קשר עם וויז'ן סקיוריטי — חייגו 055-6601006, שלחו וואטסאפ או השאירו פרטים לקבלת הצעת מחיר. שירות במרכז, גוש דן, השרון וארצי בתיאום.",
+  // 146 characters (keyword-map.md §5). Beyond the core areas: by arrangement (business-facts §K).
+  description: `צרו קשר עם ${SITE.name} — חייגו ${SITE.phone}, שלחו וואטסאפ או השאירו פרטים לקבלת הצעת מחיר. שירות ${IN_CORE_AREAS}, ובשאר הארץ בתיאום.`,
   path: "/contact",
 });
 

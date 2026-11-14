@@ -8,6 +8,7 @@ import { getServiceBySlug } from "@/data/services";
 import { SITE, TEL_HREF } from "@/lib/site";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/structured-data";
 import type { Guide, Service } from "@/lib/types";
+import { serviceHref } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -48,9 +49,6 @@ export default function GuidePage({ params }: GuidePageProps) {
     { name: "מדריכים", path: "/guides" },
     { name: guide.title, path: `/guides/${guide.slug}` },
   ];
-
-  const serviceHref = (service: Service) =>
-    service.flagship ? "/construction/" : `/services/${service.slug}/`;
 
   const relatedServices = guide.relatedServices
     .map((slug) => getServiceBySlug(slug))
@@ -96,7 +94,16 @@ export default function GuidePage({ params }: GuidePageProps) {
               ))}
 
               {section.table && (
-                <div className="mt-5 overflow-x-auto rounded-card ring-1 ring-slate-200">
+                // The table is wider than a phone, so this box scrolls sideways. A scroll box must
+                // be reachable by keyboard (WCAG 2.1.1 — axe `scrollable-region-focusable` flagged
+                // every guide table at 375 px until 2026-11-14): focusable, named, focus visible.
+                // The name is the visible heading alone: the table inside announces itself.
+                <div
+                  role="region"
+                  aria-label={section.heading}
+                  tabIndex={0}
+                  className="mt-5 overflow-x-auto rounded-card ring-1 ring-slate-200 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-hidden"
+                >
                   <table className="w-full min-w-[540px] border-collapse text-sm">
                     <thead className="bg-slate-50">
                       <tr>
@@ -193,7 +200,7 @@ export default function GuidePage({ params }: GuidePageProps) {
                 <li key={service.slug}>
                   <Link
                     href={serviceHref(service)}
-                    className="inline-flex items-center gap-2 rounded-full bg-slate-50 px-4 py-2 text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:ring-secondary"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-slate-50 px-4 py-2 text-sm font-medium text-primary ring-1 ring-slate-200 transition hover:ring-secondary"
                   >
                     {service.title}
                     <ArrowLeft className="h-4 w-4 text-secondary" aria-hidden="true" />
@@ -211,13 +218,21 @@ export default function GuidePage({ params }: GuidePageProps) {
                   <li key={related.slug}>
                     <Link
                       href={`/guides/${related.slug}/`}
-                      className="inline-flex items-center gap-2 font-medium text-secondary hover:underline"
+                      className="inline-flex min-h-11 items-center gap-2 font-medium text-secondary hover:underline"
                     >
                       {related.title}
                       <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/guides/"
+                    className="inline-flex min-h-11 items-center rounded-full bg-slate-50 px-4 py-2 text-sm font-semibold text-secondary ring-1 ring-slate-200 transition hover:ring-secondary"
+                  >
+                    לכל המדריכים
+                  </Link>
+                </li>
               </ul>
             </div>
           )}

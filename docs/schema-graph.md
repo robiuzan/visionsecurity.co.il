@@ -7,7 +7,9 @@ All nodes come from the seven builders in `lib/structured-data.ts` and are emitt
 `components/ui/JsonLd.tsx`. Never inline JSON-LD in a page; never import `@ishub/site-kit/seo`
 directly.
 
-Audited against the built export on **2026-08-16**; re-audited after Sprint 1 on **2026-08-30**.
+Audited against the built export on **2026-08-16**; re-audited after Sprint 1 on **2026-08-30**;
+re-checked against the export on **2026-11-14** (business type, `areaServed`, `contactPoint`, `logo`,
+the description, breadcrumb slashes).
 
 ---
 
@@ -16,13 +18,13 @@ Audited against the built export on **2026-08-16**; re-audited after Sprint 1 on
 One canonical business node, referenced by everything else rather than repeated:
 
 ```
-https://visionsecurity.co.il/#business     the SecuritySystemInstaller
+https://visionsecurity.co.il/#business     the HomeAndConstructionBusiness
 ```
 
 `Service.provider` already points at it correctly:
 
 ```json
-"provider": { "@type": "SecuritySystemInstaller", "@id": "https://visionsecurity.co.il/#business" }
+"provider": { "@type": "HomeAndConstructionBusiness", "@id": "https://visionsecurity.co.il/#business" }
 ```
 
 Keep it that way. A `provider` that inlines the whole business inflates every page and creates
@@ -32,9 +34,10 @@ conflicting copies of the entity.
 
 ## 2. Node per route type
 
-Re-audited against the export on **2026-08-30**, after Sprint 1.
+Re-audited against the export on **2026-08-30**, after Sprint 1. The table is that audit; the line
+under it is the re-check of **2026-11-14**.
 
-| Route                                                   | Target                                                | Emitted today                                                         |
+| Route                                                   | Target                                                | Emitted 2026-08-30                                                    |
 | ------------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------- |
 | `/`                                                     | business only — **no `FAQPage`**, see §4              | ✅ business (FAQ node removed 2026-08-30)                             |
 | `/services/{slug}/`                                     | `Service` + `FAQPage` + `BreadcrumbList`              | ✅ all three                                                          |
@@ -48,21 +51,30 @@ Re-audited against the export on **2026-08-30**, after Sprint 1.
 | `/legal/*`                                              | `BreadcrumbList`                                      | ✅ present on all three                                               |
 | `/404`, `/contact/thank-you/`                           | none                                                  | ✅ none                                                               |
 
+**Re-checked 2026-11-14:** every row holds except `/service-areas/{city}/`. All ten city pages emit
+`BreadcrumbList` + `FAQPage` — the city FAQs, since the 2026-08-17 rebuild; the 2026-08-30 row missed
+them (§6). `FAQPage` is on 24 pages: the five service pages, `/construction/`, the six solutions, the
+ten cities, `/pricing/` and `/faq/`, with no question on two URLs (§4). The flagship's `/services/`
+twin emits `BreadcrumbList` only.
+
 The business node is emitted from `app/layout.tsx`, so **every** page inherits it. That is intended,
 and it is why `about: { "@id": …/#business }` on a `CollectionPage` always resolves.
 
-**`BreadcrumbList` reaches 40 of 43 pages.** The three without it are `/`, `/404/` and
-`/contact/thank-you/` — all correct. **The `/legal/*` gap recorded in the 2026-08-16 audit is closed.**
+**`BreadcrumbList` reaches 46 of 49 pages** (2026-11-14; 40 of 43 on 2026-08-30). The three without
+it are `/`, `/404/` and `/contact/thank-you/` — all correct. **The `/legal/*` gap recorded in the
+2026-08-16 audit is closed.** Every crumb `item` ends in `/`: `breadcrumbJsonLd()` adds the slash, so
+a crumb names the canonical URL, never the 308 hop. Before 2026-11-14, 78 crumb URLs pointed at the
+slashless redirect source.
 
 ---
 
 ## 3. The business node
 
-Emitted today, and mostly right:
+Emitted on every page by `localBusinessJsonLd()` (re-checked against the export on 2026-11-14):
 
 ```json
 {
-  "@type": "SecuritySystemInstaller",
+  "@type": "HomeAndConstructionBusiness",
   "@id": "https://visionsecurity.co.il/#business",
   "name": "Vision Security",
   "alternateName": "וויז'ן סקיוריטי",
@@ -70,29 +82,61 @@ Emitted today, and mostly right:
   "telephone": "+972556601006",
   "email": "info@visionsecurity.co.il",
   "foundingDate": "2014",
+  "logo": "https://visionsecurity.co.il/brand/logo-on-light.png",
   "priceRange": "₪₪",
-  "areaServed": [ 4 × AdministrativeArea ],
+  "areaServed": [ 3 × AdministrativeArea (מרכז הארץ, גוש דן, השרון), Country ישראל ],
   "openingHoursSpecification": [ Su–Th 08:00–18:00, Fr 08:00–13:00 ],
-  "knowsLanguage": "he"
+  "knowsLanguage": "he",
+  "description": three sentences, see below,
+  "contactPoint": { ContactPoint — emergency, +972556601006, all 7 days 00:00–23:59, "he" },
+  "image": the manifest OG asset
 }
 ```
 
-**Deliberate, do not "fix":** English-primary `name` with Hebrew `alternateName`; `areaServed` as an
-array of four `AdministrativeArea` nodes.
+**Deliberate, do not "fix":** `name` is the English brand and `alternateName` the Hebrew one, so both
+spellings match the same entity — the site itself is Hebrew (`<html lang="he">`); `areaServed` is the
+three core regions as `AdministrativeArea` nodes plus `Country` ישראל, from one helper.
 
-**Confirmed present:** `foundingDate: "2014"` — the site's one hard authority fact does reach the
-graph.
+- **`@type`** — `HomeAndConstructionBusiness`, a schema.org `LocalBusiness` subtype, from the
+  manifest's `schema.type` (set in the hub roster and synced into `site.config.json` on 2026-11-14).
+  The kit uses it on `#business` and on every `Service.provider`. Change it in the roster and sync —
+  never in `site.config.json` or `lib/`. Until 2026-11-14 it was `SecuritySystemInstaller`, which is
+  not a schema.org type, so no page carried a valid LocalBusiness entity. Not `Electrician`: that
+  type implies an electrician's licence, and [business-facts.md](business-facts.md) §D records none.
+- **`areaServed`** — `areaServedJsonLd()`, the one list for the business node and every `Service`
+  node: `SITE.coreAreas` (מרכז הארץ, גוש דן, השרון) as `AdministrativeArea` nodes, plus
+  `{ "@type": "Country", "name": "ישראל" }` standing for «שירות ארצי בתיאום» (business-facts §F,
+  §K). `Country` is a schema.org subtype of `AdministrativeArea`. «בתיאום» is carried by the
+  description; the nationwide line is a way of working, never an area name (§5).
+- **`contactPoint`** — one `ContactPoint` for the 24/7 emergency line (business-facts §K): `name` =
+  `EMERGENCY_LINE` («שירות חירום 24/7»), `contactType: "emergency"`, `telephone` = the main number,
+  `hoursAvailable` all seven days 00:00–23:59 (Google's all-day convention),
+  `availableLanguage: "he"`. No response time and no `areaServed` on it — neither is confirmed.
+  `openingHoursSpecification` keeps the office hours (§A).
+- **`logo`** — a plain URL string, `https://visionsecurity.co.il/brand/logo-on-light.png`: the owner's
+  on-light lockup, served from `public/brand/` (`assets/brand/README.md`). It is the owner's artwork,
+  not a CLAUDE.md §15 rendering — never under `/images/`, never an `ImageObject` (the images gate
+  checks both).
+- **`description`** — built in `localBusinessJsonLd()` from `lib/site.ts`, three sentences in this
+  order: (1) what the business plans and installs, for whom, «מאז ${SITE.founded}»; (2) «אזורי שירות:
+  ${SITE.coverageLine}»; (3) `EMERGENCY_LINE`, the warranty, then the free survey — «שירות חירום
+  24/7, אחריות שנה על ההתקנה ועל הציוד וסיור ואפיון בנכס ללא עלות.» The warranty goes before the
+  survey: after «ללא עלות», «ואחריות שנה» would read as one more thing the customer goes without.
+  Every clause is ✅ (business-facts §A, §D, §F, §K); it names no price, licence, insurer or response
+  time.
+- **`foundingDate`** — `"2014"`, from `SITE.founded` (business-facts §A ✅). The roster still lists
+  `foundedYear` for the owner's confirmation ([manifest-assumptions.md](manifest-assumptions.md)), so
+  add no new placement of the year until it is confirmed.
+- **`image`** — the manifest OG asset, the same URL crawlers already see in `og:image`.
 
 **Missing, and why:**
 
-| Property                    | Status                                                                                                           |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `address` (`PostalAddress`) | ❌ no street address exists in the manifest — [business-facts.md](business-facts.md) §A1. **Do not invent one.** |
-| `sameAs`                    | ❌ `schema.sameAs` is `[]` — no external profile exists. Leave empty until one does. §B                          |
-| `image`                     | ✅ **present** — the manifest OG asset, set in `localBusinessJsonLd()`. `logo` still absent.                     |
-| `description`               | ✅ **present** — one Hebrew sentence, hand-set in `localBusinessJsonLd()`; every fact in it verified.            |
-| `aggregateRating`           | ❌ **correctly absent.** See §4                                                                                  |
-| `geo`, `hasMap`             | ❌ blocked on the address decision                                                                               |
+| Property                    | Status                                                                                                                                                                                                                                                             |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `address` (`PostalAddress`) | ❌ no street address exists in the manifest — [business-facts.md](business-facts.md) §A1. **Do not invent one.** With a valid LocalBusiness type, Google's Rich Results Test reports the missing `address` (it is required there): expected until §A1 is answered. |
+| `sameAs`                    | ❌ `schema.sameAs` is `[]` — no external profile exists. Leave empty until one does. §B                                                                                                                                                                            |
+| `aggregateRating`           | ❌ **correctly absent.** See §4                                                                                                                                                                                                                                    |
+| `geo`, `hasMap`             | ❌ blocked on the address decision                                                                                                                                                                                                                                 |
 
 ---
 
@@ -105,7 +149,7 @@ grep -rl 'aggregateRating\|"@type": *"Review"' out --include=index.html   # must
 ```
 
 `data/testimonials.ts` holds five invented five-star testimonials with invented customer names. They
-render as visible copy and are **correctly absent** from the graph — none of the four builders can
+render as visible copy and are **correctly absent** from the graph — none of the seven builders can
 emit them. Moving them in converts a content problem into a **Google policy violation** and is a
 stop-ship in `/qa-build-gate`.
 
@@ -129,66 +173,80 @@ violation.
 > npm run build && node scripts/faq-duplication-check.mjs
 > ```
 
-### Two accepted overlaps, on file
+### The two accepted overlaps — history; `ACCEPTED` is empty
 
-The checker carries an `ACCEPTED` list so a known, reasoned overlap does not mask a new one. Both
-current entries are single questions shared between `/faq/` and a service page:
+The checker carries an `ACCEPTED` list so a known, reasoned overlap does not mask a new one. It is
+empty today (`scripts/faq-duplication-check.mjs`; the run prints «0 accepted overlap(s) on file»). It
+held two entries on 2026-08-30, each a single question shared between `/faq/` and a service page:
 
-| Question                       | URLs                                 | Why it stands                                                                         |
+| Question                       | URLs                                 | Why it stood                                                                          |
 | ------------------------------ | ------------------------------------ | ------------------------------------------------------------------------------------- |
 | מאיזה מרחק אפשר לצפות במצלמות? | `/faq/` · `/services/cctv/`          | The service-page answer is strictly better — it names the internet-connection caveat. |
 | חוטי או אלחוטי — מה עדיף?      | `/faq/` · `/services/alarm-systems/` | The service page distinguishes new-build from existing property.                      |
 
-**Why they are not simply deleted from `/faq/`:** that page sits at **261 unique words** with no
-floor in [content-standards.md](content-standards.md), and cutting two Q&A blocks would take it to
-roughly 220 — thin for a standalone indexable route. **Degrading a page to tidy a minor schema
+**Why they were not simply deleted from `/faq/`:** that page sat at **261 unique words** with no
+floor in [content-standards.md](content-standards.md), and cutting two Q&A blocks would have taken it
+to roughly 220 — thin for a standalone indexable route. **Degrading a page to tidy a minor schema
 overlap is the wrong trade.**
 
-The real fix is to _replace_ them on `/faq/` with genuinely general questions, which is copywriting,
-not schema — roadmap **Sprint 2**. Nothing goes on the `ACCEPTED` list without a reason and a route
-out; it is not a silencer.
+The real fix was to _replace_ them on `/faq/` with genuinely general questions, which is copywriting,
+not schema. The Sprint 2 pass did that on 2026-08-30 (`/faq/` went from 261 to 301 unique words) and
+emptied the list. Nothing goes on the `ACCEPTED` list without a reason and a route out; it is not a
+silencer.
 
 **Never state a gated fact in schema.** No warranty term, licence, certification or price that
 [business-facts.md](business-facts.md) has not confirmed.
 
 ---
 
-## 5. The one real inconsistency
+## 5. `areaServed` — resolved
 
-The business node emits `areaServed` as **four separate** `AdministrativeArea` nodes. The `Service`
-nodes emit it as **one** node whose `name` is the entire comma-joined coverage line:
+**✅ Resolved.** One helper, `areaServedJsonLd()` in `lib/structured-data.ts`, sets `areaServed` on
+the business node and on every `Service` node (the five service pages, `/construction/` and the six
+solutions), so the two can no longer disagree (§3).
+
+Kept as history, for the test it set. Until 2026-08-17 the two disagreed: the business node emitted
+`areaServed` as **four separate** `AdministrativeArea` nodes, while the `Service` nodes emitted
+**one** node whose `name` was the entire comma-joined coverage line:
 
 ```json
 "areaServed": { "@type": "AdministrativeArea", "name": "מרכז הארץ, גוש דן, השרון ושירות ארצי בתיאום" }
 ```
 
-`localBusinessJsonLd()` passes `areaServed: [...SITE.serviceAreas]` explicitly; `serviceJsonLd()`
-passes nothing, so the kit falls back to the manifest's single `schema.areaServed` string. "מרכז הארץ,
+`localBusinessJsonLd()` passed `areaServed: [...SITE.serviceAreas]` explicitly; `serviceJsonLd()`
+passed nothing, so the kit fell back to the manifest's single `schema.areaServed` string. "מרכז הארץ,
 גוש דן, השרון ושירות ארצי בתיאום" is not the name of an administrative area.
 
-**Fix:** pass the same array from `serviceJsonLd()` so both agree.
+**Fixed 2026-08-17:** `serviceJsonLd()` passed the same four-node array (and `solutionJsonLd()` did
+from 2026-08-30). **On 2026-11-14 the same test retired the fourth node**, «שירות ארצי בתיאום»: it
+names a way of working, not a place. `Country` ישראל now stands for the nationwide service, and
+«בתיאום» lives in the description.
+
+**The test stays:** every `areaServed` entry names a place. Never build it from `SITE.serviceAreas`
+or `SITE.coverageLine` — both end in the nationwide line.
 
 ---
 
 ## 6. City-page schema
 
-Today a city page carries only `BreadcrumbList` + the inherited business node — which is defensible
-while the pages remain templated. **Do not add a per-city `LocalBusiness` node.** Ten `LocalBusiness`
-nodes for one business with one (absent) address is entity spam, and it is a common local-SEO
-mistake.
+A city page carries `BreadcrumbList` + `FAQPage` (its city-specific FAQs) + the inherited business
+node. The `FAQPage` shipped with the 2026-08-17 rebuild, once the pages carried local content.
+**Do not add a per-city `LocalBusiness` node.** Ten `LocalBusiness` nodes for one business with one
+(absent) address is entity spam, and it is a common local-SEO mistake.
 
-Once a city page carries genuinely local content (`content-standards.md` §2), add:
+The remaining option is a `Service` with `areaServed` scoped to that city. Add it only once a city page
+carries genuinely local content (`content-standards.md` §2) — schema should describe substance that
+exists, never substitute for it.
 
-- `FAQPage` for its city-specific questions, and
-- `Service` with `areaServed` scoped to that city.
-
-Not before — schema should describe substance that exists, never substitute for it.
+> **Status 2026-11-14:** the ten pages pass the mechanical doorway check (`content-standards.md` §2),
+> the per-city business facts in [business-facts.md](business-facts.md) §F are still 🔶, and no
+> city-scoped `Service` has been added.
 
 ---
 
 ## 7. Article schema — shipped
 
-`articleJsonLd()` exists in `lib/structured-data.ts` and emits on all four `/guides/{slug}/` routes.
+`articleJsonLd()` exists in `lib/structured-data.ts` and emits on all ten `/guides/{slug}/` routes.
 Hand-written, because the shared kit has no Article builder. Carries `headline`, `description`,
 `inLanguage`, `datePublished`, `dateModified`, `url`, `mainEntityOfPage`, `image`, and both `author`
 and `publisher`.
@@ -213,7 +271,8 @@ they are distinct offerings addressed to distinct buyers, and all twelve point a
 
 - `name` = the solution's `title` (the search phrase, e.g. "מצלמות אבטחה ומערכת אזעקה לבית פרטי")
 - `serviceType` = the short `name` ("בית פרטי"), so the type reads as a category
-- `areaServed` = the same four `AdministrativeArea` nodes as everywhere else (§5)
+- `areaServed` = `areaServedJsonLd()`, the same three `AdministrativeArea` nodes plus `Country`
+  ישראל as everywhere else (§3, §5)
 - `provider` = `@id` of the business — never inlined
 
 ---
@@ -249,9 +308,15 @@ node -e "const fs=require('fs');let bad=0;for(const h of ['services','solutions'
 # every page carries JSON-LD
 grep -rL 'application/ld+json' out --include=index.html            # expect empty
 
+# the business node has a real schema.org type on every page
+grep -rL '"@type":"HomeAndConstructionBusiness"' out --include=index.html   # expect empty
+
 # breadcrumbs everywhere they belong
 for f in $(find out -name index.html); do grep -q 'BreadcrumbList' "$f" || echo "${f#out}"; done
-# expect only /index.html and /404/index.html
+# expect only /index.html, /404/index.html and /contact/thank-you/index.html
+
+# every crumb names the slashed, canonical URL
+grep -rhoE '"item":"[^"]*[^/]"' out --include=index.html            # expect empty
 
 # node census
 grep -rho '"@type": *"[A-Za-z]*"' out --include=index.html | sort | uniq -c | sort -rn

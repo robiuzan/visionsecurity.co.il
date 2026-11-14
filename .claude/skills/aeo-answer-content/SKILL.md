@@ -1,90 +1,92 @@
 ---
 name: aeo-answer-content
-description: Answer-engine and LLM-citability layer for וויז'ן סקיוריטי — the live Cloudflare managed robots.txt that blocks ClaudeBot/GPTBot/Google-Extended but leaves the retrieval bots open, the 40–60 word answer block under a question-form H2, the FAQPage duplicated across two URL pairs, an entity node with no description/image/sameAs, the missing llms.txt, and freshness/authorship signals. Use when making a page quotable by AI Overviews, ChatGPT or Perplexity. Triggers: "AEO", "GEO", "AI Overviews", "llms.txt", "will an LLM cite this", "answer block", "AI crawlers", "למה ChatGPT לא מזכיר אותנו", "featured snippet".
+description: Answer-engine and LLM-citability layer for וויז'ן סקיוריטי — the live robots.txt (verify it on the wire: the Cloudflare managed block that once blocked the training bots is a zone setting the owner controls), the 40–60 word answer block under a question-form H2 (34 required routes pass, checked in CI), one FAQPage owner per question (scripts/faq-duplication-check.mjs), an entity node with description, image and logo but no address and empty sameAs, keeping public/llms.txt accurate, and freshness/authorship signals. Use when making a page quotable by AI Overviews, ChatGPT or Perplexity. Triggers: "AEO", "GEO", "AI Overviews", "llms.txt", "will an LLM cite this", "answer block", "AI crawlers", "למה ChatGPT לא מזכיר אותנו", "featured snippet".
 ---
 
 # Answer-engine optimization
 
 The question is not "does this rank" but **"can an assistant reach this page, parse it, and prefer to
-quote it?"** Three gates, in that order. Vision Security passes gate 1 partially, fails gate 2
-completely, and has one genuine gate-3 asset nobody in the trade is using.
+quote it?"** Three gates, in that order. As of 2026-11-14 the site is reachable (gate 1 — but see
+the caveat), extractable on every required route (gate 2), and carries the gate-3 content this skill
+once listed as missing: the ten guides.
 
 ## Gate 1 — reachability. Verify, never assume.
 
-`app/robots.ts` (13 lines, `allow: "/"`) is **not what serves.** Cloudflare prepends a managed block
-at the edge and the repo's output is appended _below_ it. Fetched live from this repo's domain:
+`app/robots.ts` writes `User-Agent: *` `Allow: /` plus an explicit allow block for eleven AI
+crawlers (fleet policy: the retrieval bots and the training bots alike). It is **not necessarily what
+serves**: Cloudflare can prepend a managed block at the edge, and the repo's output is then appended
+_below_ it. Fetch it live, every time:
 
 ```bash
-curl -sS https://visionsecurity.co.il/robots.txt
+curl -sS -H 'Cache-Control: no-cache' "https://visionsecurity.co.il/robots.txt?cb=$RANDOM"
 ```
 
+Fetched 2026-11-14, the served file was exactly the repo's output — no managed block:
+
 ```
-User-agent: *
-Content-Signal: search=yes,ai-train=no,use=reference
-Allow: /
-
-Disallow: /   →  Amazonbot · Applebot-Extended · Bytespider · CCBot · ClaudeBot
-                 CloudflareBrowserRenderingCrawler · Google-Extended · GPTBot · meta-externalagent
-# END Cloudflare Managed Content
-
 User-Agent: *
 Allow: /
+
+User-Agent: OAI-SearchBot
+User-Agent: ChatGPT-User
+User-Agent: Claude-User
+User-Agent: Claude-SearchBot
+User-Agent: PerplexityBot
+User-Agent: Perplexity-User
+User-Agent: GPTBot
+User-Agent: ClaudeBot
+User-Agent: Google-Extended
+User-Agent: Applebot-Extended
+User-Agent: CCBot
+Allow: /
+
 Host: https://visionsecurity.co.il
 Sitemap: https://visionsecurity.co.il/sitemap.xml
 ```
 
-Read the block list precisely, because the common summary of it is wrong here:
-
-- **Blocked:** the _training_ and _bulk-corpus_ fetchers — GPTBot, Google-Extended, CCBot, Bytespider,
-  Amazonbot, Applebot-Extended, meta-externalagent — **plus ClaudeBot**, which is Anthropic's
-  crawler.
-- **Not blocked:** `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Claude-User`, `Claude-SearchBot`.
-  They are absent from the managed list, so the opening `User-agent: * / Allow: /` covers them.
-- `Content-Signal: search=yes, ai-train=no, use=reference` is a declaration of terms, not enforcement.
-
-**So live-retrieval citation is available today** — ChatGPT browsing, Perplexity and AI Overviews'
-retrieval path can all fetch these pages. Training and Gemini grounding are off. That is a coherent
-stance and worth leaving alone unless the owner says otherwise. **No repo change alters any of it**:
-the managed block is a zone setting (Cloudflare dashboard → the zone → AI Crawl Control). If the
-owner wants ClaudeBot allowed, that is a dashboard action — document it, do not assume it happened,
-and re-run the curl above before reporting the stance.
+So on that date every crawler, the training bots included, was allowed. Earlier the zone's managed
+block (`Content-Signal: search=yes,ai-train=no,use=reference`, then `Disallow: /` for Amazonbot,
+Applebot-Extended, Bytespider, CCBot, ClaudeBot, Google-Extended, GPTBot, meta-externalagent and
+others) blocked the training and bulk-corpus fetchers while leaving the retrieval bots open — across
+the fleet until 2026-08, says the comment in `app/robots.ts`. **No repo change alters the
+managed block**: it is a zone setting (Cloudflare dashboard → the zone → AI Crawl Control), and the
+AI-crawler policy is the owner's decision (`docs/business-facts.md` §H). It can return without any
+commit — document the toggle, never assume its state, and re-run the curl above before reporting
+the stance.
 
 Same edge caveat as `public/_headers`: static export forbids `headers()` and `redirects()`, so
 everything crawler-facing except `robots.txt`'s tail lives outside the repo.
 
-## Gate 2 — extractability. Currently: nothing extractable.
+## Gate 2 — extractability. ✅ Answer blocks on every required route.
 
-An answer engine lifts a **contiguous, self-contained span**. The site does not currently produce one.
+An answer engine lifts a **contiguous, self-contained span**. Until August 2026 the site produced
+none: every real question sat inside a FAQ `<summary>`, never under a heading, and every answer was
+under 40 words. Since the August growth-plan passes (and, for the six newer guides, 2026-11-13) every
+service page, `/construction/`, every city page, every solution page, every guide and `/pricing/`
+opens with a question-form `<h2>` and a 40–60-word answer (`answerQuestion` / `answer` in
+`data/*.ts`). The check runs over `out/` and is a named CI step:
 
-**There is no question-form heading anywhere.** A repo-wide grep for a `?` inside `<h1|h2|h3>` returns
-exactly one hit — `app/services/[slug]/page.tsx:124`, `רוצים הצעת מחיר?`, which is a CTA. Every real
-question on the site lives inside a `<summary>` element, not a heading
-(`components/sections/FaqAccordion.tsx:36-42`).
+```bash
+node scripts/answer-block-check.mjs
+# Answer blocks: 34/34 required routes pass (40–60 words).   ← 2026-11-14
+```
 
-**Every answer is too short.** Measured on `data/faqs.ts`:
-
-| Words | Question                                   |
-| ----- | ------------------------------------------ |
-| 24    | כמה עולה להתקין מצלמות אבטחה?              |
-| 23    | אתם עובדים גם עם קבלנים ויזמים בזמן בנייה? |
-| 17    | יש אחריות על ההתקנה?                       |
-| 15    | כמה זמן לוקחת התקנה?                       |
-| 14    | חוטי או אלחוטי — מה עדיף?                  |
-| 12    | מאיזה מרחק אפשר לצפות במצלמות?             |
-| 12    | באילו אזורים אתם נותנים שירות?             |
-
-All seven sit below the 40-word floor. Per-service FAQs in `data/services.ts` are the same length.
-Short answers read as thin and get passed over for a competitor's paragraph.
+It reports `/`, `/about/`, `/contact/`, `/faq/`, `/gallery/`, `/guides/` and `/reviews/` for
+information only. The general FAQ answers in `data/faqs.ts` stay short, as accordion answers do; on
+those pages the answer block is the unit to lift, not the FAQ line.
 
 ### The answer block
 
-Every service page, city page and the construction page should open with one:
+Every service page, city page, solution page, guide, `/pricing/` and the construction page opens
+with one:
 
 - Directly under a **question-form `<h2>`**, not a `<summary>`.
 - **40–60 words.** Shorter reads thin; longer stops being liftable.
 - **Complete in the first sentence.** No "זה תלוי בכמה גורמים" preamble.
 - Self-contained — no pronoun pointing outside the block, because the block is what gets quoted.
-- Carries the concrete number, range or duration where one honestly exists.
+- Carries the concrete number, range or duration where one honestly exists — and only one
+  `docs/business-facts.md` confirms (no price and no lead time until §E; a job duration only where
+  §E1 confirms one — today only a standard home installation, usually one working day).
 
 ```
 ## מתי צריך לשלב מערכת אבטחה בפרויקט בנייה?
@@ -104,76 +106,86 @@ JS-driven accordion that mounts content on open.
 
 ## Gate 3 — worth citing
 
-An assistant picks the source that answers most precisely. The site's cost answer
-(`data/faqs.ts:8-11`) contains **no number** — "המחיר תלוי במספר המצלמות, סוג הציוד ומורכבות ההתקנה."
-Asked "כמה עולה להתקין מצלמות אבטחה", no assistant quotes that.
+An assistant picks the source that answers most precisely. The site's general cost answer
+(`data/faqs.ts:8-12`) still contains **no number** — "המחיר תלוי במספר המצלמות, סוג הציוד ומורכבות
+ההתקנה." — and must not until `docs/business-facts.md` §E confirms a price. Until then the
+precision comes from decomposition: the cost guide, `/pricing/` and each service's `costDrivers`.
 
-The flagship is the asset. `data/services.ts:9-42` describes construction-phase project management —
+The flagship is the asset. `data/services.ts:12-99` describes construction-phase project management —
 entering at תכנון/שלד, coordinating with the קבלן and מנהל העבודה, one מפרט across the build. Nobody
 else in this trade publishes a real answer to _when_ security infrastructure should enter a build, or
 what late integration actually costs. That is a citable, defensible, first-party answer that costs
 nothing to write truthfully.
 
-Content that would earn citations here, in priority order:
+The content this section once listed as missing now ships as the ten guides under `/guides/`
+(`data/guides.ts`; four since 2026-08-30, six more since 2026-11-13), each with at least one table:
 
-1. **When to integrate during construction** — by build stage, with the cost logic.
-2. **חוטי מול אלחוטי** as a table, not a 14-word FAQ line (`data/faqs.ts:22-25`).
-3. **What determines an installation quote** — camera count, cable runs, existing conduit — turning
-   "תלוי" into a decomposition the reader can apply.
-4. **Recording retention** by storage size, replacing the current "בדרך כלל שבועות"
-   (`data/services.ts:70-73`).
-5. **What a low-voltage installation to standard means**, referenced from `data/services.ts:183-185`.
+1. **When to integrate during construction** — `security-infrastructure-in-new-construction`, with
+   `/construction/`.
+2. **חוטי מול אלחוטי** as a table — `wired-vs-wireless-security-cameras`.
+3. **What determines an installation quote** — `what-affects-security-camera-cost`, `/pricing/` and
+   the services' `costDrivers`.
+4. **Recording and storage** — `how-a-security-camera-system-works` (the recorder, the disk, what
+   happens when the internet or the power drops).
+5. **What low-voltage infrastructure means** — `what-is-low-voltage-infrastructure`.
 
-One genuinely useful comparison table earns more citations than ten reassuring pages.
+One genuinely useful comparison table earns more citations than ten reassuring pages. A new guide
+goes through `/new-article`.
 
-## Duplicate answer markup — fix before adding more
+## Duplicate answer markup — ✅ resolved, and enforced
 
-The same `FAQPage` is published at two URLs, twice over:
+Two URL pairs used to publish the same `FAQPage`. Both are fixed:
 
-- `app/page.tsx:36` and `app/faq/page.tsx:32` both emit `faqPageJsonLd(faqs)` over the **identical
-  seven** items, and both render them (`page.tsx:31-34`, `faq/page.tsx:30`).
-- `app/construction/page.tsx:187` and `app/services/[slug]/page.tsx:170` both emit
-  `faqPageJsonLd(service.faqs)` for `construction-guidance`, and both emit `serviceJsonLd(service)`
-  — whose `url` is hardcoded to `/services/construction-guidance/`
-  (`node_modules/@ishub/site-kit/src/seo/index.ts:128`) **from both pages**. `/construction/` therefore
-  publishes a `Service` node pointing at a different URL.
+- `/` emits no `FAQPage` since 2026-08-30. It still renders the general FAQ, but `/faq/` owns the
+  markup (the comment at the end of `app/page.tsx` says why).
+- `/services/construction-guidance/` canonicalises to `/construction/` and emits `BreadcrumbList`
+  only; `/construction/` owns the flagship's `Service` and `FAQPage` nodes, and its `Service` node
+  carries the `/construction/` URL (`serviceJsonLd(service, { url })`,
+  `app/construction/page.tsx:267`).
 
-Two URLs claiming the same answers split attribution and give a retrieval engine no reason to prefer
-either. Decide which URL owns each answer, and let the other link to it.
+`scripts/faq-duplication-check.mjs` is a named CI step: on 2026-11-14 it scanned 24 `FAQPage` nodes
+with 0 accepted overlaps. Two URLs claiming the same answers split attribution and give a retrieval
+engine no reason to prefer either — one URL owns each answer, and the other links to it.
 
 ## Entity clarity
 
 An assistant resolves "וויז'ן סקיוריטי" by cross-referencing sources. The `@id`
-`https://visionsecurity.co.il/#business` node (`app/layout.tsx:93`) currently ships **no
-`description`** (`tagline` and `shortPitch` are `null`, `site.config.json:11-12`), **no `image` or
-`logo`** (`lib/structured-data.ts:16-20` passes neither), **no `address`**, and **no `sameAs`**
-(`site.config.json:53` is `[]`) — the builder prunes empties at `seo/index.ts:19-27`. There are no
-other sources to cross-reference, and no picture for a card.
+`https://visionsecurity.co.il/#business` node, emitted on every page from `app/layout.tsx:105`, is a
+`HomeAndConstructionBusiness` (the roster's `schema.type`). Since 2026-08-17 it ships a
+`description` — built in `lib/structured-data.ts` from `lib/site.ts`, because the manifest's
+`tagline` and `shortPitch` are `null` (`site.config.json:11-12`) — and an `image` (the OG card).
+Since 2026-11-14 it also ships a `logo` (`/brand/logo-on-light.png`, a plain URL) and an emergency
+`contactPoint`.
 
-Cheapest high-value fixes, in order: populate `shortPitch` in the roster manifest; pass the existing
-OG image (`site.config.json:61-73`) as `image` in `lib/structured-data.ts`; add the Google Business
-Profile URL to `schema.sameAs`. Name, phone and description must then be byte-identical across the
-schema, the visible copy and every off-site profile — see `/local-seo-il` §9.
+Still missing, and both owner-blocked: **no `address`** (`docs/business-facts.md` §A1 — never invent
+one; Google's Rich Results Test reports it missing until then) and **no `sameAs`**
+(`site.config.json:45` is `[]`, §B) — the kit prunes empty fields. The next high-value step is the
+owner's to supply: the Google Business Profile URL, added to `schema.sameAs` in the roster manifest.
+Name, phone and description must then be byte-identical across the schema, the visible copy and
+every off-site profile — see `/local-seo-il` §9.
 
-## llms.txt — absent
+## llms.txt — ships; keep it accurate
 
-**`public/llms.txt` does not exist.** `public/` holds only `.gitkeep`, `_headers` and `images/`.
-
-If added: a plain-language map — who the business is, founded 2014, the six services with their
-canonical URLs, the ten service areas, hours, phone `055-6601006`, and a pointer to the construction
-answer. Short and factual; it is a pointer file, not a second website. It is copied verbatim into
-`./out` by the static export, so no build wiring is needed. Note that its audience is the crawlers
-gate 1 leaves open — it is not a workaround for the blocked ones.
+`public/llms.txt` has shipped since 2026-08-30 and answers on the live site. It is English on
+purpose (see `/i18n-bilingual`): a plain-language map — who the business is, the services, the
+solutions and the guides with their canonical URLs, coverage and the phone. It is hand-maintained and
+copied verbatim into `./out`; CI fails any `https://visionsecurity.co.il/…` URL it lists that the
+export lacks. **Do not replace it — edit it.** Every fact in it must stay in step with
+`docs/business-facts.md` and `lib/site.ts`; a new route or a renamed slug means editing it in the
+same commit. Short and factual: it is a pointer file, not a second website, and not a workaround for
+any crawler the zone blocks.
 
 ## Freshness and authorship
 
-- **No `datePublished`, `dateModified` or author exists anywhere** in the repo. Assistants discount
-  undated, unattributed content.
-- `app/sitemap.ts:16` sets `lastModified: new Date()` for **all 28 URLs on every build**. Every
-  deploy claims every page changed. That is not a freshness signal, it is noise, and crawlers learn to
-  ignore it. Real per-entity dates belong in `data/*` and should flow into both the sitemap and the
-  page.
-- `components/layout/Footer.tsx:19` hardcodes `const year = 2026; // updated per release` — a manual
+- **Only the ten guides carry dates and an author.** Each guide's `datePublished` / `dateModified`
+  in `data/guides.ts` flows into its byline, its `Article` node and its sitemap `lastmod`; the author
+  and publisher are the business entity by `@id`, because no named person is confirmed
+  (`docs/business-facts.md` §B). Assistants discount undated, unattributed content — and a
+  `dateModified` must move only when the guide's content really changes.
+- `app/sitemap.ts` gives `lastmod` to the guides only (since 2026-11-14); the 35 other URLs carry
+  none. Until then every URL was stamped with the build time on every build — noise, not a
+  freshness signal, and crawlers learn to ignore it.
+- `components/layout/Footer.tsx:32` hardcodes `const year = 2026; // updated per release` — a manual
   staleness clock.
 - Never invent a byline. `docs/business-facts.md` is where a real named author gets confirmed; a
   fabricated one is a worse trust signal than none.
@@ -182,7 +194,7 @@ gate 1 leaves open — it is not a workaround for the blocked ones.
 
 `data/testimonials.ts` ships **five invented 5-star testimonials** carrying
 `TODO(client): replace with real, verified Google reviews` (`:5`). They render live on the homepage
-(`app/page.tsx:30`) and on `/reviews/` (`app/reviews/page.tsx:39`).
+(`app/page.tsx:72`) and on `/reviews/` (`app/reviews/page.tsx:52`).
 
 The one saving grace: a repo-wide grep for `aggregateRating` and `"Review"` returns **nothing** — they
 are visible copy only, never structured data. **Never mark these up.** `Review`/`AggregateRating`
@@ -192,20 +204,22 @@ exposure. Replacing them with real reviews is a `docs/business-facts.md` blocker
 ## Checklist
 
 - [ ] Live `robots.txt` fetched this session and the stance recorded — not assumed from `app/robots.ts`.
-- [ ] Each service page, city page and `/construction/` opens with a 40–60 word answer under a
-      question-form `<h2>`.
+- [ ] Each service page, city page, solution page, guide, `/pricing/` and `/construction/` opens with
+      a 40–60 word answer under a question-form `<h2>` (`node scripts/answer-block-check.mjs`).
 - [ ] Answers ship in the HTML at first paint (`<details>`, not JS-mounted).
-- [ ] Each answer is comprehensible with zero surrounding context and carries a number where one exists.
-- [ ] At least one comparison table exists that competitors do not have.
-- [ ] No `FAQPage` is published at two URLs over the same items.
-- [ ] The `#business` node has `description`, `image` and `sameAs`.
-- [ ] `public/llms.txt` published and accurate, or explicitly deferred.
-- [ ] Dates are per-entity, not `new Date()` on every build.
+- [ ] Each answer is comprehensible with zero surrounding context and carries a number where one
+      exists and is confirmed.
+- [ ] At least one comparison table exists that competitors do not have (every guide has one).
+- [ ] No `FAQPage` is published at two URLs over the same items (`node scripts/faq-duplication-check.mjs`).
+- [ ] The `#business` node has `description`, `image` and `logo` (✅) and `sameAs` (🔶 owner-blocked).
+- [ ] `public/llms.txt` accurate after this change, every URL it lists in the export.
+- [ ] Dates are per-entity, not `new Date()` on every build (✅ since 2026-11-14).
 
 ## Gotchas
 
 - Never fabricate a date, an author, a price or a review to look authoritative.
 - Never mark up in `FAQPage` an answer that is not rendered on that page.
 - Never add `aggregateRating` while `data/testimonials.ts` is invented.
-- Gate 1 first, always — but note the nuance here: the retrieval bots are open, so on-page AEO work
-  on this site is **not** blocked the way a blanket "AI crawlers are banned" reading would suggest.
+- Gate 1 first, always — but note the nuance here: even while the zone's managed block was on, the
+  retrieval bots stayed open, so on-page AEO work on this site is **not** blocked the way a blanket
+  "AI crawlers are banned" reading would suggest.

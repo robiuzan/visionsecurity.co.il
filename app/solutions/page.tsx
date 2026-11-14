@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
+import { IN_CORE_AREAS, SITE } from "@/lib/site";
 import { solutions } from "@/data/solutions";
 import { breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/structured-data";
 import { Container } from "@/components/ui/Container";
@@ -15,8 +16,7 @@ import { thumbsFor } from "@/lib/images";
 
 export const metadata: Metadata = buildMetadata({
   title: "פתרונות אבטחה לפי סוג נכס",
-  description:
-    "אבטחה שמתאימה לנכס שלכם: בית פרטי, עסק וחנות, בניין מגורים וועד בית, משרדים, אתר בנייה, מחסן ותעשייה — מה כולל כל פתרון ומאיפה מתחילים. חייגו 055-6601006.",
+  description: `אבטחה שמתאימה לנכס שלכם: בית פרטי, עסק וחנות, בניין מגורים וועד בית, משרדים, אתר בנייה, מחסן ותעשייה — מה כולל כל פתרון ומאיפה מתחילים. חייגו ${SITE.phone}.`,
   path: "/solutions",
 });
 
@@ -62,7 +62,7 @@ export default function SolutionsPage() {
                 <Reveal key={solution.slug} delay={index * 0.05}>
                   <Link
                     href={`/solutions/${solution.slug}/`}
-                    className="group flex h-full flex-col rounded-card bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:ring-secondary focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
+                    className="group flex h-full flex-col rounded-card bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:ring-secondary focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-hidden"
                   >
                     {thumb ? (
                       <Figure
@@ -80,7 +80,16 @@ export default function SolutionsPage() {
                       {solution.name}
                     </h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-                      {solution.answer.split("—")[0]?.trim() ?? solution.answer}
+                      {/* The card text is its thumbnail's description (D18): the answer's first
+                          whole sentence, so a card never stops mid-phrase. Words that describe a
+                          rendering never present it as a place (CLAUDE.md §15), so the area the
+                          answer states is cut out — only the IN_CORE_AREAS phrase is matched, so
+                          the answers must word the area with it. The page itself says where we
+                          work. */}
+                      {(solution.answer.split(/(?<=\.)\s/)[0] ?? solution.answer).replace(
+                        ` ${IN_CORE_AREAS}`,
+                        "",
+                      )}
                     </p>
                     <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-secondary">
                       לפתרון המלא

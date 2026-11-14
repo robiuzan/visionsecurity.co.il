@@ -2,27 +2,23 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { CheckCircle2, MessageCircle, Phone, Quote, Siren } from "lucide-react";
 import {
-  CORE_AREAS_LINE,
   EMERGENCY_LINE,
+  IN_CORE_AREAS,
   SITE,
   TEL_HREF,
   TRUST_FACTS,
   whatsappUrl,
 } from "@/lib/site";
 import { services } from "@/data/services";
-import { cn } from "@/lib/utils";
+import { cn, serviceHref } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 
-/** The hero's chips — confirmed facts only (TRUST_FACTS). The full four sit in the TrustBar below. */
+/** The hero's chips — four confirmed facts (TRUST_FACTS). The TrustBar below shows all seven. */
 const HERO_FACTS = TRUST_FACTS.filter((fact) =>
   (["experience", "warranty", "survey", "supervision"] as const).some((key) => key === fact.key),
 );
-
-/** The flagship's canonical home is /construction/ (docs/keyword-map.md §7). */
-const serviceHref = (slug: string, flagship?: boolean) =>
-  flagship ? "/construction/" : `/services/${slug}/`;
 
 /**
  * `figure` (CLAUDE.md §15) splits the hero from `lg`: text and chips on the start side, the image on
@@ -85,8 +81,8 @@ export function Hero({ figure }: { figure?: ReactNode } = {}) {
                 )}
               >
                 {SITE.name} מתקינה מצלמות אבטחה, מערכות אזעקה, אינטרקום ובקרת כניסה לבתים, לעסקים
-                ולבנייני מגורים ב{CORE_AREAS_LINE} — ומלווה פרויקטים כבר משלב התכנון, כדי שהמערכת
-                תיבנה נכון מההתחלה ותעניק לכם שקט נפשי מלא.
+                ולבנייני מגורים {IN_CORE_AREAS} — ומלווה פרויקטים כבר משלב התכנון, כדי שהמערכת תיבנה
+                נכון מההתחלה ותעניק לכם שקט נפשי מלא.
               </p>
             </Reveal>
 
@@ -129,12 +125,14 @@ export function Hero({ figure }: { figure?: ReactNode } = {}) {
                   לקבלת הצעת מחיר
                 </ButtonLink>
               </div>
-              {/* 24/7 emergency service — confirmed by the owner, 2026-11-13 (business-facts §E1) */}
+              {/* 24/7 emergency service — confirmed by the owner, 2026-11-13 (business-facts §E1, §K).
+                  data-cta ends in -call: the GTM container counts a call only on that suffix
+                  (data-tracking-infrastructure.md §2). */}
               <div className={cn("mt-4 flex justify-center", split && "lg:justify-start")}>
                 <a
                   href={TEL_HREF}
-                  data-cta="hero-emergency"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent-alt px-5 text-sm font-bold text-primary shadow-sm transition hover:brightness-95 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+                  data-cta="hero-emergency-call"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent-alt px-5 text-sm font-bold text-primary shadow-sm transition hover:brightness-95 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-hidden"
                 >
                   <Siren className="h-4 w-4" aria-hidden="true" />
                   {EMERGENCY_LINE} — <span dir="ltr">{SITE.phone}</span>
@@ -156,9 +154,9 @@ export function Hero({ figure }: { figure?: ReactNode } = {}) {
                   {services.map((service) => (
                     <li key={service.slug}>
                       <Link
-                        href={serviceHref(service.slug, service.flagship)}
+                        href={serviceHref(service)}
                         data-cta={`hero-service-${service.slug}`}
-                        className="inline-flex min-h-11 items-center rounded-full bg-white/10 px-4 text-sm font-medium text-white ring-1 ring-white/20 transition hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+                        className="inline-flex min-h-11 items-center rounded-full bg-white/10 px-4 text-sm font-medium text-white ring-1 ring-white/20 transition hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-hidden"
                       >
                         {service.shortTitle}
                       </Link>

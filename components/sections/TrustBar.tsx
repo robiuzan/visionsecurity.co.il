@@ -41,16 +41,17 @@ export function TrustBar() {
         </ul>
 
         <div className="mt-8 border-t border-slate-100 pt-6">
-          {/* "We install" only — never "authorized" or "dealer" (business-facts §D) */}
-          <p className="text-center text-xs font-semibold tracking-wide text-slate-400 uppercase">
-            מתקינים ציוד של המותגים המובילים בעולם
+          {/* "We install" only — never "authorized", "dealer" or a superlative (business-facts §D).
+              slate-500 on white is 4.77:1; slate-400 was 2.63:1, under WCAG 1.4.3's 4.5:1. */}
+          <p className="text-center text-xs font-semibold tracking-wide text-slate-500 uppercase">
+            מותגים שאנחנו מתקינים
           </p>
           <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
             {BRANDS.map((brand) => (
               <li
                 key={brand}
                 dir="ltr"
-                className="font-heading text-lg font-bold tracking-tight text-slate-400"
+                className="font-heading text-lg font-bold tracking-tight text-slate-500"
               >
                 {brand}
               </li>
