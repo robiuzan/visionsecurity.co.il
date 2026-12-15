@@ -19,7 +19,7 @@ export default function PrivacyPage() {
     <>
       <PageHeader
         title="מדיניות פרטיות"
-        subtitle="אנחנו מכבדים את הפרטיות שלכם ושומרים על המידע שאתם מוסרים לנו."
+        subtitle="אנחנו מכבדים את הפרטיות שלכם ושומרים על המידע שאתם מוסרים לנו. עודכן לאחרונה: 15/12/2026."
         breadcrumbs={[
           { name: "בית", path: "/" },
           { name: "מדיניות פרטיות", path: "/legal/privacy" },
@@ -43,17 +43,33 @@ export default function PrivacyPage() {
               <li>סוג השירות המבוקש</li>
               <li>תוכן ההודעה (אופציונלי)</li>
             </ul>
-            {/* Where a lead goes (data-tracking-infrastructure.md §8): LeadForm posts to Web3Forms,
-                which delivers it to SITE.email. Retention is that mailbox's — no period is set. */}
+            {/* What LeadForm adds in the lead-app copy (lib/lead-app.ts buildAttribution): the landing
+                path and query, the referrer, utm_* and the click ids found in the current URL. The site
+                stores no first touch and has no consent banner. */}
             <p>
-              הפרטים שנשלחים בטופס עוברים בחיבור מאובטח דרך שירות הטפסים{" "}
-              <span dir="ltr">Web3Forms</span> ומגיעים לתיבת הדואר{" "}
+              בנוסף נשלחים העמוד באתר שממנו שלחתם את הטופס, האתר שהפנה אתכם אלינו אם יש כזה, ותגיות
+              קמפיין שבכתובת הקישור, למשל <span dir="ltr">utm_source</span>. אם הגעתם ממודעה, נשלח
+              גם מזהה הקליק שלה. כך אנחנו יודעים אילו עמודים וערוצים מביאים לקוחות ועל איזה שירות
+              מדובר.
+            </p>
+            {/* Where a lead goes (data-tracking-infrastructure.md §8): LeadForm posts to Web3Forms,
+                which delivers it to SITE.email, and — since the 2026-12-15 lead-app rollout — also to
+                the WebSquad lead app (lib/lead-app.ts), behind a Cloudflare Turnstile check that loads
+                on the first touch of the form. */}
+            <p>
+              הפרטים שנשלחים בטופס עוברים בחיבור מאובטח בשתי דרכים במקביל. שירות הטפסים{" "}
+              <span dir="ltr">Web3Forms</span> מעביר אותם לתיבת הדואר{" "}
               <EmailOff>
                 <a href={`mailto:${SITE.email}`} dir="ltr">
                   {SITE.email}
                 </a>
               </EmailOff>
-              , ונשמרים בה.
+              , ובנוסף הם נשמרים ב-<span dir="ltr">WebSquad</span>, מערכת ניהול הפניות שלנו.
+            </p>
+            <p>
+              הטופס מופעל מול בדיקת הגנה מרובוטים של <span dir="ltr">Cloudflare</span>,{" "}
+              <span dir="ltr">Turnstile</span>. הבדיקה נטענת כשמתחילים למלא את הטופס, בדרך כלל עוברת
+              בלי שתרגישו, ובודקת מנתונים טכניים של הדפדפן והחיבור שהפנייה נשלחת על ידי אדם.
             </p>
             {/* GTM-KWGGH438, read 2026-11-14: on this hostname it runs Google Analytics 4 and nothing
                 else (no ads tag, no other pixel). */}
@@ -82,6 +98,21 @@ export default function PrivacyPage() {
               שלישיים לצורכי שיווק.
             </p>
 
+            <h2>מי מקבל את המידע?</h2>
+            <p>
+              ספקי שירות שלנו, רק לצורך הפעלת האתר והטיפול בפנייה: <span dir="ltr">Web3Forms</span>{" "}
+              (שליחת הטופס בדוא״ל), <span dir="ltr">WebSquad</span> (מערכת ניהול הפניות שלנו),{" "}
+              <span dir="ltr">Cloudflare</span> (אחסון האתר ובדיקת ההגנה מרובוטים) ו-
+              <span dir="ltr">Google</span> (כלי המדידה שמתוארים למעלה). חלק מהספקים שומרים מידע
+              מחוץ לישראל, למשל בארה״ב. איננו מוכרים מידע אישי.
+            </p>
+
+            <h2>כמה זמן נשמר המידע?</h2>
+            <p>
+              פרטי הקשר שמסרתם נשמרים 36 חודשים מהפנייה האחרונה. אם ביצענו עבורכם עבודה, נשמור
+              רשומות עסקיות כנדרש בחוק. עותקים שנשלחו בדוא״ל נשארים בתיבת הדואר עד שנמחקו.
+            </p>
+
             <h2>אבטחת מידע</h2>
             <p>
               אנחנו נוקטים באמצעים סבירים כדי להגן על המידע מפני גישה, שימוש או חשיפה בלתי מורשים.
@@ -97,7 +128,9 @@ export default function PrivacyPage() {
 
             <h2>זכויותיכם</h2>
             <p>
-              אתם רשאים לפנות אלינו בכל עת בבקשה לעיין במידע שנאסף עליכם, לתקנו או למחקו, בכתובת{" "}
+              אתם רשאים לבקש לעיין במידע שנאסף עליכם, לתקן אותו או למחוק אותו. אינכם חייבים למסור
+              לנו מידע, אבל בלי שם ומספר טלפון לא נוכל לחזור אליכם. נשיב לבקשה תוך 30 יום. אפשר גם
+              לפנות לרשות להגנת הפרטיות. את הבקשה אפשר לשלוח בכתובת{" "}
               <EmailOff>
                 <a href={`mailto:${SITE.email}`} dir="ltr">
                   {SITE.email}

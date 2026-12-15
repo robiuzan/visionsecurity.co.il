@@ -17,6 +17,7 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,css,md,json}\"",
     "preflight": "node scripts/preflight-rtl-check.mjs",
     "typecheck": "tsc --noEmit",
+    "test:lead-app": "node --test scripts/tests/lead-app-settle.test.mjs",
     "live:remind": "node scripts/live/check-reminders.mjs",
     "images:check": "node scripts/images/check-images-out.mjs out",
     "images:status": "node scripts/images/images-status.mjs",
